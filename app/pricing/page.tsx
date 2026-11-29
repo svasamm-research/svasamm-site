@@ -43,7 +43,7 @@ export default function Pricing() {
           </tbody>
         </table>
       </div>
-      <p>Paying yearly gives you two months free. WhatsApp messages are pooled for the whole firm: 5 users on Growth get 375 a month, refilled on the 1st, and unused messages lapse. You can buy 1,000 more for ₹199 at any time; a bought pack never expires, and the month's pool is used first. Client documents are kept in encrypted cloud storage hosted for Svasamm; on Enterprise, your own server can be set up during onboarding. Full details on <a href="https://t4suite.com/pricing">t4suite.com/pricing</a>.</p>
+      <p>Paying yearly gives you two months free. WhatsApp messages are pooled for the whole firm: 5 users on Growth get 375 a month, refilled on the 1st, and unused messages lapse. You can buy 1,000 more for ₹199 at any time; a bought pack never expires, and the month&apos;s pool is used first. Client documents are kept in encrypted cloud storage hosted for Svasamm; on Enterprise, your own server can be set up during onboarding. Full details on <a href="https://t4suite.com/pricing">t4suite.com/pricing</a>.</p>
 
       <h2>Other products</h2>
       <p>Pricing on request. <Link href="/pages/contact.html">Contact us</Link> and we will send a quotation.</p>
