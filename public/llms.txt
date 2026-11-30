@@ -1,33 +1,49 @@
-# Svasamm Research Pvt Ltd
+# Svasamm One — by Svasamm Research Pvt Ltd
 
-> Svasamm builds vertical ERPs and business platforms for Indian operations —
-> systems that carry an industry's workflow, terminology and compliance inside them.
-> Founded April 2024 in Konnagar, Hooghly, West Bengal. One API, hosted or your own deployment, India-first.
-> Contact: query@svasamm.com · +91 90077 93575.
+> Svasamm One is one app for Indian businesses: Millingo for rice mills, T4Suite for CA firms,
+> Lucoze for hospitals and clinics, Svasamm People for HR and payroll, and an ERP (finance,
+> purchase and stores) underneath. Each product carries its industry's workflow, words and
+> compliance. Built in India by Svasamm Research, founded April 2024 in Konnagar, Hooghly, West Bengal.
+> Contact: query@svasamm.com (sales: sales@svasamm.com) · +91 90077 93575.
 
 ## Products
-- Millingo — Rice Mill ERP (paddy procurement, quality grading, milling yield & by-products, FCI/levy CMR compliance): https://svasamm.com/pages/millingo.html
-- Lucoze — Healthcare HIMS (external product): https://lucoze.com
-- T4Suite — practice management for CA and compliance firms (external product): https://t4suite.com
-- DMS — Distributor Management for OEM channels: https://svasamm.com/pages/dms.html
-- ERP System: https://svasamm.com/pages/erp.html
-- Svasamm People — HR and payroll: https://svasamm.com/pages/hrms.html
-- CRM Platform: https://svasamm.com/pages/crm.html
+- Millingo — rice mill ERP: paddy procurement and the gate, weighbridge, quality, milling yield and by-products, CMR delivery to FCI/state agencies, the mill's stores: https://svasamm.com/pages/millingo.html
+- T4Suite — practice management for CA, CS and law firms: https://t4suite.com
+- Lucoze — hospital and clinic management (HIMS), ABDM-ready: https://lucoze.com
+- Svasamm People — HR and payroll with Indian statutory compliance: https://svasamm.com/pages/hrms.html
+- ERP System — finance, purchase and stores (three-way match, moving-average stock, stock counts, vendor rating); can be taken on its own: https://svasamm.com/pages/erp.html
+- DMS — distributor management for OEM channels: https://svasamm.com/pages/dms.html
+- CRM: https://svasamm.com/pages/crm.html
 - Service Desk (ITSM): https://svasamm.com/pages/service-desk.html
+- Pricing: https://svasamm.com/pricing
 
+## Rice-mill guides
+- Best rice mill software (how to choose): https://svasamm.com/pages/best-rice-mill-software.html
+- Custom milled rice (CMR), the process: https://svasamm.com/pages/custom-milled-rice-cmr-process.html
+- Rice mill yield and recovery: https://svasamm.com/pages/rice-mill-yield-recovery.html
+- GST for rice mills: https://svasamm.com/pages/gst-for-rice-mills.html
+- UP paddy procurement and CMR 2026-27: https://svasamm.com/pages/up-paddy-procurement-cmr-2026-27.html
+- Punjab custom milling policy 2026-27: https://svasamm.com/pages/punjab-custom-milling-policy-2026-27.html
+- State pages: https://svasamm.com/pages/rice-mill-software-west-bengal.html, https://svasamm.com/pages/rice-mill-software-uttar-pradesh.html, https://svasamm.com/pages/rice-mill-software-bihar.html, https://svasamm.com/pages/rice-mill-software-odisha.html
 
+## Purchase, stores and payroll guides
+- Three-way matching (order, GRN and bill): https://svasamm.com/pages/three-way-match-po-grn-bill.html
+- Physical verification of stock: https://svasamm.com/pages/physical-stock-verification.html
+- Reorder level formula: https://svasamm.com/pages/reorder-level-formula.html
+- Vendor rating methods: https://svasamm.com/pages/vendor-rating-method.html
+- Professional tax due dates by state, 2026-27: https://svasamm.com/pages/professional-tax-due-dates-by-state-2026-27.html
+- Payroll statutory compliance in India: https://svasamm.com/pages/payroll-statutory-compliance-india.html
 
 ## Why Svasamm
 - Configured to your workflow: https://svasamm.com/pages/configured-to-your-workflow.html
-- Hosting and your data: https://svasamm.com/pages/hosting-and-your-data.html
+- Hosting and your data (hosted in India): https://svasamm.com/pages/hosting-and-your-data.html
 - API and integrations: https://svasamm.com/pages/api-and-integrations.html
 - India-first compliance: https://svasamm.com/pages/india-compliance.html
 
-## Key resources
-- All solutions: https://svasamm.com/pages/services.html
+## Company
 - About: https://svasamm.com/pages/about.html
+- All solutions: https://svasamm.com/pages/services.html
 - Contact: https://svasamm.com/pages/contact.html
-- Rice-mill guides, state pages & comparisons, and OEM-industry DMS pages are linked from each product page.
 
 ## Sitemap
 https://svasamm.com/sitemap.xml
