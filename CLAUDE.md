@@ -85,6 +85,7 @@ Always `yarn typecheck` + `yarn build` before committing. Facts come from the ma
 
 ## Tests — the release gate (2 Oct 2026)
 **A release cannot deploy unless these are green** (`test` job + the nginx step in `deploy.yml`; PRs run the `test` job too).
+- ⛔ `yarn lint` (0 errors, at most 20 warnings) — the release runs it first. On 29 Nov 2026 uat-v0.13.0 stopped on one unescaped `'` in pricing; the PR's Lint check had been red since 23 Nov and was merged anyway. **Every PR check green before a merge — Lint and Semantic Commits too** (subject in lower case: `fix(pricing): escape …`).
 - `yarn test:e2e` — builds, then for EVERY page in `out/sitemap.xml`: 200, one h1, canonical = its sitemap URL, meta description, no console errors, no sideways scroll at 390px; every internal link resolves; the contact form keeps its fields. A new page is tested the day it is added.
 - **Approved screenshots** of five key pages (`tests/e2e/site.config.ts` → `keyPages`), desk + phone, in `tests/e2e/__screenshots__/`, compared ONLY on Linux — on a Mac run `yarn test:visual` (Docker). **Meant to change the design?** `yarn build && yarn test:visual:update`, look at the new PNGs, commit them with the change. An unexplained PNG change in a PR is the thing to question.
 - **Run `yarn test:visual` before calling a phone layout done** — it runs the WHOLE suite on Linux, and Linux fonts are wider: on 2 Oct 2026 eight healthcare articles overflowed 390px on Linux (a long `.sv-btn` label; `nowrap`) and passed on the Mac.
