@@ -85,6 +85,7 @@ Always `yarn typecheck` + `yarn build` before committing. Facts come from the ma
 
 ## Tests — the release gate (2 Oct 2026)
 **A release cannot deploy unless these are green** (`test` job + the nginx step in `deploy.yml`; PRs run the `test` job too).
+- ⛔ `yarn lint` (0 errors, at most 20 warnings) — the release runs it first. On 29 Nov 2026 uat-v0.13.0 stopped on one unescaped `'` in pricing; the PR's Lint check had been red since 23 Nov and was merged anyway. **Every PR check green before a merge — Lint and Semantic Commits too** (subject in lower case: `fix(pricing): escape …`).
 - `yarn test:e2e` — builds, then for EVERY page in `out/sitemap.xml`: 200, one h1, canonical = its sitemap URL, meta description, no console errors, no sideways scroll at 390px; every internal link resolves; the contact form keeps its fields. A new page is tested the day it is added.
 - **Approved screenshots** of five key pages (`tests/e2e/site.config.ts` → `keyPages`), desk + phone, in `tests/e2e/__screenshots__/`, compared ONLY on Linux — on a Mac run `yarn test:visual` (Docker). **Meant to change the design?** `yarn build && yarn test:visual:update`, look at the new PNGs, commit them with the change. An unexplained PNG change in a PR is the thing to question.
 - **Run `yarn test:visual` before calling a phone layout done** — it runs the WHOLE suite on Linux, and Linux fonts are wider: on 2 Oct 2026 eight healthcare articles overflowed 390px on Linux (a long `.sv-btn` label; `nowrap`) and passed on the Mac.
@@ -223,6 +224,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   the home hero, the home cards, the menu's "Svasamm One products" column and the footer — everything else
   in `PRODUCTS` is "Also built for clients". `INDUSTRIES` drives the menu's and footer's industry column;
   every href must be a page that exists. Design: v4 page of https://claude.ai/artifact/MUgYHMsV8yiEgZk75NnErc.
+- **Svasamm Materials is NOT its own product on this site (Mithun, 27 Nov 2026).** It is part of Millingo and of Svasamm One's ERP (and may be sold alone), so it has no page, menu entry, home card, hero slide or contact option. Its four guides are `lib/materials-articles.ts`, parented to the ERP page (`/pages/erp.html`, which carries the purchase and stores features and FAQs); Millingo's FAQ names it for the mill's stores. The header of `lib/materials-articles.ts` lists what the code does and what is NOT claimed (FIFO, batches, serials, expiry, unit conversion, e-way bills) — re-check against svasamm-platform `modules/materials` before adding a claim. Industry pages (ERPNext's /industry pattern) are the next version. Screens: `public/screens/materials-*.webp`, from the Materials canvas (…/GtdFXAw3YhjmCniJAaWejf).
 - **Product logos (12 Oct 2026): `components/ProductLogo.tsx` + `lib/wordmarks.ts`.** Copied from each product's
   design, never redrawn: Millingo = its canvas (8 Oct poster, Inter Tight 800), T4Suite = `packages/t4suite` Brand.tsx,
   Lucoze = lucoze-website Logo.astro. Wordmarks are OUTLINED paths (`scripts/outline-wordmarks.py`) so the site loads
