@@ -350,9 +350,9 @@ export const RICE_MILL_ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Uttar Pradesh · KMS 2026-27",
     title: "Uttar Pradesh Paddy Procurement and CMR 2026-27: Dates, Agencies and What the Mill Must Keep",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 October 2026 · Updated 23 November 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 October 2026 · Updated 30 November 2026",
     intro:
-      "Uttar Pradesh's cabinet approved the paddy procurement policy for Kharif Marketing Season 2026-27 in early October, with buying in western UP opening this month and eastern UP from 1 November. For a mill doing custom milling, the season is set by four facts — the price, the windows, the agencies and the bags — and decided by one record: how much of the state's paddy it holds, and how much rice it still owes. Here is what has been announced, with sources, and what is not yet published.",
+      "The MSP of paddy for 2026-27 in Uttar Pradesh is ₹2,441 a quintal for common paddy and ₹2,461 for Grade A, as fixed by the Union Cabinet (PIB). Uttar Pradesh's cabinet approved the paddy procurement policy for Kharif Marketing Season 2026-27 in early October, with buying in western UP opening this month and eastern UP from 1 November. For a mill doing custom milling, the season is set by four facts — the price, the windows, the agencies and the bags — and decided by one record: how much of the state's paddy it holds, and how much rice it still owes. Here is what has been announced, with sources, and what is not yet published.",
     sections: [
       // MSP (23 Nov 2026, for the search "msp of paddy 2026-27 in up"): PIB, "Cabinet approves Minimum
       // Support Prices (MSP) for Kharif Crops for Marketing Season 2026-27" (PRID 2260617/2260618), table rows
@@ -381,6 +381,11 @@ export const RICE_MILL_ARTICLES: Article[] = [
       {
         type: "note",
         text: "Two figures disagree in the reporting: the western UP start date (12 or 15 October) and the target (65 lakh tonnes in state reports, a lower central figure elsewhere). **The government order on fcs.up.gov.in is the authority** — read it before acting on either.",
+      },
+      {
+        type: "p",
+        h: "Paddy registration in UP for 2026-27",
+        text: "UP's agencies buy paddy at the MSP from registered farmers, and farmer registration runs through fcs.up.gov.in. For 2026-27 it was reported on 13 October 2026 that an AgriStack Farmer ID avoids a second registration, and that payment goes through PFMS within 48 hours. The registration dates and documents are not on this page, so read the government order on fcs.up.gov.in before relying on either.",
       },
       {
         type: "list",
@@ -416,6 +421,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
     faqs: [
       { q: "When does paddy procurement start in UP in 2026-27?", a: "In western UP from mid-October 2026 (reported as 12 and 15 October) to 15 February 2027; in eastern UP from 1 November 2026 to 28 February 2027." },
       { q: "What is the paddy MSP for 2026-27?", a: "₹2,441 a quintal for common paddy and ₹2,461 for Grade A, ₹72 more than in 2025-26." },
+      { q: "How do farmers register for paddy procurement in UP in 2026-27?", a: "Farmer registration runs through fcs.up.gov.in, and UP's agencies buy at the MSP from registered farmers. It was reported on 13 October 2026 that an AgriStack Farmer ID avoids a second registration. Read the government order on fcs.up.gov.in for the dates." },
       { q: "Which agencies buy paddy in UP in 2026-27?", a: "PCF, PCU, UPSS, Mandi Parishad, farmer producer organisations and companies, NCCF and NAFED, as reported on 9 October 2026." },
       { q: "What is the milling charge for CMR in UP for 2026-27?", a: "Not published as of 14 October 2026. Read the government order on fcs.up.gov.in." },
     ],
@@ -431,9 +437,9 @@ export const RICE_MILL_ARTICLES: Article[] = [
       productLabel: "Explore Millingo",
     },
     seo: {
-      metaTitle: "UP Paddy Procurement & CMR 2026-27: Dates, Agencies, MSP | Millingo",
+      metaTitle: "MSP of Paddy 2026-27 in UP: ₹2,441, Dates and CMR",
       metaDescription:
-        "Uttar Pradesh paddy procurement 2026-27: MSP ₹2,441, western and eastern UP windows, the eight agencies, jute bags — and what a CMR mill should keep.",
+        "MSP of paddy 2026-27 in UP: ₹2,441 common, ₹2,461 Grade A a quintal (PIB). Buying windows, agencies, farmer registration and what a CMR mill keeps.",
       canonical: "https://svasamm.com/pages/up-paddy-procurement-cmr-2026-27.html",
       ogType: "article",
       ogTitle: "UP paddy procurement and CMR 2026-27, for rice millers",
@@ -455,7 +461,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
         },
         publisher: { "@type": "Organization", name: "Svasamm" },
         datePublished: "2026-10-14",
-        dateModified: "2026-11-23",
+        dateModified: "2026-11-30",
         mainEntityOfPage: "https://svasamm.com/pages/up-paddy-procurement-cmr-2026-27.html",
       },
       {

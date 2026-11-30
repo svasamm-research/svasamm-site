@@ -1876,11 +1876,11 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
   },
   "rice-mill-software-west-bengal": {
-    changed: "2026-11-23",
+    changed: "2026-11-30",
     sections: [
       {
         type: "p",
-        h: "The e-Paddy portal: what a West Bengal miller should know",
+        h: "e-Paddy (epaddy.wb.gov.in): what a West Bengal miller should know",
         text: "e-Paddy (epaddy.wb.gov.in) is the West Bengal Food and Supplies Department's portal for paddy procurement. A farmer must be registered on it before selling paddy at the procurement price, and the Purchase Officer at each procurement centre is responsible for registration, scheduling the farmer's visit and buying the paddy. The portal also lists the centres and the mills involved, and carries the department's guidelines, FAQs and notices for each KMS. Read the current season's guideline on the portal itself, because the dates and rules change every KMS.",
       },
       {

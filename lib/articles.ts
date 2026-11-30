@@ -1641,7 +1641,7 @@ export const ARTICLES: Article[] = [
       metaTitle:
         "Rice Mill Software in West Bengal - Built for e-Paddy & CMR | Millingo",
       metaDescription:
-        "Rice mill ERP for West Bengal millers: built around WB e-Paddy procurement, WBECSC/BENFED CMR rules and local QC/butta norms.",
+        "Rice mill ERP for West Bengal millers: built around the e-Paddy portal (epaddy.wb.gov.in), WBECSC/BENFED CMR rules and local QC/butta norms.",
       canonical:
         "https://svasamm.com/pages/rice-mill-software-west-bengal.html",
       ogType: "website",
