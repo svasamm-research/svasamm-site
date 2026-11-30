@@ -65,4 +65,16 @@ for h in content-security-policy strict-transport-security x-content-type-option
 done
 grep -iq "^x-robots-tag:" <<<"$headers" && { echo "✗  production host sends X-Robots-Tag (noindex?)"; fail=1; } || echo "✓  production host is indexable"
 
+echo "== cache: a renamed-in-place file must not be kept a year =="
+# max-age=<seconds>: a product screen and the sitemap 3600 (they keep their name across releases),
+# Next's content-named files a year.
+cache() {
+	local got; got=$(curl -s -D - -o /dev/null -H "Host: svasamm.com" "$URL$1" | tr -d '\r' | grep -i '^cache-control:' | grep -o 'max-age=[0-9]*')
+	if [ "$got" = "max-age=$2" ]; then echo "✓  $1 $got"; else echo "✗  $1 sends '${got:-no max-age}', expected max-age=$2"; fail=1; fi
+}
+cache /screens/lucoze-beds.webp 3600
+cache /sitemap.xml 3600
+cache /robots.txt 3600
+cache "/$(docker exec "$NAME" sh -c 'cd /usr/share/nginx/html && find _next/static -name "*.js" | head -1')" 31536000
+
 [ "$fail" -eq 0 ] && echo "nginx check passed." || { echo "nginx check FAILED."; exit 1; }
