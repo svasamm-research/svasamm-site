@@ -17,6 +17,13 @@
 - Service Desk (ITSM): https://svasamm.com/pages/service-desk.html
 - Pricing: https://svasamm.com/pricing
 
+## For businesses outside India
+- ERP software (finance, purchase, stores, billing; set up for your country's tax and currency): https://svasamm.com/erp-software
+- HRMS software (employee records, attendance, shifts, leave, payroll set up for your country): https://svasamm.com/hrms-software
+- CRM software (leads, contacts and companies, deals and a pipeline, follow-ups, activity history): https://svasamm.com/crm-software
+- Helpdesk software (tickets by email or portal, assignment, SLA timers, customer portal, ticket history): https://svasamm.com/helpdesk-software
+- Pricing for these is in your currency, on request.
+
 ## Rice-mill guides
 - Best rice mill software (how to choose): https://svasamm.com/pages/best-rice-mill-software.html
 - Custom milled rice (CMR), the process: https://svasamm.com/pages/custom-milled-rice-cmr-process.html

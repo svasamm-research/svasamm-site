@@ -68,7 +68,14 @@ export default function SiteFooter() {
           ))}
         </div>
 
-        <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "44px 0 22px" }} />
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "34px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
+          <span>Outside India?</span>
+          <Link href="/erp-software" className="svf-link">ERP software</Link>
+          <Link href="/hrms-software" className="svf-link">HRMS software</Link>
+          <Link href="/crm-software" className="svf-link">CRM software</Link>
+          <Link href="/helpdesk-software" className="svf-link">Helpdesk software</Link>
+        </p>
+        <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "20px 0 22px" }} />
         <div
           className="flex justify-between items-center flex-wrap"
           style={{ gap: 14, fontSize: 13, color: "rgba(255,255,255,.66)" }}
