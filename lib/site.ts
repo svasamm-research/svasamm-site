@@ -149,8 +149,16 @@ export const PRODUCTS: NavProduct[] = [
 // Svasamm One look: every product app in Svasamm blue, product logos in their own colours.
 // never a screenshot of an older build. One screen per page where it can be: a page about
 // gate weighing shows the gate, not the same dashboard as every other page.
-export type Screen = { src: string; caption: string };
-const S = (file: string, caption: string): Screen => ({ src: `/screens/${file}.webp`, caption });
+// `src` is always the USD render (the one crawlers and the first paint see). `currencies` lists the
+// other renders that EXIST on disk, by lower-case code, as `<name>-<cur>.webp` beside it
+// (people-payroll.webp, people-payroll-aed.webp, ...). Declare a code only once its file is in
+// public/screens/; components/ScreenImage.tsx swaps to the visitor's currency only for those.
+export type Screen = { src: string; caption: string; currencies?: string[] };
+const S = (file: string, caption: string, currencies?: string[]): Screen => ({
+  src: `/screens/${file}.webp`,
+  caption,
+  ...(currencies && { currencies }),
+});
 export const SCREENS = {
   millingoToday: S("millingo-today", "Millingo · the owner's morning"),
   millingoCmr: S("millingo-cmr", "Millingo · CMR owed to the government"),
