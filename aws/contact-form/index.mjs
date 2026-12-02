@@ -21,7 +21,7 @@ const ALLOW_ORIGIN = (process.env.ALLOW_ORIGIN || "https://svasamm.com").split("
 
 const ses = new SESv2Client({ region: REGION });
 
-const MAX = { name: 120, email: 160, company: 160, phone: 40, product: 120, message: 4000 };
+const MAX = { name: 120, email: 160, company: 160, phone: 40, product: 120, message: 4000, country: 80 };
 // Strict enough to reject anything that could break HTML/attribute context (no quotes/brackets).
 const validEmail = (v) => typeof v === "string" && v.length <= MAX.email && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v);
 const clip = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -64,6 +64,7 @@ export const handler = async (event) => {
   const phone = clip(data.phone, MAX.phone);
   const product = clip(data.product, MAX.product);
   const message = clip(data.message, MAX.message); // optional — the form no longer collects it
+  const country = clip(data.country, MAX.country); // optional; the form sends it since 2 Dec 2026
   const source = clip(data.source, 60) || "svasamm-contact";
 
   // name + email + a reachable phone are required; message is optional (we call to scope needs).
@@ -76,6 +77,7 @@ export const handler = async (event) => {
     `Name:    ${name}`,
     `Email:   ${email}`,
     `Phone:   ${phone}`,
+    country ? `Country: ${country}` : null,
     company ? `Company: ${company}` : null,
     `Product: ${product || "(not specified)"}`,
     `Source:  ${source}`,
@@ -89,6 +91,7 @@ export const handler = async (event) => {
       ["Name", esc(name)],
       ["Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`],
       ["Phone", `<a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a>`],
+      country ? ["Country", esc(country)] : null,
       company ? ["Company", esc(company)] : null,
       ["Product", esc(product || "(not specified)")],
       ["Source", esc(source)],

@@ -16,6 +16,7 @@ import { ONE } from "@/lib/site";
 import JourneyView from "@/components/JourneyView";
 import { isIndexed } from "@/lib/indexing";
 import { fitTitle, fitDescription } from "@/lib/seo-fit";
+import { GLOBAL_BY_INDIA_SLUG, hreflangFor } from "@/lib/global-pages";
 
 // Dispatcher for the canonical /pages/*.html scheme. The [slug] segment includes the
 // ".html" suffix (e.g. "millingo.html"). Routes products, articles, Solutions and Contact.
@@ -51,7 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: fitTitle(seo.metaTitle) }, // metaTitle carries the "| Svasamm" suffix; lib/seo-fit.ts
     description: fitDescription(seo.metaDescription),
-    alternates: { canonical: seo.canonical },
+    // 2 Dec 2026: ERP, HRMS, CRM and Service Desk pair with a worldwide page (hreflang, both ways).
+    alternates: { canonical: seo.canonical, ...(GLOBAL_BY_INDIA_SLUG[slug] && { languages: hreflangFor(GLOBAL_BY_INDIA_SLUG[slug]) }) },
     robots: { index: isIndexed(slug), follow: true }, // lib/indexing.ts: live, but kept out of Google
     openGraph: {
       type: seo.ogType,
@@ -75,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {jsonLd && jsonLd.length > 0 && <JsonLd data={jsonLd} />}
       <SiteHeader active={active} />
       <main id="main" className="flex-1">
-        {product && <ProductPage product={product} />}
+        {product && <ProductPage product={product} pin="inr" />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}
         {core?.kind === "solutions" && <SolutionsPage />}

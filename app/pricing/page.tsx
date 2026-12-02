@@ -57,6 +57,9 @@ export default function Pricing() {
         )}
       </ul>
 
+      <h2>Do you serve businesses outside India?</h2>
+      <p>Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax), e-invoicing and payroll rules are set up for your country during onboarding. Pricing is in your currency on request: <Link href="/pages/contact.html">contact us</Link> with your country and team size. See <Link href="/erp-software">ERP software for any country</Link>, or Svasamm in <Link href="/ae">the UAE</Link>, <Link href="/sa">Saudi Arabia</Link>, <Link href="/sg">Singapore</Link> and <Link href="/uk">the UK</Link>.</p>
+
       <h2>Tax and invoices</h2>
       <p>All prices exclude 18% GST. A GST tax invoice is issued for every charge.</p>
 

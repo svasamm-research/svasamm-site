@@ -1009,7 +1009,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: a distributor's salesperson on Monday",
-        text: "A salesperson at an electrical goods distributor starts the week with a list, not a blank page: the twelve retailers due a visit, the three deals with a new contractor waiting on a quote, and the two customers whose outstanding has crossed their credit limit. Every visit is logged against the customer with the next step. When a contractor's deal is won, the contractor becomes a customer in the distributor's books with the products already on it, and the first order is raised from there."
+        text: "A salesperson at an electrical goods distributor starts the week with a list, not a blank page: the twelve retailers due a visit and the three deals with a new contractor that need a follow-up. Every visit is logged against the customer with the next step. When a contractor's deal is won, it is marked won, with the whole history behind it."
       },
       {
         type: "table",
@@ -1023,11 +1023,11 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
           [
             "Account",
             "The customer, its locations and its people",
-            "One view for sales and support"
+            "One view for the whole sales team"
           ],
           [
             "Deals",
-            "New business: products, value, stage, days in stage",
+            "New business: value, stage, next step",
             "New accounts are chased, not forgotten"
           ],
           [
@@ -1037,8 +1037,8 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
           ],
           [
             "Outstanding",
-            "What the customer owes, from the books",
-            "Nobody sells into an account that has not paid"
+            "Promises and follow-ups on payment",
+            "Every promise gets a dated follow-up"
           ]
         ]
       },
@@ -1067,12 +1067,12 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
     faqs: [
       {
-        q: "Can the CRM work with the distributor management system?",
-        a: "Yes. Svasamm's CRM and DMS share the same customers and the same scoping, so a distributor's salespeople see only their own leads, deals and customers."
+        q: "Can each rep keep a list of follow-ups?",
+        a: "Yes. Every lead and deal has an owner, and each rep opens the list of follow-ups that are due."
       },
       {
         q: "Can a manager see deals that are stuck?",
-        a: "Yes. Every deal shows how many days it has spent in its stage, so the ones that have not moved stand out."
+        a: "Yes. Deals are listed by stage with their next step, so the ones with no follow-up, or an overdue one, stand out."
       }
     ]
   },
@@ -1082,7 +1082,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: a six-month industrial deal",
-        text: "An equipment maker's salesperson meets a plant head at a trade fair. The lead goes in with the source. Over six months the deal moves from qualified to proposal to negotiation; the purchase head, the plant head and the finance head are each recorded with their part in the decision. Each visit and call is logged with the next step. The proposal carries the products and quantities, so its value is worked out, not typed. When the order comes, the deal is won and the company becomes a customer in the books."
+        text: "An equipment maker's salesperson meets a plant head at a trade fair. The lead goes in with the source. Over six months the deal moves from qualified to proposal to negotiation; the purchase head, the plant head and the finance head are each recorded as contacts of the company. Each visit and call is logged with the next step and its date. When the order comes, the deal is marked won, with the full history behind it."
       },
       {
         type: "table",
@@ -1145,12 +1145,12 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
     faqs: [
       {
-        q: "Can we set our own deal stages and probabilities?",
-        a: "Yes. The firm names its stages, their order and the probability at each."
+        q: "Can we set our own deal stages?",
+        a: "Yes. The firm names its stages and their order, in its own words, during onboarding."
       },
       {
-        q: "Can quotations come from the deal?",
-        a: "The deal carries its products and value; quotation printing to your format is set up during onboarding."
+        q: "Can the deal carry its value?",
+        a: "Yes. Each deal carries a value, a stage and an owner, and the pipeline's total is the sum of its deals."
       }
     ]
   },
@@ -1160,7 +1160,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: a consulting firm's enquiry to retainer",
-        text: "An enquiry arrives from a manufacturer that wants help with GST compliance. The partner logs the lead and its source — a referral from an existing client. After a first meeting the deal is qualified, a proposal for a monthly retainer goes out, and a follow-up task is set for a week later. When the client signs, the deal is won and the client becomes a customer in the books, ready to be billed every month."
+        text: "An enquiry arrives from a manufacturer that wants help with GST compliance. The partner logs the lead and its source, a referral from an existing client. After a first meeting the deal is qualified, a proposal is sent with the fee and the term, and a follow-up is set for the day after. The deal is won, the history stays on the client's record, and the next engagement is logged against it."
       },
       {
         type: "table",
@@ -1218,12 +1218,12 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
     faqs: [
       {
-        q: "Can partners see every deal while associates see only theirs?",
-        a: "Yes. Each person sees their own deals; partners and managers see their team's or the whole firm's."
+        q: "Can each person see their own follow-ups?",
+        a: "Yes. Each lead and deal has an owner, and each person opens the list of follow-ups that are due."
       },
       {
-        q: "Does a won deal start billing?",
-        a: "A won deal becomes a customer in the books; recurring billing for the retainer is set up during onboarding."
+        q: "Where does a won deal go?",
+        a: "A won deal is marked won, with its history, so delivery can pick up the client's record."
       }
     ]
   },
@@ -1233,7 +1233,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: a line-down call at a customer",
-        text: "A packaging line stops at a customer's plant. The support team raises an urgent ticket naming the customer and the machine. Because the machine's installation is on record, the agent sees at once that it is under warranty. The service-level timer shows thirty minutes to first response; the ticket goes to the engineer for that region, and the customer is told who is coming and when."
+        text: "A packaging line stops at a customer's plant. The support team raises an urgent ticket naming the customer and the machine. The ticket has an owner and a clock, the urgent timer starts, and every update is recorded on the ticket for the customer to follow in the portal."
       },
       {
         type: "table",
@@ -1284,15 +1284,15 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
           },
           {
             b: "Warranty against paid work —",
-            t: "known from the machine on each ticket."
+            t: "noted on the ticket by the support team."
           }
         ]
       }
     ],
     faqs: [
       {
-        q: "Can a ticket show whether the machine is under warranty?",
-        a: "Yes, for an OEM on Svasamm's DMS: the ticket names the installed machine, and its warranty is known on arrival."
+        q: "Can a ticket record the machine and its warranty?",
+        a: "A note on the ticket records the machine and whether it is under warranty, and the history keeps it with the request."
       },
       {
         q: "Can customers raise tickets by email or a portal?",
@@ -1306,7 +1306,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: one desk, twelve client companies",
-        text: "A managed service provider supports twelve companies. Each client is kept separate: its users, its tickets, its service levels. A manufacturing client pays for a four-hour fix on urgent tickets; a small office client has next-day. The agent's queue shows every client's tickets with the time left on each, so the urgent one at the manufacturer is worked first even if it arrived later."
+        text: "A managed service provider supports twelve companies. Each request becomes a ticket that names its client. One client is promised a four-hour response and a next-day fix, another a slower service, and the SLA timer on each ticket shows how long is left."
       },
       {
         type: "table",
@@ -1359,12 +1359,12 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
     faqs: [
       {
-        q: "Can each client see only its own tickets?",
-        a: "Yes. Records are scoped, so a client's people see only their company's tickets."
+        q: "Can clients follow their own tickets?",
+        a: "Yes. Clients sign in to the portal to raise a ticket, follow its progress and see their earlier requests."
       },
       {
-        q: "Can service levels be set per client?",
-        a: "Service levels per client and per priority are set up during onboarding to each contract."
+        q: "Can service levels be set per priority?",
+        a: "Yes. First-reply and resolution times are set for each priority during onboarding."
       }
     ]
   },
@@ -1374,7 +1374,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       {
         type: "p",
         h: "A worked example: a new joiner's first day",
-        text: "HR adds a new joiner, and IT gets the requests: a laptop, an email account, access to the accounting system. Each is a ticket with an owner and a due date before the joining day. On the day, a printer on the second floor stops working; an employee raises a ticket, and the timer shows the team has one working day. The IT head sees both kinds of work — planned requests and things that broke — on one board."
+        text: "HR tells IT about a new joiner, and IT raises the requests: a laptop, an email account, access to the accounting system. Each is a ticket with an owner and a due date before the joiner's first day, and the history shows what was done and when."
       },
       {
         type: "table",
@@ -1433,11 +1433,11 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     faqs: [
       {
         q: "Can employees raise their own tickets?",
-        a: "Yes. Employees raise and follow their own tickets; the self-service portal and its catalogue of requests are set up during onboarding."
+        a: "Yes. Employees raise and follow their own tickets in the portal, set up during onboarding."
       },
       {
-        q: "Can tickets be linked to the laptop or device they are about?",
-        a: "Asset records and linking tickets to them are set up during onboarding to how your IT team tracks devices."
+        q: "Can a ticket name the laptop or device it is about?",
+        a: "Yes. The ticket's notes carry the device, and the history keeps it with the request."
       }
     ]
   },
@@ -1787,7 +1787,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       },
       {
         type: "note",
-        text: "In Svasamm One the queue, priorities, SLA clocks and escalation are set up for your team during onboarding, from your own categories and targets. Bring a month of tickets, even from a mailbox, and we will show you what the clock would have said.",
+        text: "In Svasamm One the ticket queue, priorities and SLA timers are set up for your team during onboarding, from your own categories and targets. Bring a month of tickets, even from a mailbox, and we will show you what the clock would have said.",
       },
     ],
     faqs: [
@@ -1866,7 +1866,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
       },
       {
         type: "note",
-        text: "In Svasamm One your stages, lost reasons and follow-up rules are set up for your sales team during onboarding, from your own deals. Bring your last twenty won and lost deals and we will show you where they would have stalled.",
+        text: "In Svasamm One your pipeline stages and follow-up dates are set up for your sales team during onboarding, from your own deals. Bring your last twenty won and lost deals and we will show you where each would have sat in your pipeline.",
       },
     ],
     faqs: [
@@ -1876,11 +1876,11 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     ],
   },
   "rice-mill-software-west-bengal": {
-    changed: "2026-11-23",
+    changed: "2026-11-30",
     sections: [
       {
         type: "p",
-        h: "The e-Paddy portal: what a West Bengal miller should know",
+        h: "e-Paddy (epaddy.wb.gov.in): what a West Bengal miller should know",
         text: "e-Paddy (epaddy.wb.gov.in) is the West Bengal Food and Supplies Department's portal for paddy procurement. A farmer must be registered on it before selling paddy at the procurement price, and the Purchase Officer at each procurement centre is responsible for registration, scheduling the farmer's visit and buying the paddy. The portal also lists the centres and the mills involved, and carries the department's guidelines, FAQs and notices for each KMS. Read the current season's guideline on the portal itself, because the dates and rules change every KMS.",
       },
       {

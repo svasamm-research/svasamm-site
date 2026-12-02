@@ -63,4 +63,10 @@ r = await post({ name: "Ravi", email: "ravi@example.com", phone: "98300 00000", 
 assert.equal(r.statusCode, 200, "the contact enquiry still works");
 assert.equal(sent.length, before + 1);
 assert.ok(sent.at(-1).Content.Simple, "an enquiry is a simple mail, not raw");
+// 2 Dec 2026: the form also sends the picker's country. It is shown in the mail, and never required.
+r = await post({ name: "Omar", email: "omar@example.com", phone: "+971 50 123 4567", product: "ERP System", country: "United Arab Emirates" });
+assert.equal(r.statusCode, 200, "an enquiry with a country is accepted");
+assert.match(sent.at(-1).Content.Simple.Body.Text.Data, /Country: United Arab Emirates/, "the country is in the mail");
+r = await post({ name: "Ravi", email: "ravi@example.com", phone: "98300 00000", product: "Millingo" });
+assert.doesNotMatch(sent.at(-1).Content.Simple.Body.Text.Data, /Country:/, "no country line when none was sent");
 console.log("apply.test: all checks passed");

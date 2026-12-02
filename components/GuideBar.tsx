@@ -34,7 +34,9 @@ function send(name: string, location: string) {
   window.gtag?.("event", name.toLowerCase().replace(/[^a-z0-9]+/g, "_"), p);
 }
 
-export default function GuideBar({ product, label, contact }: { product: string; label: string; contact: string }) {
+// `question` and `waText` replace the default sentence and WhatsApp text where the bar is not on a
+// guide: the product, worldwide, industry and country pages (2 Dec 2026, lib/guide-bar.ts).
+export default function GuideBar({ product, label, contact, question, waText }: { product: string; label: string; contact: string; question?: string; waText?: string }) {
   const [due, setDue] = useState(false); // the time or the reading has come
   const [ctaInView, setCtaInView] = useState(false);
   const [closed, setClosed] = useState(true); // until the browser says otherwise: never flashes
@@ -42,7 +44,7 @@ export default function GuideBar({ product, label, contact }: { product: string;
 
   useEffect(() => {
     setClosed(closedRecently());
-    const text = encodeURIComponent(`Hi Svasamm, I was reading your guide and would like to know how ${label} can help my business.`);
+    const text = encodeURIComponent(waText ?? `Hi Svasamm, I was reading your guide and would like to know how ${label} can help my business.`);
     const mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     setWa(mobile ? `https://wa.me/${NUMBER}?text=${text}` : `https://web.whatsapp.com/send?phone=${NUMBER}&text=${text}`);
 
@@ -63,7 +65,7 @@ export default function GuideBar({ product, label, contact }: { product: string;
       removeEventListener("scroll", onScroll);
       io?.disconnect();
     };
-  }, [label]);
+  }, [label, waText]);
 
   const shown = due && !closed && !ctaInView;
   const [counted, setCounted] = useState(false);
@@ -80,7 +82,7 @@ export default function GuideBar({ product, label, contact }: { product: string;
     <div className="gbar" data-guide-bar hidden={!shown} role="region" aria-label={`Ask about ${label}`}>
       <div className="gbar-in">
         <p className="gbar-text">
-          <strong>Have a question about this at your own business?</strong> Ask us how {label} handles it.
+          <strong>Have a question about this at your own business?</strong> {question ?? `Ask us how ${label} handles it.`}
         </p>
         <div className="gbar-acts">
           <a className="sv-btn sv-btn-primary gbar-btn" href={wa} target="_blank" rel="noopener"

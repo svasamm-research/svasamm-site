@@ -62,6 +62,22 @@ export default function ContactPage() {
             sales script. We&apos;ll map your workflow to a product and be
             honest about where it fits.
           </p>
+          <p
+            className="sv-muted"
+            style={{ fontSize: 15, lineHeight: 1.6, margin: "-14px 0 30px", maxWidth: "48ch" }}
+          >
+            Outside India? Yes, we serve businesses in other countries too.
+            Your currency, tax and payroll rules are set up during
+            onboarding. See{" "}
+            <Link href="/erp-software" style={{ color: "var(--sv-brand)" }}>
+              software for any country
+            </Link>
+            , or the UAE, Saudi Arabia, Singapore and UK pages:{" "}
+            <Link href="/ae" style={{ color: "var(--sv-brand)" }}>AE</Link>,{" "}
+            <Link href="/sa" style={{ color: "var(--sv-brand)" }}>SA</Link>,{" "}
+            <Link href="/sg" style={{ color: "var(--sv-brand)" }}>SG</Link>,{" "}
+            <Link href="/uk" style={{ color: "var(--sv-brand)" }}>UK</Link>.
+          </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <a
               href="mailto:query@svasamm.com"

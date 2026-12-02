@@ -6,6 +6,12 @@ import { toRoute } from "@/lib/routes";
 import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
+import ScreenImage from "./ScreenImage";
+import type { ScreenCurrency } from "@/lib/screen-currency";
+import GuideBar from "./GuideBar";
+import { heroAlt } from "@/lib/hero-alts";
+import { HERO_SLUGS } from "@/lib/heroes";
+import { guideBarFor } from "@/lib/guide-bar";
 
 const CONTACT = toRoute("Contact.dc.html");
 const SOLUTIONS = toRoute("Solutions.dc.html");
@@ -24,13 +30,19 @@ const HERO_CAPTION: Record<string, string> = {
 // Reusable product-page body. Ports prototypes/ProductPage.dc.html onto the --sv-*
 // design system (real .sv-card surfaces, framed hero photo on a brand-50 wash, navy
 // CTA band). Server-rendered except the FAQ accordion. SEO/JSON-LD live on the route.
-export default function ProductPage({ product: d }: { product: Product }) {
+// `pin` fixes the screen's currency: an India page passes "inr", a country page its own; a worldwide page
+// passes none and follows the visitor (USD in the HTML).
+export default function ProductPage({ product: d, pin }: { product: Product; pin?: ScreenCurrency }) {
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
-  const screen = one?.page;
+  const screen = one?.page ?? d.heroScreen;
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
+  const bar = guideBarFor(d);
+  // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
+  // and the text takes the full width, rather than a broken picture.
+  const img = screen?.src ?? d.heroImage ?? (HERO_SLUGS.has(d.id) ? `/hero/${d.id}.webp` : null);
   return (
-    <div>
+    <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
       <section
         className="pp-hero-wash"
@@ -58,7 +70,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             <span style={{ color: "var(--sv-ink-2)" }}>{d.name}</span>
           </div>
         </div>
-        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px" }}>
+        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px", ...(img ? {} : { gridTemplateColumns: "1fr" }) }}>
           <div>
             {one && (
               <div style={{ marginBottom: 18 }}>
@@ -90,7 +102,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-primary sv-btn-lg"
               >
                 {d.ctaPrimary}
@@ -103,6 +115,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               </a>
             </div>
           </div>
+          {img && (
           <div style={{ position: "relative", paddingRight: one?.phone ? 40 : 0 }}>
           <figure
             className="sv-card"
@@ -114,18 +127,27 @@ export default function ProductPage({ product: d }: { product: Product }) {
             }}
           >
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
-            <img
-              src={screen?.src ?? `/hero/${d.id}.webp`}
-              alt={screen ? caption : ""}
-              loading="eager"
-              style={{
-                width: "100%",
-                ...(screen
-                  ? { border: "1px solid var(--sv-line)" }
-                  : { aspectRatio: "4 / 3", objectFit: "cover" as const }),
-                borderRadius: "var(--sv-r)",
-              }}
-            />
+            {screen ? (
+              <ScreenImage
+                screen={screen}
+                pin={pin}
+                alt={caption}
+                loading="eager"
+                style={{ width: "100%", border: "1px solid var(--sv-line)", borderRadius: "var(--sv-r)" }}
+              />
+            ) : (
+              <img
+                src={img}
+                alt={heroAlt(d.id)}
+                loading="eager"
+                style={{
+                  width: "100%",
+                  aspectRatio: "4 / 3",
+                  objectFit: "cover" as const,
+                  borderRadius: "var(--sv-r)",
+                }}
+              />
+            )}
             <figcaption
               style={{
                 display: "flex",
@@ -166,6 +188,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             />
           )}
           </div>
+          )}
         </div>
       </section>
 
@@ -396,7 +419,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
                     ))}
                   </div>
                   <Link
-                    href={CONTACT_FOR(d.id)}
+                    href={CONTACT_FOR(d.solution ?? d.id)}
                     className={`sv-btn ${t.featured ? "sv-btn-primary" : "sv-btn-secondary"} sv-btn-block`}
                     style={{ marginTop: 28 }}
                   >
@@ -436,6 +459,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
         <div className="sv-wrap">
           <div
             className="sv-field-deep"
+            data-guide-cta
             style={{ padding: "64px 48px", textAlign: "center" }}
           >
             <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
@@ -458,7 +482,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               }}
             >
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-inv sv-btn-lg"
               >
                 {d.cta.primary}
@@ -473,6 +497,9 @@ export default function ProductPage({ product: d }: { product: Product }) {
           </div>
         </div>
       </section>
+      {/* The guide bar (components/GuideBar.tsx), 2 Dec 2026: slides up after 45 s or halfway
+          through the page, hides over the closing card above. See lib/guide-bar.ts for where. */}
+      {bar && <GuideBar {...bar} contact={CONTACT} />}
     </div>
   );
 }

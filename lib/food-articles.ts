@@ -15,12 +15,13 @@
 // its floor; the page never says "not built". It also never says a production module ships today
 // (the claims test bans "Yes, bills of material"): "set up for your plant" is the promise, kept at onboarding.
 import type { Article } from "./types";
+import { outsideIndiaFaq, plainLinks } from "./outside-india";
 
 const SLUG = "erp-for-food-industry";
 const URL = `https://svasamm.com/pages/${SLUG}.html`;
 const TITLE = "ERP for the Food Industry: Mills and Food Plants in India";
 const META =
-  "ERP for food makers in India: gate and weighbridge, purchase and stores, payroll for plant workers, GST and the books in one system. What Svasamm One runs, and how your plant's own process is set up.";
+  "ERP for the food industry in India: purchase and stores, payroll, GST and the books in one system, with gate weighing for rice mills. Set up for your plant.";
 
 const FAQS = [
   {
@@ -47,6 +48,15 @@ const FAQS = [
     q: "How long does it take to start?",
     a: "It depends on your plant. We start with your gate, stores and books, because those are ready, and add your process steps after a walkthrough of your floor. Book a walkthrough and we will tell you what is ready for your plant and what is not.",
   },
+  {
+    q: "Is this a food ERP for a small mill or plant in India?",
+    a: "Yes. Svasamm One is made for the owner-run mill or plant that has outgrown Tally and registers but does not want a year-long ERP project. You can start with the gate, purchase, stores, people and books, and add your process steps as they are set up.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "Pricing is on request. Tell us your kind of plant and the size of your team, and we send a quotation.",
+  },
+  outsideIndiaFaq("/food-manufacturing-software", "food manufacturing software for any country"),
 ];
 
 export const FOOD_ARTICLES: Article[] = [
@@ -97,6 +107,40 @@ export const FOOD_ARTICLES: Article[] = [
         type: "note",
         h: "Recipes and batches: set up around your floor",
         text: "**Recipes, batch production and batch costing are set up for each plant.** A biscuit, bakery or beverage plant starts on purchase, stores, people and books, and for the production floor we walk your floor, map your recipes and batches as you actually run them, and set them up in Svasamm One for your plant during onboarding, the way Millingo was built around how rice mills really work.",
+      },
+      {
+        type: "table",
+        h: "Modules of Svasamm One for a food plant",
+        cols: ["Module", "What it does", "Where it stands"],
+        rows: [
+          ["Gate and weighbridge", "Every lorry weighed in and out; the net weight goes straight into the purchase", "Rice mills, in Millingo"],
+          ["Purchase", "Indent, purchase order and goods received, the bill matched three ways, each supplier rated from what they delivered", "Ready from day one"],
+          ["Stores", "Stock by godown at moving-average cost, issues to the floor, transfers, stock counts and reorder levels", "Ready from day one"],
+          ["Production and batches", "Your recipes, your yield steps, by-products and batch costing", "Set up for your plant"],
+          ["Sales and billing", "Invoices with GST on every line", "Ready from day one"],
+          ["Accounts and GST", "Ledger, cost centres, GSTR-1, GSTR-3B and the HSN summary from the same vouchers, a month lock once a return is filed", "Ready from day one"],
+          ["People and payroll", "Punches from a machine or phone, shifts, overtime, contract labour, PF, ESI, professional tax and TDS", "Ready from day one"],
+        ],
+      },
+      {
+        type: "p",
+        h: "Food ERP in India: who it is for",
+        text: "It is for the owner-run food business: a rice mill, a flour or atta mill, a dal or poha mill, a jaggery plant, a biscuit or bakery unit, a beverage plant. These businesses share a shape: raw material comes in by weight, a process turns it into the product and by-products, and goods leave with GST on the invoice. Each has its own guide on this site, with the process, the yield and the costs of that trade: the flour mill business, the jaggery plant and the poha mill. Rice mills have Millingo, built around paddy, the out-turn and the government's CMR cycle.",
+      },
+      {
+        type: "p",
+        h: "GST, FSSAI and what the system does about them",
+        text: "On the GST side the system prepares the figures: GST on every invoice line with its HSN code, and GSTR-1, GSTR-3B and the HSN summary from the same vouchers. Your accountant files on the GST portal. FSSAI licensing is a matter between your plant and the regulator. Svasamm One does not apply for or renew a licence; the owner guides on this site explain how the licence bands work and what the GST rates on each product are, with the official source for each.",
+      },
+      {
+        type: "list",
+        h: "How a plant starts",
+        items: [
+          { b: "Walk the gate, stores and books —", t: "show us a week of weighbridge slips, stores entries and the payroll." },
+          { b: "Bring in the opening position —", t: "your trial balance, open bills and stock by godown, from Tally or your registers." },
+          { b: "Run beside your registers —", t: "one month in both, until stock, wages and GST agree line by line." },
+          { b: "Then your process —", t: "we walk your floor and set up your recipes, yield steps and batches as you actually run them." },
+        ],
       },
       {
         type: "list",
@@ -159,7 +203,7 @@ export const FOOD_ARTICLES: Article[] = [
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainLinks(f.a) } })),
       },
     ],
   },

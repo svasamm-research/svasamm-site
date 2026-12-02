@@ -17,6 +17,7 @@
 //   machine brand. Anything unbuilt is "set up for your business during onboarding" (present-as-ready,
 //   Mithun 17 Nov 2026). The ERP stays ERP-first, not Tally-first: the account's name is its identity.
 import type { Article, Block, Faq } from "./types";
+import { plainLinks } from "./outside-india";
 
 type Spec = {
   slug: string;
@@ -83,7 +84,7 @@ function build(s: Spec): Article {
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainLinks(f.a) } })),
       },
     ],
   } as Article;
@@ -173,6 +174,7 @@ const TRADING = build({
     { q: "Does it prepare GST returns?", a: "Yes. GSTR-1 and GSTR-3B, with the HSN summary, are prepared from the books, and the e-way bill number is recorded against the invoice. Your chartered accountant still files and signs the return." },
     { q: "Does it replace Tally?", a: "Yes for the daily work. The books, stock, purchase, sales and GST run in Svasamm One, so nothing is retyped into a second package. We import your masters and opening balances during onboarding." },
     { q: "Can we send quotations and take orders before invoicing?", a: "That flow is set up for your business during onboarding, around how you quote and confirm today. The invoice, stock and GST that follow are built in." },
+    { q: "Is there a page for transport and trucking businesses?", a: "Yes. Read [transport management software for truck operators](/transport-management-software): trips, vehicles, the driver's ledger, diesel, upkeep, payroll and the books." },
   ],
   related: [
     { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
@@ -264,7 +266,7 @@ const SERVICES = build({
     { q: "Can the ERP track project profitability?", a: "Cost centres give each team, branch or client group its own income and cost, and payroll feeds the real salary cost into them. Svasamm T4Suite adds timesheets and job costing for firms that bill by assignment. The way you split a project is set up for your firm during onboarding." },
     { q: "Does it support milestone and retainer billing?", a: "The invoice, GST and receivable that follow a milestone or a monthly retainer are built in. How your milestones and retainers are scheduled is set up for your firm during onboarding, around your client agreements." },
     { q: "Does it handle TDS deducted by our clients?", a: "Yes. TDS deducted from a receipt is recorded against it, so the credit you claim agrees with what the client deducted." },
-    { q: "Can it run payroll for our team?", a: "Yes. Attendance, leave and payroll with PF, ESI, professional tax and TDS run in the same system, with the payslip on each person's phone." },
+    { q: "Can it run payroll for our team?", a: "Yes. Attendance, leave and payroll with PF, ESI, professional tax and TDS run in the same system, with the payslip on each person's phone." },    { q: "Is there a page for construction and contracting firms?", a: "Yes. Read [construction ERP software for contractors](/construction-erp-software): purchase and stores for each site, labour attendance and payroll, and the books with cost centres for each project." },
   ],
   related: [
     { title: "ERP implementation guide", href: "Guide-ERPImplementation.dc.html" },
