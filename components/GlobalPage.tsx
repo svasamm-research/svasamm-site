@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import ProductPage from "./ProductPage";
+import type { ScreenCurrency } from "@/lib/screen-currency";
 import JsonLd from "./JsonLd";
 import { GLOBAL_PRODUCT_BY_SLUG, hreflangFor, type GlobalSlug } from "@/lib/global-pages";
 import { fitTitle, fitDescription } from "@/lib/seo-fit";
@@ -25,6 +26,9 @@ export function globalMetadata(slug: GlobalSlug): Metadata {
   };
 }
 
+// A country page shows its own currency; the worldwide pages follow the visitor.
+const COUNTRY_PIN: Partial<Record<GlobalSlug, ScreenCurrency>> = { ae: "aed", sa: "sar", sg: "sgd", uk: "gbp" };
+
 export default function GlobalPage({ slug }: { slug: GlobalSlug }) {
   const product = GLOBAL_PRODUCT_BY_SLUG[slug];
   return (
@@ -32,7 +36,7 @@ export default function GlobalPage({ slug }: { slug: GlobalSlug }) {
       <JsonLd data={product.jsonLd} />
       <SiteHeader active="products" />
       <main id="main" className="flex-1">
-        <ProductPage product={product} />
+        <ProductPage product={product} pin={COUNTRY_PIN[slug]} />
       </main>
       <SiteFooter />
     </>

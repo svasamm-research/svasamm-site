@@ -6,6 +6,8 @@ import { toRoute } from "@/lib/routes";
 import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
+import ScreenImage from "./ScreenImage";
+import type { ScreenCurrency } from "@/lib/screen-currency";
 import GuideBar from "./GuideBar";
 import { heroAlt } from "@/lib/hero-alts";
 import { HERO_SLUGS } from "@/lib/heroes";
@@ -28,7 +30,9 @@ const HERO_CAPTION: Record<string, string> = {
 // Reusable product-page body. Ports prototypes/ProductPage.dc.html onto the --sv-*
 // design system (real .sv-card surfaces, framed hero photo on a brand-50 wash, navy
 // CTA band). Server-rendered except the FAQ accordion. SEO/JSON-LD live on the route.
-export default function ProductPage({ product: d }: { product: Product }) {
+// `pin` fixes the screen's currency: an India page passes "inr", a country page its own; a worldwide page
+// passes none and follows the visitor (USD in the HTML).
+export default function ProductPage({ product: d, pin }: { product: Product; pin?: ScreenCurrency }) {
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
   const screen = one?.page ?? d.heroScreen;
@@ -123,18 +127,27 @@ export default function ProductPage({ product: d }: { product: Product }) {
             }}
           >
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
-            <img
-              src={img}
-              alt={screen ? caption : heroAlt(d.id)}
-              loading="eager"
-              style={{
-                width: "100%",
-                ...(screen
-                  ? { border: "1px solid var(--sv-line)" }
-                  : { aspectRatio: "4 / 3", objectFit: "cover" as const }),
-                borderRadius: "var(--sv-r)",
-              }}
-            />
+            {screen ? (
+              <ScreenImage
+                screen={screen}
+                pin={pin}
+                alt={caption}
+                loading="eager"
+                style={{ width: "100%", border: "1px solid var(--sv-line)", borderRadius: "var(--sv-r)" }}
+              />
+            ) : (
+              <img
+                src={img}
+                alt={heroAlt(d.id)}
+                loading="eager"
+                style={{
+                  width: "100%",
+                  aspectRatio: "4 / 3",
+                  objectFit: "cover" as const,
+                  borderRadius: "var(--sv-r)",
+                }}
+              />
+            )}
             <figcaption
               style={{
                 display: "flex",
