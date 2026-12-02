@@ -219,13 +219,35 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
 
 // Industry first: a mill owner looks for "rice mills" before they know the word Millingo.
 // Every href is a page that already exists. `product` keys the colour in ONE.
-export const INDUSTRIES: { name: string; to: string; href: string; product?: string; external?: boolean }[] = [
+// `nav: false` keeps an industry out of the header menu (it stays in the footer).
+// A new industry page is ONE line here: header menu and footer both read this list.
+export const INDUSTRIES: { name: string; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
   { name: "Rice mills", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
   { name: "Food & grain mills", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
   { name: "CA & compliance firms", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
   { name: "Hospitals & clinics", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
   { name: "Factories & workshops", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
-  { name: "Schools & coaching", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html" },
+  { name: "Trading & distribution", to: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
+  { name: "Service & project firms", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
+  { name: "Schools & coaching", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
+];
+
+// Header "Products" menu and the footer read these. Order is the order shown.
+export const NAV_ONE_IDS = ["millingo", "t4suite", "lucoze", "hrms"];
+export const NAV_BUSINESS: { name: string; href: string }[] = [
+  { name: "ERP software", href: "/erp-software" },
+  { name: "HRMS software", href: "/hrms-software" },
+  { name: "CRM software", href: "/crm-software" },
+  { name: "Helpdesk software", href: "/helpdesk-software" },
+  { name: "Projects & timesheets", href: "/project-management-software" },
+  { name: "Food manufacturing", href: "/food-manufacturing-software" },
+];
+export const NAV_COUNTRIES: { name: string; href: string }[] = [
+  { name: "India", href: "/pages/services.html" },
+  { name: "United Arab Emirates", href: "/ae" },
+  { name: "Saudi Arabia", href: "/sa" },
+  { name: "Singapore", href: "/sg" },
+  { name: "United Kingdom", href: "/uk" },
 ];
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).

@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./IconClient";
-import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, type NavProduct } from "@/lib/site";
+import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES, type NavProduct } from "@/lib/site";
 
-const one = PRODUCTS.filter((p) => ONE[p.id]);
-const also = PRODUCTS.filter((p) => !ONE[p.id]);
+const one = NAV_ONE_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!);
+const industries = INDUSTRIES.filter((i) => i.nav !== false);
 
 // Sign in goes to the one Svasamm One app. The link says which site sent the person
 // (utm_source) so the app can count it; the click is counted here too, in GA4 and
@@ -98,12 +98,68 @@ function MegaItem({ p }: { p: NavProduct }) {
   );
 }
 
+// A desktop menu: the trigger, a hover bridge, and the white panel. Open on hover or click.
+function NavMenu({
+  label,
+  id,
+  on,
+  width,
+  columns,
+  children,
+}: {
+  label: string;
+  id: string;
+  on: boolean;
+  width: string | number;
+  columns: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          setOpen((v) => !v);
+        }}
+        className="inline-flex items-center border-0 bg-transparent cursor-pointer"
+        style={{ gap: 5, fontWeight: 500, fontSize: 15, padding: "10px 0", color: on || open ? "var(--sv-ink)" : "var(--sv-ink-2)" }}
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={id}
+      >
+        {label}
+        <Icon
+          name="ph-caret-down"
+          size={15}
+          style={{ transition: "transform .2s ease", transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
+        />
+      </button>
+      {open && (
+        // Transparent bridge: keeps the 12px gap hoverable so the menu
+        // doesn't close while the pointer travels from trigger to panel.
+        <div style={{ position: "absolute", top: "100%", left: -18, paddingTop: 12, zIndex: 20 }}>
+          <div
+            className="sv-card"
+            id={id}
+            style={{ width, padding: 10, boxShadow: "var(--sv-sh-3)", display: "grid", gridTemplateColumns: columns, gap: 8 }}
+          >
+            {children}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// A plain text link in a menu column.
+const textLink: React.CSSProperties = { display: "block", padding: "8px 10px", fontSize: 14.5, color: "var(--sv-ink)", lineHeight: 1.35 };
+
 export default function SiteHeader({ active = "" }: { active?: string }) {
-  const [mega, setMega] = useState(false);
   const [res, setRes] = useState(false);
   const [mobile, setMobile] = useState(false);
 
-  const solActive = mega || active === "solutions" || active === "products";
+  const prodActive = active === "solutions" || active === "products";
   const navColor = (on: boolean) => (on ? "var(--sv-ink)" : "var(--sv-ink-2)");
 
   return (
@@ -149,154 +205,71 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           className="hidden mob:flex items-center"
           style={{ gap: 26, marginLeft: 10 }}
         >
-          <div
-            className="relative"
-            onMouseEnter={() => setMega(true)}
-            onMouseLeave={() => setMega(false)}
-          >
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                setMega((v) => !v);
-              }}
-              className="inline-flex items-center border-0 bg-transparent cursor-pointer"
-              style={{
-                gap: 5,
-                fontWeight: 500,
-                fontSize: 15,
-                padding: "10px 0",
-                color: navColor(solActive),
-              }}
-              aria-expanded={mega}
-              aria-haspopup="true"
-              aria-controls="svh-solutions-menu"
-            >
-              Solutions
-              <Icon
-                name="ph-caret-down"
-                size={15}
-                style={{
-                  transition: "transform .2s ease",
-                  transform: mega ? "rotate(180deg)" : "rotate(0deg)",
-                }}
-              />
-            </button>
-            {mega && (
-              // Transparent bridge: keeps the 12px gap hoverable so the menu
-              // doesn't close while the pointer travels from trigger to panel.
-              <div
-                style={{
-                  position: "absolute",
-                  top: "100%",
-                  left: -18,
-                  paddingTop: 12,
-                  zIndex: 20,
-                }}
-              >
-              <div
-                className="sv-card"
-                id="svh-solutions-menu"
-                style={{
-                  width: "min(900px, calc(100vw - 220px))",
-                  padding: 10,
-                  boxShadow: "var(--sv-sh-3)",
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr",
-                  gap: 8,
-                }}
-              >
-                <div style={{ padding: 12 }}>
-                  <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
-                    By industry
-                  </div>
-                  <div className="flex flex-col" style={{ gap: 2 }}>
-                    {INDUSTRIES.map((i) => {
-                      const st: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "9px 10px", color: "var(--sv-ink)" };
-                      const inner = (
-                        <>
-                          <Dot c={i.product ? ONE[i.product].fill : "var(--sv-line-strong)"} />
-                          <span style={{ display: "block" }}>
-                            <span style={{ display: "block", fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>
-                              {i.name}
-                            </span>
-                            <span style={{ display: "block", fontSize: 13, color: "var(--sv-ink-3)", lineHeight: 1.4 }}>
-                              {i.to}
-                              {i.external ? " ↗" : ""}
-                            </span>
-                          </span>
-                        </>
-                      );
-                      return i.external ? (
-                        <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={st}>{inner}</a>
-                      ) : (
-                        <Link key={i.name} href={i.href} className="svh-item" style={st}>{inner}</Link>
-                      );
-                    })}
-                  </div>
-                </div>
-                <div style={{ padding: 12 }}>
-                  <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
-                    Svasamm One products
-                  </div>
-                  <div className="flex flex-col" style={{ gap: 2 }}>
-                    {one.map((p) => (
-                      <MegaItem key={p.id} p={p} />
-                    ))}
-                  </div>
-                </div>
-                <div
-                  style={{
-                    padding: 12,
-                    background: "var(--sv-bg-subtle)",
-                    borderRadius: "var(--sv-r)",
-                  }}
-                >
-                  <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
-                    Also built for clients
-                  </div>
-                  <div className="flex flex-col" style={{ gap: 2 }}>
-                    {also.map((p) => (
-                      <ProductLink
-                        key={p.id}
-                        p={p}
-                        className="svh-item"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 9,
-                          padding: "8px 10px",
-                          color: "var(--sv-ink)",
-                          fontSize: 14,
-                        }}
-                      >
-                        <Icon
-                          name={p.icon}
-                          size={17}
-                          style={{ color: "var(--sv-ink-3)", flex: "none" }}
-                        />
-                        {p.name}
-                      </ProductLink>
-                    ))}
-                  </div>
-                  <Link
-                    href="/pages/services.html"
-                    className="inline-flex items-center"
-                    style={{
-                      gap: 6,
-                      marginTop: 16,
-                      paddingLeft: 10,
-                      fontSize: 14,
-                      fontWeight: 500,
-                      color: "var(--sv-brand)",
-                    }}
-                  >
-                    View all solutions <Icon name="ph-arrow-right" size={15} />
+          <NavMenu label="Products" id="svh-products-menu" on={prodActive} width="min(900px, calc(100vw - 220px))" columns="1fr 1fr 1fr">
+            <div style={{ padding: 12 }}>
+              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
+                Svasamm One
+              </div>
+              <div className="flex flex-col" style={{ gap: 2 }}>
+                {one.map((p) => (
+                  <MegaItem key={p.id} p={p} />
+                ))}
+              </div>
+            </div>
+            <div style={{ padding: 12 }}>
+              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
+                Business software
+              </div>
+              <div className="flex flex-col" style={{ gap: 2 }}>
+                {NAV_BUSINESS.map((l) => (
+                  <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
+                    {l.name}
                   </Link>
-                </div>
+                ))}
               </div>
+            </div>
+            <div style={{ padding: 12, background: "var(--sv-bg-subtle)", borderRadius: "var(--sv-r)" }}>
+              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
+                By country
               </div>
-            )}
-          </div>
+              <div className="flex flex-col" style={{ gap: 2 }}>
+                {NAV_COUNTRIES.map((l) => (
+                  <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
+                    {l.name}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/pages/services.html"
+                className="inline-flex items-center"
+                style={{ gap: 6, marginTop: 16, paddingLeft: 10, fontSize: 14, fontWeight: 500, color: "var(--sv-brand)" }}
+              >
+                View all solutions <Icon name="ph-arrow-right" size={15} />
+              </Link>
+            </div>
+          </NavMenu>
+          <NavMenu label="Industries" id="svh-industries-menu" on={false} width={640} columns="1fr 1fr">
+            {industries.map((i) => {
+              const st: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "9px 10px", color: "var(--sv-ink)" };
+              const inner = (
+                <>
+                  <Dot c={i.product ? ONE[i.product].fill : "var(--sv-line-strong)"} />
+                  <span style={{ display: "block" }}>
+                    <span style={{ display: "block", fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>{i.name}</span>
+                    <span style={{ display: "block", fontSize: 13, color: "var(--sv-ink-3)", lineHeight: 1.4 }}>
+                      {i.to}
+                      {i.external ? " ↗" : ""}
+                    </span>
+                  </span>
+                </>
+              );
+              return i.external ? (
+                <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={st}>{inner}</a>
+              ) : (
+                <Link key={i.name} href={i.href} className="svh-item" style={st}>{inner}</Link>
+              );
+            })}
+          </NavMenu>
           <div
             className="relative"
             onMouseEnter={() => setRes(true)}
@@ -388,6 +361,16 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             )}
           </div>
           <Link
+            href="/pricing"
+            style={{
+              fontWeight: 500,
+              fontSize: 15,
+              color: navColor(active === "pricing"),
+            }}
+          >
+            Pricing
+          </Link>
+          <Link
             href="/pages/contact.html"
             style={{
               fontWeight: 500,
@@ -453,7 +436,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             padding: "16px 24px 24px",
           }}
         >
-          <div className="sv-eyebrow">Svasamm One products</div>
+          <div className="sv-eyebrow">Svasamm One</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
             {one.map((p) => (
               <ProductLink
@@ -477,29 +460,34 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               </ProductLink>
             ))}
           </div>
-          <div className="sv-eyebrow" style={{ marginTop: 14 }}>Also built for clients</div>
+          {[
+            { h: "Business software", links: NAV_BUSINESS },
+            { h: "By country", links: NAV_COUNTRIES },
+          ].map((g) => (
+            <div key={g.h}>
+              <div className="sv-eyebrow" style={{ marginTop: 14 }}>{g.h}</div>
+              <div className="flex flex-col" style={{ gap: 2 }}>
+                {g.links.map((l) => (
+                  <Link key={l.href} href={l.href} className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                    {l.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="sv-eyebrow" style={{ marginTop: 14 }}>Industries</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
-            {also.map((p) => (
-              <ProductLink
-                key={p.id}
-                p={p}
-                className="svh-item flex items-center"
-                style={{
-                  gap: 12,
-                  padding: "12px 10px",
-                  color: "var(--sv-ink)",
-                  fontSize: 16,
-                }}
-              >
-                <Icon
-                  name={p.icon}
-                  size={19}
-                  style={{ color: ONE[p.id]?.fill ?? "var(--sv-ink-3)" }}
-                />
-                {p.name}
-                {p.external ? " ↗" : ""}
-              </ProductLink>
-            ))}
+            {industries.map((i) =>
+              i.external ? (
+                <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  {i.name} ↗
+                </a>
+              ) : (
+                <Link key={i.name} href={i.href} className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  {i.name}
+                </Link>
+              )
+            )}
           </div>
           <hr className="sv-hairline" style={{ margin: "14px 0" }} />
           <Link
@@ -513,6 +501,9 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             }}
           >
             All solutions
+          </Link>
+          <Link href="/pricing" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+            Pricing
           </Link>
           <hr className="sv-hairline" style={{ margin: "14px 0" }} />
           <Link href="/resources" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
