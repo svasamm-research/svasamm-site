@@ -6,6 +6,8 @@
 //  - Sell first: a client's country needs are set up in 3-4 weeks. A page says "set up for your country
 //    during onboarding". It never says "not built", and it never claims a feature the product lacks.
 //  - No price figures. "Pricing in your currency on request", with a button to the lead form.
+//  - Part 2 (2 Dec 2026): projects and food pages, and four country pages (/ae /sa /sg /uk) whose facts
+//    come from official sources only, cited on each page with the date read.
 //  - No "India" or "Indian" in a title, an H1 or a description; no INR; areaServed is Worldwide.
 //  - Claims about the product: ERP = lib/materials-articles.ts header and lib/products.ts (erp);
 //    HRMS = lib/people-articles.ts and the People product; CRM and Helpdesk = the basic version being
@@ -53,7 +55,8 @@ export function hreflangFor(slug: GlobalSlug): Record<string, string> {
 export const GLOBAL_BY_INDIA_SLUG: Record<string, GlobalSlug> = Object.fromEntries(
   (Object.keys(GLOBAL_PAIRS) as GlobalSlug[])
     .filter((g) => GLOBAL_PAIRS[g].india)
-    .map((g) => [GLOBAL_PAIRS[g].india!.replace("/pages/", ""), g]),
+    // Keyed both ways: a product page's slug carries ".html" ("erp.html"), an article's does not.
+    .flatMap((g) => { const k = GLOBAL_PAIRS[g].india!.replace("/pages/", ""); return [[k, g], [k.replace(/\.html$/, ""), g]]; }),
 );
 
 const PRICING = "Pricing in your currency on request. Tell us your country and your team size, and we send a quotation in your currency.";
@@ -73,6 +76,10 @@ const OTHER_PAGES = {
         { title: "Helpdesk software: ticketing with SLA timers", href: "/helpdesk-software" },
         { title: "Project management and timesheet software", href: "/project-management-software" },
         { title: "Food manufacturing software", href: "/food-manufacturing-software" },
+        { title: "Svasamm in the United Arab Emirates", href: "/ae" },
+        { title: "Svasamm in Saudi Arabia", href: "/sa" },
+        { title: "Svasamm in Singapore", href: "/sg" },
+        { title: "Svasamm in the United Kingdom", href: "/uk" },
       ],
     },
   ],
