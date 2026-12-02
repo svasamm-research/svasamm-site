@@ -227,6 +227,8 @@ export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: st
   { name: "CA & compliance firms", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
   { name: "Hospitals & clinics", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
   { name: "Factories & workshops", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
+  { name: "Manufacturing", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
+  { name: "Retail", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
   { name: "Trading & distribution", icon: "ph-storefront", to: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
   { name: "Service & project firms", icon: "ph-briefcase", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
   { name: "Construction & contracting", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },

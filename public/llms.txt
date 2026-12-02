@@ -23,9 +23,11 @@
 - CRM software (leads, contacts and companies, deals and a pipeline, follow-ups, activity history): https://svasamm.com/crm-software
 - Helpdesk software (tickets by email or portal, assignment, SLA timers, customer portal, ticket history): https://svasamm.com/helpdesk-software
 - Project management and timesheet software (clients, jobs and recurring jobs, tasks and deadlines, team workload, time tracking, client portal, billing from completed work): https://svasamm.com/project-management-software
-- Food manufacturing software (intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch, the books): https://svasamm.com/food-manufacturing-software
+- Food manufacturing software and FMCG (intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch, the books): https://svasamm.com/food-manufacturing-software
 - Construction ERP software (purchase and stores for each site, labour attendance and payroll, cost centres and budgets, jobs and timesheets, the books; no estimating, drawings or scheduling): https://svasamm.com/construction-erp-software
 - Transport management software (trips, vehicles, drivers' ledger, diesel and road costs, upkeep and reminders, purchase and stores, payroll, the books; no GPS tracking or route planning): https://svasamm.com/transport-management-software
+- Manufacturing ERP software (purchase and stores for raw material and consumables, costing by job or batch with cost centres, shifts and overtime, payroll, the books; includes steel and metals, and engineering workshops and fabrication; no production scheduling, bills of material, CAD or machine data): https://svasamm.com/manufacturing-erp-software
+- Retail ERP software (purchase and stores across shops and a warehouse, stock transfers and counts, staff attendance, shifts, payroll, the books; works beside the shop's own billing counter, no point of sale or online shop): https://svasamm.com/retail-erp-software
 - United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
 - Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
 - Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg

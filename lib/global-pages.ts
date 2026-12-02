@@ -24,6 +24,7 @@ export type GlobalSlug =
   | "erp-software" | "hrms-software" | "crm-software" | "helpdesk-software"
   | "project-management-software" | "food-manufacturing-software"
   | "construction-erp-software" | "transport-management-software"
+  | "manufacturing-erp-software" | "retail-erp-software"
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -38,6 +39,8 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "food-manufacturing-software": { india: "/pages/erp-for-food-industry.html", solution: "erp" },
   "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "transport-management-software": { solution: "erp" },
+  "manufacturing-erp-software": { india: "/pages/erp-for-manufacturing.html", solution: "erp" },
+  "retail-erp-software": { solution: "erp" }, // the India page for retail is HR only (hrms-for-retail): no pair
   ae: { solution: "erp", lang: "en-AE" },
   sa: { solution: "erp", lang: "en-SA" },
   sg: { solution: "erp", lang: "en-SG" },
@@ -68,7 +71,7 @@ const ONBOARDING_NOTE =
 
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
-  intro: "The same Svasamm One system, as eight pages for businesses in any country.",
+  intro: "The same Svasamm One system, as ten pages for businesses in any country.",
   grid: "1fr 1fr",
   columns: [
     {
@@ -81,6 +84,8 @@ const OTHER_PAGES = {
         { title: "Food manufacturing software", href: "/food-manufacturing-software" },
         { title: "Construction ERP software for contractors", href: "/construction-erp-software" },
         { title: "Transport management software for truck operators", href: "/transport-management-software" },
+        { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
+        { title: "Retail ERP software for shops and chains", href: "/retail-erp-software" },
       ],
     },
     {
@@ -1072,6 +1077,200 @@ const UK = build("uk", {
   cta: { title: "Get pricing in your currency", body: "Tell us what your UK business does and how many people work in it. We reply with a quotation in GBP.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
+// ---------------------------------------------------------------- Industry hubs (2 Dec 2026, D8 and D9)
+// Manufacturing hub (with Steel & metals and Engineering workshops & fabrication as sections) and the
+// Retail hub. Claims grep-checked in svasamm-platform on 2 Dec 2026, and ONLY these:
+//  - materials: buying.go (indent, purchase order), receiving.go (goods received, three-way match),
+//    issuing.go (an issue is a goods issue to a cost centre), transferring.go (MoveStock between
+//    warehouses), counting.go (a count is one warehouse on one day, differences posted to the books),
+//    planning.go (reorder levels), rating.go (supplier rating), revaluing.go (moving-average cost).
+//  - books: cost centres and budgets (books.go, budget.go), month lock, fixed assets (assets.go,
+//    assetrecord.go: register, depreciation, spares issued to a machine).
+//  - hr: attendance/punch.go and geofence.go (a phone punch judged against a place), shift/mark.go
+//    (shifts; overtime worked out from punches), employee.go (contract labour without a login), payroll.
+//  Left out, not in code: bills of material, work orders, production scheduling or planning, MES,
+//  CAD or drawings, machine data or IoT, point of sale, e-commerce, loyalty, till-side stock,
+//  expiry dates or recall tracing.
+const MANUFACTURING = build("manufacturing-erp-software", {
+  title: "Manufacturing ERP Software for Factories | Svasamm",
+  description: "Manufacturing ERP software for factories and workshops: purchase and stores, costing by job or batch with cost centres, shifts, payroll and the books.",
+  ld: ["Manufacturing ERP software", "Manufacturing ERP Software", "Purchase and stores for raw material and consumables, costing by job or batch with cost centres, shifts and overtime, payroll and the books.", "Manufacturing ERP software"],
+  name: "Manufacturing ERP software",
+  badge: "Manufacturing ERP · for any country",
+  tagline: "Manufacturing ERP software for factories, foundries and workshops",
+  blurb: "One system for what a factory buys, what sits in its stores, who worked which shift and what each job or batch cost, with the books kept as you work.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsGrn,
+  featuresTitle: "The money and the people behind every job and batch",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase of raw material and consumables", body: "The shop floor raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
+    { icon: "ph-warehouse", title: "Stores by place", body: "Raw material, consumables and spares at moving-average cost, in as many stores as you run. Issue to a cost centre, transfer between stores, count, and see what is running low." },
+    { icon: "ph-clock", title: "Shifts and overtime", body: "Workers punch from a machine or a phone at a place you set up. Shifts and overtime follow the punches, and a supervisor can enter a day." },
+    { icon: "ph-money", title: "Payroll for staff and contract labour", body: "Your staff and your contract labour on one attendance record, with payroll set up for your country's rules." },
+    { icon: "ph-chart-bar", title: "Cost by job or batch", body: "A cost centre for each job, order or batch collects the purchases and issues charged to it, so the cost is the sum of what was charged, not a month-end guess." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every purchase bill, issue and payroll run posts to the books as it happens, with a trial balance and a month lock." },
+  ],
+  builtFor: ["Factories and process plants", "Steel, metal and foundry units", "Engineering workshops and fabricators", "Owner-run makers of ten to a few hundred people"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and factory attendance, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Specific pages", icon: "ph-factory", links: [
+          { title: "ERP for manufacturing businesses (India)", href: "/pages/erp-for-manufacturing.html" },
+          { title: "Payroll and attendance for factories and workshops", href: "/pages/hrms-for-manufacturing.html" },
+          { title: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+          { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing manufacturing ERP software",
+    sections: [
+      p("What manufacturing ERP software has to do", "A factory buys material in many places and turns it into something it sells. The owner's questions are the same everywhere: what did we buy, what is in the store, who worked, and what did each job or batch cost. Manufacturing ERP software answers them by recording each purchase, each issue from a store and each shift once, against the job or batch it belongs to, and by posting every one to the books as it happens."),
+      p("Discrete and process manufacturing", "A discrete maker, such as a workshop making machine parts or fabricated frames, counts what it makes in pieces, and each job or order has its own cost. A process maker, such as a plant making food, chemicals or castings, works in batches, where a weight goes in and a weight comes out. Both need the same base: raw material bought and stored, consumables issued to the floor, people paid for the shifts they worked, and cost collected against a job or a batch. That base is what Svasamm One does. For a process plant that is a grain or rice mill, the batch stages are ready in Millingo, and the [food manufacturing page](/food-manufacturing-software) shows how they run."),
+      { type: "table", h: "Modules of Svasamm One for a factory", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Purchase", "Indent, purchase order and goods received, with approvals and a budget check. The bill is matched three ways, order, receipt and bill, before it is paid. Each supplier is rated from what it delivered.", "Ready from day one"],
+        ["Stores", "Stock by warehouse at moving-average cost. Issues charged to a cost centre, transfers between stores, stock counts and reorder levels.", "Ready from day one"],
+        ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
+        ["Fixed assets", "Your plant and machinery in a register with its depreciation, and spares issued to a machine.", "Ready from day one"],
+        ["Attendance and shifts", "Punches from a machine or a phone at a place you set up, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
+        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country during onboarding"],
+        ["Your jobs, orders or batches as cost centres", "A cost centre for each job, order or batch, and the purchases and issues charged to it.", "Set up for your plant during onboarding"],
+      ] },
+      p("Steel and metals: rolling, fabrication and foundries", "A rolling mill, a foundry and a fabricator spend most of their money on a few things: scrap, billets or plate, alloys, electrodes, gas, refractories and tools. Svasamm One runs that purchase and store. Raw material and consumables come in against a purchase order, sit in the store at moving-average cost, and are issued to the cost centre of the heat, the order or the job. Spares are issued to the machine that used them, and each machine is in the fixed assets register. Shifts and overtime come from the punches, and payroll reads the same attendance. The books follow all of it. It does not draw, detail or design steel, and it does not run the furnace or the rolling line. Where you want those, keep the tool made for them beside Svasamm One."),
+      p("Engineering workshops and fabrication", "A workshop works to the customer's order: a job comes in, material is bought or drawn from stock, the work is done over several shifts, and the job is invoiced. In Svasamm One each job can be a cost centre, so the material bought for it and issued to it is on one line of the report. The store holds consumables and tools by place. Attendance is by shift, so overtime for a rush job is worked out from the punches, and the same days go to payroll. The invoice carries your country's tax on every line, and the books show the profit of the month."),
+      p("Production planning software, and where Svasamm stops", "Some people who search for production planning software or work order software want a schedule of machines, bills of material or a shop-floor display. Svasamm One does none of those: no production scheduling, no bills of material, no machine data capture, no CAD. A factory that needs them keeps the tool made for them. Svasamm One runs what every maker shares: purchase, stores, shifts, payroll and the books, and the cost of each job or batch from the purchases and issues charged to it."),
+      p("Specific pages", "Under this page are the more specific ones. [Food manufacturing software and FMCG](/food-manufacturing-software) covers grain and rice mills, flour, packaged food and the batch stages. In India, read the [ERP for manufacturing page](/pages/erp-for-manufacturing.html) and the page on [payroll and attendance for factories and workshops](/pages/hrms-for-manufacturing.html). For attendance and payroll on their own, see [HRMS software](/hrms-software)."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a factory, we set up your stores, your materials and suppliers, your shifts and your staff and labour, your jobs or batches as cost centres, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each purchase and invoice line, with the rates for your materials and goods.", "Rates and what is taxable are set by each country."],
+        ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
+        ["Payroll rules", "Contributions, deductions and payslip for your staff and your contract labour, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Working week and shifts", "Your week, your shift pattern and public holidays, so overtime follows your own calendar.", "The working week differs by country."],
+        ["Your jobs, orders and batches", "Each as a cost centre with the budgets you want watched.", "Every factory splits its work in its own way."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian factories get the same system with GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the page on [ERP for manufacturing businesses](/pages/erp-for-manufacturing.html), the page on [payroll and attendance for factories](/pages/hrms-for-manufacturing.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits an owner-run maker of about ten to a few hundred people with its own stores: a rolling mill or foundry, a fabrication shop, an engineering workshop, a plant that makes packaged goods."),
+      { type: "list", h: "What to ask in any manufacturing ERP demo", items: [
+        "Raise an indent from the shop floor, turn it into a purchase order and receive part of it. How much is still open on the order?",
+        "Receive material in one store and transfer part of it to another. What does each store hold, and at what cost?",
+        "Issue material to a job. Which cost centre is charged, and who typed the cost?",
+        "Punch a worker in on a night shift. Is the overtime worked out from the punches?",
+        "Run payroll for a month. Do the days paid match the attendance?",
+        "Open the trial balance. Which entries came from stores and payroll, and which were typed?",
+        "Describe how you plan your machines. Ask plainly which steps Svasamm One does and which stay in your own tool.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is manufacturing ERP software?", a: "It is one system for a factory's purchase, stores, shifts, payroll and books, so each cost is entered once against the job or batch it belongs to." },
+    { q: "Does it cost each job or batch?", a: "Yes, when each job, order or batch has a cost centre. Purchases and issues from stores are charged to it as they happen, and the books report by cost centre." },
+    { q: "Does it plan production or draw parts?", a: "No. It has no production scheduling, bills of material, machine data capture or CAD. It runs purchase, stores, shifts, payroll and the books." },
+    { q: "Can it suit a steel unit or a foundry?", a: "Yes, for what they buy and store, how they pay their shifts and how they keep the books. Raw material and consumables are issued to a cost centre, and each machine is in the fixed assets register. It does not run the furnace or the rolling line." },
+    { q: "Can it track overtime and contract labour?", a: "Yes. Punches from a machine or a phone are judged against the shift, overtime follows from them, and contract labour has a record without a login." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax, e-invoicing route and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian factories get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India page on ERP for manufacturing](/pages/erp-for-manufacturing.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+const RETAIL = build("retail-erp-software", {
+  title: "Retail ERP Software for Shops and Chains | Svasamm",
+  description: "Retail ERP software for shops and chains with a billing counter: purchase and stores across shops and a warehouse, transfers, counts, payroll and the books.",
+  ld: ["Retail ERP software", "Retail ERP Software", "Purchase and stores across shops and a warehouse, stock transfers and counts, staff attendance, shifts, payroll and the books, beside the shop's own billing counter.", "Retail ERP software"],
+  name: "Retail ERP software",
+  badge: "Retail ERP · for any country",
+  tagline: "Retail ERP software for shops and chains, behind the counter",
+  blurb: "One system for what a retailer buys, what sits in each shop and the warehouse, who worked which shift and the books, beside the billing counter you already use.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsCount,
+  featuresTitle: "Everything behind the billing counter",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase for every shop", body: "A shop raises an indent, the head office turns it into a purchase order, and the warehouse or shop receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
+    { icon: "ph-warehouse", title: "A warehouse and each shop", body: "Each shop and the warehouse is its own place with its own stock at moving-average cost, in one set of books." },
+    { icon: "ph-arrows-left-right", title: "Transfers and counts", body: "Move stock from the warehouse to a shop, or between shops, by a transfer. A count is taken for one place on one day, and the difference goes to the books." },
+    { icon: "ph-clock", title: "Staff attendance and shifts", body: "Staff punch from a phone at the shop, a place you set up, or from a machine. Shifts and overtime follow the punches." },
+    { icon: "ph-money", title: "Payroll for every shop", body: "All your shops' staff on one attendance record, with payroll set up for your country's rules." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every purchase bill, transfer difference and payroll run posts to the books as it happens, with a trial balance and a month lock." },
+  ],
+  builtFor: ["Retail chains with several shops", "A shop with a warehouse behind it", "Retailers who already have a billing counter", "Owner-run chains of ten to a few hundred people"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and retail HR, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Retail and stores", icon: "ph-storefront", links: [
+          { title: "HR and payroll for multi-location retail (India)", href: "/pages/hrms-for-retail.html" },
+          { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
+          { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing retail ERP software",
+    sections: [
+      p("What retail ERP software has to do", "A retailer with several shops has two problems the till does not solve. The first is buying: what to order, for which shop, from whom, and whether the bill matches what arrived. The second is people and money: who worked which shift in which shop, what they are owed, and what the whole chain earned. Retail ERP software answers both by recording each purchase, each stock movement and each shift once and posting them to the books as they happen."),
+      p("Beside your billing counter, not instead of it", "Svasamm One does not provide a point-of-sale system or an online shop. Your shops keep the billing counter they already use for sales, barcodes and receipts. Svasamm One sits behind it. It holds the buying, the stores, the people and the books. Many search for retail management software or store management software when they want a till. If that is you, keep your till and read on for the back office."),
+      { type: "table", h: "Modules of Svasamm One for a retailer", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Purchase", "Indent, purchase order and goods received, with approvals and a budget check. The bill is matched three ways, order, receipt and bill, before it is paid. Each supplier is rated from what it delivered.", "Ready from day one"],
+        ["Stores", "Stock by warehouse at moving-average cost, so each shop and the warehouse has its own stock. Transfers between places, stock counts and reorder levels.", "Ready from day one"],
+        ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
+        ["Attendance and shifts", "Punches from a phone at a place you set up, such as a shop, or from a machine, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
+        ["Payroll", "Salaries for every shop's staff, with payslips, set up for your country.", "Set up for your country during onboarding"],
+        ["Your shops as cost centres", "A cost centre for each shop, so purchases and costs can be seen by shop.", "Set up for your chain during onboarding"],
+      ] },
+      p("Retail inventory software: what we hold and what we do not", "Retail inventory software means two different things. One is the stock at the till, which falls as each item is scanned. That belongs to your billing counter, and Svasamm One does not replace it. The other is the stock a chain buys, holds in its warehouse and moves to shops. That is what Svasamm One does: purchase, receipt, transfer and count, by place, at moving-average cost, with reorder levels so a material asks to be bought before it runs out."),
+      p("Shops, a warehouse and stock transfers", "Each shop and the warehouse is a place in Svasamm One. Goods are received at the warehouse and moved to a shop by a transfer, so each place shows what it holds. A stock count is taken for one place on one day: the sheet lists what the books say is there, the counter writes what is on the shelf, and any difference is posted to the books."),
+      p("Staff, shifts and payroll across shops", "A retail team works in shifts, on weekends and over festivals. Each person has a record in Svasamm One, with or without a phone login. Attendance is judged against the place and the shift, overtime follows from the punches, and payroll reads the same attendance, so the days you pay are the days that were worked. For HR on its own, see the [HRMS software page](/hrms-software)."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a retailer, we set up your shops and warehouse as places, your suppliers and the goods you buy, your staff and shifts, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each purchase line, with the rates for your goods.", "Rates and what is taxable are set by each country."],
+        ["Payroll rules", "Contributions, deductions and payslip for your staff, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Working week and shifts", "Your week, your shop shifts and public holidays, so overtime follows your own calendar.", "The working week and opening days differ by country."],
+        ["Your shops", "Each shop and the warehouse as a place, and each shop as a cost centre if you want one.", "Every chain is laid out in its own way."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian retailers get the same system with GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the page on [HR and payroll for multi-location retail](/pages/hrms-for-retail.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits a retailer of about ten to a few hundred people with several shops and a warehouse, who already has a billing counter and wants the buying, the stores, the staff and the books under control."),
+      { type: "list", h: "What to ask in any retail ERP demo", items: [
+        "Raise an indent for one shop, turn it into a purchase order and receive part of it at the warehouse. How much is still open?",
+        "Transfer part of it to a shop. What does each place hold, and at what cost?",
+        "Take a count of one shop. Where does the difference show in the books?",
+        "Punch a shop assistant in from a phone at the shop. What happens if the punch is from somewhere else?",
+        "Run payroll for a month. Do the days paid match the attendance?",
+        "Ask how your billing counter and the books fit together. Which figures are typed and which come from a feed?",
+        "Ask plainly what stays on your counter's system. Svasamm One offers no point of sale or online shop.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is retail ERP software?", a: "It is one system for a retailer's purchase, stores, staff and books, so each cost and each stock movement is entered once." },
+    { q: "Do you provide a point-of-sale system?", a: "No. Svasamm One does not provide a point of sale, barcode billing or an online shop. It works beside the billing counter you already use, and holds the buying, stores, people and books." },
+    { q: "Is it retail inventory software?", a: "For the stock a chain buys, holds and moves, yes: purchase, receipt, transfers and counts by place. Stock at the till, falling as each item is scanned, stays with your billing counter." },
+    { q: "Can it keep a separate stock for each shop?", a: "Yes. Each shop and the warehouse is its own place with its own stock at moving-average cost, in one set of books. Stock moves between places by a transfer." },
+    { q: "Can it handle staff shifts in many shops?", a: "Yes. Staff punch from a phone at a place you set up, or from a machine, and overtime follows from the punches. Payroll reads the same attendance." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian retailers get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the page on [HR and payroll for multi-location retail](/pages/hrms-for-retail.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
   "hrms-software": HRMS,
@@ -1081,6 +1280,8 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "food-manufacturing-software": FOOD,
   "construction-erp-software": CONSTRUCTION,
   "transport-management-software": TRANSPORT,
+  "manufacturing-erp-software": MANUFACTURING,
+  "retail-erp-software": RETAIL,
   ae: AE,
   sa: SA,
   sg: SG,
