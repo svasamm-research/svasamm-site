@@ -50,6 +50,7 @@ expect "/pages/privacy.html"          301 "/privacy"
 expect "/pages/terms-of-service.html" 301 "/terms"
 expect "/pages/hims.html"             301 "https://lucoze.com/"
 expect "/pages/loan-management.html"  301 "/pages/services.html"
+expect "/pages/erp-for-trading-distribution.html" 301 "/distribution-management-software"   # folded into the hub (2 Dec 2026)
 expect "//pages/services.html"            301 "/pages/services.html"   # a repeated slash (10 Nov 2026)
 expect "/pages//millingo.html"            301 "/pages/millingo.html"
 expect "//pricing?x=1"                    301 "/pricing?x=1"
