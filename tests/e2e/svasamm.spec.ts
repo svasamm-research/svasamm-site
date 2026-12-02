@@ -531,7 +531,7 @@ const HUB_LINKS: [string, string[]][] = [
   ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
   ["/healthcare-erp-software", ["https://lucoze.com", "/pages/hrms-for-hospitals-clinics.html", "/hrms-software"]],
   ["/consulting-erp-software", ["https://t4suite.com", "/project-management-software", "/hrms-software", "/crm-software"]],
-  ["/distribution-management-software", ["/crm-software", "/pages/dms.html", "/food-manufacturing-software", "/pages/erp.html"]],
+  ["/distribution-management-software", ["/crm-software", "/pages/dms.html", "/food-manufacturing-software", "/erp-software"]],
 ];
 for (const [path, links] of HUB_LINKS) {
   test(`hub ${path} links its specific pages`, async ({ page }) => {
@@ -606,5 +606,5 @@ for (const c of COUNTRIES) {
 
 test("the footer offers the worldwide and country pages", async ({ page }) => {
   await page.goto("/");
-  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
+  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
 });
