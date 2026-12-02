@@ -117,7 +117,7 @@ export const FOOD_ARTICLES: Article[] = [
           ["Purchase", "Indent, purchase order and goods received, the bill matched three ways, each supplier rated from what they delivered", "Ready from day one"],
           ["Stores", "Stock by godown at moving-average cost, issues to the floor, transfers, stock counts and reorder levels", "Ready from day one"],
           ["Production and batches", "Your recipes, your yield steps, by-products and batch costing", "Set up for your plant"],
-          ["Sales and billing", "Orders to invoice with GST on every line", "Ready from day one"],
+          ["Sales and billing", "Invoices with GST on every line", "Ready from day one"],
           ["Accounts and GST", "Ledger, cost centres, GSTR-1, GSTR-3B and the HSN summary from the same vouchers, a month lock once a return is filed", "Ready from day one"],
           ["People and payroll", "Punches from a machine or phone, shifts, overtime, contract labour, PF, ESI, professional tax and TDS", "Ready from day one"],
         ],

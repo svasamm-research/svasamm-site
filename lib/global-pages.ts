@@ -66,16 +66,20 @@ const ONBOARDING_NOTE =
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
   intro: "The same Svasamm One system, as six pages for businesses in any country.",
-  grid: "1fr",
+  grid: "1fr 1fr",
   columns: [
     {
-      heading: "Software for any country", icon: "ph-buildings", links: [
+      heading: "Software", icon: "ph-buildings", links: [
         { title: "ERP software: finance, purchase and stores", href: "/erp-software" },
         { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
         { title: "CRM software for small business", href: "/crm-software" },
         { title: "Helpdesk software: ticketing with SLA timers", href: "/helpdesk-software" },
         { title: "Project management and timesheet software", href: "/project-management-software" },
         { title: "Food manufacturing software", href: "/food-manufacturing-software" },
+      ],
+    },
+    {
+      heading: "Countries", icon: "ph-buildings", links: [
         { title: "Svasamm in the United Arab Emirates", href: "/ae" },
         { title: "Svasamm in Saudi Arabia", href: "/sa" },
         { title: "Svasamm in Singapore", href: "/sg" },
@@ -141,14 +145,14 @@ const ERP = build("erp-software", {
     { icon: "ph-warehouse", title: "Stores and warehouses", body: "Stock by warehouse at moving-average cost. Issues to a department or machine, transfers between warehouses, and stock counts." },
     { icon: "ph-shield-check", title: "Vendor rating", body: "Each supplier is rated from what they delivered: on time, in full, and as ordered. You see it when you choose the next supplier." },
     { icon: "ph-buildings", title: "Fixed assets", body: "A register of assets with depreciation charged, and the sale or disposal of an asset recorded in the books." },
-    { icon: "ph-receipt", title: "Sales and billing", body: "Orders to invoice, with your country's tax on every line, once it is set up for you during onboarding." },
+    { icon: "ph-receipt", title: "Sales and billing", body: "Invoices with your country's tax on every line, once it is set up for you during onboarding." },
     { icon: "ph-users-three", title: "People and payroll", body: "The same system carries your staff, attendance and leave. See the HRMS page for payroll in your country." },
   ],
   builtFor: ["Small and mid-sized businesses", "Manufacturers and food makers", "Trading and distribution", "Service and project firms"],
   resources: {
     title: "Guides and more pages",
     intro: "Plain guides to the work an ERP does, and the other Svasamm pages for businesses in any country.",
-    grid: "1fr 1fr",
+    grid: "1fr 1fr 1fr",
     columns: [
       {
         heading: "Purchase and stores guides", icon: "ph-file-text", links: [
@@ -158,7 +162,7 @@ const ERP = build("erp-software", {
           { title: "Vendor rating: methods, formula and format", href: "/pages/vendor-rating-method.html" },
         ],
       },
-      OTHER_PAGES.columns[0],
+      ...OTHER_PAGES.columns,
     ],
   },
   guide: {
@@ -171,7 +175,7 @@ const ERP = build("erp-software", {
         ["Stores and warehouses", "Stock by warehouse at moving-average cost. Issues to a department or machine, transfers between warehouses, stock counts and reorder levels. The cost of an issue is worked out by the books, never typed."],
         ["Stock counts", "A physical count whose difference posts to the books only after someone approves it."],
         ["Vendor rating", "A score for each supplier from the documents you already record: on time, in full and as ordered."],
-        ["Sales and billing", "Orders to invoice, with your country's tax on every line."],
+        ["Sales and billing", "Invoices with your country's tax on every line."],
         ["Tax", "VAT, GST or sales tax on every invoice and bill line, so the figures for your return come from the same vouchers as your books."],
         ["People and payroll", "Staff, attendance, leave and payroll on the same system. See the HRMS page for payroll in your country."],
       ] },
@@ -197,7 +201,7 @@ const ERP = build("erp-software", {
         "Open the trial balance and click through one figure to the voucher behind it.",
         "Ask how your opening balances and your supplier list come in, and who checks them.",
       ] },
-      p("What it costs", PRICING + " Use the button below, and a person replies within one business day."),
+      p("What it costs", PRICING + " Use the button below, and a person replies."),
     ],
   },
   faqs: [
@@ -210,7 +214,7 @@ const ERP = build("erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get GST, with the returns prepared from the same vouchers, and TDS on vendor bills, set up as standard. Read the [India ERP page](/pages/erp.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply within one business day with a quotation and the date we can start your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply with a quotation and the date we can start your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- HRMS
@@ -237,8 +241,8 @@ const HRMS = build("hrms-software", {
   resources: {
     title: "More Svasamm pages",
     intro: "The other Svasamm pages for businesses in any country.",
-    grid: "1fr",
-    columns: [OTHER_PAGES.columns[0]],
+    grid: "1fr 1fr",
+    columns: OTHER_PAGES.columns,
   },
   guide: {
     title: "Choosing HRMS software",
@@ -288,7 +292,7 @@ const HRMS = build("hrms-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get PF, ESI, professional tax and TDS on salary set up as standard. Read the [India HRMS page](/pages/hrms.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and head count, and we reply with a quotation." },
   ],
-  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply within one business day with a quotation and a date for your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply with a quotation and a date for your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- CRM
@@ -315,8 +319,8 @@ const CRM = build("crm-software", {
   resources: {
     title: "More Svasamm pages",
     intro: "The other Svasamm pages for businesses in any country.",
-    grid: "1fr",
-    columns: [OTHER_PAGES.columns[0]],
+    grid: "1fr 1fr",
+    columns: OTHER_PAGES.columns,
   },
   guide: {
     title: "Choosing CRM software",
@@ -402,8 +406,8 @@ const HELPDESK = build("helpdesk-software", {
   resources: {
     title: "More Svasamm pages",
     intro: "The other Svasamm pages for businesses in any country.",
-    grid: "1fr",
-    columns: [OTHER_PAGES.columns[0]],
+    grid: "1fr 1fr",
+    columns: OTHER_PAGES.columns,
   },
   guide: {
     title: "Choosing helpdesk software",
@@ -493,14 +497,14 @@ const PROJECTS = build("project-management-software", {
   resources: {
     title: "More pages",
     intro: "The accountants' edition has its own site, and the other Svasamm pages serve businesses in any country.",
-    grid: "1fr 1fr",
+    grid: "1fr 1fr 1fr",
     columns: [
       {
         heading: "For accounting firms", icon: "ph-calculator", links: [
           { title: "T4Suite: practice management for accounting and compliance firms", href: "https://t4suite.com" },
         ],
       },
-      OTHER_PAGES.columns[0],
+      ...OTHER_PAGES.columns,
     ],
   },
   guide: {
@@ -549,7 +553,7 @@ const PROJECTS = build("project-management-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian service firms use the same app, with billing set up with GST during onboarding. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply within one business day with a quotation.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply with a quotation.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Food manufacturing
@@ -583,14 +587,14 @@ const FOOD = build("food-manufacturing-software", {
   resources: {
     title: "Guides and more pages",
     intro: "Svasamm's guides to running a mill, and the other Svasamm pages for businesses in any country.",
-    grid: "1fr 1fr",
+    grid: "1fr 1fr 1fr",
     columns: [
       {
         heading: "Food and mills", icon: "ph-grains", links: [
           { title: "Millingo: software for grain and rice mills", href: "/pages/millingo.html" },
         ],
       },
-      OTHER_PAGES.columns[0],
+      ...OTHER_PAGES.columns,
     ],
   },
   guide: {
@@ -641,7 +645,7 @@ const FOOD = build("food-manufacturing-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian food plants get GST on every invoice line, set up as standard, and rice mills run on Millingo. Read the [India food ERP page](/pages/erp-for-food-industry.html)." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and plant size, and we reply with a quotation." },
   ],
-  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply within one business day with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Country pages
@@ -676,7 +680,7 @@ const AE = build("ae", {
     { icon: "ph-headset", title: "Support", body: SUPPORT },
   ],
   builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Service and project firms", "Businesses with staff on WPS payroll"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
   guide: {
     title: "Running your business software in the UAE",
     sections: [
@@ -707,7 +711,7 @@ const AE = build("ae", {
     { q: "What are your support hours for the UAE?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in AED." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your UAE business does and how many people work in it. We reply within one business day with a quotation in AED.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get pricing in your currency", body: "Tell us what your UAE business does and how many people work in it. We reply with a quotation in AED.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 const SA = build("sa", {
@@ -730,7 +734,7 @@ const SA = build("sa", {
     { icon: "ph-headset", title: "Support", body: SUPPORT },
   ],
   builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Contracting and service firms", "Businesses moving off spreadsheets for ZATCA"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
   guide: {
     title: "Running your business software in Saudi Arabia",
     sections: [
@@ -761,7 +765,7 @@ const SA = build("sa", {
     { q: "What are your support hours for Saudi Arabia?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SAR." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and your ZATCA wave if you know it. We reply within one business day with a quotation in SAR.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and your ZATCA wave if you know it. We reply with a quotation in SAR.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 const SG = build("sg", {
@@ -784,7 +788,7 @@ const SG = build("sg", {
     { icon: "ph-headset", title: "Support", body: SUPPORT },
   ],
   builtFor: ["Trading and distribution companies", "Food makers and manufacturers", "Service and project firms", "Growing teams on CPF payroll"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
   guide: {
     title: "Running your business software in Singapore",
     sections: [
@@ -814,7 +818,7 @@ const SG = build("sg", {
     { q: "What are your support hours for Singapore?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SGD." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and how many people work in it. We reply within one business day with a quotation in SGD.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and how many people work in it. We reply with a quotation in SGD.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 const UK = build("uk", {
@@ -837,7 +841,7 @@ const UK = build("uk", {
     { icon: "ph-headset", title: "Support", body: SUPPORT },
   ],
   builtFor: ["Manufacturers and food makers", "Wholesalers and distributors", "Service and project firms", "Growing teams leaving spreadsheets"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
   guide: {
     title: "Running your business software in the UK",
     sections: [
@@ -865,7 +869,7 @@ const UK = build("uk", {
     { q: "What are your support hours for the UK?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in GBP." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your UK business does and how many people work in it. We reply within one business day with a quotation in GBP.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get pricing in your currency", body: "Tell us what your UK business does and how many people work in it. We reply with a quotation in GBP.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {

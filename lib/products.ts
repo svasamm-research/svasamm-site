@@ -194,7 +194,7 @@ export const PRODUCTS: Product[] = [
       { icon: "ph-warehouse", title: "Stores & godowns", body: "Stock by warehouse at moving-average cost. Issues to a department or a machine, transfers between godowns, and a stock count whose difference posts after approval." },
       { icon: "ph-shopping-cart", title: "Purchase", body: "Indent to purchase order to goods received, with approvals and a budget check. The bill is matched three ways, and each vendor is rated from what they delivered." },
       { icon: "ph-factory", title: "Industry processes", body: "Your industry's own steps built in: a rice mill's paddy-to-rice and CMR, and your plant's recipes and batches set up for you during onboarding." },
-      { icon: "ph-receipt", title: "Sales & billing", body: "Orders to invoice with GST on every line, and GSTR-1 and GSTR-3B prepared from the books." },
+      { icon: "ph-receipt", title: "Sales & billing", body: "Invoices with GST on every line, and GSTR-1 and GSTR-3B prepared from the books." },
       { icon: "ph-file-text", title: "GST & TDS", body: "GST returns prepared from the vouchers, and TDS on vendor bills worked out when the bill is booked." },
       { icon: "ph-buildings", title: "Fixed assets", body: "A register of assets with depreciation charged, and the sale or disposal of an asset recorded in the books." },
       { icon: "ph-users-three", title: "People & payroll", body: "Attendance, leave and payroll with PF, ESI, professional tax and TDS on salary, posting to the same books." },

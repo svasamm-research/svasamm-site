@@ -111,7 +111,7 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
           ["GST", "GST on every invoice line, with GSTR-1, GSTR-3B and the HSN summary prepared from the same vouchers. Your accountant files on the GST portal.", "GST rules and return formats"],
           ["TDS", "Tax deducted on vendor bills by section, including tax on the purchase of goods, worked out when the bill is booked.", "Income-tax deduction at source"],
           ["Purchase and stores", "Indent, purchase order and receipt with approvals and a budget check, the bill matched three ways, issues, godown transfers, stock counts, reorder levels and a rating for each supplier.", "Input GST and TDS on the bill"],
-          ["Sales and billing", "Orders to invoice with GST on every line.", "GST tax invoice"],
+          ["Sales and billing", "Invoices with GST on every line.", "GST tax invoice"],
           ["Fixed assets", "A register with depreciation charged and the sale or disposal of an asset recorded.", "Companies Act Schedule II lives and income-tax depreciation rates"],
           ["MSME payments", "The payment due day of a micro or small supplier's bill is tracked.", "Section 15 of the MSMED Act"],
           ["People and payroll", "Attendance, leave and payroll with PF, ESI, professional tax and TDS on salary.", "PF, ESI, state professional tax, Form 16 and 24Q"],
