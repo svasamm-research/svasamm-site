@@ -229,6 +229,8 @@ export const INDUSTRIES: { name: string; to: string; href: string; product?: str
   { name: "Factories & workshops", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
   { name: "Trading & distribution", to: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
   { name: "Service & project firms", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
+  { name: "Construction & contracting", to: "Construction ERP software", href: "/construction-erp-software" },
+  { name: "Logistics & transport", to: "Transport management software", href: "/transport-management-software" },
   { name: "Schools & coaching", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
 ];
 

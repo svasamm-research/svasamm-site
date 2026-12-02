@@ -428,6 +428,52 @@ test("worldwide page /project-management-software: x-default and en, no India, n
   await expect(page.locator('a[href="https://t4suite.com"]').first()).toBeAttached();
 });
 
+// Industry pages (2 Dec 2026): worldwide, no India page of their own (x-default and en only), no price,
+// an "In India" section, the India and outside-India answers, and only what the modules do today.
+const INDUSTRY = [
+  { path: "/construction-erp-software" },
+  { path: "/transport-management-software" },
+];
+for (const g of INDUSTRY) {
+  test(`industry page ${g.path}: x-default and en, no India in title, no price, India and outside answers`, async ({ page }) => {
+    await page.goto(g.path);
+    const alt = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+    expect(await alt("x-default").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    await expect(alt("en-IN")).toHaveCount(0);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    expect(await page.title()).not.toMatch(/india/i);
+    expect((await page.title()).length).toBeLessThanOrEqual(60);
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/india/i);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await page.locator("h1").innerText()).not.toMatch(/india/i);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    expect(text).toMatch(/In India/);
+    expect(text).toContain("Do you serve businesses in India?");
+    expect(text).toContain("Do you serve businesses outside India?");
+    await expect(page.locator('a[href^="/pages/contact.html?solution="]').first()).toBeAttached();
+    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+    expect(ld).toContain('"FAQPage"');
+    expect(ld).toContain('"Service"');
+    await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
+    await page.getByRole("button", { name: /Industries/ }).first().hover();
+    await expect(page.locator(`header a[href="${g.path}"]`).first()).toBeVisible();
+  });
+}
+test("the industry pages are linked from an India page (in its questions) and from the other worldwide pages", async ({ page }) => {
+  // The answer is drawn when its question is opened.
+  await page.goto("/pages/erp-for-services-firms.html");
+  await page.getByText("Is there a page for construction and contracting firms?").first().click();
+  await expect(page.locator('main a[href="/construction-erp-software"]').first()).toBeVisible();
+  await page.goto("/pages/erp-for-trading-distribution.html");
+  await page.getByText("Is there a page for transport and trucking businesses?").first().click();
+  await expect(page.locator('main a[href="/transport-management-software"]').first()).toBeVisible();
+  await page.goto("/food-manufacturing-software");
+  for (const g of INDUSTRY) await expect(page.locator(`main a[href="${g.path}"]`).first()).toBeAttached();
+});
+
 // Country pages (2 Dec 2026): each carries its own hreflang only, cites official sources and
 // offers pricing in the visitor's currency, with no price figure.
 const COUNTRIES = [
