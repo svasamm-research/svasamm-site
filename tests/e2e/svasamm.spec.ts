@@ -176,6 +176,7 @@ const BAR_PAGES: [string, string, string][] = [
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
   ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
+  ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
   ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
 ];
 for (const [path, words, solution] of BAR_PAGES) {
@@ -478,6 +479,7 @@ const INDUSTRY: { path: string; india?: string }[] = [
   { path: "/transport-management-software" },
   { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
   { path: "/retail-erp-software" },
+  { path: "/distribution-management-software" },
 ];
 for (const g of INDUSTRY) {
   test(`industry page ${g.path}: x-default and en, no India in title, no price, India and outside answers`, async ({ page }) => {
@@ -513,9 +515,8 @@ test("the industry pages are linked from an India page (in its questions) and fr
   await page.goto("/pages/erp-for-services-firms.html");
   await page.getByText("Is there a page for construction and contracting firms?").first().click();
   await expect(page.locator('main a[href="/construction-erp-software"]').first()).toBeVisible();
-  await page.goto("/pages/erp-for-trading-distribution.html");
-  await page.getByText("Is there a page for transport and trucking businesses?").first().click();
-  await expect(page.locator('main a[href="/transport-management-software"]').first()).toBeVisible();
+  await page.goto("/distribution-management-software");
+  await expect(page.locator('main a[href="/transport-management-software"]').first()).toBeAttached();
   await page.goto("/food-manufacturing-software");
   for (const g of INDUSTRY) await expect(page.locator(`main a[href="${g.path}"]`).first()).toBeAttached();
 });
@@ -525,6 +526,7 @@ const HUB_LINKS: [string, string[]][] = [
   ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software"]],
   ["/food-manufacturing-software", ["/pages/millingo.html", "/pages/flour-mill-business.html", "/pages/poha-mill-business.html", "/pages/jaggery-plant.html", "/pages/erp-for-food-industry.html", "/manufacturing-erp-software"]],
   ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
+  ["/distribution-management-software", ["/crm-software", "/pages/dms.html", "/food-manufacturing-software", "/pages/erp.html"]],
 ];
 for (const [path, links] of HUB_LINKS) {
   test(`hub ${path} links its specific pages`, async ({ page }) => {
@@ -536,6 +538,16 @@ test("the India manufacturing page points to its worldwide twin by hreflang", as
   await page.goto("/pages/erp-for-manufacturing.html");
   expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toBe("https://svasamm.com/manufacturing-erp-software");
   expect(await page.locator('link[rel="alternate"][hreflang="en-IN"]').getAttribute("href")).toBe("https://svasamm.com/pages/erp-for-manufacturing.html");
+});
+test("the distribution hub says what it does not do, and the old trading page is gone", async ({ page }) => {
+  await page.goto("/distribution-management-software");
+  const text = await page.locator("main").innerText();
+  expect(text).toMatch(/does not provide van sales/);
+  expect(text).toMatch(/does not show a distributor's own sales/);
+  expect(text).not.toMatch(/sales order flow/i);
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  expect(xml).toContain("https://svasamm.com/distribution-management-software");
+  expect(xml).not.toContain("erp-for-trading-distribution");
 });
 test("the retail hub says it is not a point of sale", async ({ page }) => {
   await page.goto("/retail-erp-software");

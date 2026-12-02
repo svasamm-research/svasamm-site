@@ -28,6 +28,7 @@
 - Transport management software (trips, vehicles, drivers' ledger, diesel and road costs, upkeep and reminders, purchase and stores, payroll, the books; no GPS tracking or route planning): https://svasamm.com/transport-management-software
 - Manufacturing ERP software (purchase and stores for raw material and consumables, costing by job or batch with cost centres, shifts and overtime, payroll, the books; includes steel and metals, and engineering workshops and fabrication; no production scheduling, bills of material, CAD or machine data): https://svasamm.com/manufacturing-erp-software
 - Retail ERP software (purchase and stores across shops and a warehouse, stock transfers and counts, staff attendance, shifts, payroll, the books; works beside the shop's own billing counter, no point of sale or online shop): https://svasamm.com/retail-erp-software
+- Distribution management software (purchase, stock across godowns, invoices with tax on every line, credit limits that stop a sale, receivables by age, the books; for distributors, wholesalers and the brands that sell through them; no van sales or route planning): https://svasamm.com/distribution-management-software
 - United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
 - Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
 - Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg

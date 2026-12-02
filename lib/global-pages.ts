@@ -24,7 +24,7 @@ export type GlobalSlug =
   | "erp-software" | "hrms-software" | "crm-software" | "helpdesk-software"
   | "project-management-software" | "food-manufacturing-software"
   | "construction-erp-software" | "transport-management-software"
-  | "manufacturing-erp-software" | "retail-erp-software"
+  | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -40,6 +40,7 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "transport-management-software": { solution: "erp" },
   "manufacturing-erp-software": { india: "/pages/erp-for-manufacturing.html", solution: "erp" },
+  "distribution-management-software": { solution: "erp" }, // the old India page folded in and 301s here: x-default and en only
   "retail-erp-software": { solution: "erp" }, // the India page for retail is HR only (hrms-for-retail): no pair
   ae: { solution: "erp", lang: "en-AE" },
   sa: { solution: "erp", lang: "en-SA" },
@@ -86,6 +87,7 @@ const OTHER_PAGES = {
         { title: "Transport management software for truck operators", href: "/transport-management-software" },
         { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
         { title: "Retail ERP software for shops and chains", href: "/retail-erp-software" },
+        { title: "Distribution management software for distributors and wholesalers", href: "/distribution-management-software" },
       ],
     },
     {
@@ -796,7 +798,7 @@ const TRANSPORT = build("transport-management-software", {
     columns: [
       {
         heading: "Stock, purchase and the books", icon: "ph-warehouse", links: [
-          { title: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
+          { title: "Distribution management software", href: "/distribution-management-software" },
           { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
           { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
         ],
@@ -1279,6 +1281,108 @@ const RETAIL = build("retail-erp-software", {
   cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
+// ---------------------------------------------------------------- Distribution & trading hub (2 Dec 2026, D9, D11)
+// Folds in the best of /pages/erp-for-trading-distribution.html (retired, 301 to this page). Its claims
+// were checked against svasamm-platform origin/develop on 23 Nov 2026 (see lib/industry-articles.ts):
+// credit limit refusing a sale, ageing, receipts matched to invoices, discounts on the invoice, credit
+// and debit notes, godowns with a transfer, batches and serials, moving-average cost, reorder levels,
+// counts, purchase orders and the three-way match, HSN, an e-way bill NUMBER typed in, GSTR-1 and
+// GSTR-3B prepared from the books. NOT claimed: sales orders or quotations (Finance has no sales-order
+// flow), van sales, field sales, a distributor portal, scheme or claim handling, route planning.
+const DISTRIBUTION = build("distribution-management-software", {
+  title: "Distribution Management and Wholesale Distribution Software | Svasamm",
+  description: "Distribution management software for distributors, wholesalers and the brands that sell through them: purchase, stock by godown, invoices, credit limits and receivables.",
+  ld: ["Distribution management software", "Distribution Management Software", "Purchase, stock across godowns, invoices with tax on every line, credit limits and receivables for distributors, wholesalers and the brands that sell through them.", "Distribution management software"],
+  name: "Distribution management software",
+  badge: "Distribution · for any country",
+  tagline: "Distribution management software for distributors, wholesalers and the brands behind them",
+  blurb: "One system for what a distributor buys, what sits in each godown, what each customer owes and the books, and for a brand, what it has sold to each distributor.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsReorder,
+  featuresTitle: "Buying, stock, invoices and what customers owe, in one system",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase from suppliers", body: "An indent becomes a purchase order, and the godown receives against it. The supplier's bill is matched to the order and the receipt before it is paid. Each supplier is rated from what it delivered." },
+    { icon: "ph-warehouse", title: "Stock across godowns", body: "Each godown holds its own stock at moving-average cost. A transfer moves stock from one godown to another in one entry. Counts and reorder levels are built in." },
+    { icon: "ph-receipt", title: "Invoices with tax on every line", body: "A sale is entered once. It takes the stock out of the right godown, posts to the books and puts the amount on the customer's account, with your country's tax on every line once it is set up for you." },
+    { icon: "ph-shield-check", title: "Credit limits that stop a sale", body: "Each customer has a credit limit. An invoice that would take them past it is refused, with the reason, instead of a number nobody looks at." },
+    { icon: "ph-scales", title: "Receivables by age", body: "Receipts are matched to the invoices they pay. The ageing report shows what is 30, 60 and 90 days old, customer by customer." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every purchase, sale, transfer and receipt posts to the books as it happens, with a trial balance, cost centres, budgets and a month lock." },
+  ],
+  builtFor: ["Distributors and wholesalers", "Trading companies with several godowns", "Brands that sell through distributors", "Owner-run firms of ten to a few hundred people"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and receivables, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Distribution and trading", icon: "ph-truck", links: [
+          { title: "CRM software for leads and deals", href: "/crm-software" },
+          { title: "DMS: distributor management for OEMs", href: "/pages/dms.html" },
+          { title: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+          { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
+          { title: "Physical verification of stock: process and report format", href: "/pages/physical-stock-verification.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing distribution software",
+    sections: [
+      p("What distribution management software has to do", "A distributor makes or loses money in three places. The stock is not where the register says. The invoice goes out wrong. The customer owes too much for too long. Distribution software answers all three by recording each purchase, each stock movement and each sale once, and posting them to the books as they happen. Svasamm One does this for a distributor, a wholesaler or a trading company, in any country."),
+      p("Two readers, one page", "People search for this in two ways. A distributor or wholesaler wants distribution ERP: buying, stock, invoices and receivables for its own business. A brand that sells through distributors wants a distribution management system: a view of what it has sold to each distributor and what each one owes. Svasamm One serves the first fully. For the second, it is the system that holds the brand's own side of the trade. The next sections say which is which."),
+      { type: "table", h: "Modules of Svasamm One for a distributor", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Purchase", "Indent, purchase order and goods received, with approvals and a budget check. The bill is matched three ways, order, receipt and bill, before it is paid. Each supplier is rated from what it delivered.", "Ready from day one"],
+        ["Stores", "Stock by godown at moving-average cost. Transfers between godowns, stock counts and reorder levels. Batches and serial numbers where your goods need them.", "Ready from day one"],
+        ["Invoices and receivables", "Invoices with discounts recorded on them, credit and debit notes for returns, credit limits that refuse a sale, receipts matched to invoices and an ageing report.", "Ready from day one"],
+        ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
+        ["Tax", "Your country's tax on every invoice and purchase line, with the right rates for your goods.", "Set up for your country during onboarding"],
+        ["People and payroll", "Attendance, shifts and payroll for godown staff and the sales team, with payslips.", "Set up for your country during onboarding"],
+      ] },
+      p("Stock across godowns", "Each godown holds its own stock, and a transfer moves it out of one and into another in a single entry. Stock is valued at moving-average cost, worked out by the books, so the closing figure agrees with them. A count is entered against the register and the difference is posted to the books, not typed over. Reorder levels are set for each item, so what is running low is on a list before it is out. Batches and serial numbers are set up during onboarding where the goods need them, such as expiry-dated goods or serial-numbered appliances."),
+      p("Credit limits that stop a sale, and receivables by age", "Each customer has a credit limit. When an invoice would take them past it, Svasamm One refuses the sale and says why. Collections get the same discipline. A customer's receipts are matched to the invoices they pay, and the ageing report shows what is 30, 60 and 90 days old. The person chasing money starts from the oldest bill, not from whoever shouts loudest."),
+      p("Invoices with tax on every line", "An invoice carries your country's tax on every line and posts to the ledger as it is issued. Discounts are recorded on the invoice, so the rate a customer got is visible later and the same customer does not get three rates in a month. Credit and debit notes correct a sale or a rate and stay tied to the original invoice. Nothing is retyped into a second package, so the stock register, the books and the tax return cannot drift apart."),
+      p("Wholesale distribution software: buying well", "A distributor's buying decides its margin. The fast mover must not run out while the slow one fills the godown. Reorder levels show what is low. Purchase orders show what is already on the way. Supplier rating shows who delivers on time and in full, so the next order goes to the right supplier. The three-way match stops a bill from being paid for goods that did not arrive."),
+      p("A brand and its distributors", "A brand that sells through distributors treats each one as a customer. In Svasamm One each distributor has its own account, its own credit limit, its own invoices and its own ageing, so the brand sees what it has sold to each one and what each one owes. Stock at the brand's own depots is kept by godown, and a transfer moves it between them. Svasamm One does not show a distributor's own sales to its customers. If you are an equipment maker who needs that view, with each distributor in its own workspace, read the [DMS page](/pages/dms.html)."),
+      p("Sales teams, leads and follow-up", "Distribution is also a relationship business. Leads, deals and follow-ups are covered on the [CRM software page](/crm-software). Svasamm One does not provide van sales, a field-sales app or route planning. Where your sales team uses one, it sits beside Svasamm One, and the invoice, the stock and the receivable are kept here."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a distributor, we set up your godowns, your item list and the goods that need batches or serial numbers, your customers with their opening balances and credit limits, your suppliers, your discount practice and your chart of accounts. We start from your current sales and stock sheets."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each invoice and purchase line, with the rates for your goods.", "Rates and what is taxable are set by each country."],
+        ["Your godowns and items", "Each godown as a place, your items, units and the goods that need batches or serials.", "Every distributor is laid out in its own way."],
+        ["Customers and credit", "Customers with opening balances and credit limits, and your discount practice.", "Credit terms follow local trade."],
+        ["Payroll rules", "Contributions, deductions and payslip for your staff, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian distributors get the same system with GST on every invoice and purchase line as standard, with the HSN code and the right CGST, SGST or IGST worked out from the place of supply. The e-way bill number is recorded against the invoice. GSTR-1 and GSTR-3B are prepared from the books, with the HSN summary, so the return is a check and not a rebuild. Your chartered accountant still files and signs it. TDS and TCS are tracked where they apply, and payroll carries PF, ESI, professional tax and TDS. Read the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits a distributor, wholesaler or trading company of about ten to a few hundred people with one or more godowns, and a brand that wants its sales to distributors and what they owe in one set of books."),
+      { type: "list", h: "What to ask in any distribution software demo", items: [
+        "Enter one sale. Which godown does the stock leave, and where does the amount appear in the books and on the customer's account?",
+        "Try to invoice a customer who is past their credit limit. What happens?",
+        "Transfer stock between two godowns. What does each one hold afterwards, and at what cost?",
+        "Pay part of an invoice. Which invoice does the receipt settle, and how does the ageing change?",
+        "Show a count for one godown. Where does the difference appear in the books?",
+        "Ask what the system does not do. Svasamm One has no van sales, no route planning and no view of a distributor's own sales.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is distribution management software?", a: "It is one system for a distributor's buying, stock, invoices and receivables, so each purchase, stock movement and sale is entered once and the books follow." },
+    { q: "Is it wholesale distribution software?", a: "Yes. A wholesaler or distributor gets purchase, stock by godown, invoices with tax on every line, credit limits and receivables by age, with the books underneath." },
+    { q: "Can it manage several warehouses?", a: "Yes. Each godown holds its own stock at moving-average cost, and a transfer between godowns is one entry. Batches and serial numbers, where your goods need them, are set up during onboarding." },
+    { q: "Does it track customer credit limits and what customers owe?", a: "Yes. A sale to a customer past their credit limit is refused, receipts are matched to invoices, and the ageing report shows what is overdue customer by customer." },
+    { q: "Can a brand see how its distributors are doing?", a: "A brand sees its own sales to each distributor, what each one owes and the stock at its own depots. A distributor's own sales to its customers are not shown by Svasamm One. For that, read the [DMS page](/pages/dms.html), which is distributor management for equipment makers." },
+    { q: "Does it have van sales or a field-sales app?", a: "No. Svasamm One does not provide van sales, a field-sales app or route planning. It keeps the invoice, the stock and the receivable behind whatever your sales team uses." },
+    { q: "Can it take orders and quotations before the invoice?", a: "The invoice is where a sale starts in Svasamm One. The stock, the tax and the receivable follow from it. Svasamm One does not have a separate sales-order screen today." },
+    { q: "Will it follow my country's tax rules?", a: "Your currency and tax are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian distributors get GST on every invoice line as standard, with the HSN code, the e-way bill number and GSTR-1 and GSTR-3B prepared from the books. Read the [India ERP page](/pages/erp.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
   "hrms-software": HRMS,
@@ -1290,6 +1394,7 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "transport-management-software": TRANSPORT,
   "manufacturing-erp-software": MANUFACTURING,
   "retail-erp-software": RETAIL,
+  "distribution-management-software": DISTRIBUTION,
   ae: AE,
   sa: SA,
   sg: SG,
