@@ -575,11 +575,11 @@ const PROJECTS = build("project-management-software", {
 // Left out as mill-specific or not built: CMR/levy, gunny, fortification, recipes and bills of
 // material, expiry dates, recall traceability.
 const FOOD = build("food-manufacturing-software", {
-  title: "Food Manufacturing Software and Food ERP | Svasamm",
-  description: "Food manufacturing software: intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch and the books in one food ERP.",
+  title: "Food Manufacturing Software and Food ERP for FMCG | Svasamm",
+  description: "Food manufacturing software and food ERP for food processors and FMCG makers: intake, batches, yield, stock by warehouse, purchase, dispatch and the books.",
   ld: ["Food manufacturing software", "Food ERP Software", "Intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch and the books.", "Food manufacturing software"],
   name: "Food manufacturing software",
-  badge: "Food ERP · for any country",
+  badge: "Food ERP and FMCG · for any country",
   tagline: "Food manufacturing software, from the weighbridge to the books",
   blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
   ctaPrimary: "Get pricing in your currency",
@@ -593,7 +593,7 @@ const FOOD = build("food-manufacturing-software", {
     { icon: "ph-package", title: "Dispatch", body: "From the order to the loaded lorry, with the load weighed before it leaves." },
     { icon: "ph-book-open", title: "The books underneath", body: "Every receipt, batch and dispatch posts to the books, so the trial balance is ready when the month ends." },
   ],
-  builtFor: ["Grain and rice mills", "Food processors", "Makers who buy produce by the lorry", "Plants with a weighbridge and a lab"],
+  builtFor: ["Grain and rice mills", "Food processors", "Packaged food and FMCG makers", "Makers who buy produce by the lorry", "Plants with a weighbridge and a lab"],
   resources: {
     title: "Guides and more pages",
     intro: "Svasamm's guides to running a mill, and the other Svasamm pages for businesses in any country.",
@@ -602,6 +602,11 @@ const FOOD = build("food-manufacturing-software", {
       {
         heading: "Food and mills", icon: "ph-grains", links: [
           { title: "Millingo: software for grain and rice mills", href: "/pages/millingo.html" },
+          { title: "Flour mill business: yield, FSSAI and GST (India)", href: "/pages/flour-mill-business.html" },
+          { title: "Poha mill business (India)", href: "/pages/poha-mill-business.html" },
+          { title: "Jaggery plant: process, yield, cost and GST (India)", href: "/pages/jaggery-plant.html" },
+          { title: "ERP for the food industry (India)", href: "/pages/erp-for-food-industry.html" },
+          { title: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
         ],
       },
       ...OTHER_PAGES.columns,
@@ -623,6 +628,8 @@ const FOOD = build("food-manufacturing-software", {
         ["Your own recipes and process steps", "Your stages, yields and batch costing, mapped to how your floor really runs.", "Set up for your plant during onboarding"],
       ] },
       p("Where it comes from", "This is the core of Millingo, Svasamm's software for grain and rice mills, where it runs the gate, the floor and the books every day. The stages of a batch are a grain mill's today: drying where needed, a check before milling, milling, a check after, approval and packing. If your process has different stages, describe it on the first call and we tell you plainly how it fits."),
+      p("FMCG and packaged food", "A maker of packaged goods, such as biscuits, snacks, beverages or staples in retail packs, runs on the same base as a grain mill: raw material and packing material bought against a purchase order, stored by warehouse at moving-average cost, issued to the floor, and finished goods held by warehouse and moved between them by a transfer. Each production run can be a cost centre, so the cost of a batch is the material and packing charged to it. Dispatch goes with an invoice that carries your country's tax on every line, and the books follow every step. Svasamm One does not track expiry dates or trace recalls today. For a brand that sells through distributors, see the [Svasamm DMS page](/pages/dms.html)."),
+      p("Specific pages", "Under this page are the more specific ones. For rice mills, read [Millingo](/pages/millingo.html). For the flour, poha and jaggery trades in India, read the guides on a [flour mill business](/pages/flour-mill-business.html), a [poha mill business](/pages/poha-mill-business.html) and a [jaggery plant](/pages/jaggery-plant.html), and the page on [ERP for the food industry](/pages/erp-for-food-industry.html). For metal and engineering makers, see [manufacturing ERP software](/manufacturing-erp-software)."),
       p("How onboarding works for your country", ONBOARDING_NOTE + " For a food plant, we set up your materials and products, your weighbridge and quality checks, your stock places, your tax and currency, and your opening stock and balances."),
       { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases of produce and invoices in your currency.", "Each country trades in its own."],
@@ -642,18 +649,19 @@ const FOOD = build("food-manufacturing-software", {
         "Open the trial balance after a day's work. Which entries came from the gate and the floor, and which were typed?",
         "Describe your own process. Ask which steps are ready and which are set up for your plant.",
       ] },
+      p("In India", "Indian food plants get the same system with GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. Rice mills run on Millingo, with the CMR delivery to the government. Read the [India food ERP page](/pages/erp-for-food-industry.html), or the guides on [flour](/pages/flour-mill-business.html), [poha](/pages/poha-mill-business.html) and [jaggery](/pages/jaggery-plant.html)."),
       p("What it costs", PRICING),
     ],
   },
   faqs: [
     { q: "What is food manufacturing software?", a: "It is one system for a food plant's intake, batches, yield, stock, dispatch and books, so each figure is entered once and the cost of every batch is known." },
     { q: "Does it work with our weighbridge?", a: "Yes. A lorry is weighed in loaded and out empty, and the net weight is the one the books use." },
-    { q: "Does it track yield?", a: "Yes. Each batch records its outputs against what was expected, main product and by-products." },
-    { q: "How are by-products costed?", a: "By-products are valued and their value is deducted from the cost of the main product." },
+    { q: "How are yield and by-products handled?", a: "Each batch records its outputs against what was expected, main product and by-products. By-products are valued and their value is deducted from the cost of the main product." },
+    { q: "Is it food ERP for FMCG makers too?", a: "Yes, for what a packaged-goods maker buys, stores, makes, dispatches and books: purchase, stock by warehouse, batches as cost centres, invoices and the books. It does not track expiry dates or trace recalls today." },
     { q: "Is it only for rice mills?", a: "It was built for grain and rice mills, and that is where it runs today. If you make something else, tell us your process on the first call and we say plainly how it fits." },
     { q: "Will it follow my country's tax and food rules?", a: "Your currency, tax, e-invoicing route and payroll are set up for your country during onboarding. Food-safety licences stay between your plant and your food regulator. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian food plants get GST on every invoice line, set up as standard, and rice mills run on Millingo. Read the [India food ERP page](/pages/erp-for-food-industry.html)." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and plant size, and we reply with a quotation." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and plant size." },
   ],
   cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
