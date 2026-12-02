@@ -608,3 +608,16 @@ test("the footer offers the worldwide and country pages", async ({ page }) => {
   await page.goto("/");
   for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
 });
+
+// A screen re-rendered under the same name must reach a browser that saw the old one (2 Dec 2026:
+// the October Lucoze bed board stayed after the 24 Nov render). The URL carries the file's own hash.
+test("every product screen's URL carries its file's content hash", async ({ page }) => {
+  const { createHash } = await import("node:crypto");
+  const hash = (f: string) => createHash("sha256").update(readFileSync(`public/screens/${f}.webp`)).digest("hex").slice(0, 8);
+  await page.goto("/");
+  await expect(page.locator(`img[src="/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}"]`).first()).toBeAttached();
+  await page.goto("/ae");
+  await expect(page.locator(`img[src="/screens/finance-ageing-aed.webp?v=${hash("finance-ageing-aed")}"]`).first()).toBeAttached();
+  const res = await page.request.get(`/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}`);
+  expect(res.status()).toBe(200);
+});
