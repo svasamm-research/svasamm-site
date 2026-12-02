@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./IconClient";
+import ProductMark, { hasMark } from "./ProductMark";
 import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES, type NavProduct } from "@/lib/site";
 
 const one = NAV_ONE_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!);
@@ -21,10 +22,6 @@ function signInClick(where: string) {
   // "Sign In Click" must be a Goal in the Plausible dashboard to show up.
   window.plausible?.("Sign In Click", { props: { site: SITE, location: where } });
 }
-
-const Dot = ({ c }: { c: string }) => (
-  <span style={{ width: 10, height: 10, borderRadius: "50%", background: c, flex: "none" }} />
-);
 
 function ProductLink({
   p,
@@ -65,12 +62,19 @@ function MegaItem({ p }: { p: NavProduct }) {
       className="svh-item"
       style={{ display: "flex", gap: 12, padding: 11, color: "var(--sv-ink)" }}
     >
-      <span
-        className="sv-chip sv-chip-sm"
-        style={ONE[p.id] ? { background: ONE[p.id].fill, borderColor: ONE[p.id].fill, color: ONE[p.id].on } : undefined}
-      >
-        <Icon name={p.icon} size={18} />
-      </span>
+      {hasMark(p.id) ? (
+        // The product's real mark (components/ProductMark.tsx), in a tile of the chip's size.
+        <span style={{ width: 36, height: 36, display: "grid", placeItems: "center", flex: "none" }}>
+          <ProductMark id={p.id} s={30} />
+        </span>
+      ) : (
+        <span
+          className="sv-chip sv-chip-sm"
+          style={ONE[p.id] ? { background: ONE[p.id].fill, borderColor: ONE[p.id].fill, color: ONE[p.id].on } : undefined}
+        >
+          <Icon name={p.icon} size={18} />
+        </span>
+      )}
       <span style={{ display: "block" }}>
         <span
           style={{
@@ -153,7 +157,8 @@ function NavMenu({
 }
 
 // A plain text link in a menu column.
-const textLink: React.CSSProperties = { display: "block", padding: "8px 10px", fontSize: 14.5, color: "var(--sv-ink)", lineHeight: 1.35 };
+const textLink: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "8px 10px", fontSize: 14.5, color: "var(--sv-ink)", lineHeight: 1.35 };
+const rowIcon = { color: "var(--sv-ink-3)", flex: "none" } as const;
 
 export default function SiteHeader({ active = "" }: { active?: string }) {
   const [res, setRes] = useState(false);
@@ -223,6 +228,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {NAV_BUSINESS.map((l) => (
                   <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
+                    <Icon name={l.icon} size={18} style={rowIcon} />
                     {l.name}
                   </Link>
                 ))}
@@ -235,6 +241,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {NAV_COUNTRIES.map((l) => (
                   <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
+                    <Icon name={l.icon} size={18} style={rowIcon} />
                     {l.name}
                   </Link>
                 ))}
@@ -253,7 +260,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               const st: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "9px 10px", color: "var(--sv-ink)" };
               const inner = (
                 <>
-                  <Dot c={i.product ? ONE[i.product].fill : "var(--sv-line-strong)"} />
+                  <Icon name={i.icon} size={20} style={{ color: i.product ? ONE[i.product].fill : "var(--sv-ink-3)", flex: "none" }} />
                   <span style={{ display: "block" }}>
                     <span style={{ display: "block", fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>{i.name}</span>
                     <span style={{ display: "block", fontSize: 13, color: "var(--sv-ink-3)", lineHeight: 1.4 }}>
@@ -360,26 +367,6 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               </div>
             )}
           </div>
-          <Link
-            href="/pricing"
-            style={{
-              fontWeight: 500,
-              fontSize: 15,
-              color: navColor(active === "pricing"),
-            }}
-          >
-            Pricing
-          </Link>
-          <Link
-            href="/pages/contact.html"
-            style={{
-              fontWeight: 500,
-              fontSize: 15,
-              color: navColor(active === "contact"),
-            }}
-          >
-            Contact
-          </Link>
         </nav>
 
         <div className="ml-auto flex items-center" style={{ gap: 10 }}>
@@ -450,11 +437,11 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                   fontSize: 16,
                 }}
               >
-                <Icon
-                  name={p.icon}
-                  size={19}
-                  style={{ color: ONE[p.id]?.fill ?? "var(--sv-ink-3)" }}
-                />
+                {hasMark(p.id) ? (
+                  <span style={{ width: 24, display: "grid", placeItems: "center", flex: "none" }}><ProductMark id={p.id} s={22} /></span>
+                ) : (
+                  <Icon name={p.icon} size={19} style={{ color: ONE[p.id]?.fill ?? "var(--sv-ink-3)", width: 24 }} />
+                )}
                 {p.name}
                 {p.external ? " ↗" : ""}
               </ProductLink>
@@ -468,7 +455,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               <div className="sv-eyebrow" style={{ marginTop: 14 }}>{g.h}</div>
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {g.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  <Link key={l.href} href={l.href} className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                    <Icon name={l.icon} size={19} style={{ ...rowIcon, width: 24 }} />
                     {l.name}
                   </Link>
                 ))}
@@ -479,11 +467,13 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           <div className="flex flex-col" style={{ gap: 2 }}>
             {industries.map((i) =>
               i.external ? (
-                <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  <Icon name={i.icon} size={19} style={{ ...rowIcon, width: 24 }} />
                   {i.name} ↗
                 </a>
               ) : (
-                <Link key={i.name} href={i.href} className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                <Link key={i.name} href={i.href} className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  <Icon name={i.icon} size={19} style={{ ...rowIcon, width: 24 }} />
                   {i.name}
                 </Link>
               )
@@ -501,9 +491,6 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             }}
           >
             All solutions
-          </Link>
-          <Link href="/pricing" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
-            Pricing
           </Link>
           <hr className="sv-hairline" style={{ margin: "14px 0" }} />
           <Link href="/resources" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
