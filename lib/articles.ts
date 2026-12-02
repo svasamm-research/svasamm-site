@@ -5220,7 +5220,7 @@ export const ARTICLES: Article[] = [
     title: "Building a Sales Pipeline That Actually Closes",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "A CRM is only as good as the pipeline you run in it. This guide covers how to define stages that mean something, keep data clean, and use automation and analytics to close more without adding headcount.",
+      "A CRM is only as good as the pipeline you run in it. This guide covers how to define stages that mean something, keep data clean, and use follow-ups and a few measures to close more without adding headcount.",
     sections: [
       {
         type: "list",
@@ -5251,23 +5251,23 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "list",
-        h: "Automate the follow-through",
+        h: "Keep the follow-through",
         items: [
           {
-            b: "Assignment rules",
-            t: "route leads to the right rep instantly.",
+            b: "One owner per lead",
+            t: "so every lead has someone responsible.",
           },
           {
             b: "Follow-up reminders",
             t: "so no deal goes cold.",
           },
           {
-            b: "Stage automation",
-            t: "triggers tasks and emails.",
+            b: "Next steps",
+            t: "set with a date on every deal.",
           },
           {
-            b: "Quotations",
-            t: "generated from the same record.",
+            b: "Activity history",
+            t: "of every call, meeting and note.",
           },
         ],
       },
@@ -5289,7 +5289,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: "How does a CRM help close more deals?",
-        a: "Assignment rules, follow-up reminders and stage automation keep deals moving, while conversion and win-rate analytics show where to focus.",
+        a: "Follow-up reminders and a named owner on every deal keep them moving, while counting how many deals reach each stage shows where to focus.",
       },
     ],
     related: [
@@ -5315,12 +5315,12 @@ export const ARTICLES: Article[] = [
     seo: {
       metaTitle: "Building a Sales Pipeline That Actually Closes | Svasamm",
       metaDescription:
-        "How to define CRM pipeline stages around buyer actions, keep data clean, automate follow-through, and measure conversion, win rate and cycle length.",
+        "How to define CRM pipeline stages around buyer actions, keep data clean, keep follow-ups on time, and measure conversion, win rate and cycle length.",
       canonical: "https://svasamm.com/pages/sales-pipeline-guide.html",
       ogType: "article",
       ogTitle: "Building a Sales Pipeline That Actually Closes",
       ogDescription:
-        "How to define CRM pipeline stages around buyer actions, keep data clean, automate follow-through, and measure conversion, win rate and cycle length.",
+        "How to define CRM pipeline stages around buyer actions, keep data clean, keep follow-ups on time, and measure conversion, win rate and cycle length.",
     },
     jsonLd: [
       {
@@ -5328,7 +5328,7 @@ export const ARTICLES: Article[] = [
         "@type": "Article",
         headline: "Building a Sales Pipeline That Actually Closes",
         description:
-          "How to define CRM pipeline stages around buyer actions, keep data clean, automate follow-through, and measure conversion, win rate and cycle length.",
+          "How to define CRM pipeline stages around buyer actions, keep data clean, keep follow-ups on time, and measure conversion, win rate and cycle length.",
         author: {
           "@type": "Person",
           name: "Mithun K. Singh",
@@ -5387,7 +5387,7 @@ export const ARTICLES: Article[] = [
             name: "How does a CRM help close more deals?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Assignment rules, follow-up reminders and stage automation keep deals moving, while conversion and win-rate analytics show where to focus.",
+              text: "Follow-up reminders and a named owner on every deal keep them moving, while counting how many deals reach each stage shows where to focus.",
             },
           },
         ],
@@ -5402,46 +5402,46 @@ export const ARTICLES: Article[] = [
     title: "CRM for B2B Sales Teams",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "B2B sales means long cycles, multiple stakeholders and quoted deals. A CRM built for it keeps every conversation, quote and decision-maker on one account record.",
+      "B2B sales means long cycles, several people to convince and a lot of follow-up. A CRM keeps every lead, contact, company and deal in one place, with the next step on each.",
     sections: [
       {
         type: "list",
         h: "What B2B sales teams need",
         items: [
           {
-            b: "Account & contact hierarchy",
-            t: "for multi-stakeholder deals.",
+            b: "Contacts and companies",
+            t: "linked, for deals with several people.",
           },
           {
             b: "Long-cycle pipeline",
             t: "with custom stages.",
           },
           {
-            b: "Quotations & proposals",
-            t: "from the same record.",
+            b: "Follow-ups and reminders",
+            t: "a dated next step on every deal.",
           },
           {
-            b: "Activity tracking",
-            t: "across the buying group.",
+            b: "Activity history",
+            t: "of every call, meeting and note.",
           },
           {
-            b: "Forecasting",
-            t: "from weighted pipeline.",
+            b: "A pipeline by stage",
+            t: "with the stuck deals visible.",
           },
         ],
       },
       {
         type: "p",
         h: "One record, whole relationship",
-        text: "Every email, meeting, quote and stakeholder sits on the account, so any rep can pick up the deal, and managers forecast from a pipeline that reflects reality.",
+        text: "Every call, meeting and note sits on the lead, contact and deal, so any rep can pick up the deal, and managers see a pipeline that reflects reality.",
       },
       {
         type: "list",
         h: "What B2B teams get",
         items: [
-          "A full view of every account and stakeholder.",
-          "Faster, consistent quotes.",
-          "Reliable forecasting.",
+          "A full view of every company and contact.",
+          "A dated next step on every deal.",
+          "A pipeline you can read by stage.",
           "No deal knowledge trapped in one rep’s head.",
         ],
       },
@@ -5449,11 +5449,11 @@ export const ARTICLES: Article[] = [
     faqs: [
       {
         q: "Can the CRM handle multi-stakeholder B2B deals?",
-        a: "Yes — account and contact hierarchies keep every stakeholder, conversation and quote on one record.",
+        a: "Yes. Contacts are linked to their company, so every person on a deal and everything said to each is on one timeline.",
       },
       {
-        q: "Does it do quotations?",
-        a: "Yes — quotes and proposals are generated from the same record and flow to order and invoice.",
+        q: "Can it track follow-ups on a long deal?",
+        a: "Yes. Every deal carries a dated next step, and the person who owns it is reminded.",
       },
     ],
     related: [
@@ -5472,19 +5472,19 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Give every B2B deal one record",
-      body: "Bring your sales stages and quote process, and we'll model it with you.",
+      body: "Bring your sales stages and a sample of deals, and we will set up your pipeline with you.",
       productHref: "CRM.dc.html",
       productLabel: "Explore CRM",
     },
     seo: {
       metaTitle: "CRM for B2B Sales Teams | Svasamm",
       metaDescription:
-        "CRM for B2B sales: account and contact hierarchies for multi-stakeholder deals, long-cycle pipelines, quotations, activity tracking and forecasting.",
+        "CRM for B2B sales: contacts and companies for deals with several people, a long-cycle pipeline with your own stages, follow-ups and activity history.",
       canonical: "https://svasamm.com/pages/crm-for-b2b-sales.html",
       ogType: "website",
       ogTitle: "CRM for B2B Sales Teams",
       ogDescription:
-        "CRM for B2B sales: account and contact hierarchies for multi-stakeholder deals, long-cycle pipelines, quotations, activity tracking and forecasting.",
+        "CRM for B2B sales: contacts and companies for deals with several people, a long-cycle pipeline with your own stages, follow-ups and activity history.",
     },
     jsonLd: [
       {
@@ -5493,7 +5493,7 @@ export const ARTICLES: Article[] = [
         name: "CRM for B2B Sales Teams",
         serviceType: "CRM Platform Software",
         description:
-          "CRM for B2B sales: account and contact hierarchies for multi-stakeholder deals, long-cycle pipelines, quotations, activity tracking and forecasting.",
+          "CRM for B2B sales: contacts and companies for deals with several people, a long-cycle pipeline with your own stages, follow-ups and activity history.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -5538,15 +5538,15 @@ export const ARTICLES: Article[] = [
             name: "Can the CRM handle multi-stakeholder B2B deals?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - account and contact hierarchies keep every stakeholder, conversation and quote on one record.",
+              text: "Yes. Contacts are linked to their company, so every person on a deal and everything said to each is on one timeline.",
             },
           },
           {
             "@type": "Question",
-            name: "Does it do quotations?",
+            name: "Can it track follow-ups on a long deal?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - quotes and proposals are generated from the same record and flow to order and invoice.",
+              text: "Yes. Every deal carries a dated next step, and the person who owns it is reminded.",
             },
           },
         ],
@@ -5561,7 +5561,7 @@ export const ARTICLES: Article[] = [
     title: "CRM for Services Firms",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "For services firms, the sale is a relationship and the pipeline is proposals and retainers. A CRM keeps enquiries, proposals and ongoing client relationships in one place.",
+      "For services firms, the sale is a relationship and the pipeline is a list of proposals and retainers. A CRM keeps enquiries, contacts, deals and follow-ups in one place.",
     sections: [
       {
         type: "list",
@@ -5572,27 +5572,27 @@ export const ARTICLES: Article[] = [
             t: "with clear stages.",
           },
           {
-            b: "Proposal & retainer tracking",
-            t: "per client.",
+            b: "Follow-ups and reminders",
+            t: "on every enquiry and deal.",
           },
           {
             b: "Client relationship history",
             t: "across engagements.",
           },
           {
-            b: "Referral & repeat-business",
-            t: "tracking.",
+            b: "Lead source",
+            t: "on every lead, so referrals are seen.",
           },
           {
-            b: "Handoff to delivery",
-            t: "once won.",
+            b: "Contacts and companies",
+            t: "linked, so the people at a client are known.",
           },
         ],
       },
       {
         type: "p",
         h: "From enquiry to lasting client",
-        text: "Capture enquiries, send proposals, win the work, and keep the whole relationship — repeat business and referrals included — on one record that delivery can pick up cleanly.",
+        text: "Capture enquiries, follow them up, win the work, and keep the whole relationship, with the source of every lead, on one record that delivery can pick up cleanly.",
       },
       {
         type: "list",
@@ -5600,19 +5600,19 @@ export const ARTICLES: Article[] = [
         items: [
           "A clean enquiry-to-proposal pipeline.",
           "Every client interaction in one place.",
-          "Repeat and referral business tracked.",
-          "A smooth handoff from sales to delivery.",
+          "The source of every lead recorded.",
+          "A history delivery can pick up.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can the CRM track proposals and retainers?",
-        a: "Yes — proposals and retainers are tracked per client alongside the full relationship history.",
+        q: "Can it track deals for proposals and retainers?",
+        a: "Yes. Each proposal or retainer is a deal with a value, a stage and an owner, beside the client's full history.",
       },
       {
         q: "Does it help with repeat and referral business?",
-        a: "Yes — repeat business and referrals are tracked on the same client record so nothing is lost.",
+        a: "Yes. The source of each lead is recorded, so referrals and repeat clients are seen on the client's record.",
       },
     ],
     related: [
@@ -5638,12 +5638,12 @@ export const ARTICLES: Article[] = [
     seo: {
       metaTitle: "CRM for Services Firms | Svasamm",
       metaDescription:
-        "CRM for services firms: enquiry-to-proposal pipeline, proposal and retainer tracking, client relationship history, and a clean handoff to delivery.",
+        "CRM for services firms: an enquiry pipeline with clear stages, follow-ups and reminders, lead source and a client history across engagements.",
       canonical: "https://svasamm.com/pages/crm-for-services-firms.html",
       ogType: "website",
       ogTitle: "CRM for Services Firms",
       ogDescription:
-        "CRM for services firms: enquiry-to-proposal pipeline, proposal and retainer tracking, client relationship history, and a clean handoff to delivery.",
+        "CRM for services firms: an enquiry pipeline with clear stages, follow-ups and reminders, lead source and a client history across engagements.",
     },
     jsonLd: [
       {
@@ -5652,7 +5652,7 @@ export const ARTICLES: Article[] = [
         name: "CRM for Services Firms",
         serviceType: "CRM Platform Software",
         description:
-          "CRM for services firms: enquiry-to-proposal pipeline, proposal and retainer tracking, client relationship history, and a clean handoff to delivery.",
+          "CRM for services firms: an enquiry pipeline with clear stages, follow-ups and reminders, lead source and a client history across engagements.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -5694,7 +5694,7 @@ export const ARTICLES: Article[] = [
         mainEntity: [
           {
             "@type": "Question",
-            name: "Can the CRM track proposals and retainers?",
+            name: "Can it track deals for proposals and retainers?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "Yes - proposals and retainers are tracked per client alongside the full relationship history.",
@@ -5705,7 +5705,7 @@ export const ARTICLES: Article[] = [
             name: "Does it help with repeat and referral business?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - repeat business and referrals are tracked on the same client record.",
+              text: "Yes. The source of each lead is recorded, so referrals and repeat clients are seen on the client's record.",
             },
           },
         ],
@@ -5720,57 +5720,57 @@ export const ARTICLES: Article[] = [
     title: "CRM for Distribution Businesses",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "Distribution businesses juggle many customer accounts, repeat orders and support in one relationship. A CRM keeps sales, reorders and service issues on a single account view.",
+      "Distribution businesses juggle many customer accounts, repeat orders and a field team. A CRM keeps leads, contacts, companies, deals and follow-ups on a single account view.",
     sections: [
       {
         type: "list",
         h: "What distribution businesses need",
         items: [
           {
-            b: "Large account base",
-            t: "with reorder history.",
+            b: "Many companies and contacts",
+            t: "linked together.",
           },
           {
-            b: "Quotation & order capture",
-            t: "tied to the catalogue.",
+            b: "Deals and a pipeline",
+            t: "for new accounts and contractors.",
           },
           {
-            b: "Support tickets",
-            t: "on the same account.",
+            b: "Follow-ups and reminders",
+            t: "for every visit and call.",
           },
           {
-            b: "Outstanding & credit visibility",
-            t: "for sales reps.",
+            b: "Activity history",
+            t: "of every visit, call and note.",
           },
           {
-            b: "Territory & rep assignment.",
+            b: "An owner on every lead and deal.",
           },
         ],
       },
       {
         type: "p",
-        h: "Sales and support on one account",
-        text: "Reps see order history, outstanding and open issues in one place, so they sell and serve the account without switching systems or losing context.",
+        h: "Sales on one account view",
+        text: "Reps see every contact, deal, follow-up and note of an account in one place, so they sell to the account without switching systems or losing context.",
       },
       {
         type: "list",
         h: "What distributors get",
         items: [
           "One view per customer account.",
-          "Faster reorders and quotes.",
-          "Support issues visible to sales.",
-          "Territory-based ownership.",
+          "A next step on every deal.",
+          "Every visit and call on record.",
+          "A named owner on every lead.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can sales and support share one customer view?",
-        a: "Yes — orders, quotes and support tickets all sit on the same account record.",
+        q: "Can sales see everything about a customer?",
+        a: "Yes. Contacts, deals, follow-ups and every call and visit sit on the same company record.",
       },
       {
-        q: "Can reps see outstanding and credit?",
-        a: "Yes — outstanding and credit visibility is available to reps on the account.",
+        q: "Can reps log visits and set follow-ups?",
+        a: "Yes. Each visit or call is logged against the customer, with the next step and its date.",
       },
     ],
     related: [
@@ -5789,19 +5789,19 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Sell and serve from one account view",
-      body: "Tell us your account base and order pattern, and we'll map it with you.",
+      body: "Tell us your account base and how your reps sell, and we will map it with you.",
       productHref: "CRM.dc.html",
       productLabel: "Explore CRM",
     },
     seo: {
       metaTitle: "CRM for Distribution Businesses | Svasamm",
       metaDescription:
-        "CRM for distribution: large account base with reorder history, quotation and order capture, support tickets on the account, outstanding/credit visibility.",
+        "CRM for distribution: companies and contacts, deals in a pipeline, follow-ups and reminders, and a history of every visit and call.",
       canonical: "https://svasamm.com/pages/crm-for-distribution.html",
       ogType: "website",
       ogTitle: "CRM for Distribution Businesses",
       ogDescription:
-        "CRM for distribution: a large account base with reorder history, quotation and order capture, support tickets on the same account, and outstanding/credit visibility for reps.",
+        "CRM for distribution: companies and contacts, deals in a pipeline, follow-ups and reminders, and a history of every visit and call.",
     },
     jsonLd: [
       {
@@ -5810,7 +5810,7 @@ export const ARTICLES: Article[] = [
         name: "CRM for Distribution Businesses",
         serviceType: "CRM Platform Software",
         description:
-          "CRM for distribution: a large account base with reorder history, quotation and order capture, support tickets on the same account, and outstanding/credit visibility for reps.",
+          "CRM for distribution: companies and contacts, deals in a pipeline, follow-ups and reminders, and a history of every visit and call.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -5852,18 +5852,18 @@ export const ARTICLES: Article[] = [
         mainEntity: [
           {
             "@type": "Question",
-            name: "Can sales and support share one customer view?",
+            name: "Can sales see everything about a customer?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - orders, quotes and support tickets all sit on the same account record.",
+              text: "Yes. Contacts, deals, follow-ups and every call and visit sit on the same company record.",
             },
           },
           {
             "@type": "Question",
-            name: "Can reps see outstanding and credit?",
+            name: "Can reps log visits and set follow-ups?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - outstanding and credit visibility is available to reps on the account.",
+              text: "Yes. Each visit or call is logged against the customer, with the next step and its date.",
             },
           },
         ],
@@ -5909,15 +5909,15 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "note",
-        text: "Define escalation before you need it: who gets notified, and when, as a ticket approaches its SLA — automatic, not a manual chase.",
+        text: "Define escalation before you need it: who gets notified, and when, as a ticket approaches its SLA, so nobody has to chase.",
       },
       {
         type: "list",
         h: "Escalation & self-service",
         items: [
           {
-            b: "Automatic escalation",
-            t: "when an SLA is at risk.",
+            b: "Escalation",
+            t: "agreed before an SLA is at risk.",
           },
           {
             b: "Self-service portal",
@@ -5928,7 +5928,7 @@ export const ARTICLES: Article[] = [
             t: "that cut ticket volume.",
           },
           {
-            b: "Reporting",
+            b: "Measures",
             t: "on SLA attainment and backlog.",
           },
         ],
@@ -6055,7 +6055,7 @@ export const ARTICLES: Article[] = [
     title: "Service Desk for Internal IT Teams",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "Internal IT teams support employees across the business. A service desk gives them one place for requests, incidents and assets — with SLAs that keep the business running.",
+      "Internal IT teams support employees across the business. A service desk gives them one place for requests and incidents, with SLA timers that keep the business running.",
     sections: [
       {
         type: "list",
@@ -6066,27 +6066,27 @@ export const ARTICLES: Article[] = [
             t: "for requests and issues.",
           },
           {
-            b: "Ticket routing",
-            t: "to the right IT function.",
+            b: "Assignment",
+            t: "to the right person.",
           },
           {
-            b: "Asset / CMDB",
-            t: "tracking hardware and software.",
+            b: "Ticket history",
+            t: "of every request and fix.",
           },
           {
-            b: "SLAs & escalation",
+            b: "SLA timers",
             t: "for business-critical issues.",
           },
           {
-            b: "Knowledge base",
-            t: "to deflect repeat tickets.",
+            b: "Tickets by email",
+            t: "as well as the portal.",
           },
         ],
       },
       {
         type: "p",
         h: "Support the whole business, tracked",
-        text: "Employees raise requests through a portal; tickets route to the right person on an SLA; assets and services are tracked; and a knowledge base cuts the repeat questions.",
+        text: "Employees raise requests through a portal or by email; each ticket goes to one owner with an SLA timer; and the history of every request stays on the ticket.",
       },
       {
         type: "list",
@@ -6094,19 +6094,19 @@ export const ARTICLES: Article[] = [
         items: [
           "One intake for the whole company.",
           "SLA-backed response to critical issues.",
-          "A live asset/CMDB view.",
-          "Fewer repeat tickets via self-service.",
+          "Every request's history on one timeline.",
+          "Employees follow their own requests in the portal.",
         ],
       },
     ],
     faqs: [
       {
         q: "Does it include an employee self-service portal?",
-        a: "Yes — employees raise and track requests through a portal, backed by a knowledge base.",
+        a: "Yes. Employees raise and track their requests through a portal.",
       },
       {
-        q: "Can it track IT assets?",
-        a: "Yes — a CMDB tracks the hardware, software and services tickets relate to.",
+        q: "Can it keep the history of a request?",
+        a: "Yes. Every reply, note, assignment and status change is recorded in order on the ticket.",
       },
     ],
     related: [
@@ -6125,19 +6125,19 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Give internal IT one system",
-      body: "Tell us your request types and assets, and we'll configure it with you.",
+      body: "Tell us your request types and SLA targets, and we will set the desk up with you.",
       productHref: "ServiceDesk.dc.html",
       productLabel: "Explore Service Desk",
     },
     seo: {
       metaTitle: "Service Desk for Internal IT Teams | Svasamm",
       metaDescription:
-        "Service desk for internal IT: a self-service portal, ticket routing, asset/CMDB tracking, SLAs and escalation, and a knowledge base to deflect repeat tickets.",
+        "Service desk for internal IT: a self-service portal, tickets by email, assignment, SLA timers and full ticket history.",
       canonical: "https://svasamm.com/pages/service-desk-for-internal-it.html",
       ogType: "website",
       ogTitle: "Service Desk for Internal IT Teams",
       ogDescription:
-        "Service desk for internal IT: an employee self-service portal, ticket routing, asset/CMDB tracking, SLAs and escalation, and a knowledge base to deflect repeat tickets.",
+        "Service desk for internal IT: a self-service portal, tickets by email, assignment, SLA timers and full ticket history.",
     },
     jsonLd: [
       {
@@ -6146,7 +6146,7 @@ export const ARTICLES: Article[] = [
         name: "Service Desk for Internal IT Teams",
         serviceType: "Service Desk Software",
         description:
-          "Service desk for internal IT: an employee self-service portal, ticket routing, asset/CMDB tracking, SLAs and escalation, and a knowledge base to deflect repeat tickets.",
+          "Service desk for internal IT: a self-service portal, tickets by email, assignment, SLA timers and full ticket history.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -6191,15 +6191,15 @@ export const ARTICLES: Article[] = [
             name: "Does it include an employee self-service portal?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - employees raise and track requests through a portal, backed by a knowledge base.",
+              text: "Yes. Employees raise and track their requests through a portal.",
             },
           },
           {
             "@type": "Question",
-            name: "Can it track IT assets?",
+            name: "Can it keep the history of a request?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - a CMDB tracks the hardware, software and services tickets relate to.",
+              text: "Yes. Every reply, note, assignment and status change is recorded in order on the ticket.",
             },
           },
         ],
@@ -6214,58 +6214,58 @@ export const ARTICLES: Article[] = [
     title: "Service Desk for Managed Service Providers",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "MSPs run service desks for many client organisations at once, each with its own SLA. A multi-tenant service desk keeps clients separated, SLAs honoured and work reportable per client.",
+      "MSPs run service desks for many client organisations at once, each with its own service levels. A service desk gives every request a ticket, an owner and an SLA timer, so the promise to each client is seen.",
     sections: [
       {
         type: "list",
         h: "What MSPs need",
         items: [
           {
-            b: "Multi-client separation",
-            t: "so each client sees only their own.",
+            b: "A ticket for every request",
+            t: "with its owner and its history.",
           },
           {
-            b: "Per-client SLAs",
-            t: "and escalation rules.",
+            b: "SLA timers",
+            t: "set per priority.",
           },
           {
-            b: "Client self-service portals",
-            t: "branded per client.",
+            b: "Customer portal",
+            t: "to raise and follow tickets.",
           },
           {
-            b: "Time & work tracking",
-            t: "for billing.",
+            b: "Assignment",
+            t: "to the engineer on the ticket.",
           },
           {
-            b: "Per-client reporting",
-            t: "on SLA attainment.",
+            b: "Ticket history",
+            t: "of every reply and change.",
           },
         ],
       },
       {
         type: "p",
         h: "Many clients, one desk",
-        text: "Every client is a separated tenant with its own SLAs, portal and reports, while your team works one queue — so you scale support without one client’s work bleeding into another’s.",
+        text: "Every request becomes a ticket with an owner and an SLA timer, while your team works one queue, so you can see which promises are about to be missed.",
       },
       {
         type: "list",
         h: "What MSPs get",
         items: [
-          "Clean client separation.",
-          "Per-client SLA compliance.",
-          "Branded client portals.",
-          "Billable-time and SLA reporting per client.",
+          "One queue for the whole team.",
+          "SLA timers on every ticket.",
+          "A portal where clients follow their tickets.",
+          "A full history of every ticket.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can the service desk keep multiple clients separated?",
-        a: "Yes — each client is a separated tenant with its own SLAs, portal and reporting, while your team works one queue.",
+        q: "Can one desk serve many clients?",
+        a: "Yes. Your team works one queue, each ticket names its client, and clients sign in to the portal to follow their requests.",
       },
       {
-        q: "Can it apply different SLAs per client?",
-        a: "Yes — per-client SLAs and escalation rules are supported, with reporting on attainment for each.",
+        q: "Can SLA targets differ by priority?",
+        a: "Yes. You set a first-reply time and a resolution time for each priority, and each ticket shows its running timer.",
       },
     ],
     related: [
@@ -6284,19 +6284,19 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Run every client from one service desk",
-      body: "Tell us your client count and SLA models, and we'll configure multi-tenant with you.",
+      body: "Tell us your client count and SLA targets, and we will set the desk up with you.",
       productHref: "ServiceDesk.dc.html",
       productLabel: "Explore Service Desk",
     },
     seo: {
       metaTitle: "Service Desk for Managed Service Providers | Svasamm",
       metaDescription:
-        "Multi-tenant service desk for MSPs: client separation, per-client SLAs, branded client portals, time tracking for billing and per-client reporting.",
+        "Service desk for MSPs: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
       canonical: "https://svasamm.com/pages/service-desk-for-msps.html",
       ogType: "website",
       ogTitle: "Service Desk for Managed Service Providers",
       ogDescription:
-        "Multi-tenant service desk for MSPs: client separation, per-client SLAs and escalation, branded client portals, time tracking for billing, and per-client reporting.",
+        "Service desk for MSPs: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
     },
     jsonLd: [
       {
@@ -6305,7 +6305,7 @@ export const ARTICLES: Article[] = [
         name: "Service Desk for Managed Service Providers",
         serviceType: "Service Desk Software",
         description:
-          "Multi-tenant service desk for MSPs: client separation, per-client SLAs and escalation, branded client portals, time tracking for billing, and per-client reporting.",
+          "Service desk for MSPs: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -6347,18 +6347,18 @@ export const ARTICLES: Article[] = [
         mainEntity: [
           {
             "@type": "Question",
-            name: "Can the service desk keep multiple clients separated?",
+            name: "Can one desk serve many clients?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - each client is a separated tenant with its own SLAs, portal and reporting, while your team works one queue.",
+              text: "Yes. Your team works one queue, each ticket names its client, and clients sign in to the portal to follow their requests.",
             },
           },
           {
             "@type": "Question",
-            name: "Can it apply different SLAs per client?",
+            name: "Can SLA targets differ by priority?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - per-client SLAs and escalation rules are supported, with reporting on attainment for each.",
+              text: "Yes. You set a first-reply time and a resolution time for each priority, and each ticket shows its running timer.",
             },
           },
         ],
@@ -6373,14 +6373,14 @@ export const ARTICLES: Article[] = [
     title: "Service Desk for Customer Support Teams",
     byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 16 July 2026",
     intro:
-      "Customer support teams field issues across email, phone and portal, and are judged on speed and satisfaction. A service desk unifies channels, holds SLAs and surfaces CSAT.",
+      "Customer support teams field requests by email and through a portal, and are judged on speed. A service desk turns each request into a ticket with an owner and a clock, so nothing is lost and late tickets are seen early.",
     sections: [
       {
         type: "list",
         h: "What customer support teams need",
         items: [
           {
-            b: "Multi-channel intake",
+            b: "Tickets by email or portal",
             t: "into one queue.",
           },
           {
@@ -6388,43 +6388,43 @@ export const ARTICLES: Article[] = [
             t: "on customer-facing issues.",
           },
           {
-            b: "Knowledge base",
-            t: "for self-service and agents.",
+            b: "Ticket history",
+            t: "so an agent sees what was said before.",
           },
           {
-            b: "CSAT capture",
-            t: "after resolution.",
+            b: "Customer portal",
+            t: "to raise and follow a ticket.",
           },
           {
-            b: "Reporting",
-            t: "on response, resolution and satisfaction.",
+            b: "Assignment",
+            t: "one owner on every ticket.",
           },
         ],
       },
       {
         type: "p",
-        h: "Every channel, one queue",
-        text: "Email, phone and portal issues land in one queue, routed and prioritised on SLA; a knowledge base deflects the easy ones; and CSAT after resolution shows how you’re really doing.",
+        h: "Every request, one queue",
+        text: "Email and portal requests land in one queue, each with an owner and an SLA timer, so the urgent ones are seen first and nothing is lost.",
       },
       {
         type: "list",
         h: "What support teams get",
         items: [
-          "A unified multi-channel queue.",
+          "One queue for email and portal requests.",
           "SLA-backed response times.",
-          "Self-service that cuts volume.",
-          "CSAT and performance visibility.",
+          "A portal where customers follow their tickets.",
+          "Every ticket's history on one timeline.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can it bring email, phone and portal into one queue?",
-        a: "Yes — multi-channel intake lands in one queue, routed and prioritised on SLA.",
+        q: "Can it bring email and portal requests into one queue?",
+        a: "Yes. Requests by email or through the portal become tickets in one queue, each with an owner and an SLA timer.",
       },
       {
-        q: "Does it measure customer satisfaction?",
-        a: "Yes — CSAT is captured after resolution and reported alongside response and resolution times.",
+        q: "Can customers follow their own tickets?",
+        a: "Yes. Customers sign in to the portal to raise a ticket, follow its progress and see their earlier requests.",
       },
     ],
     related: [
@@ -6450,13 +6450,13 @@ export const ARTICLES: Article[] = [
     seo: {
       metaTitle: "Service Desk for Customer Support Teams | Svasamm",
       metaDescription:
-        "Service desk for customer support: multi-channel intake into one queue, SLAs and priority, knowledge base, CSAT capture, response and satisfaction reporting.",
+        "Service desk for customer support: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
       canonical:
         "https://svasamm.com/pages/service-desk-for-customer-support.html",
       ogType: "website",
       ogTitle: "Service Desk for Customer Support Teams",
       ogDescription:
-        "Service desk for customer support: multi-channel intake into one queue, SLAs and priority, knowledge base, CSAT capture, and reporting on response and satisfaction.",
+        "Service desk for customer support: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
     },
     jsonLd: [
       {
@@ -6465,7 +6465,7 @@ export const ARTICLES: Article[] = [
         name: "Service Desk for Customer Support Teams",
         serviceType: "Service Desk Software",
         description:
-          "Service desk for customer support: multi-channel intake into one queue, SLAs and priority, knowledge base, CSAT capture, and reporting on response and satisfaction.",
+          "Service desk for customer support: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
         provider: {
           "@type": "Organization",
           name: "Svasamm",
@@ -6507,18 +6507,18 @@ export const ARTICLES: Article[] = [
         mainEntity: [
           {
             "@type": "Question",
-            name: "Can it bring email, phone and portal into one queue?",
+            name: "Can it bring email and portal requests into one queue?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - multi-channel intake lands in one queue, routed and prioritised on SLA.",
+              text: "Yes. Requests by email or through the portal become tickets in one queue, each with an owner and an SLA timer.",
             },
           },
           {
             "@type": "Question",
-            name: "Does it measure customer satisfaction?",
+            name: "Can customers follow their own tickets?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes - CSAT is captured after resolution and reported alongside response and resolution times.",
+              text: "Yes. Customers sign in to the portal to raise a ticket, follow its progress and see their earlier requests.",
             },
           },
         ],
