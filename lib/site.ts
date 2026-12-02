@@ -222,17 +222,22 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
 // `nav: false` keeps an industry out of the header menu (it stays in the footer).
 // A new industry page is ONE line here: header menu and footer both read this list.
 export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
-  { name: "Rice mills", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
-  { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
-  { name: "CA & compliance firms", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
-  { name: "Hospitals & clinics", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
-  { name: "Factories & workshops", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
+  // The nine hubs (D8, D11): the header menu shows these and nothing else. Steel & metals is a section of the Manufacturing hub.
   { name: "Manufacturing", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
-  { name: "Retail", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
-  { name: "Trading & distribution", icon: "ph-storefront", to: "Distribution management software", href: "/distribution-management-software" },
-  { name: "Service & project firms", icon: "ph-briefcase", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
-  { name: "Construction & contracting", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
+  { name: "FMCG & food processing", icon: "ph-bowl-food", to: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+  { name: "Steel & metals", icon: "ph-stack", to: "Steel and metals, in the Manufacturing hub", href: "/manufacturing-erp-software#steel-and-metals-rolling-fabrication-and-foundries" },
+  { name: "Distribution & trading", icon: "ph-package", to: "Distribution management software", href: "/distribution-management-software" },
+  { name: "Construction & infrastructure", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
   { name: "Logistics & transport", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
+  { name: "Healthcare", icon: "ph-heartbeat", to: "Healthcare ERP software", href: "/healthcare-erp-software" },
+  { name: "Professional services", icon: "ph-briefcase", to: "Consulting ERP software", href: "/consulting-erp-software" },
+  { name: "Retail", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
+  // Footer only: the specific pages that lost their menu place, so nothing is orphaned.
+  { name: "Rice mills (Millingo)", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo", nav: false },
+  { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html", nav: false },
+  { name: "CA & compliance firms (T4Suite)", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true, nav: false },
+  { name: "Hospitals & clinics (Lucoze)", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true, nav: false },
+  { name: "HRMS for factories", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms", nav: false },
   { name: "Schools & coaching", icon: "ph-graduation-cap", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
 ];
 

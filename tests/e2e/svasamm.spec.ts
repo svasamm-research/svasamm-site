@@ -177,6 +177,7 @@ const BAR_PAGES: [string, string, string][] = [
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
   ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
   ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
+  ["/healthcare-erp-software", "Ask us how Svasamm runs a healthcare business.", "erp"],
   ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
 ];
 for (const [path, words, solution] of BAR_PAGES) {
@@ -480,6 +481,7 @@ const INDUSTRY: { path: string; india?: string }[] = [
   { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
   { path: "/retail-erp-software" },
   { path: "/distribution-management-software" },
+  { path: "/healthcare-erp-software" },
 ];
 for (const g of INDUSTRY) {
   test(`industry page ${g.path}: x-default and en, no India in title, no price, India and outside answers`, async ({ page }) => {
@@ -526,6 +528,7 @@ const HUB_LINKS: [string, string[]][] = [
   ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software"]],
   ["/food-manufacturing-software", ["/pages/millingo.html", "/pages/flour-mill-business.html", "/pages/poha-mill-business.html", "/pages/jaggery-plant.html", "/pages/erp-for-food-industry.html", "/manufacturing-erp-software"]],
   ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
+  ["/healthcare-erp-software", ["https://lucoze.com", "/pages/hrms-for-hospitals-clinics.html", "/hrms-software"]],
   ["/distribution-management-software", ["/crm-software", "/pages/dms.html", "/food-manufacturing-software", "/pages/erp.html"]],
 ];
 for (const [path, links] of HUB_LINKS) {
@@ -548,6 +551,16 @@ test("the distribution hub says what it does not do, and the old trading page is
   const xml = await (await page.request.get("/sitemap.xml")).text();
   expect(xml).toContain("https://svasamm.com/distribution-management-software");
   expect(xml).not.toContain("erp-for-trading-distribution");
+});
+test("the healthcare hub sends patient care to Lucoze and never targets the Lucoze search", async ({ page }) => {
+  await page.goto("/healthcare-erp-software");
+  await expect(page.locator('main a[href="https://lucoze.com"]').first()).toBeAttached();
+  const title = await page.title();
+  const heads = (await page.locator("h1, h2, h3").allInnerTexts()).join(" ");
+  const meta = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
+  for (const s of [title, heads, meta]) expect(s).not.toMatch(/hospital management system/i);
+  const words = (await page.locator("main").innerText()).split(/\s+/).length;
+  expect(words).toBeLessThan(1500); // a short hub
 });
 test("the retail hub says it is not a point of sale", async ({ page }) => {
   await page.goto("/retail-erp-software");
