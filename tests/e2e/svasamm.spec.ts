@@ -187,11 +187,16 @@ for (const [path, words, solution] of BAR_PAGES) {
     await page.goto(path);
     const bar = page.locator("[data-guide-bar]");
     await expect(bar).toBeHidden();
-    await page.evaluate(() => {
-      const b = document.querySelector("[data-read]") as HTMLElement;
-      scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
-    });
-    await expect(bar).toBeVisible();
+    // Scroll again until the bar shows: under a full suite's load the first scroll can land before
+    // the page has hydrated and is listening (3 reds on Linux, 2 Dec 2026; 33/33 alone).
+    await expect(async () => {
+      await page.evaluate(() => {
+        const b = document.querySelector("[data-read]") as HTMLElement;
+        scrollTo(0, 0);
+        scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
+      });
+      await expect(bar).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10000 });
     await expect(bar).toContainText(words);
     await expect(bar.getByRole("link", { name: "Book a walkthrough" })).toHaveAttribute("href", `/pages/contact.html?solution=${solution}`);
     await page.evaluate(() => document.querySelector("[data-guide-cta]")!.scrollIntoView({ block: "center" }));
@@ -607,4 +612,17 @@ for (const c of COUNTRIES) {
 test("the footer offers the worldwide and country pages", async ({ page }) => {
   await page.goto("/");
   for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
+});
+
+// A screen re-rendered under the same name must reach a browser that saw the old one (2 Dec 2026:
+// the October Lucoze bed board stayed after the 24 Nov render). The URL carries the file's own hash.
+test("every product screen's URL carries its file's content hash", async ({ page }) => {
+  const { createHash } = await import("node:crypto");
+  const hash = (f: string) => createHash("sha256").update(readFileSync(`public/screens/${f}.webp`)).digest("hex").slice(0, 8);
+  await page.goto("/");
+  await expect(page.locator(`img[src="/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}"]`).first()).toBeAttached();
+  await page.goto("/ae");
+  await expect(page.locator(`img[src="/screens/finance-ageing-aed.webp?v=${hash("finance-ageing-aed")}"]`).first()).toBeAttached();
+  const res = await page.request.get(`/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}`);
+  expect(res.status()).toBe(200);
 });
