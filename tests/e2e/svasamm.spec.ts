@@ -390,6 +390,7 @@ const GLOBAL = [
   { path: "/hrms-software", india: "/pages/hrms.html" },
   { path: "/crm-software", india: "/pages/crm.html" },
   { path: "/helpdesk-software", india: "/pages/service-desk.html" },
+  { path: "/food-manufacturing-software", india: "/pages/erp-for-food-industry.html" },
 ];
 for (const g of GLOBAL) {
   test(`worldwide page ${g.path}: hreflang pair, no India in title, no price`, async ({ page }) => {
@@ -413,7 +414,48 @@ for (const g of GLOBAL) {
   });
 }
 
-test("the footer offers the worldwide pages", async ({ page }) => {
+// No India page pairs with projects: x-default and en only, and no en-IN.
+test("worldwide page /project-management-software: x-default and en, no India, no price", async ({ page }) => {
+  await page.goto("/project-management-software");
+  const alt = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+  expect(await alt("x-default").getAttribute("href")).toBe("https://svasamm.com/project-management-software");
+  expect(await alt("en").getAttribute("href")).toBe("https://svasamm.com/project-management-software");
+  await expect(alt("en-IN")).toHaveCount(0);
+  expect(await page.title()).not.toMatch(/india/i);
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+  expect(text).toMatch(/Pricing in your currency on request/);
+  await expect(page.locator('a[href="https://t4suite.com"]').first()).toBeAttached();
+});
+
+// Country pages (2 Dec 2026): each carries its own hreflang only, cites official sources and
+// offers pricing in the visitor's currency, with no price figure.
+const COUNTRIES = [
+  { path: "/ae", lang: "en-AE", source: "tax.gov.ae" },
+  { path: "/sa", lang: "en-SA", source: "zatca.gov.sa" },
+  { path: "/sg", lang: "en-SG", source: "iras.gov.sg" },
+  { path: "/uk", lang: "en-GB", source: "gov.uk" },
+];
+for (const c of COUNTRIES) {
+  test(`country page ${c.path}: own hreflang only, official sources, no price`, async ({ page }) => {
+    await page.goto(c.path);
+    const alts = page.locator('link[rel="alternate"][hreflang]');
+    await expect(alts).toHaveCount(1);
+    expect(await alts.first().getAttribute("hreflang")).toBe(c.lang);
+    expect(await alts.first().getAttribute("href")).toBe(`https://svasamm.com${c.path}`);
+    const text = await page.locator("main").innerText();
+    expect(text).toContain(c.source);
+    expect(text).not.toMatch(/\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    for (const g of [...GLOBAL.map((x) => x.path), "/project-management-software"]) {
+      await expect(page.locator(`main a[href="${g}"]`).first()).toBeAttached();
+    }
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.join(" ")).toContain('"FAQPage"');
+  });
+}
+
+test("the footer offers the worldwide and country pages", async ({ page }) => {
   await page.goto("/");
-  for (const g of GLOBAL) await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
+  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
 });
