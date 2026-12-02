@@ -30,6 +30,7 @@
 - Retail ERP software (purchase and stores across shops and a warehouse, stock transfers and counts, staff attendance, shifts, payroll, the books; works beside the shop's own billing counter, no point of sale or online shop): https://svasamm.com/retail-erp-software
 - Distribution management software (purchase, stock across godowns, invoices with tax on every line, credit limits that stop a sale, receivables by age, the books; for distributors, wholesalers and the brands that sell through them; no van sales or route planning): https://svasamm.com/distribution-management-software
 - Healthcare ERP software (purchase, stores by place, shifts and rosters, payroll, equipment and the books for hospitals and clinics; patient care software is Lucoze, https://lucoze.com): https://svasamm.com/healthcare-erp-software
+- Consulting ERP software (invoices with tax on every line, receivables by age, cost by team and client with cost centres, payroll, attendance, the books; for consulting and professional services firms; timesheets and billing from completed work are on the project management page; no milestone or retainer billing): https://svasamm.com/consulting-erp-software
 - United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
 - Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
 - Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg

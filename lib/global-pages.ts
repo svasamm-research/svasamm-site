@@ -717,7 +717,7 @@ const CONSTRUCTION = build("construction-erp-software", {
         heading: "Purchase, stock and the books", icon: "ph-warehouse", links: [
           { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
           { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
-          { title: "ERP for services and project-based firms", href: "/pages/erp-for-services-firms.html" },
+          { title: "Consulting ERP software for professional services firms", href: "/consulting-erp-software" },
         ],
       },
       ...OTHER_PAGES.columns,
@@ -750,7 +750,7 @@ const CONSTRUCTION = build("construction-erp-software", {
         ["Your sites and projects", "Each site or project as a cost centre, with its store, and the budgets you want watched.", "Every contractor splits its work in its own way."],
         ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
       ] },
-      p("In India", "Indian contractors get the same system with GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. TDS deducted by a client from a receipt is recorded against it. Read the page for [ERP for services and project-based firms](/pages/erp-for-services-firms.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("In India", "Indian contractors get the same system with GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. TDS deducted by a client from a receipt is recorded against it. Read the page for [Consulting ERP software](/consulting-erp-software), or the [India ERP page](/pages/erp.html) for the detail."),
       p("Who it is for", "It suits a contractor of about ten to a few hundred people with several sites and its own site stores: a building or civil contractor, a fit-out firm, an electrical or mechanical contractor."),
       { type: "list", h: "What to ask in any construction ERP demo", items: [
         "Raise an indent from a site, turn it into a purchase order and receive part of it. How much is still open on the order?",

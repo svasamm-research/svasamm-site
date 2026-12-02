@@ -66,7 +66,7 @@ const ALL_ARTICLES: Record<string, Article> = {
 
 // Pages folded into a hub (2 Dec 2026, D11): the old URL 301s to the hub in nginx, and the page is not built,
 // so it leaves the sitemap and every internal link goes to the hub. Both the generated and the hand-authored copy.
-const RETIRED = ["erp-for-trading-distribution"];
+const RETIRED = ["erp-for-trading-distribution", "erp-for-services-firms"];
 export const ARTICLE_BY_SLUG: Record<string, Article> = Object.fromEntries(
   Object.entries(ALL_ARTICLES).filter(([key]) => !RETIRED.includes(key.replace(/\.html$/, ""))),
 );
