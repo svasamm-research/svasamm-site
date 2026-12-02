@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { PRODUCTS, ONE, INDUSTRIES, BUSINESS } from "@/lib/site";
+import { PRODUCTS, ONE, INDUSTRIES, BUSINESS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES } from "@/lib/site";
+
+// Built for clients, not Svasamm One products: still one click from every page.
+const ALSO = PRODUCTS.filter((p) => !ONE[p.id]);
 
 const head: React.CSSProperties = {
   fontFamily: "var(--sv-mono)",
@@ -16,7 +19,7 @@ export default function SiteFooter() {
   return (
     <footer style={{ background: "var(--sv-navy)", color: "#fff", padding: "64px 0 32px" }}>
       <div className="sv-wrap">
-        <div className="grid grid-cols-2 mob:[grid-template-columns:1.4fr_1fr_1fr_1fr_1fr]" style={{ gap: 44 }}>
+        <div className="grid grid-cols-2 mob:[grid-template-columns:1.5fr_repeat(5,1fr)]" style={{ gap: 36 }}>
           <div>
             <div className="flex items-center" style={{ gap: 10, marginBottom: 18 }}>
               <Image src="/assets/logo-svasamm.svg" alt="Svasamm" width={32} height={32} style={{ borderRadius: 7 }} />
@@ -38,8 +41,9 @@ export default function SiteFooter() {
 
           {[
             { h: "Industries", links: INDUSTRIES.map((i) => ({ name: i.name, href: i.href, external: i.external })) },
-            { h: "Svasamm One", links: PRODUCTS.filter((p) => ONE[p.id]) },
-            { h: "Also built", links: PRODUCTS.filter((p) => !ONE[p.id]) },
+            { h: "Svasamm One", links: NAV_ONE_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!) },
+            { h: "Business software", links: NAV_BUSINESS },
+            { h: "Countries", links: NAV_COUNTRIES },
             {
               h: "Company",
               links: [
@@ -69,20 +73,10 @@ export default function SiteFooter() {
         </div>
 
         <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "34px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
-          <span>Outside India?</span>
-          <Link href="/erp-software" className="svf-link">ERP software</Link>
-          <Link href="/hrms-software" className="svf-link">HRMS software</Link>
-          <Link href="/crm-software" className="svf-link">CRM software</Link>
-          <Link href="/helpdesk-software" className="svf-link">Helpdesk software</Link>
-          <Link href="/project-management-software" className="svf-link">Project management software</Link>
-          <Link href="/food-manufacturing-software" className="svf-link">Food manufacturing software</Link>
-        </p>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "8px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
-          <span>By country:</span>
-          <Link href="/ae" className="svf-link">United Arab Emirates</Link>
-          <Link href="/sa" className="svf-link">Saudi Arabia</Link>
-          <Link href="/sg" className="svf-link">Singapore</Link>
-          <Link href="/uk" className="svf-link">United Kingdom</Link>
+          <span>Also:</span>
+          {ALSO.map((p) => (
+            <Link key={p.id} href={p.href} className="svf-link">{p.name}</Link>
+          ))}
         </p>
         <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "20px 0 22px" }} />
         <div
