@@ -323,6 +323,30 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
         text: "Do not start with a dashboard of twenty charts. Watch three numbers: how many new leads each week and from where, how many deals have not moved in thirty days, and how many deals were won and lost each month with the reason. When those three are filled in honestly, the CRM is working.",
       },
       {
+        type: "table",
+        h: "Spreadsheet and chat group, or a CRM",
+        cols: ["", "Spreadsheet + chat group", "Svasamm's CRM"],
+        rows: [
+          ["Who owns a lead", "Whoever answered the phone", "One named owner on every lead and deal"],
+          ["The next step", "In someone's memory", "A dated follow-up with a reminder"],
+          ["A customer's history", "Scattered over phones and inboxes", "One timeline of calls, meetings and notes"],
+          ["Several people at one customer", "Separate rows, no link", "Contacts linked to their company"],
+          ["When a salesperson leaves", "The knowledge leaves too", "The record stays with the company"],
+          ["The owner's view", "Ask each person", "The pipeline by stage, with the stuck deals visible"],
+        ],
+      },
+      {
+        type: "list",
+        h: "What to ask in any CRM demo",
+        items: [
+          "Enter a new enquiry from a phone call. How many fields must you fill before you can save it?",
+          "Turn it into a deal and move it two stages. Can you rename the stages in your own words?",
+          "Set a follow-up for tomorrow and then look for what is overdue today. How long does it take?",
+          "Open one company and see every person you deal with there, and everything said to each.",
+          "Ask how your existing contact list comes in, and who checks it.",
+        ],
+      },
+      {
         type: "p",
         h: "What it costs",
         text: "Svasamm's CRM is priced on request. Tell us your team size and we send a quotation.",
@@ -380,6 +404,35 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
         type: "p",
         h: "What to watch every week",
         text: "Three numbers tell you whether the desk is healthy: tickets that breached their service level, tickets open longer than a week, and the share of tickets solved at first contact. When breaches rise, look at the queue, not the agent. Most breaches come from tickets that sat unassigned.",
+      },
+      {
+        type: "table",
+        h: "A shared inbox, or a ticketing system",
+        cols: ["", "Shared inbox", "Svasamm's helpdesk"],
+        rows: [
+          ["Who is dealing with it", "Whoever replied first, or nobody", "One named owner on every ticket"],
+          ["How late it is", "Found out when the customer chases", "A running SLA timer on every ticket"],
+          ["The customer's view", "Waits for a reply", "Signs in to the portal and sees the ticket's progress"],
+          ["What was said", "Spread over several threads", "Every reply, note and change on one timeline"],
+          ["Handing it over", "Forwarded with a note", "Reassigned, with the whole history"],
+          ["The manager's view", "Ask each agent", "Open tickets, owners and the ones about to be late"],
+        ],
+      },
+      {
+        type: "list",
+        h: "What to ask in any helpdesk demo",
+        items: [
+          "Send an email to the support address. Does a ticket appear, and does your reply stay on it?",
+          "Raise a ticket from the customer portal and follow it as the customer would.",
+          "Assign it, then reassign it. Is the history kept?",
+          "Set a first-reply time of two hours. Where do you see which tickets are about to miss it?",
+          "Close a ticket and open it again from the customer's side. What does the record show?",
+        ],
+      },
+      {
+        type: "p",
+        h: "Choosing categories and priorities",
+        text: "Start with few ticket categories, five or six that match how your team is organised, and three or four priorities with a different service level for each. A long list of categories makes agents guess and makes the reports useless. After a month, look at the tickets that landed under the wrong category and merge or rename them. We set up your first categories and priorities with you, and they are yours to change.",
       },
       {
         type: "p",
