@@ -116,7 +116,7 @@ export const PRODUCTS: NavProduct[] = [
   {
     id: "service-desk",
     name: "Service Desk",
-    desc: "IT service management",
+    desc: "Ticketing and SLA timers",
     category: "platform",
     href: "/pages/service-desk.html",
     icon: "ph-headset",
@@ -189,6 +189,7 @@ export const ONE: Record<
 // A guide ends on the screen that does what the guide is about. A guide not listed falls
 // back to its product's page screen.
 export const GUIDE_SCREEN: Record<string, Screen> = {
+  "erp-for-food-industry": SCREENS.materialsGrn,
   "custom-milled-rice-cmr-process": SCREENS.millingoCmr,
   "cmr-out-turn-shortfall-moisture": SCREENS.millingoCmr,
   "punjab-custom-milling-policy-2026-27": SCREENS.millingoCmr,

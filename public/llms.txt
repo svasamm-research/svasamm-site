@@ -14,7 +14,7 @@
 - ERP System — finance, purchase and stores (three-way match, moving-average stock, stock counts, vendor rating); can be taken on its own: https://svasamm.com/pages/erp.html
 - DMS — distributor management for OEM channels: https://svasamm.com/pages/dms.html
 - CRM: https://svasamm.com/pages/crm.html
-- Service Desk (ITSM): https://svasamm.com/pages/service-desk.html
+- Helpdesk and ticketing software: tickets by email or portal, assignment, SLA timers, customer portal: https://svasamm.com/pages/service-desk.html
 - Pricing: https://svasamm.com/pricing
 
 ## For businesses outside India

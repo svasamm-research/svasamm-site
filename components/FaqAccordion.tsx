@@ -2,7 +2,16 @@
 
 import { useId, useState } from "react";
 import { Icon } from "./IconClient";
+import Link from "next/link";
 import type { Faq } from "@/lib/types";
+
+// An answer may carry [label](/path) links; they draw as links (lib/outside-india.ts).
+function withLinks(t: string) {
+  return t.split(/(\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
+    const m = /^\[([^\]]+)\]\((\/[^)]*)\)$/.exec(part);
+    return m ? <Link key={i} href={m[2]} style={{ color: "var(--sv-brand)", textDecoration: "underline" }}>{m[1]}</Link> : part;
+  });
+}
 
 // Flat divider accordion (ports the .pp-faq / .ar-faq pattern shared by ProductPage + Article):
 // a top-bordered list, one hairline-separated row per question, plus/minus toggle in brand.
@@ -52,7 +61,7 @@ export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
                   maxWidth: "74ch",
                 }}
               >
-                {f.a}
+                {withLinks(f.a)}
               </div>
             )}
           </div>
