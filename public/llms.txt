@@ -24,6 +24,8 @@
 - Helpdesk software (tickets by email or portal, assignment, SLA timers, customer portal, ticket history): https://svasamm.com/helpdesk-software
 - Project management and timesheet software (clients, jobs and recurring jobs, tasks and deadlines, team workload, time tracking, client portal, billing from completed work): https://svasamm.com/project-management-software
 - Food manufacturing software (intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch, the books): https://svasamm.com/food-manufacturing-software
+- Construction ERP software (purchase and stores for each site, labour attendance and payroll, cost centres and budgets, jobs and timesheets, the books; no estimating, drawings or scheduling): https://svasamm.com/construction-erp-software
+- Transport management software (trips, vehicles, drivers' ledger, diesel and road costs, upkeep and reminders, purchase and stores, payroll, the books; no GPS tracking or route planning): https://svasamm.com/transport-management-software
 - United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
 - Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
 - Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg

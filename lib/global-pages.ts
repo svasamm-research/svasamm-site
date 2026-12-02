@@ -23,6 +23,7 @@ import { faqPageLd } from "./products";
 export type GlobalSlug =
   | "erp-software" | "hrms-software" | "crm-software" | "helpdesk-software"
   | "project-management-software" | "food-manufacturing-software"
+  | "construction-erp-software" | "transport-management-software"
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -35,6 +36,8 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "helpdesk-software": { india: "/pages/service-desk.html", solution: "service-desk" },
   "project-management-software": { solution: "erp" }, // no India page on svasamm.com: T4Suite is its own site
   "food-manufacturing-software": { india: "/pages/erp-for-food-industry.html", solution: "erp" },
+  "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
+  "transport-management-software": { solution: "erp" },
   ae: { solution: "erp", lang: "en-AE" },
   sa: { solution: "erp", lang: "en-SA" },
   sg: { solution: "erp", lang: "en-SG" },
@@ -65,7 +68,7 @@ const ONBOARDING_NOTE =
 
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
-  intro: "The same Svasamm One system, as six pages for businesses in any country.",
+  intro: "The same Svasamm One system, as eight pages for businesses in any country.",
   grid: "1fr 1fr",
   columns: [
     {
@@ -76,6 +79,8 @@ const OTHER_PAGES = {
         { title: "Helpdesk software: ticketing with SLA timers", href: "/helpdesk-software" },
         { title: "Project management and timesheet software", href: "/project-management-software" },
         { title: "Food manufacturing software", href: "/food-manufacturing-software" },
+        { title: "Construction ERP software for contractors", href: "/construction-erp-software" },
+        { title: "Transport management software for truck operators", href: "/transport-management-software" },
       ],
     },
     {
@@ -648,6 +653,201 @@ const FOOD = build("food-manufacturing-software", {
   cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
+// ---------------------------------------------------------------- Industry pages (2 Dec 2026)
+// Two pages written for a measured search (web-dev docs/overseas/industry-keywords.md), each claiming
+// only what the modules do today (grep-checked in svasamm-platform, 2 Dec 2026):
+//  - Construction: materials (indent, purchase order, goods received, three-way match, moving-average
+//    stock, issues to a cost centre, transfers, counts); books (cost centres, budgets, month lock, fixed
+//    assets register); hr/attendance (phone punch judged against a place's geofence, machine punches,
+//    shifts, overtime, contract labour records, payroll); t4suite (jobs, tasks, time logged, workload).
+//    Left out, not in code: estimating, bills of quantities, BIM or drawings, scheduling, subcontractor
+//    running bills and retention.
+//  - Transport: modules/mileos (trip/trip.go round trip with cash handed over and odometers, loads with
+//    freight, agents, road costs, diesel fills, settlement, profit, upkeep.go, loan.go, reminders.go,
+//    salary.go; drafts/ khata page photo read into a draft the owner confirms; photos/; driver sign-in
+//    and photos, migrations 0028-0030) plus books, materials, hr. Left out, not in code: GPS or any
+//    tracking, telematics, route planning, freight marketplace, e-way bill generation.
+const CONSTRUCTION = build("construction-erp-software", {
+  title: "Construction ERP Software for Contractors | Svasamm",
+  description: "Construction ERP software for contractors: purchase and stores for each site, labour attendance and payroll, and books with cost centres for each project.",
+  ld: ["Construction ERP software", "Construction ERP Software", "Purchase and stores for each site, jobs and timesheets, labour attendance and payroll, and the books with cost centres and budgets.", "Construction ERP software"],
+  name: "Construction ERP software",
+  badge: "Construction ERP · for any country",
+  tagline: "Construction ERP software for contractors, from the site store to the books",
+  blurb: "One system for what a contractor buys, what sits in each site store, who worked on site and what each project cost, with the books kept as you work.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsGrn,
+  featuresTitle: "The money and the people behind every site",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase for each site", body: "A site raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
+    { icon: "ph-warehouse", title: "Stores at each site", body: "Each site store holds its own stock at moving-average cost. Issue material to a cost centre, move it between stores, count it and see what is running low." },
+    { icon: "ph-clock", title: "Labour attendance", body: "Workers punch from a phone at a place you set up, such as a site, or from a biometric machine, or a supervisor enters the day. Shifts and overtime follow the punches." },
+    { icon: "ph-money", title: "Payroll for staff and labour", body: "Your engineers, supervisors and office staff, and your contract labour, on one attendance record, with payroll set up for your country's rules." },
+    { icon: "ph-book-open", title: "Cost centres and budgets", body: "Open a cost centre for each project. Purchases and issues are charged to it, and a budget watches the spend." },
+    { icon: "ph-timer", title: "Jobs and timesheets", body: "Each job has an owner, tasks and a due date. Your team records time against the job, so you see what the work took." },
+  ],
+  builtFor: ["Building and civil contractors", "Fit-out and interior contractors", "Electrical and mechanical contractors", "Developers with their own site stores"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and the books, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Purchase, stock and the books", icon: "ph-warehouse", links: [
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+          { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
+          { title: "ERP for services and project-based firms", href: "/pages/erp-for-services-firms.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing construction management software for a contractor",
+    sections: [
+      p("What a contractor needs from it", "A contractor spends money in many places at once: cement bought for one site, labour paid for another. The question every owner asks is what each project has cost so far. Construction ERP software answers it by recording each purchase, each issue from a store and each day of labour once, against the project it belongs to."),
+      p("Construction management software, and where Svasamm stops", "Some people who search for construction management software want estimating, drawings, BIM or a programme of linked activities. Svasamm One does none of those, and a contractor who needs them keeps the tool made for them. It runs what every contractor shares: purchase, stores, labour, payroll and the books."),
+      { type: "table", h: "Modules of Svasamm One for a contractor", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Purchase", "Indent, purchase order and goods received, with approvals and a budget check. The bill is matched three ways, order, receipt and bill, before it is paid.", "Ready from day one"],
+        ["Stores", "Stock by warehouse at moving-average cost, so each site store has its own stock. Issues charged to a cost centre, transfers between stores, stock counts and reorder levels.", "Ready from day one"],
+        ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
+        ["Fixed assets", "Your plant and machinery in a register with its depreciation, and spares issued to a machine.", "Ready from day one"],
+        ["Attendance", "Punches from a phone at a place you set up, from a biometric machine or by a supervisor, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
+        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country during onboarding"],
+        ["Jobs and timesheets", "Jobs with an owner, tasks and a due date, and time recorded against each job. This is the practice core of T4Suite.", "Ready from day one"],
+        ["Your projects as cost centres", "A cost centre for each project, site or contract, and the purchases and issues charged to it.", "Set up for your firm during onboarding"],
+      ] },
+      p("Construction accounting software and project costing", "Construction accounting software is the same ledger, kept by project. In Svasamm One every purchase bill, issue from a store and payroll run posts to the books as it happens. When each project has a cost centre, its cost is the sum of what was charged to it, with nothing retyped from site sheets at month end."),
+      p("Contractor management software: who is on site", "A contractor's workforce is a mix of salaried staff and contract labour who may have no phone login. Svasamm One keeps a record for each person, with or without a login. Attendance is judged against the place and the shift, and payroll reads the same attendance, so the days you pay are the days that were worked."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a contractor, we set up your sites and projects as cost centres, your stores, your materials and suppliers, your staff and labour, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each purchase and invoice line, with the rates for your materials and services.", "Rates and what is taxable are set by each country."],
+        ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
+        ["Payroll rules", "Contributions, deductions and payslip for your staff and your contract labour, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Working week and shifts", "Your week, your site shifts and public holidays, so overtime follows your own calendar.", "The working week differs by country."],
+        ["Your sites and projects", "Each site or project as a cost centre, with its store, and the budgets you want watched.", "Every contractor splits its work in its own way."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian contractors get the same system with GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. TDS deducted by a client from a receipt is recorded against it. Read the page for [ERP for services and project-based firms](/pages/erp-for-services-firms.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits a contractor of about ten to a few hundred people with several sites and its own site stores: a building or civil contractor, a fit-out firm, an electrical or mechanical contractor."),
+      { type: "list", h: "What to ask in any construction ERP demo", items: [
+        "Raise an indent from a site, turn it into a purchase order and receive part of it. How much is still open on the order?",
+        "Receive material at one site store and transfer part of it to another. What does each store hold, and at what cost?",
+        "Issue material to a project. Which cost centre is charged, and who typed the cost?",
+        "Punch a worker in from a phone at a site. What happens if the punch is from somewhere else?",
+        "Run payroll for a month. Do the days paid match the attendance?",
+        "Open the trial balance. Which entries came from stores and payroll, and which were typed?",
+        "Describe how you bill a client by stage and pay a subcontractor. Ask which steps are ready and which are set up for your firm.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is construction ERP software?", a: "It is one system for a contractor's purchase, site stores, labour, payroll and books, so each cost is entered once against the project it belongs to." },
+    { q: "Can it keep a separate store for each site?", a: "Yes. Each warehouse is its own place with its own stock at moving-average cost, in one set of books. Material moves between stores by a transfer." },
+    { q: "Can we see the cost of each project?", a: "Yes, when each project has a cost centre. Purchases and issues from stores are charged to it as they happen, and the books report by cost centre." },
+    { q: "Does it do estimating, drawings or scheduling?", a: "No. It does not do estimating, bills of quantities, BIM or drawings, or programme scheduling. It runs purchase, stores, labour, payroll and the books." },
+    { q: "Can it track attendance of labour on site?", a: "Yes. Workers punch from a phone at a place you set up, or from a biometric machine, or a supervisor enters the day. Contract labour has a record without a login." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax, e-invoicing route and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian contractors get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get construction ERP pricing in your currency", body: "Tell us how many sites you run and how many people work on them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+const TRANSPORT = build("transport-management-software", {
+  title: "Transport Management System for Trucking | Svasamm",
+  description: "Transport management system for operators with their own trucks: trips, vehicles, drivers' ledger, diesel, upkeep, payroll and books in a transport ERP.",
+  ld: ["Transport management software", "Transport ERP Software", "Trips, vehicles, drivers' ledger, diesel fills, upkeep, reminders, payroll, purchase and stores, and the books.", "Transport management software"],
+  name: "Transport management software",
+  badge: "Transport ERP · for any country",
+  tagline: "A transport management system for operators who run their own trucks",
+  blurb: "One system for each trip, each truck and each driver's account, with diesel, upkeep, pay and the books kept as you work.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.millingoReports,
+  featuresTitle: "From the truck leaving to the trip settled",
+  features: [
+    { icon: "ph-truck", title: "Trips from base to base", body: "A trip is opened with the cash handed to the driver and the starting odometer, loads are booked onto it, and it is settled when the truck is back." },
+    { icon: "ph-notebook", title: "The driver's ledger", body: "What the driver was given and what he spent is one account per trip. A photographed page of his ledger is read into a draft that you confirm." },
+    { icon: "ph-gas-pump", title: "Diesel and road costs", body: "Each diesel fill and each road cost is a line on the trip, so the cost of the trip is the sum of its lines." },
+    { icon: "ph-chart-bar", title: "Profit for each trip and truck", body: "A trip's profit is its freight less diesel, road costs and the crew's pay. A truck's month adds its service and tyre spend." },
+    { icon: "ph-wrench", title: "Upkeep and reminders", body: "Service, tyre changes, renewals of papers, loan instalments and toll-tag top-ups on each truck, with a reminder before a paper or instalment falls due." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Trips, purchases, stores and payroll post to the books, so the trial balance is ready when the month ends." },
+  ],
+  builtFor: ["Transport operators with their own trucks", "Small and mid fleets of trucks", "Owners who settle each trip with the driver", "Operators who book loads through agents"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and the books, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Stock, purchase and the books", icon: "ph-warehouse", links: [
+          { title: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
+          { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing a transport management system",
+    sections: [
+      p("What is a transport management system?", "A transport management system, or TMS, is software that records how goods move by road: the trips, the vehicles, the drivers and what each trip cost and earned. A large TMS also plans routes and books freight with carriers. A small or mid operator who owns its trucks mostly needs the first half: what each trip earned after diesel, tolls and pay."),
+      p("What Svasamm covers, and where it stops", "Svasamm One covers the records of an operator with its own trucks: trips, vehicles, drivers, costs, upkeep, pay and the books. It does not track vehicles by GPS, supply telematics, plan routes, run a freight marketplace or generate transport permits. If you search for fleet management software to see trucks on a map, this is not that tool. If you search for the system that tells you what each truck earned, it is."),
+      { type: "table", h: "Modules of Svasamm One for a transport operator", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Trips", "A round trip from base to base, opened with the cash handed over and the starting odometer, with loads booked onto it and settled when the truck is back. A settled trip takes only corrections, and sign-off locks it.", "Ready, from Mileos"],
+        ["Loads and agents", "The freight for each load, and what each agent owes you.", "Ready, from Mileos"],
+        ["Diesel and road costs", "Each diesel fill, how it was paid, and each road cost as a labelled line on the trip.", "Ready, from Mileos"],
+        ["Driver's ledger", "What the driver held and spent, and a photographed page of his ledger read into a draft that you confirm. Nothing posts until you do.", "Ready, from Mileos"],
+        ["Vehicles", "Each truck with its loan and the days its instalment falls due.", "Ready, from Mileos"],
+        ["Upkeep and reminders", "Service, tyre changes, renewals of papers, instalments and toll-tag top-ups, with a reminder ahead of a paper or an instalment.", "Ready, from Mileos"],
+        ["Drivers and photos", "Drivers and helpers, a driver's own sign-in on his phone, the photos he sends, and a salary that counts from the day it changes.", "Ready, from Mileos"],
+        ["Purchase and stores", "Indent, purchase order and goods received for spares and tyres, stock at moving-average cost, and spares issued to a truck kept in the fixed assets register.", "Ready from day one"],
+        ["Accounts", "Ledger with cost centres and budgets, receivables and payables, trial balance, profit and loss, and a month lock.", "Ready from day one"],
+        ["Attendance and payroll", "Attendance for office, workshop and yard staff, and payroll set up for your country.", "Ready from day one"],
+        ["Your own way of settling", "Your trucks, drivers, agents and pumps loaded, and your approvals mapped to how you settle with drivers today.", "Set up for your firm during onboarding"],
+      ] },
+      p("Transport ERP and logistics ERP", "A transport ERP is the trip records and the books in one system, so a diesel fill entered on the trip is also a cost in the accounts. The purchase and stores part serves your own spares and materials. It is not a warehouse system for other people's goods, so a logistics ERP for that is a different tool."),
+      p("Trip management software for the driver's account", "Most owners settle with a driver when the truck is back: cash given, diesel and tolls paid, what is left. Svasamm One keeps that account per trip. The driver signs in on his phone and sends photos, and the owner sees what the trip holds."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a transport operator, we set up your trucks and drivers, your agents and pumps, your charges and approvals, your tax and currency, and your opening balances."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your trips, costs and books in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each invoice and bill line, with the rates for transport services.", "Rates and what is taxable differ by country."],
+        ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
+        ["Payroll rules", "Contributions, deductions and payslip for your drivers and staff, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Papers of a truck", "The papers you record on each truck, such as insurance, fitness, permit and tax, each with its expiry date and a reminder ahead of it.", "Each country asks for its own papers."],
+        ["Transport permits", "Svasamm One does not apply for a permit or generate one. Those stay between your firm and your transport authority.", "Each country has its own rules."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. The trip records speak the words an Indian owner uses: the freight on a load, the driver's khata, the toll-tag top-up. Read the page for [ERP for trading and distribution](/pages/erp-for-trading-distribution.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits an operator of about three to a few hundred trucks that owns them and settles each trip with a driver. It is not a freight-forwarding system or a tracking tool."),
+      { type: "list", h: "What to ask in any transport management system demo", items: [
+        "Open a trip. What cash was handed over, which loads are on it and what is still open?",
+        "Add a diesel fill and a road cost. How does the trip's profit change, and who typed the total?",
+        "Photograph a page of the driver's ledger. What do you see before anything posts?",
+        "Open a truck. When is the next service, the next renewal of papers and the next instalment due?",
+        "Settle a trip. What can still be changed afterwards, and by whom?",
+        "Open the trial balance. Which entries came from trips and which were typed?",
+        "Ask which parts are ready and which are set up for your firm.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is a transport management system?", a: "It is software that records how goods move by road: the trips, vehicles and drivers, and what each trip cost and earned. Svasamm's covers trips, drivers' accounts, diesel, upkeep, pay and the books for operators with their own trucks." },
+    { q: "Does it track vehicles by GPS?", a: "No. It does not track vehicles, supply telematics or plan routes. It records trips, costs and upkeep." },
+    { q: "Is it a transport ERP or a logistics ERP?", a: "It is a transport ERP for operators who run their own trucks: trips and drivers with purchase, stores, payroll and the books. It is not a warehouse system for other people's goods." },
+    { q: "Does it work as fleet management software?", a: "It keeps the records of a fleet: each truck's trips, profit, service, tyres, papers and loan instalments. It does not show trucks on a map." },
+    { q: "Can it keep a driver's ledger?", a: "Yes. Each trip carries what the driver was given and what he spent, and a photographed page of his ledger is read into a draft that you confirm before anything posts." },
+    { q: "Will it follow my country's tax and payroll rules?", a: "Your currency, tax, e-invoicing route and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and fleet size." },
+  ],
+  cta: { title: "Get transport ERP pricing in your currency", body: "Tell us how many trucks you run and how you settle with your drivers. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
 // ---------------------------------------------------------------- Country pages
 // Each country page carries that country's own facts, from OFFICIAL sources only, read on
 // 2 Dec 2026 and cited on the page. A fact we could not read on an official page is left out.
@@ -879,6 +1079,8 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "helpdesk-software": HELPDESK,
   "project-management-software": PROJECTS,
   "food-manufacturing-software": FOOD,
+  "construction-erp-software": CONSTRUCTION,
+  "transport-management-software": TRANSPORT,
   ae: AE,
   sa: SA,
   sg: SG,
