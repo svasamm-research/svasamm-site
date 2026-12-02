@@ -7,6 +7,7 @@ import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
+import { heroAlt } from "@/lib/hero-alts";
 import { guideBarFor } from "@/lib/guide-bar";
 
 const CONTACT = toRoute("Contact.dc.html");
@@ -119,7 +120,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
             <img
               src={screen?.src ?? d.heroImage ?? `/hero/${d.id}.webp`}
-              alt={screen ? caption : ""}
+              alt={screen ? caption : heroAlt(d.id)}
               loading="eager"
               style={{
                 width: "100%",

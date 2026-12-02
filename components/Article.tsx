@@ -4,6 +4,7 @@ import { Icon } from "./Icon";
 import FaqAccordion from "./FaqAccordion";
 import { toRoute } from "@/lib/routes";
 import { HERO_SLUGS } from "@/lib/heroes";
+import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
 import { ONE, GUIDE_SCREEN } from "@/lib/site";
 import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
@@ -251,7 +252,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
             >
               <img
                 src={`/hero/${a.slug}.webp`}
-                alt=""
+                alt={heroAlt(a.slug)}
                 loading="eager"
                 style={{
                   width: "100%",
