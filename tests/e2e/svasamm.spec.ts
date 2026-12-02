@@ -382,3 +382,38 @@ test("food owner guides: guide bar, product box, linked from the hub", async ({ 
   for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"])
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
 });
+
+// 2 Dec 2026: the worldwide pages. Each pairs with its India page by hreflang, speaks to any country
+// (no India in title, H1 or description), shows no price figure and offers pricing in the visitor's currency.
+const GLOBAL = [
+  { path: "/erp-software", india: "/pages/erp.html" },
+  { path: "/hrms-software", india: "/pages/hrms.html" },
+  { path: "/crm-software", india: "/pages/crm.html" },
+  { path: "/helpdesk-software", india: "/pages/service-desk.html" },
+];
+for (const g of GLOBAL) {
+  test(`worldwide page ${g.path}: hreflang pair, no India in title, no price`, async ({ page }) => {
+    await page.goto(g.path);
+    const alt = async (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`).getAttribute("href");
+    expect(await alt("x-default")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en-IN")).toBe(`https://svasamm.com${g.india}`);
+    expect(await page.title()).not.toMatch(/india/i);
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/india/i);
+    expect(await page.locator("h1").innerText()).not.toMatch(/india/i);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    await expect(page.locator('a[href^="/pages/contact.html?solution="]').first()).toBeAttached();
+    // The India page keeps its own canonical and carries the same pair.
+    await page.goto(g.india);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://svasamm.com${g.india}`);
+    expect(await alt("x-default")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en-IN")).toBe(`https://svasamm.com${g.india}`);
+  });
+}
+
+test("the footer offers the worldwide pages", async ({ page }) => {
+  await page.goto("/");
+  for (const g of GLOBAL) await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
+});
