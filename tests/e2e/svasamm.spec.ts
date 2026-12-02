@@ -160,9 +160,50 @@ test("guide bar: halfway up, hides at the closing card, stays closed", async ({ 
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.6));
   await page.waitForTimeout(400);
   await expect(page.locator("[data-guide-bar]")).toBeHidden();
-  // Not on a page that is not a guide.
-  await page.goto("/pages/millingo.html");
-  await expect(page.locator("[data-guide-bar]")).toHaveCount(0);
+  // Not on a page that is not a guide, nor on pricing, contact or a Svasamm Digital or DMS page.
+  for (const path of ["/pricing", "/privacy", "/pages/contact.html", "/pages/digital-schools.html", "/pages/dms.html"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-guide-bar]")).toHaveCount(0);
+  }
+});
+
+// The guide bar on the product pages (2 Dec 2026): its words, its walkthrough link, and none on the header's old links.
+const BAR_PAGES: [string, string, string][] = [
+  ["/pages/millingo.html", "Ask us how Millingo handles it.", "millingo"],
+  ["/pages/hrms.html", "Ask us how Svasamm People handles it.", "hrms"],
+  ["/pages/service-desk.html", "Ask us how Svasamm Helpdesk handles it.", "service-desk"],
+  ["/erp-software", "Ask us how Svasamm ERP handles it.", "erp"],
+  ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
+  ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
+];
+for (const [path, words, solution] of BAR_PAGES) {
+  test(`guide bar on ${path}: its words and the pre-selected solution`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(path);
+    const bar = page.locator("[data-guide-bar]");
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => {
+      const b = document.querySelector("[data-read]") as HTMLElement;
+      scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
+    });
+    await expect(bar).toBeVisible();
+    await expect(bar).toContainText(words);
+    await expect(bar.getByRole("link", { name: "Book a walkthrough" })).toHaveAttribute("href", `/pages/contact.html?solution=${solution}`);
+    await page.evaluate(() => document.querySelector("[data-guide-cta]")!.scrollIntoView({ block: "center" }));
+    await expect(bar).toBeHidden();
+  });
+}
+
+test("header: three menus, Sign in and Talk to us, no Pricing or Contact link", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/pricing");
+  const header = page.locator("header").first();
+  await expect(header.getByRole("button", { name: /^(Products|Industries|Resources)$/ })).toHaveCount(3);
+  await expect(header.getByRole("link", { name: "Pricing", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Contact", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Talk to us" })).toBeVisible();
+  await expect(page.locator("footer").getByRole("link", { name: "Pricing" }).first()).toBeAttached();
+  await expect(page.getByRole("link", { name: "Back to site" })).toHaveCount(0);
 });
 
 test("journey: scrolling to a stage shows its screen", async ({ page }) => {
