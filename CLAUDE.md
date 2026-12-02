@@ -278,14 +278,14 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   Phosphor icons out of the client bundle (cut first-load JS ~34KB gzip). Add island-used
   icons to BOTH; server-only icons to `Icon.tsx` only.
 - **Hero image pipeline**: `scripts/optimize-hero-images.py` is the single source of truth
-  for source-photo → page-slug mapping. It downscales the design originals to ~1600px WebP
-  q80 into `public/hero/<slug>.webp` and regenerates `lib/heroes.ts` **from the `.webp` files on
+  for source-photo → page-slug mapping. It downscales the design originals to ~1100px WebP
+  q78 (the heavy ones to a KB ceiling, TARGET_KB; the originals are gone, so it also shrinks files in place) into `public/hero/<slug>.webp` and regenerates `lib/heroes.ts` **from the `.webp` files on
   disk** (so processing one new image never drops the others — safe for single-image runs). Image
   prompts + the add-a-hero workflow: **`docs/hero-image-prompts.md`**. Static export sets
   `images.unoptimized`, so **next/image does no resizing/conversion** — whatever is in
   `public/` is what ships. Re-run after adding a photo (idempotent; skips up-to-date files):
   `python3 scripts/optimize-hero-images.py [SRC_DIR]`. Heroes use `priority` (they're the
-  LCP); 46 photos total ≈ 5.9MB (from 116MB of originals).
+  LCP); 48 photos ≈ 2.2MB (from 116MB of originals).
 - **Favicon**: the real icons (`favicon.ico`, `favicon-32/16.png`, `apple-touch-icon.png`)
   live in `public/`. Do NOT add `app/favicon.ico` — Next's file-based metadata auto-detects it
   and emits a `<link rel="icon">` that OUTRANKS the `public/` set (this is how the create-next-app
