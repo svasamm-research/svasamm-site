@@ -326,6 +326,7 @@ export const PRODUCTS: Product[] = [
       "A simple CRM for small businesses in India. Keep every lead, contact and company in one place, move deals through a pipeline you define, never miss a follow-up, and see everything that has happened with a customer.",
     ctaPrimary: "Book a walkthrough",
     featuresTitle: "From the first enquiry to the signed deal",
+    heroScreen: SCREENS.crmPipeline,
     features: [
       { icon: "ph-funnel", title: "Leads", body: "Every enquiry is a lead with a source, an owner and a status. Nothing sits in someone's inbox or notebook." },
       { icon: "ph-user-circle", title: "Contacts and companies", body: "People are linked to the company they work for, so you see every person you deal with at one customer." },
@@ -382,6 +383,7 @@ export const PRODUCTS: Product[] = [
       "Ticketing software for support teams in India. Every customer request becomes a ticket with an owner and a clock. Customers write by email or use a portal, and you see who is late before they complain.",
     ctaPrimary: "Book a walkthrough",
     featuresTitle: "From a customer's request to a closed ticket",
+    heroScreen: SCREENS.helpdeskTicketSla,
     features: [
       { icon: "ph-envelope-simple", title: "Tickets by email or portal", body: "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket." },
       { icon: "ph-user-focus", title: "Assignment", body: "Each ticket has one owner, and you can reassign it to a colleague. Nobody has to guess who is dealing with a request." },

@@ -11,6 +11,7 @@ import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
 import { anchor, relatedCards } from "@/lib/resources";
 import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
+import ScreenImage from "./ScreenImage";
 import { PRODUCT_MOMENTS } from "@/lib/product-moments";
 
 const CONTACT = toRoute("Contact.dc.html");
@@ -383,9 +384,9 @@ export default function ArticleView({ article: a }: { article: Article }) {
               </Link>
             </div>
             {screen && (
-              <img
-                src={screen.src}
-                alt={screen.caption}
+              <ScreenImage
+                screen={screen}
+                pin="inr"
                 loading="lazy"
                 style={{
                   display: "block",

@@ -177,6 +177,21 @@ export const SCREENS = {
   materialsGrn: S("materials-grn", "Svasamm One ERP · goods received, matched to the bill"),
   materialsCount: S("materials-count", "Svasamm One ERP · stock counts"),
   materialsReorder: S("materials-reorder", "Svasamm One ERP · reorder levels"),
+  // 2 Dec 2026: rendered from the product canvases (Svasamm One CRM and Helpdesk, Mileos, Materials, People, Finance).
+  // The ones with money carry six renders; the demo amounts in the other five are scaled at round rates, not market rates.
+  crmPipeline: S("crm-pipeline", "Svasamm One CRM · the pipeline", ["aed", "sar", "sgd", "gbp", "inr"]),
+  crmDeal: S("crm-deal", "Svasamm One CRM · a deal", ["aed", "sar", "sgd", "gbp", "inr"]),
+  helpdeskTickets: S("helpdesk-tickets", "Svasamm One Helpdesk · the tickets"),
+  helpdeskTicketSla: S("helpdesk-ticket-sla", "Svasamm One Helpdesk · a ticket and its SLA"),
+  mileosTrip: S("mileos-trip", "Mileos · a trip", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsIssueSlips: S("materials-issue-slips", "Svasamm One ERP · stores issued", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsTransfers: S("materials-transfers", "Svasamm One ERP · stock moved between warehouses", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsReorderLevels: S("materials-reorder-levels", "Svasamm One ERP · reorder levels and indents"),
+  materialsByWarehouse: S("materials-by-warehouse", "Svasamm One ERP · stock by warehouse"),
+  peoplePayrollRun: S("people-payroll-run", "Svasamm One HRMS · the monthly payroll run", ["aed", "sar", "sgd", "gbp", "inr"]),
+  peopleShifts: S("people-shifts", "Svasamm One HRMS · who works which shift"),
+  financeAgeing: S("finance-ageing", "Svasamm One Finance · who owes us, by age", ["aed", "sar", "sgd", "gbp", "inr"]),
+  financeBudgets: S("finance-budgets", "Svasamm One Finance · budget against actual", ["aed", "sar", "sgd", "gbp", "inr"]),
 } satisfies Record<string, Screen>;
 
 // The products that run on Svasamm One, each in the colour decided for it in the Svasamm
@@ -222,6 +237,14 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
   "reorder-level-formula": SCREENS.materialsReorder,
   "vendor-rating-method": SCREENS.materialsOrders,
   "payroll-statutory-compliance-india": SCREENS.peoplePayroll,
+  "sales-pipeline-guide": SCREENS.crmPipeline,
+  "crm-for-b2b-sales": SCREENS.crmPipeline,
+  "crm-for-services-firms": SCREENS.crmPipeline,
+  "crm-for-distribution": SCREENS.crmPipeline,
+  "itsm-fundamentals-guide": SCREENS.helpdeskTicketSla,
+  "service-desk-for-internal-it": SCREENS.helpdeskTicketSla,
+  "service-desk-for-msps": SCREENS.helpdeskTicketSla,
+  "service-desk-for-customer-support": SCREENS.helpdeskTicketSla,
 };
 
 

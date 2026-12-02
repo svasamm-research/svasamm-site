@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {jsonLd && jsonLd.length > 0 && <JsonLd data={jsonLd} />}
       <SiteHeader active={active} />
       <main id="main" className="flex-1">
-        {product && <ProductPage product={product} />}
+        {product && <ProductPage product={product} pin="inr" />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}
         {core?.kind === "solutions" && <SolutionsPage />}
