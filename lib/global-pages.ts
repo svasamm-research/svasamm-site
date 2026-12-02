@@ -25,6 +25,8 @@ export type GlobalSlug =
   | "project-management-software" | "food-manufacturing-software"
   | "construction-erp-software" | "transport-management-software"
   | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
+  | "healthcare-erp-software"
+  | "consulting-erp-software"
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -40,6 +42,8 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "transport-management-software": { solution: "erp" },
   "manufacturing-erp-software": { india: "/pages/erp-for-manufacturing.html", solution: "erp" },
+  "healthcare-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
+  "consulting-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "distribution-management-software": { solution: "erp" }, // the old India page folded in and 301s here: x-default and en only
   "retail-erp-software": { solution: "erp" }, // the India page for retail is HR only (hrms-for-retail): no pair
   ae: { solution: "erp", lang: "en-AE" },
@@ -88,6 +92,8 @@ const OTHER_PAGES = {
         { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
         { title: "Retail ERP software for shops and chains", href: "/retail-erp-software" },
         { title: "Distribution management software for distributors and wholesalers", href: "/distribution-management-software" },
+        { title: "Consulting ERP software for professional services firms", href: "/consulting-erp-software" },
+        { title: "Healthcare ERP software for hospitals and clinics", href: "/healthcare-erp-software" },
       ],
     },
     {
@@ -1383,6 +1389,162 @@ const DISTRIBUTION = build("distribution-management-software", {
   cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
 });
 
+// ---------------------------------------------------------------- Healthcare hub (2 Dec 2026, D9, D11)
+// SHORT, on purpose. It never targets "hospital management system" (lucoze.com keeps that search): that phrase is
+// in no title, heading, description or FAQ here. It sends clinic and hospital buyers to lucoze.com and HR buyers
+// to the hospitals HRMS page. Claims: purchase, stores, shifts and rosters, payroll, fixed assets, cost centres
+// (the modules the other hubs use). Nothing clinical is claimed for Svasamm One; Lucoze's own pages carry that.
+const HEALTHCARE = build("healthcare-erp-software", {
+  title: "Healthcare ERP Software for Hospitals and Clinics | Svasamm",
+  description: "Healthcare ERP software for hospitals and clinics: purchase, stores, staff rosters, payroll and the books. Patient care software is Lucoze, on lucoze.com.",
+  ld: ["Healthcare ERP software", "Healthcare ERP Software", "Purchase, stores, staff shifts, payroll, assets and the books for hospitals and clinics. Patient care software is Lucoze.", "Healthcare ERP software"],
+  name: "Healthcare ERP software",
+  badge: "Healthcare ERP · for any country",
+  tagline: "Healthcare ERP software for hospitals and clinics",
+  blurb: "One system for what a hospital or clinic buys, what sits in its stores, who works which shift and the books. For patients, beds and appointments, you want Lucoze.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.lucozeBeds,
+  featuresTitle: "The back office of a hospital or clinic",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase for every department", body: "A ward or department raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
+    { icon: "ph-warehouse", title: "Stores by place", body: "A main store, a ward store or a pharmacy store, each with its own stock at moving-average cost. Transfers, counts and reorder levels are built in." },
+    { icon: "ph-clock", title: "Shifts and rosters", body: "Nurses, doctors on duty and support staff punch against their shift. A night shift is counted on the day it started, and overtime follows the punches." },
+    { icon: "ph-money", title: "Payroll for every department", body: "All your staff on one attendance record, with payroll set up for your country's rules." },
+    { icon: "ph-buildings", title: "Equipment and assets", body: "A register of assets with depreciation charged, and spares issued to a machine." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every purchase bill and payroll run posts to the books as it happens, with a cost centre for each department, a trial balance and a month lock." },
+  ],
+  builtFor: ["Hospitals", "Multi-doctor clinics", "Diagnostic and day-care centres", "Owner-run groups of ten to a few hundred people"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Where to go for patient care software and for HR in a hospital, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Hospitals and clinics", icon: "ph-heartbeat", links: [
+          { title: "Lucoze: software for hospitals and clinics", href: "https://lucoze.com" },
+          { title: "HR and payroll for hospitals and clinics (India)", href: "/pages/hrms-for-hospitals-clinics.html" },
+          { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Healthcare ERP: what it covers and what it does not",
+    sections: [
+      p("Two kinds of software, two homes", "A hospital or clinic runs two systems. The first looks after patients: appointments, records, billing at the desk, the lab and the pharmacy, and beds. The second looks after the organisation: what it buys, what is in its stores, who works which shift, what staff are paid and the books. Healthcare ERP means the second one. Svasamm One is that. The first is Lucoze."),
+      p("Clinics and hospitals: go to Lucoze", "Lucoze is Svasamm's software for hospitals and clinics. It covers the patient side, from appointments and patient records to billing, the lab, the pharmacy and beds. Its pages for hospitals and for clinics are on [lucoze.com](https://lucoze.com), with the detail a buyer needs. If you came here looking for patient care software, start there."),
+      p("Hospital ERP: the back office in Svasamm One", "A hospital buys all day: medicines and consumables, linen, food, spares for equipment. Svasamm One runs that purchase from indent to purchase order to goods received, matches the bill three ways and keeps each store's stock at moving-average cost. Staff work in shifts, so attendance, rosters and payroll sit on one record. Equipment goes in an asset register with depreciation. Every cost lands in the books, with a cost centre for each department."),
+      p("HR for hospitals", "Hospital HR has its own shape: night shifts, on-call duty, locums and a large support team. Read the page on [HR and payroll for hospitals and clinics](/pages/hrms-for-hospitals-clinics.html), or the [HRMS software page](/hrms-software) for payroll in your country."),
+      p("What is set up for your country", ONBOARDING_NOTE + " For a hospital or clinic, we set up your stores and departments, your suppliers, your staff and shifts, and your opening balances."),
+      p("In India", "Indian hospitals and clinics get the same system with GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Lucoze serves Indian clinics and hospitals on lucoze.com. Read the [HR page for hospitals and clinics](/pages/hrms-for-hospitals-clinics.html) or the [India ERP page](/pages/erp.html)."),
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is healthcare ERP software?", a: "It is one system for the organisation behind patient care: purchase, stores, staff shifts, payroll, assets and the books. Patient records, appointments and beds are patient care software." },
+    { q: "Is Svasamm One a hospital ERP?", a: "For the back office, yes: purchase, stores by place, shifts and rosters, payroll, equipment and the books. For patients, beds and appointments, use Lucoze on [lucoze.com](https://lucoze.com)." },
+    { q: "Where do I find software for patients, appointments and billing?", a: "On [lucoze.com](https://lucoze.com). Lucoze is Svasamm's software for hospitals and clinics." },
+    { q: "Can it run payroll for hospital staff?", a: "Yes. Staff punch against their shift, a night shift counts on the day it started, and payroll reads the same attendance. See [HR and payroll for hospitals and clinics](/pages/hrms-for-hospitals-clinics.html)." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian hospitals and clinics get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Lucoze is on [lucoze.com](https://lucoze.com)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get healthcare ERP pricing in your currency", body: "Tell us how many sites you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+// ---------------------------------------------------------------- Professional services hub (2 Dec 2026, D9, D11)
+// Folds in the best of /pages/erp-for-services-firms.html (retired, 301 to this page). Claims checked on 23 Nov 2026
+// (lib/industry-articles.ts): invoicing, ageing, receipts matched to invoices, cost centres and budgets, payroll cost
+// into the cost centres, attendance and leave. NOT claimed: milestone or retainer billing, quotations, project costing
+// in the books, remote monitoring. Timesheets and job costing belong to the Projects page and T4Suite.
+const CONSULTING = build("consulting-erp-software", {
+  title: "Consulting ERP Software for Professional Services | Svasamm",
+  description: "Consulting ERP software for professional services firms: invoices, receivables, cost by team and client, payroll and the books, with timesheets and projects beside it.",
+  ld: ["Consulting ERP software", "Consulting ERP Software", "Invoices with tax on every line, receivables, cost by team and client, payroll and the books for professional services firms, with timesheets and projects beside it.", "Consulting ERP software"],
+  name: "Consulting ERP software",
+  badge: "Professional services ERP · for any country",
+  tagline: "ERP software for consulting and professional services firms",
+  blurb: "One system for what a professional services firm bills, who owes it money, what each team and client costs and what the staff are paid, with timesheets and projects beside it.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.t4suiteDashboard,
+  featuresTitle: "Billing, receivables and cost by team, in one system",
+  features: [
+    { icon: "ph-receipt", title: "Invoices with tax on every line", body: "An invoice carries your country's tax on every line once it is set up for you, and posts to the books as it is issued. Credit notes correct it." },
+    { icon: "ph-scales", title: "Receivables by client", body: "Receipts are matched to the invoices they pay. The ageing report shows what is 30, 60 and 90 days old, client by client." },
+    { icon: "ph-chart-bar", title: "Cost by team and client", body: "Cost centres show the income and cost of each team, branch or client group, and budgets set against them show who is over." },
+    { icon: "ph-money", title: "Payroll in the same system", body: "Salaries come from payroll, so the cost of a team is the real payroll, not an estimate. Payroll is set up for your country's rules." },
+    { icon: "ph-clock", title: "Attendance and leave", body: "Punches from a phone where you allow it, shifts, leave balances and a supervisor's decision on each request." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every invoice, receipt, supplier bill and payroll run posts to the books as it happens, with a trial balance and a month lock." },
+  ],
+  builtFor: ["Consulting and advisory firms", "Agencies and consultancies", "Engineering and design practices", "Owner-run firms of ten to a few hundred people"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's pages for timesheets, projects and practice management, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "Professional services", icon: "ph-briefcase", links: [
+          { title: "Project management and timesheet software", href: "/project-management-software" },
+          { title: "T4Suite: practice management for CA and compliance firms", href: "https://t4suite.com" },
+          { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
+          { title: "CRM software for leads and deals", href: "/crm-software" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing consulting ERP software",
+    sections: [
+      p("What consulting ERP software has to do", "A professional services firm sells people's time. Its books must answer different questions from a trader's. What did each client and engagement cost? Who has not paid? Is the firm earning on the work it takes? Consulting ERP software answers these by keeping billing, receivables, payroll and the books in one place, so the cost of a team is the real payroll and the amount a client owes is the real ledger."),
+      p("Professional services firms and their software", "Searches for consulting software, professional services automation and PSA software mean different things. Some want timesheets and project billing. Some want the books and payroll. Svasamm covers them as two pages. This one is the ERP side: invoices, receivables, cost centres, payroll and the books. The [project management and timesheet page](/project-management-software) is the timesheet side: clients, jobs, tasks, time tracking and billing from completed work. Svasamm does not provide remote monitoring for IT service providers."),
+      { type: "table", h: "Modules of Svasamm One for a professional services firm", cols: ["Module", "What it does", "Where it stands"], rows: [
+        ["Invoicing and receivables", "Invoices with credit notes, receipts matched to invoices and an ageing report by client.", "Ready from day one"],
+        ["Accounts", "Ledger, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
+        ["People", "Attendance, shifts, leave and a supervisor's decision on each request.", "Ready from day one"],
+        ["Payroll", "Salaries with payslips, whose cost feeds the cost centres.", "Set up for your country during onboarding"],
+        ["Tax", "Your country's tax on every invoice line.", "Set up for your country during onboarding"],
+        ["Project billing", "Milestone, retainer or hourly billing, the way you agree it with clients.", "Set up for your firm during onboarding"],
+      ] },
+      p("Timesheets, PSA software and project accounting", "Timesheets record the hours. Project accounting says what a project earned and cost. In Svasamm, hours are kept on the [project management page](/project-management-software), and the cost of people comes from payroll through cost centres in the books. Cost centres give each team, branch or client group its own income and cost. How you split a project is set up for your firm during onboarding."),
+      p("Agencies and consultancies", "An agency or consultancy has a few clients on retainers and many on projects. Each client can be a cost centre, so the invoices raised, the freelancers' bills paid and the salaries charged show as one picture per client. Receivables are chased from the oldest bill. Staff attendance, leave and payroll run in the same system. Svasamm One does not provide creative proofing, ad-platform reporting or a campaign calendar."),
+      p("CA and compliance firms", "A chartered accountancy or compliance practice has its own needs: clients and filings, due dates, documents and a client portal. That is [T4Suite](https://t4suite.com), Svasamm's practice management software for CA and compliance firms."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a firm, we set up your clients with their opening balances, your invoice series, your teams as cost centres, your staff and leave policy, and your chart of accounts."),
+      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+        ["Currency", "Your books and invoices in your currency.", "Each country trades in its own."],
+        ["Tax", "VAT, GST or sales tax on each invoice line.", "Rates and what is taxable are set by each country."],
+        ["Teams and clients", "Teams, branches and client groups as cost centres.", "Every firm is organised in its own way."],
+        ["Payroll rules", "Contributions, deductions and payslip for your staff, with your accountant.", "Social contributions and pay tax differ everywhere."],
+        ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
+      ] },
+      p("In India", "Indian firms get the same system with GST on every invoice, with the SAC code and the right CGST, SGST or IGST from the place of supply. Clients' TDS is recorded against the receipt so the credit you claim agrees with what was deducted. GSTR-1 and GSTR-3B are prepared from the books, and payroll carries PF, ESI, professional tax and TDS. Read the [India ERP page](/pages/erp.html) for the detail."),
+      p("Who it is for", "It suits a professional services firm of about ten to a few hundred people that bills clients, pays a team and wants the cost of each team and client in the books."),
+      { type: "list", h: "What to ask in any consulting ERP demo", items: [
+        "Issue an invoice and take a part payment. Which invoice does the receipt settle, and how does the ageing change?",
+        "Show the income and cost of one team. Where does the salary cost come from?",
+        "Show how a retainer, a milestone and an hourly engagement are billed, and what the books show at month end.",
+        "Ask where the hours are kept and how they reach the invoice.",
+        "Ask plainly what stays in another tool.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is consulting ERP software?", a: "It is one system for a professional services firm's invoices, receivables, payroll and books, so the cost of each team and client can be seen." },
+    { q: "Is it timesheet software or PSA software?", a: "The books, receivables, payroll and cost centres are in Svasamm One. Timesheets, jobs and billing from completed work are on the [project management page](/project-management-software). Svasamm does not provide remote monitoring for IT service providers." },
+    { q: "Can it track project profitability?", a: "Cost centres give each team, branch or client group its own income and cost, and payroll feeds the real salary cost into them. How you split a project is set up for your firm during onboarding." },
+    { q: "Does it support milestone and retainer billing?", a: "The invoice, tax and receivable that follow a milestone or a retainer are built in. How your milestones and retainers are scheduled is set up for your firm during onboarding." },
+    { q: "Is there software for CA and compliance firms?", a: "Yes. That is [T4Suite](https://t4suite.com), practice management for CA and compliance firms." },
+    { q: "Is there a page for construction and contracting firms?", a: "Yes. Read [construction ERP software for contractors](/construction-erp-software)." },
+    { q: "Will it follow my country's tax rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian firms get GST on every invoice, clients' TDS recorded against the receipt, and payroll with PF, ESI, professional tax and TDS. Read the [India ERP page](/pages/erp.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Get consulting ERP pricing in your currency", body: "Tell us how many people work in your firm and how you bill. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
   "hrms-software": HRMS,
@@ -1395,6 +1557,8 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "manufacturing-erp-software": MANUFACTURING,
   "retail-erp-software": RETAIL,
   "distribution-management-software": DISTRIBUTION,
+  "consulting-erp-software": CONSULTING,
+  "healthcare-erp-software": HEALTHCARE,
   ae: AE,
   sa: SA,
   sg: SG,
