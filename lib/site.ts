@@ -221,35 +221,35 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
 // Every href is a page that already exists. `product` keys the colour in ONE.
 // `nav: false` keeps an industry out of the header menu (it stays in the footer).
 // A new industry page is ONE line here: header menu and footer both read this list.
-export const INDUSTRIES: { name: string; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
-  { name: "Rice mills", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
-  { name: "Food & grain mills", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
-  { name: "CA & compliance firms", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
-  { name: "Hospitals & clinics", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
-  { name: "Factories & workshops", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
-  { name: "Trading & distribution", to: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
-  { name: "Service & project firms", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
-  { name: "Construction & contracting", to: "Construction ERP software", href: "/construction-erp-software" },
-  { name: "Logistics & transport", to: "Transport management software", href: "/transport-management-software" },
-  { name: "Schools & coaching", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
+export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
+  { name: "Rice mills", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
+  { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
+  { name: "CA & compliance firms", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
+  { name: "Hospitals & clinics", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
+  { name: "Factories & workshops", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
+  { name: "Trading & distribution", icon: "ph-storefront", to: "ERP for trading and distribution", href: "/pages/erp-for-trading-distribution.html" },
+  { name: "Service & project firms", icon: "ph-briefcase", to: "ERP for services firms", href: "/pages/erp-for-services-firms.html" },
+  { name: "Construction & contracting", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
+  { name: "Logistics & transport", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
+  { name: "Schools & coaching", icon: "ph-graduation-cap", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
 ];
 
 // Header "Products" menu and the footer read these. Order is the order shown.
 export const NAV_ONE_IDS = ["millingo", "t4suite", "lucoze", "hrms"];
-export const NAV_BUSINESS: { name: string; href: string }[] = [
-  { name: "ERP software", href: "/erp-software" },
-  { name: "HRMS software", href: "/hrms-software" },
-  { name: "CRM software", href: "/crm-software" },
-  { name: "Helpdesk software", href: "/helpdesk-software" },
-  { name: "Projects & timesheets", href: "/project-management-software" },
-  { name: "Food manufacturing", href: "/food-manufacturing-software" },
+export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string }[] = [
+  { name: "ERP software", icon: "ph-stack", href: "/erp-software" },
+  { name: "HRMS software", icon: "ph-users-three", href: "/hrms-software" },
+  { name: "CRM software", icon: "ph-handshake", href: "/crm-software" },
+  { name: "Helpdesk software", icon: "ph-headset", href: "/helpdesk-software" },
+  { name: "Projects & timesheets", icon: "ph-kanban", href: "/project-management-software" },
+  { name: "Food manufacturing", icon: "ph-bowl-food", href: "/food-manufacturing-software" },
 ];
-export const NAV_COUNTRIES: { name: string; href: string }[] = [
-  { name: "India", href: "/pages/services.html" },
-  { name: "United Arab Emirates", href: "/ae" },
-  { name: "Saudi Arabia", href: "/sa" },
-  { name: "Singapore", href: "/sg" },
-  { name: "United Kingdom", href: "/uk" },
+export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] = [
+  { name: "India", icon: "ph-map-pin", href: "/pages/services.html" },
+  { name: "United Arab Emirates", icon: "ph-buildings", href: "/ae" },
+  { name: "Saudi Arabia", icon: "ph-globe-hemisphere-east", href: "/sa" },
+  { name: "Singapore", icon: "ph-map-trifold", href: "/sg" },
+  { name: "United Kingdom", icon: "ph-globe-hemisphere-west", href: "/uk" },
 ];
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).
