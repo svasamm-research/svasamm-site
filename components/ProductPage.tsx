@@ -27,7 +27,7 @@ const HERO_CAPTION: Record<string, string> = {
 export default function ProductPage({ product: d }: { product: Product }) {
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
-  const screen = one?.page;
+  const screen = one?.page ?? d.heroScreen;
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
   return (
     <div>
@@ -90,7 +90,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-primary sv-btn-lg"
               >
                 {d.ctaPrimary}
@@ -115,7 +115,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
           >
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
             <img
-              src={screen?.src ?? `/hero/${d.id}.webp`}
+              src={screen?.src ?? d.heroImage ?? `/hero/${d.id}.webp`}
               alt={screen ? caption : ""}
               loading="eager"
               style={{
@@ -396,7 +396,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
                     ))}
                   </div>
                   <Link
-                    href={CONTACT_FOR(d.id)}
+                    href={CONTACT_FOR(d.solution ?? d.id)}
                     className={`sv-btn ${t.featured ? "sv-btn-primary" : "sv-btn-secondary"} sv-btn-block`}
                     style={{ marginTop: 28 }}
                   >
@@ -458,7 +458,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               }}
             >
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-inv sv-btn-lg"
               >
                 {d.cta.primary}

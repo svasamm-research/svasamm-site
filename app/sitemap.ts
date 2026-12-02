@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { isIndexed } from "@/lib/indexing";
 import { PRODUCT_MOMENTS, MOMENTS_CHANGED } from "@/lib/product-moments";
 import { ARTICLE_DEPTH } from "@/lib/article-depth";
+import { GLOBAL_PRODUCT_BY_SLUG } from "@/lib/global-pages";
 
 // All indexable routes: home + legal + every /pages/*.html (products, articles, Solutions,
 // Contact). Canonicals come straight from each record's SEO, so the sitemap can't drift
@@ -36,6 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ARTICLE_DEPTH[a.slug]?.changed,
       ),
     })),
+    // The worldwide pages (2 Dec 2026): new urls beside the India pages.
+    ...Object.values(GLOBAL_PRODUCT_BY_SLUG).map((g) => ({ url: g.seo.canonical, lastModified: "2026-12-02" })),
     ...Object.values(CORE_BY_SLUG).map((c) => ({ url: c.seo.canonical, lastModified: SITE_CHANGED })),
     ...Object.values(JOURNEY_BY_SLUG).map((j) => ({ url: j.seo.canonical, lastModified: later(SITE_CHANGED, j.changed) })),
   ];

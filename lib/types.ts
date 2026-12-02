@@ -55,6 +55,10 @@ export type Product = {
   // 17 Nov 2026: a long-form part under the resources, in the guides' prose (components/Article BlockView).
   guide?: { title: string; sections: Block[] };
   changed?: string; // the sitemap's lastmod when this page last changed by itself
+  // 2 Dec 2026: the worldwide pages (lib/global-pages.ts) reuse this record and ProductPage.
+  heroImage?: string; // a picture in /public when the id has no /hero/<id>.webp
+  heroScreen?: { src: string; caption: string }; // a real screen, shown as on the Svasamm One pages
+  solution?: string; // the contact form's ?solution= value when it differs from id
 };
 
 // Article prose blocks — mirror Article.dc.html norm(): p | note | list | table.
