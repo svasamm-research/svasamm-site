@@ -6,6 +6,8 @@ import { toRoute } from "@/lib/routes";
 import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
+import GuideBar from "./GuideBar";
+import { guideBarFor } from "@/lib/guide-bar";
 
 const CONTACT = toRoute("Contact.dc.html");
 const SOLUTIONS = toRoute("Solutions.dc.html");
@@ -29,8 +31,9 @@ export default function ProductPage({ product: d }: { product: Product }) {
   const one = ONE[d.id];
   const screen = one?.page ?? d.heroScreen;
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
+  const bar = guideBarFor(d);
   return (
-    <div>
+    <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
       <section
         className="pp-hero-wash"
@@ -436,6 +439,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
         <div className="sv-wrap">
           <div
             className="sv-field-deep"
+            data-guide-cta
             style={{ padding: "64px 48px", textAlign: "center" }}
           >
             <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
@@ -473,6 +477,9 @@ export default function ProductPage({ product: d }: { product: Product }) {
           </div>
         </div>
       </section>
+      {/* The guide bar (components/GuideBar.tsx), 2 Dec 2026: slides up after 45 s or halfway
+          through the page, hides over the closing card above. See lib/guide-bar.ts for where. */}
+      {bar && <GuideBar {...bar} contact={CONTACT} />}
     </div>
   );
 }
