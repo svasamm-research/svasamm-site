@@ -57,6 +57,8 @@ export default function Pricing() {
         )}
       </ul>
 
+      <p>Outside India? Pricing in your currency on request. <Link href="/pages/contact.html">Contact us</Link>.</p>
+
       <h2>Tax and invoices</h2>
       <p>All prices exclude 18% GST. A GST tax invoice is issued for every charge.</p>
 

@@ -22,6 +22,12 @@
 - HRMS software (employee records, attendance, shifts, leave, payroll set up for your country): https://svasamm.com/hrms-software
 - CRM software (leads, contacts and companies, deals and a pipeline, follow-ups, activity history): https://svasamm.com/crm-software
 - Helpdesk software (tickets by email or portal, assignment, SLA timers, customer portal, ticket history): https://svasamm.com/helpdesk-software
+- Project management and timesheet software (clients, jobs and recurring jobs, tasks and deadlines, team workload, time tracking, client portal, billing from completed work): https://svasamm.com/project-management-software
+- Food manufacturing software (intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch, the books): https://svasamm.com/food-manufacturing-software
+- United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
+- Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
+- Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg
+- United Kingdom (GBP, VAT 20%, Making Tax Digital, PAYE real-time payroll; set up during onboarding): https://svasamm.com/uk
 - Pricing for these is in your currency, on request.
 
 ## Rice-mill guides

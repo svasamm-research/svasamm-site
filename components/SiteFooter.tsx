@@ -74,6 +74,15 @@ export default function SiteFooter() {
           <Link href="/hrms-software" className="svf-link">HRMS software</Link>
           <Link href="/crm-software" className="svf-link">CRM software</Link>
           <Link href="/helpdesk-software" className="svf-link">Helpdesk software</Link>
+          <Link href="/project-management-software" className="svf-link">Project management software</Link>
+          <Link href="/food-manufacturing-software" className="svf-link">Food manufacturing software</Link>
+        </p>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "8px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
+          <span>By country:</span>
+          <Link href="/ae" className="svf-link">United Arab Emirates</Link>
+          <Link href="/sa" className="svf-link">Saudi Arabia</Link>
+          <Link href="/sg" className="svf-link">Singapore</Link>
+          <Link href="/uk" className="svf-link">United Kingdom</Link>
         </p>
         <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "20px 0 22px" }} />
         <div

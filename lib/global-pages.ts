@@ -18,24 +18,42 @@ import { SCREENS, SITE_URL } from "./site";
 import { faqPageLd } from "./products";
 
 /** One worldwide page and the India page it pairs with. */
-export type GlobalSlug = "erp-software" | "hrms-software" | "crm-software" | "helpdesk-software";
+export type GlobalSlug =
+  | "erp-software" | "hrms-software" | "crm-software" | "helpdesk-software"
+  | "project-management-software" | "food-manufacturing-software"
+  | "ae" | "sa" | "sg" | "uk";
 
-export const GLOBAL_PAIRS: Record<GlobalSlug, { india: string; solution: string }> = {
+// india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
+// lang: a country page (2 Dec 2026, part 2). It carries ONLY its own hreflang (en-AE and so on): the
+// four country pages are not translations of one another, and no India page pairs with them.
+export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string; lang?: string }> = {
   "erp-software": { india: "/pages/erp.html", solution: "erp" },
   "hrms-software": { india: "/pages/hrms.html", solution: "hrms" },
   "crm-software": { india: "/pages/crm.html", solution: "crm" },
   "helpdesk-software": { india: "/pages/service-desk.html", solution: "service-desk" },
+  "project-management-software": { solution: "erp" }, // no India page on svasamm.com: T4Suite is its own site
+  "food-manufacturing-software": { india: "/pages/erp-for-food-industry.html", solution: "erp" },
+  ae: { solution: "erp", lang: "en-AE" },
+  sa: { solution: "erp", lang: "en-SA" },
+  sg: { solution: "erp", lang: "en-SG" },
+  uk: { solution: "erp", lang: "en-GB" },
 };
 
-/** hreflang for a pair: the worldwide page is x-default and "en"; the India page is en-IN. Both pages carry all three. */
+export const COUNTRY_SLUGS = ["ae", "sa", "sg", "uk"] as const;
+
+/** hreflang: a pair carries x-default, "en" and "en-IN" on both pages; an unpaired page x-default and "en"; a country page its own tag only. */
 export function hreflangFor(slug: GlobalSlug): Record<string, string> {
-  const global = `${SITE_URL}/${slug}`;
-  return { "x-default": global, en: global, "en-IN": `${SITE_URL}${GLOBAL_PAIRS[slug].india}` };
+  const self = `${SITE_URL}/${slug}`;
+  const { india, lang } = GLOBAL_PAIRS[slug];
+  if (lang) return { [lang]: self };
+  return { "x-default": self, en: self, ...(india && { "en-IN": `${SITE_URL}${india}` }) };
 }
 
 /** The India page's own path (e.g. "erp.html") -> its worldwide page, so the dispatcher can add the same alternates. */
 export const GLOBAL_BY_INDIA_SLUG: Record<string, GlobalSlug> = Object.fromEntries(
-  (Object.keys(GLOBAL_PAIRS) as GlobalSlug[]).map((g) => [GLOBAL_PAIRS[g].india.replace("/pages/", ""), g]),
+  (Object.keys(GLOBAL_PAIRS) as GlobalSlug[])
+    .filter((g) => GLOBAL_PAIRS[g].india)
+    .map((g) => [GLOBAL_PAIRS[g].india!.replace("/pages/", ""), g]),
 );
 
 const PRICING = "Pricing in your currency on request. Tell us your country and your team size, and we send a quotation in your currency.";
@@ -44,7 +62,7 @@ const ONBOARDING_NOTE =
 
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
-  intro: "The same Svasamm One system, as four pages for businesses in any country.",
+  intro: "The same Svasamm One system, as six pages for businesses in any country.",
   grid: "1fr",
   columns: [
     {
@@ -53,16 +71,26 @@ const OTHER_PAGES = {
         { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
         { title: "CRM software for small business", href: "/crm-software" },
         { title: "Helpdesk software: ticketing with SLA timers", href: "/helpdesk-software" },
+        { title: "Project management and timesheet software", href: "/project-management-software" },
+        { title: "Food manufacturing software", href: "/food-manufacturing-software" },
       ],
     },
   ],
+};
+
+// A country page serves its own country (schema.org areaServed); every other page is Worldwide.
+const AREA: Partial<Record<GlobalSlug, object>> = {
+  ae: { "@type": "Country", name: "United Arab Emirates" },
+  sa: { "@type": "Country", name: "Saudi Arabia" },
+  sg: { "@type": "Country", name: "Singapore" },
+  uk: { "@type": "Country", name: "United Kingdom" },
 };
 
 const jsonLd = (slug: GlobalSlug, name: string, serviceType: string, description: string, crumb: string): object[] => [
   {
     "@context": "https://schema.org", "@type": "Service", name, serviceType, description,
     provider: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: SITE_URL },
-    areaServed: "Worldwide",
+    areaServed: AREA[slug] ?? "Worldwide",
     url: `${SITE_URL}/${slug}`,
   },
   {
@@ -320,9 +348,377 @@ const HELPDESK = build("helpdesk-software", {
   cta: { title: "See the helpdesk with your own SLA", body: "Tell us how your team handles requests today. We show you the helpdesk set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get pricing in your currency" },
 });
 
+// ---------------------------------------------------------------- Projects and timesheets
+// Claims: T4Suite's practice core (svasamm-platform modules/t4suite): clients, jobs and recurring
+// jobs, tasks and deadlines, team workload, time tracking, documents per client, a client portal,
+// billing from completed work, dashboards. Written for any service business; T4Suite is the
+// accountants' edition on its own site. No India page pairs with it (x-default and en alone).
+const PROJECTS = build("project-management-software", {
+  title: "Project Management and Timesheet Software | Svasamm",
+  description: "Project management and timesheet software for service firms: clients, jobs, recurring work, deadlines, team workload, time tracking and billing from completed work.",
+  ld: ["Project management and timesheet software", "Project Management Software", "Clients, jobs and recurring jobs, tasks and deadlines, team workload, time tracking, a client portal and billing from completed work.", "Project management software"],
+  name: "Project management software",
+  badge: "Projects and timesheets · for any country",
+  tagline: "Project management and timesheet software for service firms",
+  blurb: "Every client, every job and every hour in one place. Your team sees what is due, you see who is overloaded, and completed work turns into a bill.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.t4suiteDashboard,
+  featuresTitle: "From the client's request to the bill",
+  features: [
+    { icon: "ph-address-book", title: "Clients and jobs", body: "Each client has its jobs, its contacts and its documents on one page. A job has an owner, a due date and its tasks." },
+    { icon: "ph-arrows-clockwise", title: "Recurring jobs", body: "Work that comes back every month, quarter or year is created on its own schedule, so nobody has to remember it." },
+    { icon: "ph-calendar-check", title: "Tasks and deadlines", body: "Every task has a person and a date. What is due this week and what is already late are one click away." },
+    { icon: "ph-users-three", title: "Team workload", body: "See how much open work each person carries before you hand them more." },
+    { icon: "ph-timer", title: "Time tracking", body: "Your team records time against the client and the job, so you know what each job really cost." },
+    { icon: "ph-receipt", title: "Billing from completed work", body: "Completed jobs and recorded time become a bill, with your country's tax set up during onboarding." },
+  ],
+  builtFor: ["Agencies and studios", "Consultancies", "Engineering and IT services firms", "Accounting and compliance firms"],
+  resources: {
+    title: "More pages",
+    intro: "The accountants' edition has its own site, and the other Svasamm pages serve businesses in any country.",
+    grid: "1fr 1fr",
+    columns: [
+      {
+        heading: "For accounting firms", icon: "ph-calculator", links: [
+          { title: "T4Suite: practice management for accounting and compliance firms", href: "https://t4suite.com" },
+        ],
+      },
+      OTHER_PAGES.columns[0],
+    ],
+  },
+  guide: {
+    title: "Choosing project management software for a service firm",
+    sections: [
+      p("What a service firm needs from it", "A service firm sells time and finished work. The questions that matter are simple: what is due, who is doing it, how long it took, and whether it has been billed. Project management software answers them from one record, so the answer does not depend on who you ask or which spreadsheet is current."),
+      { type: "list", h: "What Svasamm's project management covers", items: [
+        { b: "Clients.", t: "One page per client with its contacts, its jobs and its documents." },
+        { b: "Jobs and recurring jobs.", t: "One-off work and work that repeats on a schedule, each with an owner and a due date." },
+        { b: "Tasks and deadlines.", t: "Each task has a person and a date, and late work shows up on its own." },
+        { b: "Team workload.", t: "Open work per person, so work is shared out fairly." },
+        { b: "Time tracking.", t: "Time recorded against the client and the job." },
+        { b: "Documents per client.", t: "The files for each client kept with the client, not in someone's inbox." },
+        { b: "A client portal.", t: "Clients see their own work and share documents with you." },
+        { b: "Billing and dashboards.", t: "Completed work becomes a bill, and the dashboard shows what is due, late and unbilled." },
+      ] },
+      p("Built in an accounting practice, written for any service business", "This core was first built as T4Suite for accounting and compliance firms, which run hundreds of recurring deadlines a year for many clients. The same core suits any firm that does work for clients on a schedule: agencies, consultancies, engineering and IT services firms. If you run an accounting firm, T4Suite at t4suite.com is the edition made for you."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For project management, we load your clients and open jobs, set up your recurring work and your team, and set your billing up with your country's tax and currency."),
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is project management software for a service firm?", a: "It is one place for your clients, jobs, tasks, deadlines and time, so you know what is due, who is doing it, what it cost and whether it has been billed." },
+    { q: "Does it track time?", a: "Yes. Your team records time against the client and the job, and the time feeds the job's cost and the bill." },
+    { q: "Can it create work that repeats every month?", a: "Yes. Recurring jobs are created on their own schedule, monthly, quarterly or yearly, each with its owner and due date." },
+    { q: "Can our clients see their work?", a: "Yes. A client portal lets each client see their own work and share documents with you." },
+    { q: "Is there an edition for accounting firms?", a: "Yes. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
+  ],
+  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply within one business day with a quotation.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+// ---------------------------------------------------------------- Food manufacturing
+// Claims: Millingo's milling core (svasamm-platform modules/millingo), generalised, 2 Dec 2026:
+// gate (weigh twice at your weighbridge, gate sample, bench quality check), mill/batch.go (a batch
+// moves scheduled -> drying -> pre-QC -> milling -> post-QC -> second-person approval -> packing,
+// with expected and actual outputs), mill/stock.go (by-products credited against the main product's
+// cost), market/dispatch.go (order, loading weighed, dispatch), the books in Svasamm Finance.
+// Left out as mill-specific or not built: CMR/levy, gunny, fortification, recipes and bills of
+// material, expiry dates, recall traceability.
+const FOOD = build("food-manufacturing-software", {
+  title: "Food Manufacturing Software and Food ERP | Svasamm",
+  description: "Food manufacturing software: intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch and the books in one food ERP.",
+  ld: ["Food manufacturing software", "Food ERP Software", "Intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch and the books.", "Food manufacturing software"],
+  name: "Food manufacturing software",
+  badge: "Food ERP · for any country",
+  tagline: "Food manufacturing software, from the weighbridge to the books",
+  blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.millingoBatches,
+  featuresTitle: "The whole plant on one system",
+  features: [
+    { icon: "ph-truck", title: "Intake at the gate", body: "A lorry is weighed in loaded and out empty at your weighbridge. A sample is taken at the gate and checked at the bench before the load is accepted." },
+    { icon: "ph-flow-arrow", title: "Batches through stages", body: "Each batch is scheduled, checked before and after processing, approved by a second person, and packed. The board shows where every batch is." },
+    { icon: "ph-chart-bar", title: "Yield and by-products", body: "Each batch records what came out against what was expected. By-products are valued and reduce the cost of the main product." },
+    { icon: "ph-warehouse", title: "Raw material and finished goods", body: "Stock of what came in and what was made, by place, valued in the books as it moves." },
+    { icon: "ph-package", title: "Dispatch", body: "From the order to the loaded lorry, with the load weighed before it leaves." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every receipt, batch and dispatch posts to the books, so the trial balance is ready when the month ends." },
+  ],
+  builtFor: ["Grain and rice mills", "Food processors", "Makers who buy produce by the lorry", "Plants with a weighbridge and a lab"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to running a mill, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr",
+    columns: [
+      {
+        heading: "Food and mills", icon: "ph-grains", links: [
+          { title: "Millingo: software for grain and rice mills", href: "/pages/millingo.html" },
+        ],
+      },
+      OTHER_PAGES.columns[0],
+    ],
+  },
+  guide: {
+    title: "Choosing food manufacturing software",
+    sections: [
+      p("What food manufacturing software has to do", "A food plant buys a raw material whose weight and quality vary with every load, turns it into a main product and by-products, and sells both. The software has to know what arrived, what it was worth, what came out of each batch, and where the stock is now. If those four facts live in four places, nobody can say what a batch earned until long after it was sold."),
+      { type: "list", h: "What Svasamm's food ERP covers", items: [
+        { b: "Intake.", t: "Weighed in and out at your weighbridge, a gate sample, and a quality check at the bench before the load is accepted." },
+        { b: "Batches.", t: "Each batch moves through its stages: scheduled, checked before processing, processed, checked after, approved by a second person, packed." },
+        { b: "Yield.", t: "What came out of each batch against what was expected, so a poor batch is seen the same day." },
+        { b: "By-products.", t: "Valued and credited against the main product's cost. For grain and rice mills, that is bran, husk and broken grain." },
+        { b: "Stock.", t: "Raw material and finished goods, by place, valued as they move." },
+        { b: "Dispatch.", t: "Order, loading weighed, and the lorry sent." },
+        { b: "Books.", t: "Receipts, batches and dispatches post to the ledger as they happen." },
+      ] },
+      p("Where it comes from", "This is the core of Millingo, Svasamm's software for grain and rice mills, where it runs the gate, the floor and the books every day. The stages of a batch are a grain mill's today: drying where needed, a check before milling, milling, a check after, approval and packing. If your process has different stages, describe it on the first call and we tell you plainly how it fits."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a food plant, we set up your materials and products, your weighbridge and quality checks, your stock places, your tax and currency, and your opening stock and balances."),
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is food manufacturing software?", a: "It is one system for a food plant's intake, batches, yield, stock, dispatch and books, so each figure is entered once and the cost of every batch is known." },
+    { q: "Does it work with our weighbridge?", a: "Yes. A lorry is weighed in loaded and out empty, and the net weight is the one the books use." },
+    { q: "Does it track yield?", a: "Yes. Each batch records its outputs against what was expected, main product and by-products." },
+    { q: "How are by-products costed?", a: "By-products are valued and their value is deducted from the cost of the main product." },
+    { q: "Is it only for rice mills?", a: "It was built for grain and rice mills, and that is where it runs today. If you make something else, tell us your process on the first call and we say plainly how it fits." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and plant size, and we reply with a quotation." },
+  ],
+  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply within one business day with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+// ---------------------------------------------------------------- Country pages
+// Each country page carries that country's own facts, from OFFICIAL sources only, read on
+// 2 Dec 2026 and cited on the page. A fact we could not read on an official page is left out.
+// Support hours: Mithun has not set hours abroad, so the pages say "agreed at onboarding".
+const READ_ON = "2 Dec 2026";
+const SUPPORT = "We agree support hours with you at onboarding, in your time zone, and a person from the team that set your system up answers.";
+const sources = (rows: [string, string][]): Block => ({
+  type: "table", h: "Official sources for the facts on this page",
+  cols: ["Fact", "Official source", "Read on"],
+  rows: rows.map(([fact, url]) => [fact, url, READ_ON]),
+});
+
+const AE = build("ae", {
+  title: "ERP and HR Software for the UAE | Svasamm",
+  description: "ERP, HR and payroll software for UAE businesses: VAT at 5%, Corporate Tax, e-invoicing and WPS payroll set up during onboarding. Pricing in AED on request.",
+  ld: ["Business software for the UAE", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Arab Emirates, set up for VAT, Corporate Tax, e-invoicing and WPS during onboarding.", "UAE"],
+  name: "Svasamm for the UAE",
+  badge: "United Arab Emirates",
+  tagline: "ERP, HR and payroll software for businesses in the UAE",
+  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for UAE VAT, Corporate Tax, e-invoicing and the Wage Protection System. Pricing in AED on request.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsOrders,
+  featuresTitle: "Set up for the UAE during onboarding",
+  features: [
+    { icon: "ph-currency-circle-dollar", title: "AED and VAT at 5%", body: "Your books, invoices and reports in dirhams, with VAT at the standard 5% on every line and your VAT return figures from the books." },
+    { icon: "ph-scales", title: "Corporate Tax", body: "Corporate Tax is 0% on taxable income up to AED 375,000 and 9% above it. Your chart of accounts is set up so the taxable profit can be read from the books." },
+    { icon: "ph-file-text", title: "E-invoicing from 2027", body: "Businesses with revenue of AED 50 million or more go live on 1 January 2027, and the rest on 1 July 2027. We plan with you how your invoices reach your accredited service provider." },
+    { icon: "ph-money", title: "Payroll through WPS", body: "Private-sector wages are paid through the Wage Protection System. Payroll is set up so each month's salaries are ready to pay through your bank or exchange house." },
+    { icon: "ph-calendar", title: "Your working week", body: "The federal government works Monday to Friday, with Saturday and Sunday off. Your own week, shifts and holidays are set up in attendance and payroll." },
+    { icon: "ph-headset", title: "Support", body: SUPPORT },
+  ],
+  builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Service and project firms", "Businesses with staff on WPS payroll"],
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  guide: {
+    title: "Running your business software in the UAE",
+    sections: [
+      p("Who we serve in the UAE", "Small and mid-sized businesses that buy, stock, make or sell, and service firms that bill for their time: traders and distributors in the free zones and on the mainland, manufacturers and food makers, agencies and consultancies. If you run more than about ten people and your books, stores and payroll live in separate tools, Svasamm One brings them into one."),
+      { type: "list", h: "What we set up for you during onboarding", items: [
+        { b: "Currency.", t: "AED as your base currency, with other currencies for import and export." },
+        { b: "VAT.", t: "VAT at the 5% standard rate on your invoices and bills, and the figures your return needs." },
+        { b: "Corporate Tax.", t: "A chart of accounts from which taxable income can be read: 0% up to AED 375,000, 9% above it." },
+        { b: "E-invoicing.", t: "Your invoices prepared for the UAE e-invoicing system, and the hand-over to your accredited service provider agreed with you before your go-live date." },
+        { b: "Payroll.", t: "Salaries, allowances and deductions, with each month's payroll ready to pay through WPS." },
+      ] },
+      p("Support hours", SUPPORT),
+      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in AED."),
+      sources([
+        ["VAT standard rate 5%", "https://tax.gov.ae/en/taxes/vat.aspx (Federal Tax Authority)"],
+        ["Corporate Tax 0% up to AED 375,000, 9% above; from financial years starting on or after 1 June 2023", "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax (UAE Government portal)"],
+        ["E-invoicing: revenue AED 50 million or more from 1 January 2027; others from 1 July 2027 (Ministerial Decision No. 244 of 2025, as amended)", "https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/ (Ministry of Finance)"],
+        ["Wages paid through the Wage Protection System", "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages (UAE Government portal; MOHRE)"],
+        ["Federal working week Monday to Friday, weekend Saturday and Sunday", "https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector (UAE Government portal)"],
+      ]),
+    ],
+  },
+  faqs: [
+    { q: "Does Svasamm handle UAE VAT?", a: "Yes. VAT at the 5% standard rate is set up on your invoices and bills during onboarding, and the figures for your VAT return come from the books." },
+    { q: "Is it ready for UAE e-invoicing?", a: "Your invoices are prepared for the UAE e-invoicing system during onboarding, and we agree the hand-over to your accredited service provider with you before your go-live date: 1 January 2027 for revenue of AED 50 million or more, 1 July 2027 for the rest." },
+    { q: "Can payroll pay salaries through WPS?", a: "Payroll is set up so each month's salaries are ready to pay through the Wage Protection System via your bank or exchange house." },
+    { q: "Can we work in AED?", a: "Yes. AED is your base currency, and other currencies can be used for imports and exports." },
+    { q: "What are your support hours for the UAE?", a: "We agree support hours with you at onboarding, in your time zone." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in AED." },
+  ],
+  cta: { title: "Get pricing in your currency", body: "Tell us what your UAE business does and how many people work in it. We reply within one business day with a quotation in AED.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+const SA = build("sa", {
+  title: "ERP and HR Software for Saudi Arabia | Svasamm",
+  description: "ERP, HR and payroll software for Saudi businesses: VAT at 15%, ZATCA e-invoicing (Fatoora) and GOSI payroll set up during onboarding. Pricing in SAR on request.",
+  ld: ["Business software for Saudi Arabia", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Saudi Arabia, set up for VAT, ZATCA e-invoicing and GOSI during onboarding.", "Saudi Arabia"],
+  name: "Svasamm for Saudi Arabia",
+  badge: "Saudi Arabia",
+  tagline: "ERP, HR and payroll software for businesses in Saudi Arabia",
+  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT at 15%, ZATCA e-invoicing and GOSI. Pricing in SAR on request.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsGrn,
+  featuresTitle: "Set up for Saudi Arabia during onboarding",
+  features: [
+    { icon: "ph-currency-circle-dollar", title: "SAR and VAT at 15%", body: "Your books, invoices and reports in riyals, with VAT at 15% on taxable goods and services, the rate since 1 July 2020." },
+    { icon: "ph-file-text", title: "ZATCA e-invoicing", body: "Since the Generation phase (4 December 2021), invoices come from a compliant solution. In the Integration phase, ZATCA notifies each wave in advance. We set up your invoices for the phase you are in." },
+    { icon: "ph-shield-check", title: "GOSI", body: "Employees are registered with GOSI and contributions are paid monthly. Payroll is set up with the contributions for your Saudi and non-Saudi staff." },
+    { icon: "ph-calendar", title: "Sunday to Thursday", body: "The official working week is Sunday to Thursday, with Friday and Saturday off. Your own shifts and holidays are set up in attendance." },
+    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
+    { icon: "ph-headset", title: "Support", body: SUPPORT },
+  ],
+  builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Contracting and service firms", "Businesses moving off spreadsheets for ZATCA"],
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  guide: {
+    title: "Running your business software in Saudi Arabia",
+    sections: [
+      p("Who we serve in Saudi Arabia", "Small and mid-sized businesses that must invoice through a compliant e-invoicing solution and want their books, stores and payroll in the same place: traders and distributors, manufacturers and food makers, contracting and service firms."),
+      { type: "list", h: "What we set up for you during onboarding", items: [
+        { b: "Currency.", t: "SAR as your base currency, with other currencies for imports." },
+        { b: "VAT.", t: "VAT at 15% on your invoices and bills, and the figures for your return from the books." },
+        { b: "E-invoicing.", t: "Invoices from the system, never from a spreadsheet or a word processor, prepared for the ZATCA phase and wave your business is in." },
+        { b: "Payroll.", t: "Salaries, allowances and deductions, with GOSI contributions for each employee." },
+        { b: "Working week.", t: "Sunday to Thursday, with your own shifts and holidays." },
+      ] },
+      p("Phase two waves", "ZATCA brings taxpayers into the Integration phase in waves, chosen by their VAT revenue, and tells each wave at least six months ahead. Tell us whether you have been notified, and we plan your onboarding to finish before your date."),
+      p("Support hours", SUPPORT),
+      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in SAR."),
+      sources([
+        ["VAT 15% from 1 July 2020 (Royal Order A/638)", "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx (ZATCA)"],
+        ["E-invoicing: Generation phase from 4 December 2021; Integration phase in waves from 1 January 2023", "https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/What-is-e-invoicing.aspx (ZATCA)"],
+        ["GOSI registration and monthly contributions", "https://www.gosi.gov.sa/GOSIOnline/FAQ_Employer?locale=en_US (GOSI)"],
+        ["Working week Sunday to Thursday, weekend Friday and Saturday", "https://my.gov.sa/en/news/6250 (Saudi National Portal)"],
+      ]),
+    ],
+  },
+  faqs: [
+    { q: "Does Svasamm handle Saudi VAT?", a: "Yes. VAT at 15% is set up on your invoices and bills during onboarding, and the figures for your return come from the books." },
+    { q: "Does it meet ZATCA e-invoicing?", a: "Invoices are issued from the system and prepared during onboarding for the ZATCA phase and wave your business is in. Tell us your integration date and we plan to finish before it." },
+    { q: "Does payroll include GOSI?", a: "Yes. Payroll is set up with GOSI contributions for your employees during onboarding." },
+    { q: "Can attendance follow a Sunday to Thursday week?", a: "Yes. Your working week, shifts and holidays are set up in attendance." },
+    { q: "What are your support hours for Saudi Arabia?", a: "We agree support hours with you at onboarding, in your time zone." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SAR." },
+  ],
+  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and your ZATCA wave if you know it. We reply within one business day with a quotation in SAR.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+const SG = build("sg", {
+  title: "ERP and HR Software for Singapore | Svasamm",
+  description: "ERP, HR and payroll software for Singapore businesses: GST at 9%, InvoiceNow and CPF payroll set up during onboarding. Pricing in SGD on request.",
+  ld: ["Business software for Singapore", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Singapore, set up for GST, InvoiceNow and CPF during onboarding.", "Singapore"],
+  name: "Svasamm for Singapore",
+  badge: "Singapore",
+  tagline: "ERP, HR and payroll software for businesses in Singapore",
+  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for GST at 9%, InvoiceNow and CPF. Pricing in SGD on request.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.peoplePayroll,
+  featuresTitle: "Set up for Singapore during onboarding",
+  features: [
+    { icon: "ph-currency-circle-dollar", title: "SGD and GST at 9%", body: "Your books and invoices in Singapore dollars, with GST at 9% on standard-rated supplies, the rate since 1 January 2024." },
+    { icon: "ph-file-text", title: "InvoiceNow", body: "IRAS is bringing GST-registered businesses onto InvoiceNow in phases, starting with new voluntary registrants. We plan with you how your invoice data reaches the InvoiceNow network." },
+    { icon: "ph-piggy-bank", title: "CPF", body: "Employers pay CPF for Singapore Citizens and Permanent Residents earning more than $50 a month. Payroll is set up with the rates for each employee's age band." },
+    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
+    { icon: "ph-users-three", title: "HR and attendance", body: "Employee records, attendance, shifts and leave on the same system as payroll." },
+    { icon: "ph-headset", title: "Support", body: SUPPORT },
+  ],
+  builtFor: ["Trading and distribution companies", "Food makers and manufacturers", "Service and project firms", "Growing teams on CPF payroll"],
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  guide: {
+    title: "Running your business software in Singapore",
+    sections: [
+      p("Who we serve in Singapore", "Small and mid-sized businesses whose books, stock and payroll have outgrown separate tools: traders and distributors, food makers and manufacturers, and service firms that bill for their time."),
+      { type: "list", h: "What we set up for you during onboarding", items: [
+        { b: "Currency.", t: "SGD as your base currency, with other currencies for trade." },
+        { b: "GST.", t: "GST at 9% on standard-rated supplies, and the figures for your return from the books." },
+        { b: "InvoiceNow.", t: "Your invoices prepared for InvoiceNow, with the hand-over agreed with you for your phase." },
+        { b: "Payroll.", t: "CPF contributions by age band for Citizens and Permanent Residents." },
+      ] },
+      p("When InvoiceNow applies to you", "IRAS started with companies registering for GST voluntarily from 1 November 2025, extended it to all new voluntary registrants from 1 April 2026, and has announced that every GST-registered business will be brought on by April 2031. Tell us your registration date and we plan your setup for it."),
+      p("Support hours", SUPPORT),
+      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in SGD."),
+      sources([
+        ["GST 9% from 1 January 2024", "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-rate-change/gst-rate-change-for-business/overview-of-gst-rate-change (IRAS)"],
+        ["InvoiceNow requirement and its phases", "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-invoicenow-requirement (IRAS)"],
+        ["InvoiceNow for all GST-registered businesses by April 2031", "https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031 (IRAS)"],
+        ["CPF for Citizens and PRs earning above $50 a month; rates by age band", "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay (CPF Board)"],
+      ]),
+    ],
+  },
+  faqs: [
+    { q: "Does Svasamm handle Singapore GST?", a: "Yes. GST at 9% is set up on standard-rated supplies during onboarding, and the figures for your return come from the books." },
+    { q: "Does it work with InvoiceNow?", a: "Your invoices are prepared for InvoiceNow during onboarding, and the hand-over to the InvoiceNow network is agreed with you for the phase that applies to your business." },
+    { q: "Does payroll calculate CPF?", a: "Yes. Payroll is set up with CPF rates by age band for Citizens and Permanent Residents." },
+    { q: "Can we work in SGD?", a: "Yes. SGD is your base currency, and other currencies can be used for trade." },
+    { q: "What are your support hours for Singapore?", a: "We agree support hours with you at onboarding, in your time zone." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SGD." },
+  ],
+  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and how many people work in it. We reply within one business day with a quotation in SGD.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
+const UK = build("uk", {
+  title: "ERP and HR Software for the UK | Svasamm",
+  description: "ERP, HR and payroll software for UK businesses: VAT at 20%, Making Tax Digital records and PAYE real-time payroll set up during onboarding. Pricing in GBP on request.",
+  ld: ["Business software for the United Kingdom", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Kingdom, set up for VAT, Making Tax Digital and PAYE during onboarding.", "United Kingdom"],
+  name: "Svasamm for the UK",
+  badge: "United Kingdom",
+  tagline: "ERP, HR and payroll software for businesses in the UK",
+  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT, Making Tax Digital and PAYE. Pricing in GBP on request.",
+  ctaPrimary: "Get pricing in your currency",
+  heroScreen: SCREENS.materialsCount,
+  featuresTitle: "Set up for the UK during onboarding",
+  features: [
+    { icon: "ph-currency-circle-dollar", title: "GBP and VAT", body: "Your books and invoices in pounds, with VAT at the standard 20%, the reduced 5% and the zero rate where each applies." },
+    { icon: "ph-file-text", title: "Making Tax Digital", body: "VAT-registered businesses keep digital records and file VAT returns through software. Your VAT records are kept in the books from the first invoice, and the filing route is agreed with you at onboarding." },
+    { icon: "ph-money", title: "PAYE in real time", body: "Employers report pay to HMRC on or before payday in a Full Payment Submission. Payroll is set up so each run's figures are ready for it." },
+    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
+    { icon: "ph-users-three", title: "HR and attendance", body: "Employee records, attendance, shifts and leave on the same system as payroll." },
+    { icon: "ph-headset", title: "Support", body: SUPPORT },
+  ],
+  builtFor: ["Manufacturers and food makers", "Wholesalers and distributors", "Service and project firms", "Growing teams leaving spreadsheets"],
+  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr", columns: [OTHER_PAGES.columns[0]] },
+  guide: {
+    title: "Running your business software in the UK",
+    sections: [
+      p("Who we serve in the UK", "Small and mid-sized businesses that buy, stock, make or sell, and want their books, stores and payroll in one system: manufacturers and food makers, wholesalers and distributors, and service firms."),
+      { type: "list", h: "What we set up for you during onboarding", items: [
+        { b: "Currency.", t: "GBP as your base currency, with other currencies for import and export." },
+        { b: "VAT.", t: "The standard 20%, reduced 5% and zero rates on your invoices and bills." },
+        { b: "Making Tax Digital.", t: "Digital VAT records kept in the books, and the route for filing your VAT return through software agreed with you." },
+        { b: "Payroll.", t: "Each payroll run prepared for PAYE real-time reporting on or before payday." },
+      ] },
+      p("Support hours", SUPPORT),
+      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in GBP."),
+      sources([
+        ["VAT rates: standard 20%, reduced 5%, zero 0%", "https://www.gov.uk/vat-rates (GOV.UK)"],
+        ["Making Tax Digital for VAT: digital records and returns filed through software", "https://www.gov.uk/government/publications/vat-notice-70022-making-tax-digital-for-vat/vat-notice-70022-making-tax-digital-for-vat (HMRC, VAT Notice 700/22)"],
+        ["PAYE: Full Payment Submission on or before payday", "https://www.gov.uk/running-payroll/reporting-to-hmrc (GOV.UK)"],
+      ]),
+    ],
+  },
+  faqs: [
+    { q: "Does Svasamm handle UK VAT?", a: "Yes. The standard, reduced and zero rates are set up on your invoices and bills during onboarding." },
+    { q: "Is it ready for Making Tax Digital?", a: "Your VAT records are kept digitally in the books from the first invoice, and the route for filing your VAT return through software is agreed with you at onboarding." },
+    { q: "Does payroll work with PAYE real-time reporting?", a: "Payroll is set up during onboarding so each run's figures are ready for the Full Payment Submission HMRC expects on or before payday." },
+    { q: "Can we work in GBP?", a: "Yes. GBP is your base currency, and other currencies can be used for trade." },
+    { q: "What are your support hours for the UK?", a: "We agree support hours with you at onboarding, in your time zone." },
+    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in GBP." },
+  ],
+  cta: { title: "Get pricing in your currency", body: "Tell us what your UK business does and how many people work in it. We reply within one business day with a quotation in GBP.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+});
+
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
   "hrms-software": HRMS,
   "crm-software": CRM,
   "helpdesk-software": HELPDESK,
+  "project-management-software": PROJECTS,
+  "food-manufacturing-software": FOOD,
+  ae: AE,
+  sa: SA,
+  sg: SG,
+  uk: UK,
 };
