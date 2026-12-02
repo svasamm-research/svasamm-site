@@ -165,10 +165,10 @@ export const SCREENS = {
   peoplePhoneAttendance: S("people-phone-attendance", "Svasamm People · attendance on a phone"),
   t4suiteDashboard: S("t4suite-dashboard", "T4Suite · the dashboard"),
   lucozeBeds: S("lucoze-beds", "Lucoze · the bed board"),
-  materialsOrders: S("materials-orders", "Svasamm Materials · purchase orders"),
-  materialsGrn: S("materials-grn", "Svasamm Materials · goods received, matched to the bill"),
-  materialsCount: S("materials-count", "Svasamm Materials · stock counts"),
-  materialsReorder: S("materials-reorder", "Svasamm Materials · reorder levels"),
+  materialsOrders: S("materials-orders", "Svasamm One ERP · purchase orders"),
+  materialsGrn: S("materials-grn", "Svasamm One ERP · goods received, matched to the bill"),
+  materialsCount: S("materials-count", "Svasamm One ERP · stock counts"),
+  materialsReorder: S("materials-reorder", "Svasamm One ERP · reorder levels"),
 } satisfies Record<string, Screen>;
 
 // The products that run on Svasamm One, each in the colour decided for it in the Svasamm
