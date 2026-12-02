@@ -14,8 +14,28 @@
 - ERP System — finance, purchase and stores (three-way match, moving-average stock, stock counts, vendor rating); can be taken on its own: https://svasamm.com/pages/erp.html
 - DMS — distributor management for OEM channels: https://svasamm.com/pages/dms.html
 - CRM: https://svasamm.com/pages/crm.html
-- Service Desk (ITSM): https://svasamm.com/pages/service-desk.html
+- Helpdesk and ticketing software: tickets by email or portal, assignment, SLA timers, customer portal: https://svasamm.com/pages/service-desk.html
 - Pricing: https://svasamm.com/pricing
+
+## For businesses outside India
+- ERP software (finance, purchase, stores, billing; set up for your country's tax and currency): https://svasamm.com/erp-software
+- HRMS software (employee records, attendance, shifts, leave, payroll set up for your country): https://svasamm.com/hrms-software
+- CRM software (leads, contacts and companies, deals and a pipeline, follow-ups, activity history): https://svasamm.com/crm-software
+- Helpdesk software (tickets by email or portal, assignment, SLA timers, customer portal, ticket history): https://svasamm.com/helpdesk-software
+- Project management and timesheet software (clients, jobs and recurring jobs, tasks and deadlines, team workload, time tracking, client portal, billing from completed work): https://svasamm.com/project-management-software
+- Food manufacturing software and FMCG (intake with weighbridge and quality checks, batches through stages, yield and by-products, stock, dispatch, the books): https://svasamm.com/food-manufacturing-software
+- Construction ERP software (purchase and stores for each site, labour attendance and payroll, cost centres and budgets, jobs and timesheets, the books; no estimating, drawings or scheduling): https://svasamm.com/construction-erp-software
+- Transport management software (trips, vehicles, drivers' ledger, diesel and road costs, upkeep and reminders, purchase and stores, payroll, the books; no GPS tracking or route planning): https://svasamm.com/transport-management-software
+- Manufacturing ERP software (purchase and stores for raw material and consumables, costing by job or batch with cost centres, shifts and overtime, payroll, the books; includes steel and metals, and engineering workshops and fabrication; no production scheduling, bills of material, CAD or machine data): https://svasamm.com/manufacturing-erp-software
+- Retail ERP software (purchase and stores across shops and a warehouse, stock transfers and counts, staff attendance, shifts, payroll, the books; works beside the shop's own billing counter, no point of sale or online shop): https://svasamm.com/retail-erp-software
+- Distribution management software (purchase, stock across godowns, invoices with tax on every line, credit limits that stop a sale, receivables by age, the books; for distributors, wholesalers and the brands that sell through them; no van sales or route planning): https://svasamm.com/distribution-management-software
+- Healthcare ERP software (purchase, stores by place, shifts and rosters, payroll, equipment and the books for hospitals and clinics; patient care software is Lucoze, https://lucoze.com): https://svasamm.com/healthcare-erp-software
+- Consulting ERP software (invoices with tax on every line, receivables by age, cost by team and client with cost centres, payroll, attendance, the books; for consulting and professional services firms; timesheets and billing from completed work are on the project management page; no milestone or retainer billing): https://svasamm.com/consulting-erp-software
+- United Arab Emirates (AED, VAT 5%, Corporate Tax, e-invoicing from 2027, WPS payroll; set up during onboarding): https://svasamm.com/ae
+- Saudi Arabia (SAR, VAT 15%, ZATCA e-invoicing, GOSI payroll; set up during onboarding): https://svasamm.com/sa
+- Singapore (SGD, GST 9%, InvoiceNow, CPF payroll; set up during onboarding): https://svasamm.com/sg
+- United Kingdom (GBP, VAT 20%, Making Tax Digital, PAYE real-time payroll; set up during onboarding): https://svasamm.com/uk
+- Pricing for these is in your currency, on request.
 
 ## Rice-mill guides
 - Best rice mill software (how to choose): https://svasamm.com/pages/best-rice-mill-software.html

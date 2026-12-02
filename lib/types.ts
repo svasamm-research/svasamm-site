@@ -1,6 +1,8 @@
 // Content types — shaped to the planned Sanity schemas (README §Content model) so the
 // in-repo data can be migrated to Sanity later without touching components.
 
+import type { Screen } from "./site";
+
 export type Seo = {
   metaTitle: string;
   metaDescription: string;
@@ -55,6 +57,10 @@ export type Product = {
   // 17 Nov 2026: a long-form part under the resources, in the guides' prose (components/Article BlockView).
   guide?: { title: string; sections: Block[] };
   changed?: string; // the sitemap's lastmod when this page last changed by itself
+  // 2 Dec 2026: the worldwide pages (lib/global-pages.ts) reuse this record and ProductPage.
+  heroImage?: string; // a picture in /public when the id has no /hero/<id>.webp
+  heroScreen?: Screen; // a real screen, shown as on the Svasamm One pages
+  solution?: string; // the contact form's ?solution= value when it differs from id
 };
 
 // Article prose blocks — mirror Article.dc.html norm(): p | note | list | table.

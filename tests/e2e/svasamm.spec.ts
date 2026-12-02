@@ -160,9 +160,55 @@ test("guide bar: halfway up, hides at the closing card, stays closed", async ({ 
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.6));
   await page.waitForTimeout(400);
   await expect(page.locator("[data-guide-bar]")).toBeHidden();
-  // Not on a page that is not a guide.
-  await page.goto("/pages/millingo.html");
-  await expect(page.locator("[data-guide-bar]")).toHaveCount(0);
+  // Not on a page that is not a guide, nor on pricing, contact or a Svasamm Digital or DMS page.
+  for (const path of ["/pricing", "/privacy", "/pages/contact.html", "/pages/digital-schools.html", "/pages/dms.html"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-guide-bar]")).toHaveCount(0);
+  }
+});
+
+// The guide bar on the product pages (2 Dec 2026): its words, its walkthrough link, and none on the header's old links.
+const BAR_PAGES: [string, string, string][] = [
+  ["/pages/millingo.html", "Ask us how Millingo handles it.", "millingo"],
+  ["/pages/hrms.html", "Ask us how Svasamm People handles it.", "hrms"],
+  ["/pages/service-desk.html", "Ask us how Svasamm Helpdesk handles it.", "service-desk"],
+  ["/erp-software", "Ask us how Svasamm ERP handles it.", "erp"],
+  ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
+  ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
+  ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
+  ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
+  ["/healthcare-erp-software", "Ask us how Svasamm runs a healthcare business.", "erp"],
+  ["/consulting-erp-software", "Ask us how Svasamm runs a professional services business.", "erp"],
+  ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
+];
+for (const [path, words, solution] of BAR_PAGES) {
+  test(`guide bar on ${path}: its words and the pre-selected solution`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(path);
+    const bar = page.locator("[data-guide-bar]");
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => {
+      const b = document.querySelector("[data-read]") as HTMLElement;
+      scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
+    });
+    await expect(bar).toBeVisible();
+    await expect(bar).toContainText(words);
+    await expect(bar.getByRole("link", { name: "Book a walkthrough" })).toHaveAttribute("href", `/pages/contact.html?solution=${solution}`);
+    await page.evaluate(() => document.querySelector("[data-guide-cta]")!.scrollIntoView({ block: "center" }));
+    await expect(bar).toBeHidden();
+  });
+}
+
+test("header: three menus, Sign in and Talk to us, no Pricing or Contact link", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/pricing");
+  const header = page.locator("header").first();
+  await expect(header.getByRole("button", { name: /^(Products|Industries|Resources)$/ })).toHaveCount(3);
+  await expect(header.getByRole("link", { name: "Pricing", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Contact", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Talk to us" })).toBeVisible();
+  await expect(page.locator("footer").getByRole("link", { name: "Pricing" }).first()).toBeAttached();
+  await expect(page.getByRole("link", { name: "Back to site" })).toHaveCount(0);
 });
 
 test("journey: scrolling to a stage shows its screen", async ({ page }) => {
@@ -381,4 +427,184 @@ test("food owner guides: guide bar, product box, linked from the hub", async ({ 
   await page.goto("/pages/erp-for-food-industry.html");
   for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"])
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
+});
+
+// 2 Dec 2026: the worldwide pages. Each pairs with its India page by hreflang, speaks to any country
+// (no India in title, H1 or description), shows no price figure and offers pricing in the visitor's currency.
+const GLOBAL = [
+  { path: "/erp-software", india: "/pages/erp.html" },
+  { path: "/hrms-software", india: "/pages/hrms.html" },
+  { path: "/crm-software", india: "/pages/crm.html" },
+  { path: "/helpdesk-software", india: "/pages/service-desk.html" },
+  { path: "/food-manufacturing-software", india: "/pages/erp-for-food-industry.html" },
+];
+for (const g of GLOBAL) {
+  test(`worldwide page ${g.path}: hreflang pair, no India in title, no price`, async ({ page }) => {
+    await page.goto(g.path);
+    const alt = async (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`).getAttribute("href");
+    expect(await alt("x-default")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en-IN")).toBe(`https://svasamm.com${g.india}`);
+    expect(await page.title()).not.toMatch(/india/i);
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/india/i);
+    expect(await page.locator("h1").innerText()).not.toMatch(/india/i);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    await expect(page.locator('a[href^="/pages/contact.html?solution="]').first()).toBeAttached();
+    // The India page keeps its own canonical and carries the same pair.
+    await page.goto(g.india);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://svasamm.com${g.india}`);
+    expect(await alt("x-default")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en-IN")).toBe(`https://svasamm.com${g.india}`);
+  });
+}
+
+// No India page pairs with projects: x-default and en only, and no en-IN.
+test("worldwide page /project-management-software: x-default and en, no India, no price", async ({ page }) => {
+  await page.goto("/project-management-software");
+  const alt = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+  expect(await alt("x-default").getAttribute("href")).toBe("https://svasamm.com/project-management-software");
+  expect(await alt("en").getAttribute("href")).toBe("https://svasamm.com/project-management-software");
+  await expect(alt("en-IN")).toHaveCount(0);
+  expect(await page.title()).not.toMatch(/india/i);
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+  expect(text).toMatch(/Pricing in your currency on request/);
+  await expect(page.locator('a[href="https://t4suite.com"]').first()).toBeAttached();
+});
+
+// Industry pages (2 Dec 2026): worldwide, no India page of their own (x-default and en only), no price,
+// an "In India" section, the India and outside-India answers, and only what the modules do today.
+const INDUSTRY: { path: string; india?: string }[] = [
+  { path: "/construction-erp-software" },
+  { path: "/transport-management-software" },
+  { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
+  { path: "/retail-erp-software" },
+  { path: "/distribution-management-software" },
+  { path: "/healthcare-erp-software" },
+  { path: "/consulting-erp-software" },
+];
+for (const g of INDUSTRY) {
+  test(`industry page ${g.path}: x-default and en, no India in title, no price, India and outside answers`, async ({ page }) => {
+    await page.goto(g.path);
+    const alt = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+    expect(await alt("x-default").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    expect(await alt("en").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    if (g.india) expect(await alt("en-IN").getAttribute("href")).toBe(`https://svasamm.com${g.india}`);
+    else await expect(alt("en-IN")).toHaveCount(0);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
+    expect(await page.title()).not.toMatch(/india/i);
+    expect((await page.title()).length).toBeLessThanOrEqual(60);
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/india/i);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await page.locator("h1").innerText()).not.toMatch(/india/i);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    expect(text).toMatch(/In India/);
+    expect(text).toContain("Do you serve businesses in India?");
+    expect(text).toContain("Do you serve businesses outside India?");
+    await expect(page.locator('a[href^="/pages/contact.html?solution="]').first()).toBeAttached();
+    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+    expect(ld).toContain('"FAQPage"');
+    expect(ld).toContain('"Service"');
+    await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
+    await page.getByRole("button", { name: /Industries/ }).first().hover();
+    await expect(page.locator(`header a[href="${g.path}"]`).first()).toBeVisible();
+  });
+}
+test("the industry pages are linked from an India page (in its questions) and from the other worldwide pages", async ({ page }) => {
+  // The answer is drawn when its question is opened.
+  await page.goto("/consulting-erp-software");
+  await expect(page.locator('main a[href="/project-management-software"]').first()).toBeAttached();
+  await page.goto("/distribution-management-software");
+  await expect(page.locator('main a[href="/transport-management-software"]').first()).toBeAttached();
+  await page.goto("/food-manufacturing-software");
+  for (const g of INDUSTRY) await expect(page.locator(`main a[href="${g.path}"]`).first()).toBeAttached();
+});
+
+// The hubs (2 Dec 2026, D8/D9): each links the specific pages under it, and the India twin points back by hreflang.
+const HUB_LINKS: [string, string[]][] = [
+  ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software"]],
+  ["/food-manufacturing-software", ["/pages/millingo.html", "/pages/flour-mill-business.html", "/pages/poha-mill-business.html", "/pages/jaggery-plant.html", "/pages/erp-for-food-industry.html", "/manufacturing-erp-software"]],
+  ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
+  ["/healthcare-erp-software", ["https://lucoze.com", "/pages/hrms-for-hospitals-clinics.html", "/hrms-software"]],
+  ["/consulting-erp-software", ["https://t4suite.com", "/project-management-software", "/hrms-software", "/crm-software"]],
+  ["/distribution-management-software", ["/crm-software", "/pages/dms.html", "/food-manufacturing-software", "/erp-software"]],
+];
+for (const [path, links] of HUB_LINKS) {
+  test(`hub ${path} links its specific pages`, async ({ page }) => {
+    await page.goto(path);
+    for (const href of links) await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
+  });
+}
+test("the India manufacturing page points to its worldwide twin by hreflang", async ({ page }) => {
+  await page.goto("/pages/erp-for-manufacturing.html");
+  expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toBe("https://svasamm.com/manufacturing-erp-software");
+  expect(await page.locator('link[rel="alternate"][hreflang="en-IN"]').getAttribute("href")).toBe("https://svasamm.com/pages/erp-for-manufacturing.html");
+});
+test("the distribution hub says what it does not do, and the old trading page is gone", async ({ page }) => {
+  await page.goto("/distribution-management-software");
+  const text = await page.locator("main").innerText();
+  expect(text).toMatch(/does not provide van sales/);
+  expect(text).toMatch(/does not show a distributor's own sales/);
+  expect(text).not.toMatch(/sales order flow/i);
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  expect(xml).toContain("https://svasamm.com/distribution-management-software");
+  expect(xml).not.toContain("erp-for-trading-distribution");
+});
+test("the consulting hub has its h1, and the old services page is gone", async ({ page }) => {
+  await page.goto("/consulting-erp-software");
+  await expect(page.locator("h1").first()).toContainText(/consulting/i);
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  expect(xml).toContain("https://svasamm.com/consulting-erp-software");
+  expect(xml).not.toContain("erp-for-services-firms");
+});
+test("the healthcare hub sends patient care to Lucoze and never targets the Lucoze search", async ({ page }) => {
+  await page.goto("/healthcare-erp-software");
+  await expect(page.locator('main a[href="https://lucoze.com"]').first()).toBeAttached();
+  const title = await page.title();
+  const heads = (await page.locator("h1, h2, h3").allInnerTexts()).join(" ");
+  const meta = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
+  for (const s of [title, heads, meta]) expect(s).not.toMatch(/hospital management system/i);
+  const words = (await page.locator("main").innerText()).split(/\s+/).length;
+  expect(words).toBeLessThan(1500); // a short hub
+});
+test("the retail hub says it is not a point of sale", async ({ page }) => {
+  await page.goto("/retail-erp-software");
+  const text = await page.locator("main").innerText();
+  expect(text).toMatch(/does not provide a point-of-sale/);
+});
+
+// Country pages (2 Dec 2026): each carries its own hreflang only, cites official sources and
+// offers pricing in the visitor's currency, with no price figure.
+const COUNTRIES = [
+  { path: "/ae", lang: "en-AE", source: "tax.gov.ae" },
+  { path: "/sa", lang: "en-SA", source: "zatca.gov.sa" },
+  { path: "/sg", lang: "en-SG", source: "iras.gov.sg" },
+  { path: "/uk", lang: "en-GB", source: "gov.uk" },
+];
+for (const c of COUNTRIES) {
+  test(`country page ${c.path}: own hreflang only, official sources, no price`, async ({ page }) => {
+    await page.goto(c.path);
+    const alts = page.locator('link[rel="alternate"][hreflang]');
+    await expect(alts).toHaveCount(1);
+    expect(await alts.first().getAttribute("hreflang")).toBe(c.lang);
+    expect(await alts.first().getAttribute("href")).toBe(`https://svasamm.com${c.path}`);
+    const text = await page.locator("main").innerText();
+    expect(text).toContain(c.source);
+    expect(text).not.toMatch(/\bINR\b|\bnot built\b/i);
+    expect(text).toMatch(/Pricing in your currency on request/);
+    for (const g of [...GLOBAL.map((x) => x.path), "/project-management-software"]) {
+      await expect(page.locator(`main a[href="${g}"]`).first()).toBeAttached();
+    }
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.join(" ")).toContain('"FAQPage"');
+  });
+}
+
+test("the footer offers the worldwide and country pages", async ({ page }) => {
+  await page.goto("/");
+  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
 });
