@@ -174,6 +174,8 @@ const BAR_PAGES: [string, string, string][] = [
   ["/pages/service-desk.html", "Ask us how Svasamm Helpdesk handles it.", "service-desk"],
   ["/erp-software", "Ask us how Svasamm ERP handles it.", "erp"],
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
+  ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
+  ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
   ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
 ];
 for (const [path, words, solution] of BAR_PAGES) {
@@ -471,9 +473,11 @@ test("worldwide page /project-management-software: x-default and en, no India, n
 
 // Industry pages (2 Dec 2026): worldwide, no India page of their own (x-default and en only), no price,
 // an "In India" section, the India and outside-India answers, and only what the modules do today.
-const INDUSTRY = [
+const INDUSTRY: { path: string; india?: string }[] = [
   { path: "/construction-erp-software" },
   { path: "/transport-management-software" },
+  { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
+  { path: "/retail-erp-software" },
 ];
 for (const g of INDUSTRY) {
   test(`industry page ${g.path}: x-default and en, no India in title, no price, India and outside answers`, async ({ page }) => {
@@ -481,7 +485,8 @@ for (const g of INDUSTRY) {
     const alt = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
     expect(await alt("x-default").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
     expect(await alt("en").getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
-    await expect(alt("en-IN")).toHaveCount(0);
+    if (g.india) expect(await alt("en-IN").getAttribute("href")).toBe(`https://svasamm.com${g.india}`);
+    else await expect(alt("en-IN")).toHaveCount(0);
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://svasamm.com${g.path}`);
     expect(await page.title()).not.toMatch(/india/i);
     expect((await page.title()).length).toBeLessThanOrEqual(60);
@@ -513,6 +518,29 @@ test("the industry pages are linked from an India page (in its questions) and fr
   await expect(page.locator('main a[href="/transport-management-software"]').first()).toBeVisible();
   await page.goto("/food-manufacturing-software");
   for (const g of INDUSTRY) await expect(page.locator(`main a[href="${g.path}"]`).first()).toBeAttached();
+});
+
+// The hubs (2 Dec 2026, D8/D9): each links the specific pages under it, and the India twin points back by hreflang.
+const HUB_LINKS: [string, string[]][] = [
+  ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software"]],
+  ["/food-manufacturing-software", ["/pages/millingo.html", "/pages/flour-mill-business.html", "/pages/poha-mill-business.html", "/pages/jaggery-plant.html", "/pages/erp-for-food-industry.html", "/manufacturing-erp-software"]],
+  ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
+];
+for (const [path, links] of HUB_LINKS) {
+  test(`hub ${path} links its specific pages`, async ({ page }) => {
+    await page.goto(path);
+    for (const href of links) await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
+  });
+}
+test("the India manufacturing page points to its worldwide twin by hreflang", async ({ page }) => {
+  await page.goto("/pages/erp-for-manufacturing.html");
+  expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toBe("https://svasamm.com/manufacturing-erp-software");
+  expect(await page.locator('link[rel="alternate"][hreflang="en-IN"]').getAttribute("href")).toBe("https://svasamm.com/pages/erp-for-manufacturing.html");
+});
+test("the retail hub says it is not a point of sale", async ({ page }) => {
+  await page.goto("/retail-erp-software");
+  const text = await page.locator("main").innerText();
+  expect(text).toMatch(/does not provide a point-of-sale/);
 });
 
 // Country pages (2 Dec 2026): each carries its own hreflang only, cites official sources and

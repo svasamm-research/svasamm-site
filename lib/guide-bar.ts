@@ -21,6 +21,8 @@ const INDUSTRY: Record<string, string> = {
   "food-manufacturing-software": "food manufacturing",
   "construction-erp-software": "construction",
   "transport-management-software": "transport",
+  "manufacturing-erp-software": "manufacturing",
+  "retail-erp-software": "retail",
 };
 const COUNTRY: Record<string, string> = {
   ae: "the United Arab Emirates",
