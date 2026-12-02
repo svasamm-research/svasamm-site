@@ -5,7 +5,7 @@ The design drop ships 4K-8K JPEGs (2-7MB each). This site is a Next.js STATIC EX
 with `images.unoptimized: true`, so next/image does no resizing or format conversion —
 whatever lands in public/ is what the browser downloads. So we pre-process here.
 
-Output: public/hero/<page-slug>.webp  (~1600px wide, WebP q80)
+Output: public/hero/<page-slug>.webp  (~1100px wide, WebP q78; shown at ~513 CSS px, so 2x is enough)
 
 Naming by PAGE SLUG is deliberate: the app resolves a hero as `/hero/${slug}.webp`, so
 there is no filename map to keep in sync — this SOURCES table is the single source of
@@ -18,8 +18,26 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
-MAX_WIDTH = 1600
-QUALITY = 80
+MAX_WIDTH = 1100
+QUALITY = 78
+
+# Heavy photos get a size ceiling (KB, from docs/overseas/image-audit.md section 4): the
+# encoder lowers quality, then width, until the file fits. Slugs not listed keep q78.
+TARGET_KB = {
+    "rice-mill-software-odisha": 70,
+    "rice-mill-software-bihar": 70,
+    "rice-mill-software-uttar-pradesh": 70,
+    "dms": 80,
+    "dms-agri-farm-equipment-oem": 80,
+    "erp-for-manufacturing": 60,
+    "hrms-for-manufacturing": 70,
+    "dms-electrical-electronics-oem": 80,
+    "rice-mill-yield-recovery": 80,
+}
+
+# Photos taken off the site (unrelated or third-party stock, image audit 2 Dec 2026): their
+# pages fall back to the gradient hero. Never rebuilt, even if the original is still on disk.
+REMOVED: set[str] = set()
 
 # source filename (in SRC_DIR)            -> page slug (output basename)
 SOURCES = {
@@ -87,6 +105,43 @@ SPARES = ("dms-oem-guide.jpg", "hrms-payroll.jpg", "crm-pipeline.jpg",
           "home.jpg")  # superseded by home-v2.jpg
 
 
+def save(im: Image.Image, dst: Path, slug: str) -> None:
+    """Write im as WebP at MAX_WIDTH and QUALITY; if the slug has a TARGET_KB ceiling, step
+    quality down to 55, then width down to 900, until the file fits."""
+    if im.width > MAX_WIDTH:
+        im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
+    limit = TARGET_KB.get(slug)
+    q = QUALITY
+    while True:
+        im.save(dst, "WEBP", quality=q, method=6)  # method=6 = smallest file
+        if not limit or dst.stat().st_size <= limit * 1000:
+            return
+        if q > 55:
+            q -= 5
+        elif im.width > 900:
+            im = im.resize((im.width - 100, round(im.height * (im.width - 100) / im.width)), Image.LANCZOS)
+        else:
+            return
+
+
+def shrink_existing(out_dir: Path) -> None:
+    """The design originals are not kept in the repo. Bring files already in public/hero/
+    down to MAX_WIDTH and their size ceiling, in place, same names. Idempotent."""
+    for f in sorted(out_dir.glob("*.webp")):
+        if f.stem in REMOVED:
+            f.unlink()
+            print(f"{f.stem:<38} removed")
+            continue
+        limit = TARGET_KB.get(f.stem)
+        with Image.open(f) as im:
+            im.load()
+            if im.width <= MAX_WIDTH and not (limit and f.stat().st_size > limit * 1000):
+                continue
+            before = f.stat().st_size
+            save(im.convert("RGB"), f, f.stem)
+        print(f"{f.stem:<38} {before/1e3:6.0f}KB -> {f.stat().st_size/1e3:6.0f}KB")
+
+
 def main() -> int:
     src_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "~/Downloads/millingo-images").expanduser()
     out_dir = Path(__file__).resolve().parent.parent / "public" / "hero"
@@ -99,18 +154,20 @@ def main() -> int:
             missing.append(name)
             continue
         dst = out_dir / f"{slug}.webp"
+        if slug in REMOVED:
+            continue
         slugs.append(slug)
         if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
             continue  # already built from this source
         with Image.open(src) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")  # honour camera orientation
-            if im.width > MAX_WIDTH:
-                im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
-            im.save(dst, "WEBP", quality=QUALITY, method=6)  # method=6 = smallest file
+            save(im, dst, slug)
         total_in += src.stat().st_size
         total_out += dst.stat().st_size
         written += 1
         print(f"{slug:<38} {src.stat().st_size/1e6:6.1f}MB -> {dst.stat().st_size/1e3:6.0f}KB")
+
+    shrink_existing(out_dir)
 
     # Emit the manifest the app reads, so the slug list can never drift from the files
     # actually on disk. Pages whose slug is absent fall back to the gradient-only hero.
