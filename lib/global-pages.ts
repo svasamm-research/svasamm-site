@@ -14,7 +14,7 @@
 //    built, and ONLY this scope: CRM = leads, contacts and companies, deals and a pipeline, follow-ups
 //    and reminders, activity history. Helpdesk = tickets by email or portal, assignment, SLA timers, a
 //    customer portal, ticket history. No AI, no telephony, no marketing automation.
-//  - Fixed assets are NOT claimed on the ERP page: no source in this repo lists them as built.
+//  - Fixed assets ARE claimed: modules/books/book/assets.go and assetrecord.go (checked 2 Dec 2026), as on the India ERP page.
 import type { Faq, Product, Block } from "./types";
 import { SCREENS, SITE_URL } from "./site";
 import { faqPageLd } from "./products";
@@ -140,6 +140,7 @@ const ERP = build("erp-software", {
     { icon: "ph-shopping-cart", title: "Purchase", body: "Indent, purchase order and goods received, with approvals and a budget check. The supplier's bill is matched three ways before it is paid." },
     { icon: "ph-warehouse", title: "Stores and warehouses", body: "Stock by warehouse at moving-average cost. Issues to a department or machine, transfers between warehouses, and stock counts." },
     { icon: "ph-shield-check", title: "Vendor rating", body: "Each supplier is rated from what they delivered: on time, in full, and as ordered. You see it when you choose the next supplier." },
+    { icon: "ph-buildings", title: "Fixed assets", body: "A register of assets with depreciation charged, and the sale or disposal of an asset recorded in the books." },
     { icon: "ph-receipt", title: "Sales and billing", body: "Orders to invoice, with your country's tax on every line, once it is set up for you during onboarding." },
     { icon: "ph-users-three", title: "People and payroll", body: "The same system carries your staff, attendance and leave. See the HRMS page for payroll in your country." },
   ],
