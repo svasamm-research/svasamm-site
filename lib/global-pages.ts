@@ -154,7 +154,7 @@ const ERP = build("erp-software", {
   badge: "ERP · for any country",
   tagline: "ERP software for small and growing businesses",
   blurb: "One cloud ERP for your books, your purchases and your stores. Your team signs in from a browser. We set it up for your country's tax and currency.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeAgeing,
   featuresTitle: "Finance, purchase and stores on one system",
   features: [
@@ -232,7 +232,7 @@ const ERP = build("erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get GST, with the returns prepared from the same vouchers, and TDS on vendor bills, set up as standard. Read the [India ERP page](/pages/erp.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply with a quotation and the date we can start your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply with a quotation and the date we can start your setup.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- HRMS
@@ -244,7 +244,7 @@ const HRMS = build("hrms-software", {
   badge: "HR and payroll · for any country",
   tagline: "HRMS software for HR, attendance and payroll",
   blurb: "One place for your employee records, attendance, shifts, leave and holidays, with payroll set up for your country's rules during onboarding.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.peoplePayrollRun,
   featuresTitle: "Everything about your staff, from joining to the payslip",
   features: [
@@ -310,7 +310,7 @@ const HRMS = build("hrms-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get PF, ESI, professional tax and TDS on salary set up as standard. Read the [India HRMS page](/pages/hrms.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and head count, and we reply with a quotation." },
   ],
-  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply with a quotation and a date for your setup.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply with a quotation and a date for your setup.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- CRM
@@ -397,7 +397,7 @@ const CRM = build("crm-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses use the same app. Read the [India CRM page](/pages/crm.html)." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "See the CRM with your own pipeline", body: "Tell us how your team sells today. We show you the CRM set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get pricing in your currency" },
+  cta: { title: "See the CRM with your own pipeline", body: "Tell us how your team sells today. We show you the CRM set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get quote" },
 });
 
 // ---------------------------------------------------------------- Helpdesk
@@ -484,7 +484,7 @@ const HELPDESK = build("helpdesk-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses use the same app. Read the [India helpdesk page](/pages/service-desk.html)." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "See the helpdesk with your own SLA", body: "Tell us how your team handles requests today. We show you the helpdesk set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get pricing in your currency" },
+  cta: { title: "See the helpdesk with your own SLA", body: "Tell us how your team handles requests today. We show you the helpdesk set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get quote" },
 });
 
 // ---------------------------------------------------------------- Projects and timesheets
@@ -500,7 +500,7 @@ const PROJECTS = build("project-management-software", {
   badge: "Projects and timesheets · for any country",
   tagline: "Project management and timesheet software for service firms",
   blurb: "Every client, every job and every hour in one place. Your team sees what is due, you see who is overloaded, and completed work turns into a bill.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeBudgets,
   featuresTitle: "From the client's request to the bill",
   features: [
@@ -571,7 +571,7 @@ const PROJECTS = build("project-management-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian service firms use the same app, with billing set up with GST during onboarding. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply with a quotation.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply with a quotation.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Food manufacturing
@@ -590,7 +590,7 @@ const FOOD = build("food-manufacturing-software", {
   badge: "Food ERP and FMCG · for any country",
   tagline: "Food manufacturing software, from the weighbridge to the books",
   blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.millingoBatches,
   featuresTitle: "The whole plant on one system",
   features: [
@@ -671,7 +671,7 @@ const FOOD = build("food-manufacturing-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian food plants get GST on every invoice line, set up as standard, and rice mills run on Millingo. Read the [India food ERP page](/pages/erp-for-food-industry.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and plant size." },
   ],
-  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Industry pages (2 Dec 2026)
@@ -696,7 +696,7 @@ const CONSTRUCTION = build("construction-erp-software", {
   badge: "Construction ERP · for any country",
   tagline: "Construction ERP software for contractors, from the site store to the books",
   blurb: "One system for what a contractor buys, what sits in each site store, who worked on site and what each project cost, with the books kept as you work.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.materialsIssueSlips,
   featuresTitle: "The money and the people behind every site",
   features: [
@@ -774,7 +774,7 @@ const CONSTRUCTION = build("construction-erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian contractors get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get construction ERP pricing in your currency", body: "Tell us how many sites you run and how many people work on them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get construction ERP pricing in your currency", body: "Tell us how many sites you run and how many people work on them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 const TRANSPORT = build("transport-management-software", {
@@ -785,7 +785,7 @@ const TRANSPORT = build("transport-management-software", {
   badge: "Transport ERP · for any country",
   tagline: "A transport management system for operators who run their own trucks",
   blurb: "One system for each trip, each truck and each driver's account, with diesel, upkeep, pay and the books kept as you work.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.mileosTrip,
   featuresTitle: "From the truck leaving to the trip settled",
   features: [
@@ -866,7 +866,7 @@ const TRANSPORT = build("transport-management-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and fleet size." },
   ],
-  cta: { title: "Get transport ERP pricing in your currency", body: "Tell us how many trucks you run and how you settle with your drivers. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get transport ERP pricing in your currency", body: "Tell us how many trucks you run and how you settle with your drivers. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Country pages
@@ -889,7 +889,7 @@ const AE = build("ae", {
   badge: "United Arab Emirates",
   tagline: "ERP, HR and payroll software for businesses in the UAE",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for UAE VAT, Corporate Tax, e-invoicing and the Wage Protection System. Pricing in AED on request.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeAgeing,
   featuresTitle: "Set up for the UAE during onboarding",
   features: [
@@ -932,7 +932,7 @@ const AE = build("ae", {
     { q: "What are your support hours for the UAE?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in AED." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your UAE business does and how many people work in it. We reply with a quotation in AED.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get quote", body: "Tell us what your UAE business does and how many people work in it. We reply with a quotation in AED.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 const SA = build("sa", {
@@ -943,7 +943,7 @@ const SA = build("sa", {
   badge: "Saudi Arabia",
   tagline: "ERP, HR and payroll software for businesses in Saudi Arabia",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT at 15%, ZATCA e-invoicing and GOSI. Pricing in SAR on request.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeAgeing,
   featuresTitle: "Set up for Saudi Arabia during onboarding",
   features: [
@@ -986,7 +986,7 @@ const SA = build("sa", {
     { q: "What are your support hours for Saudi Arabia?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SAR." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and your ZATCA wave if you know it. We reply with a quotation in SAR.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get quote", body: "Tell us what your business does and your ZATCA wave if you know it. We reply with a quotation in SAR.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 const SG = build("sg", {
@@ -997,7 +997,7 @@ const SG = build("sg", {
   badge: "Singapore",
   tagline: "ERP, HR and payroll software for businesses in Singapore",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for GST at 9%, InvoiceNow and CPF. Pricing in SGD on request.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeAgeing,
   featuresTitle: "Set up for Singapore during onboarding",
   features: [
@@ -1039,7 +1039,7 @@ const SG = build("sg", {
     { q: "What are your support hours for Singapore?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SGD." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your business does and how many people work in it. We reply with a quotation in SGD.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get quote", body: "Tell us what your business does and how many people work in it. We reply with a quotation in SGD.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 const UK = build("uk", {
@@ -1050,7 +1050,7 @@ const UK = build("uk", {
   badge: "United Kingdom",
   tagline: "ERP, HR and payroll software for businesses in the UK",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT, Making Tax Digital and PAYE. Pricing in GBP on request.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeAgeing,
   featuresTitle: "Set up for the UK during onboarding",
   features: [
@@ -1090,7 +1090,7 @@ const UK = build("uk", {
     { q: "What are your support hours for the UK?", a: "We agree support hours with you at onboarding, in your time zone." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in GBP." },
   ],
-  cta: { title: "Get pricing in your currency", body: "Tell us what your UK business does and how many people work in it. We reply with a quotation in GBP.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get quote", body: "Tell us what your UK business does and how many people work in it. We reply with a quotation in GBP.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Industry hubs (2 Dec 2026, D8 and D9)
@@ -1115,7 +1115,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   badge: "Manufacturing ERP · for any country",
   tagline: "Manufacturing ERP software for factories, foundries and workshops",
   blurb: "One system for what a factory buys, what sits in its stores, who worked which shift and what each job or batch cost, with the books kept as you work.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.materialsReorderLevels,
   featuresTitle: "The money and the people behind every job and batch",
   features: [
@@ -1196,7 +1196,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian factories get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India page on ERP for manufacturing](/pages/erp-for-manufacturing.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 const RETAIL = build("retail-erp-software", {
@@ -1207,7 +1207,7 @@ const RETAIL = build("retail-erp-software", {
   badge: "Retail ERP · for any country",
   tagline: "Retail ERP software for shops and chains, behind the counter",
   blurb: "One system for what a retailer buys, what sits in each shop and the warehouse, who worked which shift and the books, beside the billing counter you already use.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.materialsTransfers,
   featuresTitle: "Everything behind the billing counter",
   features: [
@@ -1284,7 +1284,7 @@ const RETAIL = build("retail-erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian retailers get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the page on [HR and payroll for multi-location retail](/pages/hrms-for-retail.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Distribution & trading hub (2 Dec 2026, D9, D11)
@@ -1303,7 +1303,7 @@ const DISTRIBUTION = build("distribution-management-software", {
   badge: "Distribution · for any country",
   tagline: "Distribution management software for distributors, wholesalers and the brands behind them",
   blurb: "One system for what a distributor buys, what sits in each godown, what each customer owes and the books, and for a brand, what it has sold to each distributor.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.materialsByWarehouse,
   featuresTitle: "Buying, stock, invoices and what customers owe, in one system",
   features: [
@@ -1386,7 +1386,7 @@ const DISTRIBUTION = build("distribution-management-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian distributors get GST on every invoice line as standard, with the HSN code, the e-way bill number and GSTR-1 and GSTR-3B prepared from the books. Read the [India ERP page](/pages/erp.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Healthcare hub (2 Dec 2026, D9, D11)
@@ -1402,7 +1402,7 @@ const HEALTHCARE = build("healthcare-erp-software", {
   badge: "Healthcare ERP · for any country",
   tagline: "Healthcare ERP software for hospitals and clinics",
   blurb: "One system for what a hospital or clinic buys, what sits in its stores, who works which shift and the books. For patients, beds and appointments, you want Lucoze.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.peopleShifts,
   featuresTitle: "The back office of a hospital or clinic",
   features: [
@@ -1451,7 +1451,7 @@ const HEALTHCARE = build("healthcare-erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian hospitals and clinics get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Lucoze is on [lucoze.com](https://lucoze.com)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get healthcare ERP pricing in your currency", body: "Tell us how many sites you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get healthcare ERP pricing in your currency", body: "Tell us how many sites you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Professional services hub (2 Dec 2026, D9, D11)
@@ -1467,7 +1467,7 @@ const CONSULTING = build("consulting-erp-software", {
   badge: "Professional services ERP · for any country",
   tagline: "ERP software for consulting and professional services firms",
   blurb: "One system for what a professional services firm bills, who owes it money, what each team and client costs and what the staff are paid, with timesheets and projects beside it.",
-  ctaPrimary: "Get pricing in your currency",
+  ctaPrimary: "Get quote",
   heroScreen: SCREENS.financeBudgets,
   featuresTitle: "Billing, receivables and cost by team, in one system",
   features: [
@@ -1542,7 +1542,7 @@ const CONSULTING = build("consulting-erp-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian firms get GST on every invoice, clients' TDS recorded against the receipt, and payroll with PF, ESI, professional tax and TDS. Read the [India ERP page](/pages/erp.html)." },
     { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get consulting ERP pricing in your currency", body: "Tell us how many people work in your firm and how you bill. We reply with a quotation and the date we can start.", primary: "Get pricing in your currency", secondary: "Book a demo" },
+  cta: { title: "Get consulting ERP pricing in your currency", body: "Tell us how many people work in your firm and how you bill. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {

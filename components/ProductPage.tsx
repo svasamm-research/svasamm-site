@@ -238,101 +238,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         </div>
       </section>
 
-      {/* Built for */}
-      <section style={{ padding: "16px 0 48px" }}>
-        <div className="sv-wrap">
-          <h2 style={{ fontSize: 24, margin: "0 0 18px" }}>Built for</h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {d.builtFor.map((b, i) => (
-              <span
-                key={i}
-                className="sv-tag sv-tag-outline"
-                style={{
-                  fontSize: 13,
-                  padding: "7px 14px",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                  fontFamily: "var(--sv-font)",
-                }}
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Resources (optional) */}
-      {d.resources && (
-        <section style={{ padding: "16px 0 72px" }}>
-          <div className="sv-wrap">
-            <div className="sv-card" style={{ padding: 36 }}>
-              <div className="sv-eyebrow">Resources</div>
-              <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
-                {d.resources.title}
-              </h2>
-              <p
-                className="sv-muted"
-                style={{ fontSize: 15, margin: "0 0 30px", maxWidth: "44em" }}
-              >
-                {d.resources.intro}
-              </p>
-              <div
-                className="pp-two"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: d.resources.grid,
-                  gap: 26,
-                }}
-              >
-                {d.resources.columns.map((col, i) => (
-                  <div key={i}>
-                    <div
-                      style={{
-                        fontFamily: "var(--sv-mono)",
-                        fontSize: 11,
-                        letterSpacing: ".08em",
-                        textTransform: "uppercase",
-                        color: "var(--sv-ink-3)",
-                        marginBottom: 14,
-                      }}
-                    >
-                      {col.heading}
-                    </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 11,
-                      }}
-                    >
-                      {col.links.map((g, j) => (
-                        <Link
-                          key={j}
-                          href={toRoute(g.href)}
-                          className="pp-reslink"
-                        >
-                          <Icon
-                            name={col.icon}
-                            size={17}
-                            style={{
-                              color: "var(--sv-brand)",
-                              flex: "none",
-                              marginTop: 2,
-                            }}
-                          />
-                          {g.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Tiers (optional) */}
       {d.tiers && d.tiers.length > 0 && (
         <section
@@ -440,6 +345,102 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
             {d.guide.sections.map((b, i) => (
               <BlockView key={i} b={b} />
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Built for and the guides sit just above the FAQ (Mithun, 2 Dec 2026): the page sells first. */}
+      {/* Built for */}
+      <section style={{ padding: "64px 0 48px" }}>
+        <div className="sv-wrap">
+          <h2 style={{ fontSize: 24, margin: "0 0 18px" }}>Built for</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {d.builtFor.map((b, i) => (
+              <span
+                key={i}
+                className="sv-tag sv-tag-outline"
+                style={{
+                  fontSize: 13,
+                  padding: "7px 14px",
+                  textTransform: "none",
+                  letterSpacing: 0,
+                  fontFamily: "var(--sv-font)",
+                }}
+              >
+                {b}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Resources (optional) */}
+      {d.resources && (
+        <section style={{ padding: "16px 0 0" }}>
+          <div className="sv-wrap">
+            <div className="sv-card" style={{ padding: 36 }}>
+              <div className="sv-eyebrow">Resources</div>
+              <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
+                {d.resources.title}
+              </h2>
+              <p
+                className="sv-muted"
+                style={{ fontSize: 15, margin: "0 0 30px", maxWidth: "44em" }}
+              >
+                {d.resources.intro}
+              </p>
+              <div
+                className="pp-two"
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: d.resources.grid,
+                  gap: 26,
+                }}
+              >
+                {d.resources.columns.map((col, i) => (
+                  <div key={i}>
+                    <div
+                      style={{
+                        fontFamily: "var(--sv-mono)",
+                        fontSize: 11,
+                        letterSpacing: ".08em",
+                        textTransform: "uppercase",
+                        color: "var(--sv-ink-3)",
+                        marginBottom: 14,
+                      }}
+                    >
+                      {col.heading}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 11,
+                      }}
+                    >
+                      {col.links.map((g, j) => (
+                        <Link
+                          key={j}
+                          href={toRoute(g.href)}
+                          className="pp-reslink"
+                        >
+                          <Icon
+                            name={col.icon}
+                            size={17}
+                            style={{
+                              color: "var(--sv-brand)",
+                              flex: "none",
+                              marginTop: 2,
+                            }}
+                          />
+                          {g.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       )}
