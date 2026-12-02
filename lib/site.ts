@@ -1,4 +1,5 @@
 import type { NavIconName } from "@/components/IconClient";
+import { screenUrl } from "@/lib/screen-currency";
 export const SITE_URL = "https://svasamm.com";
 
 // GA4 Measurement ID. Enabled in prod; the Analytics component suppresses it on UAT/localhost.
@@ -155,7 +156,7 @@ export const PRODUCTS: NavProduct[] = [
 // public/screens/; components/ScreenImage.tsx swaps to the visitor's currency only for those.
 export type Screen = { src: string; caption: string; currencies?: string[] };
 const S = (file: string, caption: string, currencies?: string[]): Screen => ({
-  src: `/screens/${file}.webp`,
+  src: screenUrl(file), // ?v=<content hash>: a re-render gets a new URL (2 Dec 2026)
   caption,
   ...(currencies && { currencies }),
 });
