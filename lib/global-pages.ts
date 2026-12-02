@@ -323,7 +323,6 @@ const CRM = build("crm-software", {
   tagline: "CRM software for small business",
   blurb: "Keep every lead, contact and deal in one place. Move deals through a pipeline, never miss a follow-up, and see everything that has happened with a customer.",
   ctaPrimary: "Book a demo",
-  heroImage: "/hero/crm.webp",
   featuresTitle: "From the first enquiry to the signed deal",
   features: [
     { icon: "ph-funnel", title: "Leads", body: "Every enquiry is a lead with an owner and a status. Nothing sits in someone's inbox or notebook." },
@@ -410,7 +409,6 @@ const HELPDESK = build("helpdesk-software", {
   tagline: "Helpdesk software: a ticketing system with SLA timers",
   blurb: "Every customer request becomes a ticket with an owner and a clock. Customers write by email or use a portal, and you see who is late before they complain.",
   ctaPrimary: "Book a demo",
-  heroImage: "/hero/service-desk.webp",
   featuresTitle: "From a customer's request to a closed ticket",
   features: [
     { icon: "ph-envelope-simple", title: "Tickets by email or portal", body: "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket." },

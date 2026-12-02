@@ -8,6 +8,7 @@ import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
 import { heroAlt } from "@/lib/hero-alts";
+import { HERO_SLUGS } from "@/lib/heroes";
 import { guideBarFor } from "@/lib/guide-bar";
 
 const CONTACT = toRoute("Contact.dc.html");
@@ -33,6 +34,9 @@ export default function ProductPage({ product: d }: { product: Product }) {
   const screen = one?.page ?? d.heroScreen;
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
   const bar = guideBarFor(d);
+  // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
+  // and the text takes the full width, rather than a broken picture.
+  const img = screen?.src ?? d.heroImage ?? (HERO_SLUGS.has(d.id) ? `/hero/${d.id}.webp` : null);
   return (
     <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
@@ -62,7 +66,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             <span style={{ color: "var(--sv-ink-2)" }}>{d.name}</span>
           </div>
         </div>
-        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px" }}>
+        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px", ...(img ? {} : { gridTemplateColumns: "1fr" }) }}>
           <div>
             {one && (
               <div style={{ marginBottom: 18 }}>
@@ -107,6 +111,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               </a>
             </div>
           </div>
+          {img && (
           <div style={{ position: "relative", paddingRight: one?.phone ? 40 : 0 }}>
           <figure
             className="sv-card"
@@ -119,7 +124,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
           >
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
             <img
-              src={screen?.src ?? d.heroImage ?? `/hero/${d.id}.webp`}
+              src={img}
               alt={screen ? caption : heroAlt(d.id)}
               loading="eager"
               style={{
@@ -170,6 +175,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             />
           )}
           </div>
+          )}
         </div>
       </section>
 

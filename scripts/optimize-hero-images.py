@@ -37,7 +37,12 @@ TARGET_KB = {
 
 # Photos taken off the site (unrelated or third-party stock, image audit 2 Dec 2026): their
 # pages fall back to the gradient hero. Never rebuilt, even if the original is still on disk.
-REMOVED: set[str] = set()
+REMOVED = {
+    "dms-vs-bizom", "dms-vs-fieldassist", "erp-for-services-firms",
+    "erp-for-trading-distribution", "millingo-vs-dataman", "millingo-vs-samadhan",
+    "crm", "crm-for-distribution", "service-desk", "service-desk-for-customer-support",
+    "sales-pipeline-guide", "hrms-for-retail", "payroll-statutory-compliance-india",
+}
 
 # source filename (in SRC_DIR)            -> page slug (output basename)
 SOURCES = {
