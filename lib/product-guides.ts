@@ -7,24 +7,44 @@ import type { Block } from "./types";
 
 export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; sections: Block[] }> = {
   hrms: {
-    title: "Choosing HRMS software",
-    changed: "2026-11-17",
+    title: "Choosing HRMS software in India",
+    changed: "2026-12-02",
     sections: [
       {
         type: "p",
         h: "What HRMS software does for an Indian firm",
-        text: "HRMS software keeps everything about the people who work for you in one record: who they are, what they are paid, when they came to work, what leave they took, and what was deducted and deposited for them. For an Indian employer the hard part is not the staff list. It is turning a month of attendance into a correct payroll with **PF, ESI, professional tax and TDS**, on dates that do not move, and producing the files and forms that prove it.",
+        text: "HRMS software keeps everything about the people who work for you in one record: who they are, what they are paid, when they came to work, what leave they took, and what was deducted and deposited for them. For an Indian employer the hard part is not the staff list. It is turning a month of attendance into a correct payroll with **PF, ESI, professional tax and TDS**, on dates that do not move, and producing the files and forms that prove it. HR and payroll software in India earns its place when the figure on the payslip is the same figure that goes into the return.",
       },
       {
-        type: "list",
-        h: "From the punch to the payslip",
-        items: [
-          { b: "Attendance —", t: "punches from your biometric machine, a phone where you allow it, or a supervisor's entry, each judged against the shift. A night shift belongs to the day it started." },
-          { b: "Corrections —", t: "a supervisor regularises a wrong day with a reason, and a machine that catches up later never undoes it." },
-          { b: "Leave —", t: "leave types and balances, a supervisor decides each request, loss of pay where there is no balance, and encashment as a payslip line." },
-          { b: "Payroll —", t: "the month's days and overtime paid, with PF and the ECR file, ESI, professional tax per state and TDS under both regimes." },
-          { b: "Year end —", t: "Form 16 for every employee and Form 24Q every quarter; statutory bonus and gratuity worked out in payroll." },
+        type: "table",
+        h: "Modules of Svasamm People",
+        cols: ["Module", "What it does"],
+        rows: [
+          ["Staff register", "Every employee with joining date, salary and bank details (IFSC checked), added one by one or imported from a spreadsheet. Contract workers have a record without a login."],
+          ["Shifts and attendance", "Shift timings and rosters. Punches from a biometric machine, a phone inside the office, or a supervisor's entry, each judged against the shift. A night shift belongs to the day it started."],
+          ["Leave and holidays", "Leave types and balances, a supervisor decides each request, loss of pay where there is no balance, encashment as a payslip line, national holidays already set."],
+          ["Payroll", "The month's days and overtime paid, with PF and its ECR file, ESI, professional tax and labour welfare fund by state, and TDS on salary."],
+          ["Bonus, gratuity, final settlement", "Statutory bonus and gratuity worked out in payroll from the same records; full and final settlement when somebody leaves."],
+          ["Returns and certificates", "Form 24Q with its annexures and Form 16 Part B for every employee (Part A comes from TRACES)."],
+          ["On the phone", "On the Svasamm One app staff punch in, ask for leave and see their payslips."],
         ],
+      },
+      {
+        type: "table",
+        h: "How the Indian statutory rules are handled",
+        cols: ["Rule", "What Svasamm People does", "Usual due date"],
+        rows: [
+          ["Provident fund (PF)", "PF at 12% with the ₹15,000 wage ceiling and the pension split, and the ECR file", "15th of the next month"],
+          ["ESI", "ESI with its ₹21,000 wage limit, in the same payroll run", "15th of the next month"],
+          ["Professional tax", "All 36 states and union territories, each with its own slabs and due dates, so staff in two states are taxed by two sets of rules", "The state's own date"],
+          ["TDS on salary", "Under the old and new regimes, with the section 87A rebate and investment declarations with proof", "7th of the next month"],
+          ["Form 24Q and Form 16", "Form 24Q every quarter, Form 16 Part B for each employee", "31 Jul, 31 Oct, 31 Jan, 31 May (24Q)"],
+        ],
+      },
+      {
+        type: "p",
+        h: "Professional tax differs by state",
+        text: "Professional tax is the rule that catches multi-state employers. West Bengal asks for each month's tax by the 21st of the next month. Maharashtra's date is the 15th for an employer who files monthly, or a yearly return by 15 March for a smaller one. Tamil Nadu collects twice a year, by 30 September and 31 March. Svasamm People keeps each state's slabs and dates as dated records, so a rate that changes applies from its own date and earlier months keep the rate they were worked out with. The professional tax due-date guide lists the dates state by state. Check rates with your CA before your first filing.",
       },
       {
         type: "table",
@@ -41,8 +61,18 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
       },
       {
         type: "p",
-        h: "For factories, offices and firms with staff in more than one state",
-        text: "A factory needs machine punches, shifts and contract labour; an office needs phone punches and leave; a firm with staff in two states needs each state's professional tax. Svasamm People does all three in one register. Contract workers have a record, shifts and attendance without needing a login, and the person who keeps the staff register does not see what everybody earns, because the register and pay are separate permissions.",
+        h: "Who it is for: factories, offices and firms in more than one state",
+        text: "A factory needs machine punches, shifts and contract labour; an office needs phone punches and leave; a firm with staff in two states needs each state's professional tax. Svasamm People does all three in one register. The person who keeps the staff register does not see what everybody earns, because the register and pay are separate permissions. The same payroll serves rice mills and food plants, CA and professional firms, hospitals and clinics, shops and services. There are guides for factories, multi-location retail and hospitals and clinics.",
+      },
+      {
+        type: "list",
+        h: "How a firm starts on Svasamm People",
+        items: [
+          { b: "Import —", t: "we import your staff register and salary structures from a spreadsheet and check every bank account's IFSC." },
+          { b: "Set up —", t: "your shifts, your leave policy and each state's professional tax, and the connection to your attendance machine." },
+          { b: "Run beside your sheet —", t: "one month's payroll runs next to your current sheet. When net pay, PF, ESI, professional tax and TDS agree line by line, the next month runs on Svasamm People alone." },
+          { b: "Payslips on the phone —", t: "staff get their payslips on the Svasamm One app." },
+        ],
       },
       {
         type: "list",
@@ -57,36 +87,45 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
       },
       {
         type: "p",
-        h: "How a firm starts on Svasamm People",
-        text: "We import your staff register and salary structures from a spreadsheet, check every bank account's IFSC, set your shifts, leave policy and each state's professional tax, and connect your attendance machine. Then we run one month's payroll beside your current sheet. When the net pay, PF, ESI, professional tax and TDS agree line by line, the next month runs on Svasamm People alone, and staff get their payslips on the app.",
+        h: "What it costs",
+        text: "Svasamm People is priced on request. Send us your headcount and your states and we reply with a quotation. We will also run one month of your salary sheet through it and show you the PF, ESI, professional tax and TDS it works out, free.",
       },
     ],
   },
 
   erp: {
-    title: "Choosing an ERP",
-    changed: "2026-11-17",
+    title: "Choosing a cloud ERP in India",
+    changed: "2026-12-02",
     sections: [
       {
         type: "p",
         h: "What an ERP is, for an Indian business",
-        text: "An ERP is one system of record for the money, the stock and the people: the books and GST, purchase and stores, sales and billing, and payroll, all posting into the same ledger. A business usually needs one when Tally, a billing package and three spreadsheets no longer agree, and the owner finds out about a stock-out or an unpaid bill weeks late.",
+        text: "An ERP is one system of record for the money, the stock and the people: the books and GST, purchase and stores, sales and billing, and payroll, all posting into the same ledger. A business usually needs one when Tally, a billing package and three spreadsheets no longer agree, and the owner finds out about a stock-out or an unpaid bill weeks late. Svasamm One is cloud ERP software: your team signs in from a browser or the phone app, and there is nothing to install on a server.",
       },
       {
-        type: "list",
-        h: "What Svasamm One runs from the first month",
-        items: [
-          { b: "The books —", t: "ledger, receivables and payables, cost centres, budgets, and a month locked once its return is filed. Every account is known by its name, so nobody hunts for ledger 4031." },
-          { b: "GST —", t: "GST on every invoice line, with GSTR-1, GSTR-3B and the HSN summary prepared from the same vouchers." },
-          { b: "Purchase and stores —", t: "indent, purchase order and receipt, issues, transfers between godowns, stock counts and reorder levels; each supplier rated from what they delivered." },
-          { b: "Sales —", t: "orders to invoice, with GST on every line." },
-          { b: "People —", t: "attendance, leave and payroll with PF, ESI, professional tax and TDS." },
+        type: "table",
+        h: "Modules and how they fit Indian law",
+        cols: ["Module", "What it does", "Indian rule it follows"],
+        rows: [
+          ["Books", "Ledger, receivables and payables, cost centres, budgets, a month locked once its return is filed, trial balance, profit and loss, balance sheet and ageing. Every account is known by its name.", "Statements follow Schedule III's layout; the month lock protects a filed return"],
+          ["GST", "GST on every invoice line, with GSTR-1, GSTR-3B and the HSN summary prepared from the same vouchers. Your accountant files on the GST portal.", "GST rules and return formats"],
+          ["TDS", "Tax deducted on vendor bills by section, including tax on the purchase of goods, worked out when the bill is booked.", "Income-tax deduction at source"],
+          ["Purchase and stores", "Indent, purchase order and receipt with approvals and a budget check, the bill matched three ways, issues, godown transfers, stock counts, reorder levels and a rating for each supplier.", "Input GST and TDS on the bill"],
+          ["Sales and billing", "Invoices with GST on every line.", "GST tax invoice"],
+          ["Fixed assets", "A register with depreciation charged and the sale or disposal of an asset recorded.", "Companies Act Schedule II lives and income-tax depreciation rates"],
+          ["MSME payments", "The payment due day of a micro or small supplier's bill is tracked.", "Section 15 of the MSMED Act"],
+          ["People and payroll", "Attendance, leave and payroll with PF, ESI, professional tax and TDS on salary.", "PF, ESI, state professional tax, Form 16 and 24Q"],
         ],
       },
       {
         type: "p",
+        h: "ERP for small business in India",
+        text: "A small business does not need a year-long project or a team of consultants. It needs the stock, the bills and the payroll to agree with the books, and the GST figures to be ready on the day. Svasamm One suits businesses that have outgrown Tally and spreadsheets: food and grain mills first, manufacturers and traders with one to a few plants or godowns, and service firms that want their books, staff and billing together. Each plant and godown is its own place with its own stock, inside one firm's books. A business that only needs invoicing may be well served by a billing package; a group of many companies with its own IT team may want a larger, customised system.",
+      },
+      {
+        type: "p",
         h: "Your industry's own steps",
-        text: "A generic ERP stops where your industry starts. Svasamm builds each industry's steps on the same platform: rice mills run on Millingo, with paddy procurement, milling yield, gunny bags and the government CMR cycle. For other plants, bills of material, production orders and batch costing are set up for your plant during onboarding, from how your floor actually runs.",
+        text: "A generic ERP stops where your industry starts. Svasamm builds each industry's steps on the same platform: rice mills run on Millingo, with paddy procurement, milling yield, gunny bags and the government CMR cycle. For other plants, bills of material, production orders and batch costing are set up for your plant during onboarding, from how your floor actually runs. The food industry page shows how this works for mills and food plants.",
       },
       {
         type: "table",
@@ -101,14 +140,14 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
         ],
       },
       {
-        type: "p",
+        type: "list",
         h: "How a move from Tally goes",
-        text: "We start from a clean cut-over date, bring in the trial balance, open bills and stock by godown, run one month in both systems until the trial balance and GST summary agree, and only then switch Tally to reference. The ERP implementation guide sets out the 90-day plan.",
-      },
-      {
-        type: "p",
-        h: "Who it suits",
-        text: "Svasamm One suits businesses that have outgrown Tally and spreadsheets but do not want a year-long ERP project: food and grain mills first, manufacturers and traders with one to a few plants or godowns, and service firms that want their books, staff and billing together. A business that only needs invoicing may be well served by a billing package; a group of many companies with its own IT team may want a larger, customised system.",
+        items: [
+          { b: "A clean cut-over date —", t: "we agree the day the old books stop and the new ones start." },
+          { b: "Opening balances —", t: "we bring in the trial balance, open bills and stock by godown." },
+          { b: "One month in both —", t: "both systems run until the trial balance and the GST summary agree." },
+          { b: "Then the switch —", t: "Tally becomes a reference and Svasamm One is the system of record. The ERP implementation guide sets out the 90-day plan." },
+        ],
       },
       {
         type: "list",
@@ -120,6 +159,11 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
           "Show GSTR-1 and GSTR-3B from the vouchers, without an export.",
           "Ask what moving your opening balances costs, and who checks them.",
         ],
+      },
+      {
+        type: "p",
+        h: "What it costs",
+        text: "Svasamm One is priced on request. Tell us your trade, the modules you want and your team size, and we send a quotation. Purchase and stores can be taken on their own, with the books they post to.",
       },
     ],
   },
@@ -221,154 +265,180 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
   // CRM and Service desk (19 Nov 2026): Channel catalogue §C (C1–C6) and §H (H1–H2); campaigns, portal,
   // email intake, escalation, assets and quotation printing are "set up during onboarding".
   crm: {
-    title: "Running a CRM that the sales team actually fills in",
-    changed: "2026-11-19",
+    title: "Choosing CRM software for a small business in India",
+    changed: "2026-12-02",
     sections: [
       {
         type: "p",
         h: "Why most CRMs go empty after three months",
-        text: "A CRM fails when it asks the salesperson for work and gives nothing back. If logging a visit takes longer than the visit report on WhatsApp, the CRM stays empty and the manager goes back to asking on the phone. A CRM that lasts does three things: it asks for as little as possible, it gives the salesperson a list of what to do today, and it turns a won deal into a customer without anyone typing the details again."
+        text: "A CRM fails when it asks the salesperson for work and gives nothing back. If logging a visit takes longer than the visit report on WhatsApp, the CRM stays empty and the manager goes back to asking on the phone. A CRM that lasts does three things: it asks for as little as possible, it gives the salesperson a list of what to do today, and it keeps the history so that nothing leaves with the person. For a small business in India, where much of the selling happens on phone calls and visits, that is the whole job of a CRM.",
+      },
+      {
+        type: "table",
+        h: "What Svasamm's CRM covers",
+        cols: ["Part", "What it does"],
+        rows: [
+          ["Leads", "Every enquiry is a lead with a source, an owner and a status, followed until it becomes a deal or is closed."],
+          ["Contacts and companies", "People are linked to the company they work for, so you see every person you deal with at one customer."],
+          ["Deals and a pipeline", "A deal has a value, a stage and an owner, and moves across the stages you name."],
+          ["Follow-ups and reminders", "A dated next step on every lead and deal. The person responsible is reminded, and overdue follow-ups are easy to find."],
+          ["Activity history", "Calls, meetings, notes and changes in order on every lead, contact, company and deal, so a colleague can pick up where you left off."],
+        ],
       },
       {
         type: "table",
         h: "What each stage of a deal should record",
-        cols: [
-          "Stage",
-          "What it records",
-          "Why it matters"
-        ],
+        cols: ["Stage", "What to record", "Why it matters"],
         rows: [
-          [
-            "Lead",
-            "Who, which company, where the enquiry came from",
-            "You learn which sources bring business"
-          ],
-          [
-            "Qualified",
-            "The need, the budget range, who decides",
-            "Time goes to deals that can close"
-          ],
-          [
-            "Proposal",
-            "Products and quantities on the deal; its value worked out from them",
-            "The pipeline's value is a sum, not a guess"
-          ],
-          [
-            "Negotiation",
-            "Days in this stage, the last visit, the next step",
-            "Stuck deals are seen before they die"
-          ],
-          [
-            "Won",
-            "The deal becomes a customer in your books",
-            "No second entry in accounts"
-          ]
-        ]
+          ["Lead", "Who, which company, where the enquiry came from", "You learn which sources bring business"],
+          ["Qualified", "The need, the budget range, who decides", "Time goes to deals that can close"],
+          ["Proposal", "What was offered and the deal's value", "The pipeline's value is a sum, not a guess"],
+          ["Negotiation", "The last conversation and the next step with a date", "Stuck deals are seen before they die"],
+          ["Won or lost", "The outcome and, if lost, the reason", "You learn why deals are lost"],
+        ],
+      },
+      {
+        type: "p",
+        h: "Who it is for",
+        text: "It is for a team of two to fifty people who sell to other businesses and want order without a heavy tool: distributors and traders, service and consulting firms, manufacturers selling to businesses. If your pipeline today is a spreadsheet and a chat group, a simple CRM is the right next step. It does what a small team uses every day and leaves out the rest, so people actually use it. If you need a large marketing suite, this is not the right product, and we will say so.",
       },
       {
         type: "list",
-        h: "How Svasamm's CRM is set up",
+        h: "How a small team uses it",
         items: [
-          {
-            b: "Stages are yours —",
-            t: "you name the stages, their order and the probability at each; the deal shows how many days it has spent where it is."
-          },
-          {
-            b: "Products on every deal —",
-            t: "the deal's value is worked out from its products by the system, not typed by the salesperson."
-          },
-          {
-            b: "Visits and follow-ups —",
-            t: "each visit, call and task is logged against the lead, the deal or the customer."
-          },
-          {
-            b: "Each person sees their own —",
-            t: "a salesperson sees their deals, a manager their team's, head office all of them."
-          },
-          {
-            b: "Won means a customer —",
-            t: "a won deal with products becomes a customer in the books; a deal with no product, or not yet won, cannot."
-          }
-        ]
+          { b: "Each morning —", t: "the salesperson opens the list of follow-ups that are due." },
+          { b: "After each call or visit —", t: "a short note, and the next step with a date." },
+          { b: "When a lead is serious —", t: "it becomes a deal with a value and moves along the pipeline." },
+          { b: "At the weekly meeting —", t: "the owner looks at the pipeline by stage and sees which deals are stuck and which have no next step." },
+        ],
+      },
+      {
+        type: "p",
+        h: "How onboarding works",
+        text: "We set up your pipeline with you, in your own words for each stage, add your team, and help you bring in your existing contacts and open leads from a spreadsheet.",
       },
       {
         type: "p",
         h: "What to measure in the first ninety days",
-        text: "Do not start with a dashboard of twenty charts. Watch three numbers: how many new leads each week and from where, how many deals have not moved in thirty days, and how many deals were won and lost each month with the reason. When those three are filled in honestly, the CRM is working. Email campaigns, segments and the rest of the marketing side are set up during onboarding once the team uses the pipeline every day."
-      }
-    ]
+        text: "Do not start with a dashboard of twenty charts. Watch three numbers: how many new leads each week and from where, how many deals have not moved in thirty days, and how many deals were won and lost each month with the reason. When those three are filled in honestly, the CRM is working.",
+      },
+      {
+        type: "table",
+        h: "Spreadsheet and chat group, or a CRM",
+        cols: ["", "Spreadsheet + chat group", "Svasamm's CRM"],
+        rows: [
+          ["Who owns a lead", "Whoever answered the phone", "One named owner on every lead and deal"],
+          ["The next step", "In someone's memory", "A dated follow-up with a reminder"],
+          ["A customer's history", "Scattered over phones and inboxes", "One timeline of calls, meetings and notes"],
+          ["Several people at one customer", "Separate rows, no link", "Contacts linked to their company"],
+          ["When a salesperson leaves", "The knowledge leaves too", "The record stays with the company"],
+          ["The owner's view", "Ask each person", "The pipeline by stage, with the stuck deals visible"],
+        ],
+      },
+      {
+        type: "list",
+        h: "What to ask in any CRM demo",
+        items: [
+          "Enter a new enquiry from a phone call. How many fields must you fill before you can save it?",
+          "Turn it into a deal and move it two stages. Can you rename the stages in your own words?",
+          "Set a follow-up for tomorrow and then look for what is overdue today. How long does it take?",
+          "Open one company and see every person you deal with there, and everything said to each.",
+          "Ask how your existing contact list comes in, and who checks it.",
+        ],
+      },
+      {
+        type: "p",
+        h: "What it costs",
+        text: "Svasamm's CRM is priced on request. Tell us your team size and we send a quotation.",
+      },
+    ],
   },
   "service-desk": {
-    title: "Setting up a service desk that keeps its promises",
-    changed: "2026-11-19",
+    title: "Choosing helpdesk software in India",
+    changed: "2026-12-02",
     sections: [
       {
         type: "p",
-        h: "A service desk is a promise with a clock on it",
-        text: "Every ticket carries a promise: we will answer within this long, and fix it within that long. A service desk earns its place by keeping those promises visible — to the agent, who sees what is about to breach; to the manager, who sees which queue is falling behind; and to the customer, who sees where their request stands. Everything else, from the knowledge base to the reports, exists to keep that clock honest."
+        h: "A helpdesk is a promise with a clock on it",
+        text: "Every ticket carries a promise: we will answer within this long, and fix it within that long. A ticketing system earns its place by keeping those promises visible: to the agent, who sees what is about to breach; to the manager, who sees which tickets are falling behind; and to the customer, who sees where their request stands. A shared inbox cannot do that, because two people answer the same email and a third request is never answered.",
+      },
+      {
+        type: "table",
+        h: "What Svasamm's helpdesk covers",
+        cols: ["Part", "What it does"],
+        rows: [
+          ["Tickets by email or portal", "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket."],
+          ["Assignment", "Each ticket has one owner and can be handed to a colleague, so nobody has to guess who is dealing with a request."],
+          ["SLA timers", "A target for the first reply and for the fix, with a running timer on every ticket that shows what is due and what is late."],
+          ["Customer portal", "Customers sign in to raise a ticket, follow its progress and see their earlier requests."],
+          ["Ticket history", "Every reply, note, assignment and status change in order, so anyone can pick up a ticket."],
+        ],
       },
       {
         type: "table",
         h: "A simple set of service levels to start with",
-        cols: [
-          "Priority",
-          "First response",
-          "Resolution target"
-        ],
+        cols: ["Priority", "First response", "Resolution target"],
         rows: [
-          [
-            "Urgent — work has stopped",
-            "30 minutes",
-            "4 working hours"
-          ],
-          [
-            "High — work is slowed",
-            "2 hours",
-            "1 working day"
-          ],
-          [
-            "Normal — a request or a question",
-            "1 working day",
-            "3 working days"
-          ],
-          [
-            "Low — a suggestion",
-            "2 working days",
-            "When planned"
-          ]
-        ]
+          ["Urgent: work has stopped", "30 minutes", "4 working hours"],
+          ["High: work is slowed", "2 hours", "1 working day"],
+          ["Normal: a request or a question", "1 working day", "3 working days"],
+          ["Low: a suggestion", "2 working days", "When planned"],
+        ],
       },
       {
-        type: "list",
-        h: "How Svasamm's service desk is set up",
-        items: [
-          {
-            b: "Tickets with a customer, a priority and an owner —",
-            t: "each ticket names who raised it, how urgent it is and who is working on it."
-          },
-          {
-            b: "A service-level timer on every ticket —",
-            t: "the clock starts when the ticket is raised and shows how long is left."
-          },
-          {
-            b: "The machine on the ticket —",
-            t: "for an OEM, a ticket names the installed machine, so its warranty is known the moment the ticket arrives."
-          },
-          {
-            b: "Scoped like every other record —",
-            t: "a distributor's engineers see their tickets, a region its region's, head office all."
-          },
-          {
-            b: "Your channels and portal —",
-            t: "email intake, a customer portal, escalation rules and the knowledge base are set up during onboarding to how your team works."
-          }
-        ]
+        type: "p",
+        h: "What an SLA is, and why the timer matters",
+        text: "SLA stands for service level agreement. In a helpdesk it is a promise about time, such as the table above. A promise only means something if someone can see whether it is being kept. The timer on each ticket does that: the agent sees how long is left, and the manager sees the tickets about to miss their time while there is still time to act. The figures in the table are a starting point. You set your own, with your working hours and holidays.",
+      },
+      {
+        type: "p",
+        h: "Who it is for",
+        text: "It suits a support team of two to fifty people: an IT or software services firm, a manufacturer or distributor with an after-sales team, a facilities or internal IT desk in a company in India. It does the core of a helpdesk well and leaves out what a small team rarely uses.",
+      },
+      {
+        type: "p",
+        h: "How onboarding works",
+        text: "We set up your support email address, your ticket categories, your SLA targets with your working hours and holidays, and your customer portal, and we bring in your existing customer list from a spreadsheet.",
       },
       {
         type: "p",
         h: "What to watch every week",
-        text: "Three numbers tell you whether the desk is healthy: tickets that breached their service level, tickets open longer than a week, and the share of tickets solved at first contact. When breaches rise, look at the queue, not the agent — most breaches come from tickets that sat unassigned. When first-contact solving is low, the knowledge base is missing the answers your agents give every day."
-      }
-    ]
+        text: "Three numbers tell you whether the desk is healthy: tickets that breached their service level, tickets open longer than a week, and the share of tickets solved at first contact. When breaches rise, look at the queue, not the agent. Most breaches come from tickets that sat unassigned.",
+      },
+      {
+        type: "table",
+        h: "A shared inbox, or a ticketing system",
+        cols: ["", "Shared inbox", "Svasamm's helpdesk"],
+        rows: [
+          ["Who is dealing with it", "Whoever replied first, or nobody", "One named owner on every ticket"],
+          ["How late it is", "Found out when the customer chases", "A running SLA timer on every ticket"],
+          ["The customer's view", "Waits for a reply", "Signs in to the portal and sees the ticket's progress"],
+          ["What was said", "Spread over several threads", "Every reply, note and change on one timeline"],
+          ["Handing it over", "Forwarded with a note", "Reassigned, with the whole history"],
+          ["The manager's view", "Ask each agent", "Open tickets, owners and the ones about to be late"],
+        ],
+      },
+      {
+        type: "list",
+        h: "What to ask in any helpdesk demo",
+        items: [
+          "Send an email to the support address. Does a ticket appear, and does your reply stay on it?",
+          "Raise a ticket from the customer portal and follow it as the customer would.",
+          "Assign it, then reassign it. Is the history kept?",
+          "Set a first-reply time of two hours. Where do you see which tickets are about to miss it?",
+          "Close a ticket and open it again from the customer's side. What does the record show?",
+        ],
+      },
+      {
+        type: "p",
+        h: "Choosing categories and priorities",
+        text: "Start with few ticket categories, five or six that match how your team is organised, and three or four priorities with a different service level for each. A long list of categories makes agents guess and makes the reports useless. After a month, look at the tickets that landed under the wrong category and merge or rename them. We set up your first categories and priorities with you, and they are yours to change.",
+      },
+      {
+        type: "p",
+        h: "What it costs",
+        text: "Svasamm's helpdesk is priced on request. Tell us your team size and we send a quotation.",
+      },
+    ],
   },
 };

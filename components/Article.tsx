@@ -4,12 +4,14 @@ import { Icon } from "./Icon";
 import FaqAccordion from "./FaqAccordion";
 import { toRoute } from "@/lib/routes";
 import { HERO_SLUGS } from "@/lib/heroes";
+import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
 import { ONE, GUIDE_SCREEN } from "@/lib/site";
 import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
 import { anchor, relatedCards } from "@/lib/resources";
 import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
+import ScreenImage from "./ScreenImage";
 import { PRODUCT_MOMENTS } from "@/lib/product-moments";
 
 const CONTACT = toRoute("Contact.dc.html");
@@ -251,7 +253,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
             >
               <img
                 src={`/hero/${a.slug}.webp`}
-                alt=""
+                alt={heroAlt(a.slug)}
                 loading="eager"
                 style={{
                   width: "100%",
@@ -382,9 +384,9 @@ export default function ArticleView({ article: a }: { article: Article }) {
               </Link>
             </div>
             {screen && (
-              <img
-                src={screen.src}
-                alt={screen.caption}
+              <ScreenImage
+                screen={screen}
+                pin="inr"
                 loading="lazy"
                 style={{
                   display: "block",

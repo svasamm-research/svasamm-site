@@ -1,4 +1,5 @@
 import type { NavIconName } from "@/components/IconClient";
+import { screenUrl } from "@/lib/screen-currency";
 export const SITE_URL = "https://svasamm.com";
 
 // GA4 Measurement ID. Enabled in prod; the Analytics component suppresses it on UAT/localhost.
@@ -116,7 +117,7 @@ export const PRODUCTS: NavProduct[] = [
   {
     id: "service-desk",
     name: "Service Desk",
-    desc: "IT service management",
+    desc: "Ticketing and SLA timers",
     category: "platform",
     href: "/pages/service-desk.html",
     icon: "ph-headset",
@@ -149,8 +150,16 @@ export const PRODUCTS: NavProduct[] = [
 // Svasamm One look: every product app in Svasamm blue, product logos in their own colours.
 // never a screenshot of an older build. One screen per page where it can be: a page about
 // gate weighing shows the gate, not the same dashboard as every other page.
-export type Screen = { src: string; caption: string };
-const S = (file: string, caption: string): Screen => ({ src: `/screens/${file}.webp`, caption });
+// `src` is always the USD render (the one crawlers and the first paint see). `currencies` lists the
+// other renders that EXIST on disk, by lower-case code, as `<name>-<cur>.webp` beside it
+// (people-payroll.webp, people-payroll-aed.webp, ...). Declare a code only once its file is in
+// public/screens/; components/ScreenImage.tsx swaps to the visitor's currency only for those.
+export type Screen = { src: string; caption: string; currencies?: string[] };
+const S = (file: string, caption: string, currencies?: string[]): Screen => ({
+  src: screenUrl(file), // ?v=<content hash>: a re-render gets a new URL (2 Dec 2026)
+  caption,
+  ...(currencies && { currencies }),
+});
 export const SCREENS = {
   millingoToday: S("millingo-today", "Millingo · the owner's morning"),
   millingoCmr: S("millingo-cmr", "Millingo · CMR owed to the government"),
@@ -165,10 +174,25 @@ export const SCREENS = {
   peoplePhoneAttendance: S("people-phone-attendance", "Svasamm People · attendance on a phone"),
   t4suiteDashboard: S("t4suite-dashboard", "T4Suite · the dashboard"),
   lucozeBeds: S("lucoze-beds", "Lucoze · the bed board"),
-  materialsOrders: S("materials-orders", "Svasamm Materials · purchase orders"),
-  materialsGrn: S("materials-grn", "Svasamm Materials · goods received, matched to the bill"),
-  materialsCount: S("materials-count", "Svasamm Materials · stock counts"),
-  materialsReorder: S("materials-reorder", "Svasamm Materials · reorder levels"),
+  materialsOrders: S("materials-orders", "Svasamm One ERP · purchase orders"),
+  materialsGrn: S("materials-grn", "Svasamm One ERP · goods received, matched to the bill"),
+  materialsCount: S("materials-count", "Svasamm One ERP · stock counts"),
+  materialsReorder: S("materials-reorder", "Svasamm One ERP · reorder levels"),
+  // 2 Dec 2026: rendered from the product canvases (Svasamm One CRM and Helpdesk, Mileos, Materials, People, Finance).
+  // The ones with money carry six renders; the demo amounts in the other five are scaled at round rates, not market rates.
+  crmPipeline: S("crm-pipeline", "Svasamm One CRM · the pipeline", ["aed", "sar", "sgd", "gbp", "inr"]),
+  crmDeal: S("crm-deal", "Svasamm One CRM · a deal", ["aed", "sar", "sgd", "gbp", "inr"]),
+  helpdeskTickets: S("helpdesk-tickets", "Svasamm One Helpdesk · the tickets"),
+  helpdeskTicketSla: S("helpdesk-ticket-sla", "Svasamm One Helpdesk · a ticket and its SLA"),
+  mileosTrip: S("mileos-trip", "Mileos · a trip", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsIssueSlips: S("materials-issue-slips", "Svasamm One ERP · stores issued", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsTransfers: S("materials-transfers", "Svasamm One ERP · stock moved between warehouses", ["aed", "sar", "sgd", "gbp", "inr"]),
+  materialsReorderLevels: S("materials-reorder-levels", "Svasamm One ERP · reorder levels and indents"),
+  materialsByWarehouse: S("materials-by-warehouse", "Svasamm One ERP · stock by warehouse"),
+  peoplePayrollRun: S("people-payroll-run", "Svasamm One HRMS · the monthly payroll run", ["aed", "sar", "sgd", "gbp", "inr"]),
+  peopleShifts: S("people-shifts", "Svasamm One HRMS · who works which shift"),
+  financeAgeing: S("finance-ageing", "Svasamm One Finance · who owes us, by age", ["aed", "sar", "sgd", "gbp", "inr"]),
+  financeBudgets: S("finance-budgets", "Svasamm One Finance · budget against actual", ["aed", "sar", "sgd", "gbp", "inr"]),
 } satisfies Record<string, Screen>;
 
 // The products that run on Svasamm One, each in the colour decided for it in the Svasamm
@@ -189,6 +213,7 @@ export const ONE: Record<
 // A guide ends on the screen that does what the guide is about. A guide not listed falls
 // back to its product's page screen.
 export const GUIDE_SCREEN: Record<string, Screen> = {
+  "erp-for-food-industry": SCREENS.materialsGrn,
   "custom-milled-rice-cmr-process": SCREENS.millingoCmr,
   "cmr-out-turn-shortfall-moisture": SCREENS.millingoCmr,
   "punjab-custom-milling-policy-2026-27": SCREENS.millingoCmr,
@@ -213,18 +238,57 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
   "reorder-level-formula": SCREENS.materialsReorder,
   "vendor-rating-method": SCREENS.materialsOrders,
   "payroll-statutory-compliance-india": SCREENS.peoplePayroll,
+  "sales-pipeline-guide": SCREENS.crmPipeline,
+  "crm-for-b2b-sales": SCREENS.crmPipeline,
+  "crm-for-services-firms": SCREENS.crmPipeline,
+  "crm-for-distribution": SCREENS.crmPipeline,
+  "itsm-fundamentals-guide": SCREENS.helpdeskTicketSla,
+  "service-desk-for-internal-it": SCREENS.helpdeskTicketSla,
+  "service-desk-for-msps": SCREENS.helpdeskTicketSla,
+  "service-desk-for-customer-support": SCREENS.helpdeskTicketSla,
 };
 
 
 // Industry first: a mill owner looks for "rice mills" before they know the word Millingo.
 // Every href is a page that already exists. `product` keys the colour in ONE.
-export const INDUSTRIES: { name: string; to: string; href: string; product?: string; external?: boolean }[] = [
-  { name: "Rice mills", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
-  { name: "Food & grain mills", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
-  { name: "CA & compliance firms", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true },
-  { name: "Hospitals & clinics", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true },
-  { name: "Factories & workshops", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms" },
-  { name: "Schools & coaching", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html" },
+// `nav: false` keeps an industry out of the header menu (it stays in the footer).
+// A new industry page is ONE line here: header menu and footer both read this list.
+export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
+  // The nine hubs (D8, D11): the header menu shows these and nothing else. Steel & metals is a section of the Manufacturing hub.
+  { name: "Manufacturing", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
+  { name: "FMCG & food processing", icon: "ph-bowl-food", to: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+  { name: "Steel & metals", icon: "ph-stack", to: "Steel and metals, in the Manufacturing hub", href: "/manufacturing-erp-software#steel-and-metals-rolling-fabrication-and-foundries" },
+  { name: "Distribution & trading", icon: "ph-package", to: "Distribution management software", href: "/distribution-management-software" },
+  { name: "Construction & infrastructure", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
+  { name: "Logistics & transport", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
+  { name: "Healthcare", icon: "ph-heartbeat", to: "Healthcare ERP software", href: "/healthcare-erp-software" },
+  { name: "Professional services", icon: "ph-briefcase", to: "Consulting ERP software", href: "/consulting-erp-software" },
+  { name: "Retail", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
+  // Footer only: the specific pages that lost their menu place, so nothing is orphaned.
+  { name: "Rice mills (Millingo)", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo", nav: false },
+  { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html", nav: false },
+  { name: "CA & compliance firms (T4Suite)", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true, nav: false },
+  { name: "Hospitals & clinics (Lucoze)", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true, nav: false },
+  { name: "HRMS for factories", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms", nav: false },
+  { name: "Schools & coaching", icon: "ph-graduation-cap", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
+];
+
+// Header "Products" menu and the footer read these. Order is the order shown.
+export const NAV_ONE_IDS = ["millingo", "t4suite", "lucoze", "hrms"];
+export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string }[] = [
+  { name: "ERP software", icon: "ph-stack", href: "/erp-software" },
+  { name: "HRMS software", icon: "ph-users-three", href: "/hrms-software" },
+  { name: "CRM software", icon: "ph-handshake", href: "/crm-software" },
+  { name: "Helpdesk software", icon: "ph-headset", href: "/helpdesk-software" },
+  { name: "Projects & timesheets", icon: "ph-kanban", href: "/project-management-software" },
+  { name: "Food manufacturing", icon: "ph-bowl-food", href: "/food-manufacturing-software" },
+];
+export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] = [
+  { name: "India", icon: "ph-map-pin", href: "/pages/services.html" },
+  { name: "United Arab Emirates", icon: "ph-buildings", href: "/ae" },
+  { name: "Saudi Arabia", icon: "ph-globe-hemisphere-east", href: "/sa" },
+  { name: "Singapore", icon: "ph-map-trifold", href: "/sg" },
+  { name: "United Kingdom", icon: "ph-globe-hemisphere-west", href: "/uk" },
 ];
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).

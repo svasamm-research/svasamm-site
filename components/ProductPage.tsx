@@ -6,6 +6,12 @@ import { toRoute } from "@/lib/routes";
 import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
+import ScreenImage from "./ScreenImage";
+import type { ScreenCurrency } from "@/lib/screen-currency";
+import GuideBar from "./GuideBar";
+import { heroAlt } from "@/lib/hero-alts";
+import { HERO_SLUGS } from "@/lib/heroes";
+import { guideBarFor } from "@/lib/guide-bar";
 
 const CONTACT = toRoute("Contact.dc.html");
 const SOLUTIONS = toRoute("Solutions.dc.html");
@@ -24,13 +30,19 @@ const HERO_CAPTION: Record<string, string> = {
 // Reusable product-page body. Ports prototypes/ProductPage.dc.html onto the --sv-*
 // design system (real .sv-card surfaces, framed hero photo on a brand-50 wash, navy
 // CTA band). Server-rendered except the FAQ accordion. SEO/JSON-LD live on the route.
-export default function ProductPage({ product: d }: { product: Product }) {
+// `pin` fixes the screen's currency: an India page passes "inr", a country page its own; a worldwide page
+// passes none and follows the visitor (USD in the HTML).
+export default function ProductPage({ product: d, pin }: { product: Product; pin?: ScreenCurrency }) {
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
-  const screen = one?.page;
+  const screen = one?.page ?? d.heroScreen;
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
+  const bar = guideBarFor(d);
+  // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
+  // and the text takes the full width, rather than a broken picture.
+  const img = screen?.src ?? d.heroImage ?? (HERO_SLUGS.has(d.id) ? `/hero/${d.id}.webp` : null);
   return (
-    <div>
+    <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
       <section
         className="pp-hero-wash"
@@ -58,7 +70,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             <span style={{ color: "var(--sv-ink-2)" }}>{d.name}</span>
           </div>
         </div>
-        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px" }}>
+        <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px", ...(img ? {} : { gridTemplateColumns: "1fr" }) }}>
           <div>
             {one && (
               <div style={{ marginBottom: 18 }}>
@@ -90,7 +102,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-primary sv-btn-lg"
               >
                 {d.ctaPrimary}
@@ -103,6 +115,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               </a>
             </div>
           </div>
+          {img && (
           <div style={{ position: "relative", paddingRight: one?.phone ? 40 : 0 }}>
           <figure
             className="sv-card"
@@ -114,18 +127,27 @@ export default function ProductPage({ product: d }: { product: Product }) {
             }}
           >
             {/* A real screen keeps its own shape; a licensed photo is cropped to 4:3. */}
-            <img
-              src={screen?.src ?? `/hero/${d.id}.webp`}
-              alt={screen ? caption : ""}
-              loading="eager"
-              style={{
-                width: "100%",
-                ...(screen
-                  ? { border: "1px solid var(--sv-line)" }
-                  : { aspectRatio: "4 / 3", objectFit: "cover" as const }),
-                borderRadius: "var(--sv-r)",
-              }}
-            />
+            {screen ? (
+              <ScreenImage
+                screen={screen}
+                pin={pin}
+                alt={caption}
+                loading="eager"
+                style={{ width: "100%", border: "1px solid var(--sv-line)", borderRadius: "var(--sv-r)" }}
+              />
+            ) : (
+              <img
+                src={img}
+                alt={heroAlt(d.id)}
+                loading="eager"
+                style={{
+                  width: "100%",
+                  aspectRatio: "4 / 3",
+                  objectFit: "cover" as const,
+                  borderRadius: "var(--sv-r)",
+                }}
+              />
+            )}
             <figcaption
               style={{
                 display: "flex",
@@ -166,6 +188,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
             />
           )}
           </div>
+          )}
         </div>
       </section>
 
@@ -214,101 +237,6 @@ export default function ProductPage({ product: d }: { product: Product }) {
           </div>
         </div>
       </section>
-
-      {/* Built for */}
-      <section style={{ padding: "16px 0 48px" }}>
-        <div className="sv-wrap">
-          <h2 style={{ fontSize: 24, margin: "0 0 18px" }}>Built for</h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {d.builtFor.map((b, i) => (
-              <span
-                key={i}
-                className="sv-tag sv-tag-outline"
-                style={{
-                  fontSize: 13,
-                  padding: "7px 14px",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                  fontFamily: "var(--sv-font)",
-                }}
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Resources (optional) */}
-      {d.resources && (
-        <section style={{ padding: "16px 0 72px" }}>
-          <div className="sv-wrap">
-            <div className="sv-card" style={{ padding: 36 }}>
-              <div className="sv-eyebrow">Resources</div>
-              <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
-                {d.resources.title}
-              </h2>
-              <p
-                className="sv-muted"
-                style={{ fontSize: 15, margin: "0 0 30px", maxWidth: "44em" }}
-              >
-                {d.resources.intro}
-              </p>
-              <div
-                className="pp-two"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: d.resources.grid,
-                  gap: 26,
-                }}
-              >
-                {d.resources.columns.map((col, i) => (
-                  <div key={i}>
-                    <div
-                      style={{
-                        fontFamily: "var(--sv-mono)",
-                        fontSize: 11,
-                        letterSpacing: ".08em",
-                        textTransform: "uppercase",
-                        color: "var(--sv-ink-3)",
-                        marginBottom: 14,
-                      }}
-                    >
-                      {col.heading}
-                    </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 11,
-                      }}
-                    >
-                      {col.links.map((g, j) => (
-                        <Link
-                          key={j}
-                          href={toRoute(g.href)}
-                          className="pp-reslink"
-                        >
-                          <Icon
-                            name={col.icon}
-                            size={17}
-                            style={{
-                              color: "var(--sv-brand)",
-                              flex: "none",
-                              marginTop: 2,
-                            }}
-                          />
-                          {g.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Tiers (optional) */}
       {d.tiers && d.tiers.length > 0 && (
@@ -396,7 +324,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
                     ))}
                   </div>
                   <Link
-                    href={CONTACT_FOR(d.id)}
+                    href={CONTACT_FOR(d.solution ?? d.id)}
                     className={`sv-btn ${t.featured ? "sv-btn-primary" : "sv-btn-secondary"} sv-btn-block`}
                     style={{ marginTop: 28 }}
                   >
@@ -421,6 +349,102 @@ export default function ProductPage({ product: d }: { product: Product }) {
         </section>
       )}
 
+      {/* Built for and the guides sit just above the FAQ (Mithun, 2 Dec 2026): the page sells first. */}
+      {/* Built for */}
+      <section style={{ padding: "64px 0 48px" }}>
+        <div className="sv-wrap">
+          <h2 style={{ fontSize: 24, margin: "0 0 18px" }}>Built for</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {d.builtFor.map((b, i) => (
+              <span
+                key={i}
+                className="sv-tag sv-tag-outline"
+                style={{
+                  fontSize: 13,
+                  padding: "7px 14px",
+                  textTransform: "none",
+                  letterSpacing: 0,
+                  fontFamily: "var(--sv-font)",
+                }}
+              >
+                {b}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Resources (optional) */}
+      {d.resources && (
+        <section style={{ padding: "16px 0 0" }}>
+          <div className="sv-wrap">
+            <div className="sv-card" style={{ padding: 36 }}>
+              <div className="sv-eyebrow">Resources</div>
+              <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
+                {d.resources.title}
+              </h2>
+              <p
+                className="sv-muted"
+                style={{ fontSize: 15, margin: "0 0 30px", maxWidth: "44em" }}
+              >
+                {d.resources.intro}
+              </p>
+              <div
+                className="pp-two"
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: d.resources.grid,
+                  gap: 26,
+                }}
+              >
+                {d.resources.columns.map((col, i) => (
+                  <div key={i}>
+                    <div
+                      style={{
+                        fontFamily: "var(--sv-mono)",
+                        fontSize: 11,
+                        letterSpacing: ".08em",
+                        textTransform: "uppercase",
+                        color: "var(--sv-ink-3)",
+                        marginBottom: 14,
+                      }}
+                    >
+                      {col.heading}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 11,
+                      }}
+                    >
+                      {col.links.map((g, j) => (
+                        <Link
+                          key={j}
+                          href={toRoute(g.href)}
+                          className="pp-reslink"
+                        >
+                          <Icon
+                            name={col.icon}
+                            size={17}
+                            style={{
+                              color: "var(--sv-brand)",
+                              flex: "none",
+                              marginTop: 2,
+                            }}
+                          />
+                          {g.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       <section style={{ padding: "88px 0 72px" }}>
         <div className="sv-wrap" style={{ maxWidth: 880 }}>
@@ -436,6 +460,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
         <div className="sv-wrap">
           <div
             className="sv-field-deep"
+            data-guide-cta
             style={{ padding: "64px 48px", textAlign: "center" }}
           >
             <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
@@ -458,7 +483,7 @@ export default function ProductPage({ product: d }: { product: Product }) {
               }}
             >
               <Link
-                href={CONTACT_FOR(d.id)}
+                href={CONTACT_FOR(d.solution ?? d.id)}
                 className="sv-btn sv-btn-inv sv-btn-lg"
               >
                 {d.cta.primary}
@@ -473,6 +498,9 @@ export default function ProductPage({ product: d }: { product: Product }) {
           </div>
         </div>
       </section>
+      {/* The guide bar (components/GuideBar.tsx), 2 Dec 2026: slides up after 45 s or halfway
+          through the page, hides over the closing card above. See lib/guide-bar.ts for where. */}
+      {bar && <GuideBar {...bar} contact={CONTACT} />}
     </div>
   );
 }

@@ -11,7 +11,8 @@ declare global {
 }
 
 import { useEffect, useState } from "react";
-import PhoneField, { validPhone, fullNumber } from "./PhoneField";
+import PhoneField, { validPhone, fullNumber, ALL } from "./PhoneField";
+import { guessCountry } from "@/lib/timezone-country";
 import { Icon } from "./IconClient";
 
 const PRODUCT_OPTIONS = [
@@ -60,7 +61,10 @@ const errStyle = {
 
 // Contact form island. Client-side validation, then POST to the SES-backed endpoint.
 export default function ContactForm() {
-  const [cc, setCc] = useState("IN"); // the phone's country (PhoneField)
+  // The phone's country (PhoneField). The server HTML says India; once mounted, the browser's time zone
+  // may move it (2 Dec 2026), unless the person has already picked one. India stays when the zone is unknown.
+  const [cc, setCc] = useState("IN");
+  const [ccPicked, setCcPicked] = useState(false);
   const [started, setStarted] = useState(false);
   const [f, setF] = useState({
     name: "",
@@ -74,6 +78,12 @@ export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [sent, setSent] = useState(false);
   const [sentName, setSentName] = useState("");
+
+  useEffect(() => {
+    const g = guessCountry();
+    if (g && ALL.some((x) => x.c === g)) setCc((prev) => (ccPicked ? prev : g));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
+  }, []);
 
   // Pre-select "Which solution?" from ?solution=<product-id> set by product-page CTAs.
   useEffect(() => {
@@ -106,6 +116,7 @@ export default function ContactForm() {
           email: f.email.trim(),
           company: f.company.trim(),
           phone: fullNumber(cc, f.phone),
+          country: ALL.find((x) => x.c === cc)?.n ?? cc, // the picker's country, by name (2 Dec 2026)
           product: f.product,
           source: "svasamm-contact",
           website, // honeypot
@@ -130,7 +141,7 @@ export default function ContactForm() {
   }
 
   function reset() {
-    setCc("IN");
+    setCc(guessCountry() ?? "IN");
     setF({
       name: "",
       email: "",
@@ -255,7 +266,7 @@ export default function ContactForm() {
               required
               cc={cc}
               value={f.phone}
-              onCountry={setCc}
+              onCountry={(c) => { setCcPicked(true); setCc(c); }}
               onNumber={(v) => setF((prev) => ({ ...prev, phone: v }))}
               error={errPhone && "Enter a number we can call you on"}
             />

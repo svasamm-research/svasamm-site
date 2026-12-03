@@ -44,8 +44,8 @@ export const PROTO_TO_ROUTE: Record<string, string> = {
   "Guide-ERPImplementation.dc.html": "/pages/erp-implementation-guide.html",
   "ERP-Manufacturing.dc.html": "/pages/erp-for-manufacturing.html",
   "ERP-Food.dc.html": "/pages/erp-for-food-industry.html", // hand-authored (lib/food-articles.ts)
-  "ERP-Trading.dc.html": "/pages/erp-for-trading-distribution.html",
-  "ERP-Services.dc.html": "/pages/erp-for-services-firms.html",
+  "ERP-Trading.dc.html": "/distribution-management-software",
+  "ERP-Services.dc.html": "/consulting-erp-software",
   // HRMS cluster
   "Guide-PayrollCompliance.dc.html": "/pages/payroll-statutory-compliance-india.html",
   "HRMS-Manufacturing.dc.html": "/pages/hrms-for-manufacturing.html",
