@@ -1034,7 +1034,7 @@ export const ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Buyer's Guide",
     title: "Best Rice Mill Software in India: How to Choose (2026)",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 July 2026 · Updated 17 November 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 July 2026 · Updated 4 December 2026",
     intro:
       "Search 'rice mill software' and you'll find dozens of vendors, from one-person shops to SAP resellers. They are not the same kind of product, and the 'best' one depends on how your mill works — especially whether you do government custom milling. Here are the three categories mills actually buy, a must-have checklist, and the questions that separate a real fit from a good demo.",
     sections: [
@@ -1156,6 +1156,11 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
+        h: "Accounting software for rice mills",
+        text: "A mill's accounts are not a shop's. Paddy is bought by weight after moisture and butta deductions, rice and each by-product sell at their own GST rates, and a custom-milling mill owes rice to an agency against paddy it never paid for. Generic accounting keeps the ledger but none of these. In Millingo the mill's accounts are kept in the same system as the gate and the milling, so a purchase or a sale is entered once.",
+      },
+      {
+        type: "p",
         h: "Where Millingo fits",
         text: "Millingo is a purpose-built rice-mill ERP: it models the full mill workflow, computes recovery per batch, books by-products separately, handles gunny-bag accounting, and runs the CMR cycle (release orders, the depot's gunny, deliveries, the shortfall and report 7.1), with West Bengal's and Odisha's rules built in first. It comes in Starter, Professional and Enterprise tiers. It isn’t the only good option — but if CMR and recovery are central, purpose-built beats generic.",
       },
@@ -1198,6 +1203,10 @@ export const ARTICLES: Article[] = [
       {
         title: "Millingo vs Dataman Rice Soft (AAHAAR)",
         href: "Compare-Dataman.dc.html",
+      },
+      {
+        title: "Millingo vs Samadhan Rice Mill ERP",
+        href: "Compare-Samadhan.dc.html",
       },
       {
         title: "Rice-mill software for West Bengal (e-Paddy & CMR)",
@@ -2335,21 +2344,21 @@ export const ARTICLES: Article[] = [
     },
     seo: {
       metaTitle:
-        "Millingo vs Dataman Rice Soft: Rice Mill Software Compared",
+        "Millingo vs Dataman Rice Soft: Which Fits a CMR Mill",
       metaDescription:
-        "An honest comparison of Millingo and Dataman's Rice Soft / AAHAAR rice mill software - features, and which fits mills that depend on CMR and recovery.",
+        "An honest comparison of Millingo and Dataman's Rice Soft / AAHAAR: features, and which fits mills that depend on CMR and recovery.",
       canonical: "https://svasamm.com/pages/millingo-vs-dataman.html",
       ogType: "article",
       ogTitle: "Millingo vs Dataman Rice Soft (AAHAAR)",
       ogDescription:
-        "A factual comparison of Millingo and Dataman's Rice Soft / AAHAAR rice mill software.",
+        "A factual comparison of Millingo and Dataman's Rice Soft / AAHAAR.",
     },
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "Article",
         headline:
-          "Millingo vs Dataman Rice Soft: Rice Mill Software Compared",
+          "Millingo vs Dataman Rice Soft: Which Fits a CMR Mill",
         description:
           "A factual comparison of Millingo and Dataman's Rice Soft / AAHAAR.",
         author: {
@@ -2510,7 +2519,7 @@ export const ARTICLES: Article[] = [
       productLabel: "Explore Millingo",
     },
     seo: {
-      metaTitle: "Millingo vs Samadhan Rice Mill ERP: An Honest Comparison",
+      metaTitle: "Millingo vs Samadhan: Which Fits a CMR Mill",
       metaDescription:
         "Compare Millingo and Samadhan Rice Mill ERP - positioning, platform, features, and which fits mills that depend on CMR, recovery, and by-product tracking.",
       canonical: "https://svasamm.com/pages/millingo-vs-samadhan.html",
@@ -2523,7 +2532,7 @@ export const ARTICLES: Article[] = [
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: "Millingo vs Samadhan Rice Mill ERP: An Honest Comparison",
+        headline: "Millingo vs Samadhan: Which Fits a CMR Mill",
         description:
           "A factual comparison of Millingo and Samadhan Rice Mill ERP.",
         author: {
