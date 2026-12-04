@@ -69,7 +69,7 @@ export default function JobsBoard({ jobs, departments }: { jobs: Job[]; departme
 }
 
 function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
-  const [f, setF] = useState({ name: "", email: "", phone: "", note: "", website: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", note: "", hp_check: "" });
   const [cc, setCc] = useState("IN"); // the phone's country (PhoneField)
   const [file, setFile] = useState<File | null>(null);
   const [tried, setTried] = useState(false);
@@ -138,7 +138,8 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
           </div>
         ) : (
           <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set("website")}
+            <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true"
+              data-bwignore data-form-type="other" value={f.hp_check} onChange={set("hp_check")}
               style={{ position: "absolute", left: -9999, width: 1, height: 1 }} />
             {field("name", "Your name")}
             {field("email", "Email", "email")}
