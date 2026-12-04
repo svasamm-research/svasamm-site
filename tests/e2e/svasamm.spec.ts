@@ -47,8 +47,16 @@ test.describe("every page", () => {
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
-      const text = await page.locator("main").innerText();
+      const meta = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
+      const text = `${await page.locator("main").innerText()}\n${meta}`;
       for (const re of banned) if (re.test(text)) bad.push(`${u} ${re}`);
+      // 4 Dec 2026 (Mithun): a statutory integration abroad is "arranged with a local partner on request",
+      // never set up by us: svasamm-platform has none of them. A sentence naming one and saying we set it up
+      // or prepare it must also say "on request". Checked in the page and its meta description.
+      for (const sentence of text.split(/(?<=[.?!])\s+|\n/))
+        if (/\b(WPS|Wage Protection|ZATCA|GOSI|CPF|InvoiceNow|PAYE|Full Payment Submission|Making Tax Digital|e-invoicing)\b/i.test(sentence) &&
+            /\b(set up|prepared|onboarding|ready to pay|ready for)\b/i.test(sentence) && !/on request/i.test(sentence))
+          bad.push(`${u} statutory: ${sentence.slice(0, 120)}`);
     }
     expect(bad).toEqual([]);
   });
