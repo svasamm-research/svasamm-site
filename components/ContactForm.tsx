@@ -74,7 +74,7 @@ export default function ContactForm() {
     phone: "",
     product: PRODUCT_OPTIONS[0],
   });
-  const [website, setWebsite] = useState(""); // honeypot — real users leave this empty
+  const [hpCheck, setHpCheck] = useState(""); // the hidden field — real users leave this empty
   const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [sent, setSent] = useState(false);
@@ -156,7 +156,7 @@ export default function ContactForm() {
           country: ALL.find((x) => x.c === cc)?.n ?? cc, // the picker's country, by name (2 Dec 2026)
           product: f.product,
           source: "svasamm-contact",
-          website, // honeypot
+          hp_check: hpCheck, // the hidden field: the server marks the mail, never drops it
         }),
       });
       if (!res.ok) throw new Error(`status ${res.status}`);
@@ -186,7 +186,7 @@ export default function ContactForm() {
       phone: "",
       product: PRODUCT_OPTIONS[0],
     });
-    setWebsite("");
+    setHpCheck("");
     setTouched(false);
     setStatus("idle");
     setSent(false);
@@ -236,15 +236,21 @@ export default function ContactForm() {
           style={{ display: "flex", flexDirection: "column", gap: 17 }}
           noValidate
         >
-          {/* honeypot — hidden from people, bots fill it and the server drops the submit */}
+          {/* The hidden field: bots fill it, people do not. Its name means nothing to a browser's or a
+              password manager's autofill (it was "website", which they fill); the server marks a filled
+              one "[Check: …]" in the mail and still sends it (5 Dec 2026). */}
           <input
             type="text"
-            name="website"
+            name="hp_check"
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
+            data-1p-ignore
+            data-lpignore="true"
+            data-bwignore
+            data-form-type="other"
+            value={hpCheck}
+            onChange={(e) => setHpCheck(e.target.value)}
             style={{
               position: "absolute",
               left: "-9999px",
