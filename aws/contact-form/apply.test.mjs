@@ -62,7 +62,10 @@ let n = sent.length;
 r = await post({ ...good, website: "https://example.com" });
 assert.equal(r.statusCode, 200);
 assert.equal(sent.length, n + 1, "an application with the old hidden field filled is still sent");
-assert.match(Buffer.from(sent.at(-1).Content.Raw.Data).toString(), /Subject: .*/, "raw mail has a subject");
+const heldRaw = Buffer.from(sent.at(-1).Content.Raw.Data).toString();
+assert.doesNotMatch(heldRaw, /application\/pdf/, "a marked application carries no file");
+assert.match(heldRaw, new RegExp(Buffer.from("[Check: hidden field filled] Application").toString("base64").slice(0, 32)),
+  "a marked application says so in its subject");
 const lead = { name: "Ravi", email: "ravi@example.com", phone: "98300 00000", product: "Millingo" };
 for (const trap of [{ hp_check: "x" }, { website: "https://example.com" }]) {
   n = sent.length;

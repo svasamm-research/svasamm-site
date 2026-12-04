@@ -182,7 +182,10 @@ async function apply(data, origin, mark = "") {
 
   const safeFile = `${name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "applicant"}-resume.${ext}`;
   const subject = `${mark}Application — ${position} — ${name}`;
-  const text = [`Position: ${position}`, `Name:     ${name}`, `Email:    ${email}`, `Phone:    ${phone}`, ...(note ? ["", note] : [])].join("\n");
+  // A marked application is mailed WITHOUT the file: the details reach us, an automated flood carries no
+  // 3.5 MB payloads, and a real applicant is asked to send the résumé again (5 Dec 2026, security review).
+  const held = mark ? ["", "The résumé was held back because the hidden field was filled. Ask them to send it."] : [];
+  const text = [`Position: ${position}`, `Name:     ${name}`, `Email:    ${email}`, `Phone:    ${phone}`, ...(note ? ["", note] : []), ...held].join("\n");
   const boundary = `sv-${Date.now().toString(36)}`;
   const enc = (v) => `=?UTF-8?B?${Buffer.from(v).toString("base64")}?=`;
   const mime = [
@@ -198,12 +201,14 @@ async function apply(data, origin, mark = "") {
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(text).toString("base64").replace(/.{76}/g, "$&\r\n"),
-    `--${boundary}`,
-    `Content-Type: ${RESUME_TYPES[ext]}; name="${safeFile}"`,
-    `Content-Disposition: attachment; filename="${safeFile}"`,
-    "Content-Transfer-Encoding: base64",
-    "",
-    bytes.toString("base64").replace(/.{76}/g, "$&\r\n"),
+    ...(mark ? [] : [
+      `--${boundary}`,
+      `Content-Type: ${RESUME_TYPES[ext]}; name="${safeFile}"`,
+      `Content-Disposition: attachment; filename="${safeFile}"`,
+      "Content-Transfer-Encoding: base64",
+      "",
+      bytes.toString("base64").replace(/.{76}/g, "$&\r\n"),
+    ]),
     `--${boundary}--`,
     "",
   ].join("\r\n");

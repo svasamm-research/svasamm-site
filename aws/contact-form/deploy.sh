@@ -89,6 +89,13 @@ else
   say "HTTP API $API_NAME exists ($API_ID)"
 fi
 
+# A request limit in front of the sender (5 Dec 2026): a filled hidden field no longer drops a lead, it marks
+# it, so the limit is what keeps an automated flood from filling the inbox and the SES quota. Real leads
+# come a few a day; 2 a second with bursts of 5 never refuses a person.
+aws apigatewayv2 update-stage --api-id "$API_ID" --stage-name '$default' \
+  --default-route-settings ThrottlingBurstLimit=5,ThrottlingRateLimit=2 >/dev/null
+say "Request limit set: 2 a second, bursts of 5"
+
 URL="$(aws apigatewayv2 get-api --api-id "$API_ID" --query ApiEndpoint --output text)/"
 say "Done. Contact endpoint:"
 echo "  $URL"
