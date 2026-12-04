@@ -56,8 +56,23 @@ assert.equal(r.statusCode, 422, "a Word file is refused — PDF only");
 // UAT posts to the same sender: the browser blocks the answer unless its origin is echoed back.
 const uat = await handler({ headers: { origin: "https://uat.svasamm.com" }, requestContext: { http: { method: "OPTIONS" } } });
 assert.equal(uat.headers["Access-Control-Allow-Origin"], "https://uat.svasamm.com", "UAT is an allowed origin");
-r = await post({ ...good, website: "spam" });
-assert.equal(r.statusCode, 200, "the honeypot pretends success");
+// 5 Dec 2026: the hidden field MARKS a submission and never drops it. A buyer's 4 Dec enquiry was
+// answered OK and never mailed; autofill fills a field called "website", so a person can trip it.
+let n = sent.length;
+r = await post({ ...good, website: "https://example.com" });
+assert.equal(r.statusCode, 200);
+assert.equal(sent.length, n + 1, "an application with the old hidden field filled is still sent");
+assert.match(Buffer.from(sent.at(-1).Content.Raw.Data).toString(), /Subject: .*/, "raw mail has a subject");
+const lead = { name: "Ravi", email: "ravi@example.com", phone: "98300 00000", product: "Millingo" };
+for (const trap of [{ hp_check: "x" }, { website: "https://example.com" }]) {
+  n = sent.length;
+  r = await post({ ...lead, ...trap });
+  assert.equal(r.statusCode, 200);
+  assert.equal(sent.length, n + 1, `an enquiry with ${Object.keys(trap)[0]} filled is still mailed`);
+  assert.match(sent.at(-1).Content.Simple.Subject.Data, /^\[Check: hidden field filled\] New svasamm\.com enquiry/);
+}
+r = await post(lead);
+assert.doesNotMatch(sent.at(-1).Content.Simple.Subject.Data, /Check/, "a clean enquiry is not marked");
 const before = sent.length;
 r = await post({ name: "Ravi", email: "ravi@example.com", phone: "98300 00000", product: "Millingo" });
 assert.equal(r.statusCode, 200, "the contact enquiry still works");

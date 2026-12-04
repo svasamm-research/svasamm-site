@@ -38,6 +38,9 @@ function cors(origin) {
     "Content-Type": "application/json",
   };
 }
+// One line per submission in CloudWatch, with no name, e-mail or phone in it, so "did a lead
+// arrive, and what happened to it" has an answer: sent, refused (422) or failed (SES).
+const log = (kind, outcome, f) => console.log(JSON.stringify({ kind, outcome, ...f }));
 const reply = (status, body, origin) => ({ statusCode: status, headers: cors(origin), body: JSON.stringify(body) });
 
 export const handler = async (event) => {
@@ -53,10 +56,15 @@ export const handler = async (event) => {
     return reply(400, { ok: false, error: "Invalid JSON" }, origin);
   }
 
-  // Honeypot: real users leave `website` empty; bots fill every field. Pretend success, send nothing.
-  if (clip(data.website, 200)) return reply(200, { ok: true }, origin);
+  // The hidden field: people leave it empty, bots fill it. It MARKS a submission, it never drops one
+  // (5 Dec 2026): a buyer's 4 Dec enquiry answered OK and never reached query@, and a browser or
+  // password manager that autofills a field named "website" made the dropped kind indistinguishable
+  // from a bot. A marked lead costs one glance; a dropped one costs the sale. `website` is the old
+  // name, kept for pages cached before the rename.
+  const suspect = Boolean(clip(data.hp_check, 200) || clip(data.website, 200));
+  const mark = suspect ? "[Check: hidden field filled] " : "";
 
-  if (data.kind === "job") return apply(data, origin);
+  if (data.kind === "job") return apply(data, origin, mark);
 
   const name = clip(data.name, MAX.name);
   const email = clip(data.email, MAX.email);
@@ -69,10 +77,11 @@ export const handler = async (event) => {
 
   // name + email + a reachable phone are required; message is optional (we call to scope needs).
   if (!name || !validEmail(email) || phone.replace(/\D/g, "").length < 8) {
+    log("enquiry", "refused", { suspect });
     return reply(422, { ok: false, error: "Missing or invalid fields" }, origin);
   }
 
-  const subject = `New svasamm.com enquiry — ${name}${product ? ` · ${product}` : ""}`;
+  const subject = `${mark}New svasamm.com enquiry — ${name}${product ? ` · ${product}` : ""}`;
   const lines = [
     `Name:    ${name}`,
     `Email:   ${email}`,
@@ -115,8 +124,10 @@ export const handler = async (event) => {
         },
       }),
     );
+    log("enquiry", "sent", { suspect, product, source });
     return reply(200, { ok: true }, origin);
   } catch (err) {
+    log("enquiry", "failed", { suspect, product, source });
     console.error("SES send failed:", err);
     return reply(502, { ok: false, error: "Could not send. Please email query@svasamm.com." }, origin);
   }
@@ -144,7 +155,7 @@ const reachablePhone = (v) => {
   return n >= 6 && n <= 15;
 };
 
-async function apply(data, origin) {
+async function apply(data, origin, mark = "") {
   const name = clip(data.name, MAX.name);
   const email = clip(data.email, MAX.email);
   const phone = clip(data.phone, MAX.phone);
@@ -170,7 +181,7 @@ async function apply(data, origin) {
   }
 
   const safeFile = `${name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "applicant"}-resume.${ext}`;
-  const subject = `Application — ${position} — ${name}`;
+  const subject = `${mark}Application — ${position} — ${name}`;
   const text = [`Position: ${position}`, `Name:     ${name}`, `Email:    ${email}`, `Phone:    ${phone}`, ...(note ? ["", note] : [])].join("\n");
   const boundary = `sv-${Date.now().toString(36)}`;
   const enc = (v) => `=?UTF-8?B?${Buffer.from(v).toString("base64")}?=`;
@@ -199,8 +210,10 @@ async function apply(data, origin) {
 
   try {
     await ses.send(new SendEmailCommand({ Content: { Raw: { Data: Buffer.from(mime) } } }));
+    log("job", "sent", { suspect: Boolean(mark) });
     return reply(200, { ok: true }, origin);
   } catch (err) {
+    log("job", "failed", { suspect: Boolean(mark) });
     console.error("SES raw send failed:", err);
     return reply(502, { ok: false, error: "Could not send. Please email work@svasamm.com." }, origin);
   }
