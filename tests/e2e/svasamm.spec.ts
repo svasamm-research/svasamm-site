@@ -626,3 +626,63 @@ test("every product screen's URL carries its file's content hash", async ({ page
   const res = await page.request.get(`/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}`);
   expect(res.status()).toBe(200);
 });
+
+// The visit-to-lead events (4 Dec 2026, web-dev/docs/plausible-goals.md): where a visitor stops.
+test.describe("lead events", () => {
+  test("a button's words reach the form; a refused send and leaving say where they stopped", async ({ page }) => {
+    const ev = await recordEvents(page);
+    await page.goto("/pages/millingo.html");
+    await page.locator('main a[href*="/pages/contact.html"]').first().click();
+    await page.waitForURL(/contact\.html/);
+    await page.locator("#cf-name").fill("Test");
+    await expect.poll(() => ev.find((e) => e.name === "Lead Form Started")?.props).toMatchObject({
+      from_page: "/pages/millingo.html",
+    });
+    const btn = ev.find((e) => e.name === "Demo CTA Click")!.props.location;
+    expect(ev.find((e) => e.name === "Lead Form Started")!.props.from_button).toBe(btn);
+    await page.locator("#cf-email").fill("not-an-address");
+    await page.locator('form button[type="submit"]').click();
+    await expect.poll(() => ev.find((e) => e.name === "Lead Form Error")?.props).toMatchObject({ field: "email", reason: "invalid" });
+    await page.evaluate(() => dispatchEvent(new Event("pagehide")));
+    await expect.poll(() => ev.find((e) => e.name === "Lead Form Field Left")?.props).toMatchObject({ field: "email", filled: "2 of 3" });
+    // Never a typed value.
+    expect(JSON.stringify(ev)).not.toContain("not-an-address");
+  });
+
+  test("a product page counts the sections reached and the questions opened", async ({ page }) => {
+    const ev = await recordEvents(page);
+    // Reached by a <Link> from another product page: no page load in between, so the tracker
+    // must look again on the new page (4 Dec 2026).
+    await page.goto("/pages/erp.html");
+    await page.locator('main a[href="/pages/millingo.html"]').first().click();
+    await page.waitForURL(/millingo\.html/);
+    await expect.poll(() => ev.filter((e) => e.name === "Section Seen" && e.props.page === "/pages/millingo.html")
+      .map((e) => e.props.section)).toContain("hero");
+    await page.locator('[data-section="faq"]').scrollIntoViewIfNeeded();
+    await expect.poll(() => ev.filter((e) => e.name === "Section Seen").map((e) => e.props.section)).toContain("faq");
+    const q = page.locator('[data-section="faq"] button[aria-expanded]').first();
+    await q.click();
+    const words = (await q.innerText()).trim().slice(0, 80);
+    await expect.poll(() => ev.find((e) => e.name === "FAQ Open")?.props.question).toBe(words);
+    await q.click(); // closing is not counted
+    expect(ev.filter((e) => e.name === "FAQ Open")).toHaveLength(1);
+    // Each section once per page view.
+    const seen = ev.filter((e) => e.name === "Section Seen").map((e) => `${e.props.page} ${e.props.section}`);
+    expect(new Set(seen).size).toBe(seen.length);
+  });
+
+  test("copying our phone number is counted", async ({ page }) => {
+    const ev = await recordEvents(page);
+    await page.goto("/pages/contact.html");
+    // Copied again until counted: the tracker mounts after the page is shown.
+    await expect(async () => {
+      await page.evaluate(() => {
+        const el = [...document.querySelectorAll("a[href^='tel:']")][0] as HTMLElement;
+        const r = document.createRange(); r.selectNodeContents(el);
+        getSelection()!.removeAllRanges(); getSelection()!.addRange(r);
+        document.dispatchEvent(new Event("copy"));
+      });
+      expect(ev.find((e) => e.name === "Contact Copy")?.props.what).toBe("phone");
+    }).toPass({ timeout: 10_000 });
+  });
+});

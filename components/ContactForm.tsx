@@ -10,10 +10,11 @@ declare global {
   }
 }
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PhoneField, { validPhone, fullNumber, ALL } from "./PhoneField";
 import { guessCountry } from "@/lib/timezone-country";
 import { Icon } from "./IconClient";
+import { track, leadOrigin } from "@/lib/track";
 
 const PRODUCT_OPTIONS = [
   "Not sure yet — help me choose",
@@ -78,6 +79,14 @@ export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [sent, setSent] = useState(false);
   const [sentName, setSentName] = useState("");
+  // Where a visitor stopped (4 Dec 2026): the last field they were in, kept in a ref so the
+  // page-leave listener reads the latest without re-binding. Sent once, only if never sent.
+  const lastField = useRef("");
+  const fRef = useRef(f);
+  useEffect(() => {
+    fRef.current = f;
+  }, [f]);
+  const leftSent = useRef(false);
 
   useEffect(() => {
     const g = guessCountry();
@@ -92,6 +101,24 @@ export default function ContactForm() {
     if (opt) setF((prev) => ({ ...prev, product: opt }));
   }, []);
 
+  useEffect(() => {
+    if (!started || sent) return;
+    const onLeave = (e: Event) => {
+      if (leftSent.current) return;
+      if (e.type === "visibilitychange" && document.visibilityState !== "hidden") return;
+      leftSent.current = true;
+      const v = fRef.current;
+      const filled = [v.name.trim(), v.email.trim(), v.phone.trim()].filter(Boolean).length;
+      track("Lead Form Field Left", { field: lastField.current || "(none)", filled: `${filled} of 3` });
+    };
+    addEventListener("pagehide", onLeave);
+    document.addEventListener("visibilitychange", onLeave);
+    return () => {
+      removeEventListener("pagehide", onLeave);
+      document.removeEventListener("visibilitychange", onLeave);
+    };
+  }, [started, sent]);
+
   const set =
     (k: keyof typeof f) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -104,7 +131,17 @@ export default function ContactForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (!f.name.trim() || !validEmail(f.email) || !validPhone(cc, f.phone)) return;
+    const refused = !f.name.trim()
+      ? ["name", "missing"]
+      : !validEmail(f.email)
+        ? ["email", f.email.trim() ? "invalid" : "missing"]
+        : !validPhone(cc, f.phone)
+          ? ["phone", f.phone.trim() ? "invalid" : "missing"]
+          : null;
+    if (refused) {
+      track("Lead Form Error", { field: refused[0], reason: refused[1] });
+      return;
+    }
     setStatus("sending");
     try {
       if (!CONTACT_ENDPOINT) throw new Error("endpoint not configured");
@@ -132,10 +169,10 @@ export default function ContactForm() {
       });
       // Dual-emit to Plausible (cookieless, consent-independent). "Lead Submitted" must be added
       // as a Goal in the Plausible dashboard to show up (pageviews are automatic).
-      window.plausible?.("Lead Submitted", {
-        props: { interest: f.product || "unspecified" },
-      });
+      leftSent.current = true; // sent: leaving now is not a drop-off
+      track("Lead Submitted", { interest: f.product || "unspecified", ...leadOrigin() });
     } catch {
+      track("Lead Form Error", { field: "server", reason: "failed" });
       setStatus("error");
     }
   }
@@ -153,6 +190,7 @@ export default function ContactForm() {
     setTouched(false);
     setStatus("idle");
     setSent(false);
+    leftSent.current = false;
   }
 
   return (
@@ -187,12 +225,13 @@ export default function ContactForm() {
       ) : (
         <form
           onSubmit={submit}
-          onFocus={() => {
+          onFocus={(e) => {
+            const id = (e.target as HTMLElement).id;
+            if (id.startsWith("cf-")) lastField.current = id.slice(3);
             // "Lead Form Started", once — the gap between this and "Lead Submitted" is the form's drop-off.
             if (started) return;
             setStarted(true);
-            window.plausible?.("Lead Form Started", { props: { site: "svasamm.com", page: location.pathname } });
-            window.gtag?.("event", "lead_form_started", { site: "svasamm.com" });
+            track("Lead Form Started", leadOrigin());
           }}
           style={{ display: "flex", flexDirection: "column", gap: 17 }}
           noValidate

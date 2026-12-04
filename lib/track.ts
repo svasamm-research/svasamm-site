@@ -1,0 +1,65 @@
+// The one way the site sends a counted visitor action (4 Dec 2026). Names and props are the
+// shared list in web-dev/docs/plausible-goals.md, the same on t4suite.com and lucoze.com, so one
+// report (web-dev/tools/seo_leads.py) reads all three. Never send a typed value: no name, phone,
+// e-mail or message leaves the page. It never throws: counting must not break the page.
+export const SITE = "svasamm.com";
+
+export function track(name: string, props: Record<string, string> = {}) {
+  try {
+    const p = { site: SITE, page: location.pathname, ...props };
+    window.plausible?.(name, { props: p });
+    window.gtag?.("event", name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""), p);
+  } catch {
+    /* counting never breaks the page */
+  }
+}
+
+// The button that brought a visitor to the form: the last "Demo CTA Click" in this tab.
+const CTA_KEY = "sv-last-cta";
+
+export function rememberCta(words: string) {
+  try {
+    sessionStorage.setItem(CTA_KEY, words.slice(0, 60));
+  } catch {
+    /* private window: the form says (none) */
+  }
+}
+
+// The page before this one in the tab. document.referrer is not enough: a Next <Link> moves
+// between pages without a load, and the referrer stays whatever the tab was opened from
+// (4 Dec 2026: every visitor's from_page read "(none)"). Tracker calls notePage on each path.
+const CUR_KEY = "sv-cur-page";
+const PREV_KEY = "sv-prev-page";
+
+export function notePage(path: string) {
+  try {
+    const cur = sessionStorage.getItem(CUR_KEY);
+    if (cur === path) return;
+    if (cur) sessionStorage.setItem(PREV_KEY, cur);
+    sessionStorage.setItem(CUR_KEY, path);
+  } catch {
+    /* private window: from_page falls back to the referrer */
+  }
+}
+
+// from_page: the same-site page they came from; from_button: the words of the button.
+export function leadOrigin(): { from_page: string; from_button: string } {
+  let from_page = "(none)";
+  let from_button = "(none)";
+  try {
+    const prev = sessionStorage.getItem(PREV_KEY);
+    if (prev && prev !== location.pathname) from_page = prev;
+    from_button = sessionStorage.getItem(CTA_KEY) || "(none)";
+  } catch {
+    /* storage refused: try the referrer below */
+  }
+  try {
+    if (from_page === "(none)" && document.referrer) {
+      const r = new URL(document.referrer);
+      if (r.host === location.host && r.pathname !== location.pathname) from_page = r.pathname;
+    }
+  } catch {
+    /* a malformed referrer counts as none */
+  }
+  return { from_page, from_button };
+}
