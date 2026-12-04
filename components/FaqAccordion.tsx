@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { Icon } from "./IconClient";
 import Link from "next/link";
 import type { Faq } from "@/lib/types";
+import { track } from "@/lib/track";
 
 // An answer may carry [label](/path) links; they draw as links (lib/outside-india.ts).
 function withLinks(t: string) {
@@ -28,7 +29,10 @@ export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
           <div key={i} style={{ borderBottom: "1px solid var(--sv-line)" }}>
             <button
               id={btnId}
-              onClick={() => setOpen(isOpen ? -1 : i)}
+              onClick={() => {
+                if (!isOpen) track("FAQ Open", { question: f.q.slice(0, 80) });
+                setOpen(isOpen ? -1 : i);
+              }}
               aria-expanded={isOpen}
               aria-controls={panelId}
               className="w-full flex items-center justify-between gap-4 border-0 bg-transparent cursor-pointer text-left"
