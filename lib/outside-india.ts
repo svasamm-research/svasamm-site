@@ -6,7 +6,7 @@ import type { Faq } from "./types";
 export function outsideIndiaFaq(twinHref: string, twinLabel: string): Faq {
   return {
     q: "Do you serve businesses outside India?",
-    a: `Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax), e-invoicing and payroll rules are set up for your country during onboarding. Read the page for any country: [${twinLabel}](${twinHref}). Or see Svasamm in [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk).`,
+    a: `Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax) and payroll rules are set up for your country during onboarding, and e-invoicing is arranged with a local partner on request. Read the page for any country: [${twinLabel}](${twinHref}). Or see Svasamm in [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk).`,
   };
 }
 

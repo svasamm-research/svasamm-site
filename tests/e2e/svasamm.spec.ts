@@ -49,11 +49,28 @@ test.describe("every page", () => {
       await page.goto(u);
       const meta = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
       const text = `${await page.locator("main").innerText()}\n${meta}`;
+      const blocks = await page.locator("main").evaluate((m) =>
+        [...m.querySelectorAll("p, li, td, th, dd, dt, summary, h1, h2, h3, h4, figcaption")].map((e) => e.textContent ?? ""));
+      // A folded FAQ answer is not in the page until opened; Google reads it from the FAQPage data.
+      const answers = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => {
+        const out: string[] = [];
+        const walk = (o: unknown): void => {
+          if (Array.isArray(o)) o.forEach(walk);
+          else if (o && typeof o === "object") {
+            const r = o as Record<string, unknown>;
+            if (r["@type"] === "Answer" && typeof r.text === "string") out.push(r.text);
+            Object.values(r).forEach(walk);
+          }
+        };
+        for (const e of els) { try { walk(JSON.parse(e.textContent ?? "")); } catch { /* not ours */ } }
+        return out;
+      });
+      const all = [...blocks, ...answers, meta].join("\n");
       for (const re of banned) if (re.test(text)) bad.push(`${u} ${re}`);
       // 4 Dec 2026 (Mithun): a statutory integration abroad is "arranged with a local partner on request",
       // never set up by us: svasamm-platform has none of them. A sentence naming one and saying we set it up
       // or prepare it must also say "on request". Checked in the page and its meta description.
-      for (const sentence of text.split(/(?<=[.?!])\s+|\n/))
+      for (const sentence of all.split(/(?<=[.?!])\s+|\n|(?<=\?)(?=\S)/).filter((x) => !x.trim().endsWith("?")))
         if (/\b(WPS|Wage Protection|ZATCA|GOSI|CPF|InvoiceNow|PAYE|Full Payment Submission|Making Tax Digital|e-invoicing)\b/i.test(sentence) &&
             /\b(set up|prepared|onboarding|ready to pay|ready for)\b/i.test(sentence) && !/on request/i.test(sentence))
           bad.push(`${u} statutory: ${sentence.slice(0, 120)}`);
