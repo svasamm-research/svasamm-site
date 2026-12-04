@@ -910,7 +910,7 @@ const AE = build("ae", {
         { b: "Currency.", t: "AED as your base currency, with other currencies for import and export." },
         { b: "VAT.", t: "VAT at the 5% standard rate on your invoices and bills, and the figures your return needs." },
         { b: "Corporate Tax.", t: "A chart of accounts from which taxable income can be read: 0% up to AED 375,000, 9% above it." },
-        { b: "E-invoicing.", t: "Your invoices prepared for the UAE e-invoicing system, and the hand-over to your accredited service provider agreed with you before your go-live date." },
+        { b: "E-invoicing.", t: "Sending invoices to the UAE e-invoicing system through your accredited service provider, arranged on request before your go-live date." },
         { b: "Payroll.", t: "Salaries, allowances and deductions. Paying through WPS is arranged on request." },
       ] },
       p("Support hours", SUPPORT),
