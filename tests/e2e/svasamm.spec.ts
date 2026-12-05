@@ -26,11 +26,13 @@ test.describe("every page", () => {
   // enough for the loop, though no single page was slow.
   test.describe.configure({ timeout: 120_000 });
   // 15 Oct: a bold marker put in an intro (which is not rendered bold) showed as "**" on the page.
-  test("no raw ** markers in any page's text", async ({ page }) => {
+  // 5 Dec: a body paragraph showed "[Millingo](/pages/millingo.html)" — a link left as raw text.
+  test("no raw ** or [label](/path) markers in any page's text", async ({ page }) => {
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
-      if ((await page.locator("body").innerText()).includes("**")) bad.push(u);
+      const text = await page.locator("body").innerText();
+      if (text.includes("**") || /\]\(\//.test(text)) bad.push(u);
     }
     expect(bad).toEqual([]);
   });

@@ -13,6 +13,7 @@ import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
 import ScreenImage from "./ScreenImage";
 import { PRODUCT_MOMENTS } from "@/lib/product-moments";
+import { withLinks } from "./inline-links";
 
 const CONTACT = toRoute("Contact.dc.html");
 // Products with no Svasamm One entry that still carry the guide bar, and the name it says.
@@ -20,7 +21,12 @@ const BAR_LABEL: Record<string, string> = { erp: "Svasamm ERP", platform: "Svasa
 
 // **words** in an article's text render bold, so the point of a paragraph is seen at a glance.
 // Body text only — titles, meta descriptions and the JSON-LD/FAQ markup stay plain.
+// A [label](/path) link draws as a link (components/inline-links.tsx).
 function rich(text: string): React.ReactNode {
+  return withLinks(text, bold);
+}
+
+function bold(text: string): React.ReactNode {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.length === 1
     ? text
