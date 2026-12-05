@@ -44,6 +44,9 @@ expect "/refund-policy"            200 ""
 expect "/delete-account"           200 ""
 expect "/sitemap.xml"              200 ""
 expect "/health"                   200 ""
+# A page whose path starts with /health is the page, not the health check (5 Dec 2026).
+body=$(curl -s -H "Host: svasamm.com" "$URL/healthcare-erp-software")
+if grep -q "<h1" <<<"$body"; then echo "✓  /healthcare-erp-software serves the page"; else echo "✗  /healthcare-erp-software serves '${body:0:40}', not the page"; fail=1; fi
 expect "/no-such-page"             404 ""
 echo "== moved and removed pages keep their links =="
 expect "/pages/privacy.html"          301 "/privacy"
