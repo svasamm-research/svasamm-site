@@ -842,7 +842,7 @@ const TRANSPORT = build("transport-management-software", {
         ["Transport permits", "Svasamm One does not apply for a permit or generate one. Those stay between your firm and your transport authority.", "Each country has its own rules."],
         ["Time zone and support", "Support hours agreed with you, in your time zone.", "Your day is not ours."],
       ] },
-      p("In India", "Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. The trip records speak the words an Indian owner uses: the freight on a load, the driver's khata, the toll-tag top-up. Read the page for [ERP for trading and distribution](/pages/erp-for-trading-distribution.html), or the [India ERP page](/pages/erp.html) for the detail."),
+      p("In India", "Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. The trip records speak the words an Indian owner uses: the freight on a load, the driver's khata, the toll-tag top-up. Read the page for [distribution management software](/distribution-management-software), or the [India ERP page](/pages/erp.html) for the detail."),
       p("Who it is for", "It suits an operator of about three to a few hundred trucks that owns them and settles each trip with a driver. It is not a freight-forwarding system or a tracking tool."),
       { type: "list", h: "What to ask in any transport management system demo", items: [
         "Open a trip. What cash was handed over, which loads are on it and what is still open?",
