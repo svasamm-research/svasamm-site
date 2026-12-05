@@ -44,7 +44,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
   return (
     <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
-      <section
+      <section data-section="hero"
         className="pp-hero-wash"
         style={{ borderBottom: "1px solid var(--sv-line)" }}
       >
@@ -193,7 +193,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       </section>
 
       {/* Capabilities */}
-      <section id="pp-features" style={{ padding: "88px 0" }}>
+      <section data-section="capabilities" id="pp-features" style={{ padding: "88px 0" }}>
         <div className="sv-wrap">
           <div className="sv-eyebrow">Capabilities</div>
           <h2 style={{ margin: "0 0 32px" }}>{d.featuresTitle}</h2>
@@ -240,7 +240,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
 
       {/* Tiers (optional) */}
       {d.tiers && d.tiers.length > 0 && (
-        <section
+        <section data-section="tiers"
           style={{
             padding: "88px 0",
             background: "var(--sv-bg-subtle)",
@@ -339,7 +339,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
 
       {/* The long-form part (17 Nov 2026): what a buyer reads before booking a walkthrough. */}
       {d.guide && (
-        <section style={{ padding: "56px 0 0" }}>
+        <section data-section="detail" style={{ padding: "56px 0 0" }}>
           <div className="sv-wrap" style={{ maxWidth: 760 }}>
             <div className="sv-eyebrow">{d.guide.title}</div>
             {d.guide.sections.map((b, i) => (
@@ -351,7 +351,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
 
       {/* Built for and the guides sit just above the FAQ (Mithun, 2 Dec 2026): the page sells first. */}
       {/* Built for */}
-      <section style={{ padding: "64px 0 48px" }}>
+      <section data-section="built-for" style={{ padding: "64px 0 48px" }}>
         <div className="sv-wrap">
           <h2 style={{ fontSize: 24, margin: "0 0 18px" }}>Built for</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -376,7 +376,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
 
       {/* Resources (optional) */}
       {d.resources && (
-        <section style={{ padding: "16px 0 0" }}>
+        <section data-section="guides" style={{ padding: "16px 0 0" }}>
           <div className="sv-wrap">
             <div className="sv-card" style={{ padding: 36 }}>
               <div className="sv-eyebrow">Resources</div>
@@ -446,7 +446,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       )}
 
       {/* FAQ */}
-      <section style={{ padding: "88px 0 72px" }}>
+      <section data-section="faq" style={{ padding: "88px 0 72px" }}>
         <div className="sv-wrap" style={{ maxWidth: 880 }}>
           <h2 style={{ fontSize: 28, margin: "0 0 22px" }}>
             Frequently asked questions
@@ -456,7 +456,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       </section>
 
       {/* CTA band — navy deep field */}
-      <section style={{ padding: "0 0 88px" }}>
+      <section data-section="cta" style={{ padding: "0 0 88px" }}>
         <div className="sv-wrap">
           <div
             className="sv-field-deep"

@@ -16,6 +16,12 @@ export type ProductMoment = { after: string; text: string };
 
 // Keyed by the article's slug (Article.slug: no ".html").
 export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
+  // The buyer guide (4 Dec 2026 audit): most buyer-search clicks land here, and the only Millingo box
+  // was the closing card. The line says only what its "Where Millingo fits" section says.
+  "best-rice-mill-software": {
+    after: "The must-have checklist",
+    text: "Millingo is rice mill software built for this checklist: recovery per batch, by-products booked separately, gunny-bag accounting and the CMR cycle, on one system.",
+  },
   // The food owner guides (17 Nov 2026): each line says only what the food hub says.
   "flour-mill-business": {
     after: "Yield: what 100 kg of wheat should give you",
