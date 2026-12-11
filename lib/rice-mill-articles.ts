@@ -901,6 +901,179 @@ export const RICE_MILL_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "rice-mill-accounting-software",
+    type: "guide",
+    parentProduct: "millingo",
+    eyebrow: "Rice Mill Guide · Accounts",
+    title: "Rice Mill Accounting Software: What a Mill's Books Need That General Software Doesn't",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026",
+    intro:
+      "A rice mill's books are not a trader's books. Some of the paddy in the shed is not yours. Some of the money you earn is a milling charge, not a sale. Bran, husk and broken rice come out of one batch and have to share its cost. General accounting software can post a purchase and a sale, but it has no place for any of this. Here is what a mill's books need, and what to check before you pick software.",
+    sections: [
+      {
+        type: "p",
+        h: "Whose paddy is it?",
+        text: "This is the first thing a general package gets wrong. A mill handles two kinds of paddy. **Paddy you buy** from farmers and arhtiyas is yours: it is stock, and you paid for it. **Paddy a state agency gives you for custom milling (CMR)** belongs to the government. You mill it and deliver rice against it. It is never your purchase and never your stock, and no purchase bill exists for it. A mill that books it as stock shows profit it does not have. The same mix-up also puts a false figure on the balance sheet.",
+      },
+      {
+        type: "list",
+        h: "What a mill's books need",
+        items: [
+          { b: "Two pools of grain", t: "— your own paddy and rice, and the government's paddy and rice, counted apart every day, so that neither shows up in the other's stock." },
+          { b: "Milling charges as income", t: "— what the government pays you for milling is a service you supply. It has its own income account, not the sales account." },
+          { b: "By-products with a value", t: "— bran, husk and broken rice come from the same batch. Each needs a value, or the rice carries the whole cost of the paddy." },
+          { b: "Yield on every batch", t: "— rice out of paddy in. A drop of one or two points in recovery moves your cost per quintal by more than most price changes." },
+          { b: "Stock by lot", t: "— paddy and rice by lot and by godown, so the register opens, adds up and closes on the same figures as the books." },
+          { b: "Gunny bags", t: "— who supplied them, how many went out and how many came back. The rule differs by state and by season." },
+          { b: "Tax on purchases", t: "— the deduction at source on large purchases, and reverse charge on the few supplies where you pay the GST yourself." },
+        ],
+      },
+      {
+        type: "p",
+        h: "Paddy purchase: exempt goods, real costs",
+        text: "Paddy bought from a farmer carries no GST: the GST position on paddy and loose rice is in our guide to GST for rice mills. That does not make the purchase simple. The cost of a lot is the price plus what it took to land it: weighing, hamali, freight and the market fee or cess where your state charges one. The books must carry all of it onto the lot, or the cost per quintal of rice is wrong from the start. Your own accountant knows your state's fee. The software only has to let it ride on the lot.",
+      },
+      {
+        type: "table",
+        h: "Rice: the GST line that follows the pack",
+        cols: ["Item", "GST", "Source"],
+        rows: [
+          ["Rice, pre-packaged and labelled (heading 1006)", "5%", "Notification 9/2025-Integrated Tax (Rate), Schedule I, S. No. 48, in force from 22 September 2025"],
+          ["Rice bran (other than de-oiled rice bran), heading 2302", "5%", "The same notification, Schedule I, S. No. 155"],
+          ["Rice sold loose and unpackaged", "Nil", "Our GST guide; confirm against the nil-rate notification for your goods"],
+        ],
+      },
+      {
+        type: "p",
+        h: "Why the pack decides the tax",
+        text: "The test for rice is 'pre-packaged and labelled'. It has been so since Notification 6/2022-Central Tax (Rate), dated 13 July 2022, in force from 18 July 2022. Before that the test was 'put up in a unit container and bearing a brand name'. The same variety of rice can go out nil-rated on one invoice and at 5% on the next, so your books must hold loose and packed rice as separate items. The September 2025 notification above still lists pre-packaged and labelled rice at 5%.",
+      },
+      {
+        type: "p",
+        h: "Milling charges and CMR income",
+        text: "For CMR you are paid a milling charge, usually a rate per quintal of paddy, and the state sets the rate. This is your income. The paddy and the rice are not. A mill's books should show the milling charge in its own income account, tied to the paddy milled, and keep the government's paddy and rice out of your stock and your cost. The GST on milling is a service-side question: our GST guide covers it, and your chartered accountant should confirm it for your case.",
+      },
+      {
+        type: "p",
+        h: "By-products and the cost of rice",
+        text: "One batch of paddy gives rice, broken rice, bran and husk. Each is sold. The cost of the batch has to be shared between them. The usual accounting rule is that by-products are taken at what they can fetch, and the main product, rice, carries the balance. Husk is worth far less than bran, so one rate for all by-products spoils the figures. Wastage carries no value. Our guide on by-product accounting works this through with figures.",
+      },
+      {
+        type: "p",
+        h: "Out-turn is a money figure, not a note on the side",
+        text: "Yield decides cost. If 100 quintals of paddy give 66 quintals of rice instead of 68, the same paddy bill is spread over less rice. On CMR the stake is higher: the rice you owe the government is fixed by an out-turn norm, so a shortfall in your own yield is rice you must buy or a deduction you must bear. Books that cannot show yield by batch cannot show where the loss sits.",
+      },
+      {
+        type: "p",
+        h: "TDS on purchases: section 194Q and what replaced it",
+        text: "A buyer whose turnover in the previous year passed ₹10 crore must deduct tax at 0.1% on the part of the payments to one seller that exceeds ₹50 lakh in a year. The threshold runs per seller and per year, not per bill. The first bill that crosses it is taxed only on the excess. For payments made from 1 April 2026, the Income-tax Act, 2025 governs, and this rule sits in section 393 of that Act (Table item 8(ii)); the Income Tax Department says the rates and thresholds were carried over. The old section 206C(1H), which taxed the seller's side, no longer applies, so a mill collects no tax at source on rice under it. Check your mill's own turnover first: below ₹10 crore the rule does not bind you, and deducting anyway takes money from a farmer who must then claim it back.",
+      },
+      {
+        type: "p",
+        h: "Where Millingo fits",
+        text: "Millingo is a rice mill's own set of books, not an add-on to a general package. It keeps your paddy and rice apart from the government's, with a daily stock register for each, in which opening, receipts, issues and closing add up. It books the milling charge on CMR to its own government income account. It values each batch's by-products and lets the rice carry the balance. It calculates tax on a purchase bill under section 194Q when the mill's tax settings say it applies, at 0.1% above ₹50 lakh per vendor per year. It has a self-invoice series for reverse-charge purchases, and records, per season, who supplies the gunny at the camp. It does not link to Tally. It is a full set of books, so you do not need one.",
+      },
+      {
+        type: "list",
+        h: "Questions to put to any vendor",
+        items: [
+          "Take one lorry of CMR paddy from the gate to delivery. Where does it sit, and does it ever touch my stock?",
+          "Show me the milling charge in the books. Which account is it in, and on what quantity is it worked out?",
+          "Mill one batch. Where do bran, husk and broken rice go, and what does the rice cost after that?",
+          "Show a vendor who has crossed ₹50 lakh. What does the bill deduct, and on which part?",
+          "Can I see paddy and rice by lot, with the day's closing figure matching the books?",
+        ],
+      },
+      {
+        type: "list",
+        h: "Sources",
+        items: [
+          { b: "CBIC", t: "— Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025, in force from 22 September 2025 (Schedule I, S. Nos. 48 and 155); cbic.gov.in." },
+          { b: "CBIC", t: "— Notification No. 6/2022-Central Tax (Rate), 13 July 2022, in force from 18 July 2022: the 'pre-packaged and labelled' test; cbic-gst.gov.in." },
+          { b: "Income Tax Department", t: "— Section 194Q (TDS on purchase of goods) and the TDS rate chart for the Income-tax Act, 2025, section 393; incometaxindia.gov.in." },
+          { b: "Income Tax Department", t: "— FAQs on interplay and transition between the 1961 and 2025 Acts: payments from 1 April 2026 fall under the 2025 Act; incometaxindia.gov.in." },
+        ],
+      },
+      {
+        type: "note",
+        text: "This is general information, dated above, not tax advice. Rates and section numbers change; confirm the current position for your mill with your chartered accountant.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can a rice mill use Tally or general accounting software?",
+        a: "A mill can post purchases and sales in any package. What general software lacks is the mill's own structure: government paddy kept out of your stock, milling charges as income, by-products valued out of one batch, and yield by batch. Without these the mill ends up keeping them in separate sheets.",
+      },
+      {
+        q: "Is CMR paddy the mill's stock?",
+        a: "No. Paddy given by a state agency for custom milling belongs to the government. The mill mills it and delivers rice against it, and earns a milling charge. It is neither a purchase nor the mill's stock.",
+      },
+      {
+        q: "What is the GST on rice in 2026?",
+        a: "Pre-packaged and labelled rice is taxed at 5% under Schedule I of Notification 9/2025-Integrated Tax (Rate), in force from 22 September 2025. Rice sold loose is nil-rated. Confirm your own goods with your chartered accountant.",
+      },
+      {
+        q: "Does a rice mill have to deduct TDS on paddy purchases?",
+        a: "Only if its own turnover in the previous year passed ₹10 crore. Then 0.1% is deducted on the part of purchases from one seller that exceeds ₹50 lakh in the year (section 194Q of the 1961 Act; section 393 of the Income-tax Act, 2025 from 1 April 2026).",
+      },
+      {
+        q: "Does Millingo link to Tally?",
+        a: "No. Millingo is a complete set of books for the mill, so it is used instead of Tally, not beside it.",
+      },
+    ],
+    related: [
+      { title: "GST for rice mills: paddy, rice, bran & milling", href: "Guide-GST.dc.html" },
+      { title: "By-product accounting: bran, husk & broken rice", href: "Guide-ByproductAccounting.dc.html" },
+      { title: "Custom Milled Rice (CMR): the complete process", href: "Guide-CMR.dc.html" },
+      { title: "Best rice-mill software: how to choose", href: "Guide-BestSoftware.dc.html" },
+      { title: "Millingo — rice-mill ERP", href: "Millingo.dc.html" },
+    ],
+    cta: {
+      title: "See your mill's books in Millingo",
+      body: "Tell us how your mill buys, mills and sells, and we will walk one lot through Millingo from the gate to the invoice. Free, no obligation.",
+      productHref: "Millingo.dc.html",
+      productLabel: "Explore Millingo",
+    },
+    seo: {
+      metaTitle: "Rice Mill Accounting Software: What a Mill's Books Need | Millingo",
+      metaDescription:
+        "What rice mill accounting software must handle: government CMR paddy, milling charges, by-products, yield, GST on rice and TDS on purchases.",
+      canonical: "https://svasamm.com/pages/rice-mill-accounting-software.html",
+      ogType: "article",
+      ogTitle: "Rice mill accounting software: what a mill's books need",
+      ogDescription:
+        "Government paddy, milling charges, by-products, yield, GST on rice and TDS on purchases: the checklist for a rice mill's books.",
+    },
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Rice Mill Accounting Software: What a Mill's Books Need That General Software Doesn't",
+        description:
+          "What a rice mill's books need beyond general accounting software: CMR paddy, milling charges, by-products, yield, GST on rice and TDS.",
+        author: {
+          "@type": "Person",
+          name: "Mithun K. Singh",
+          jobTitle: "Co-Founder",
+          worksFor: { "@type": "Organization", name: "Svasamm Research Pvt Ltd" },
+        },
+        publisher: { "@type": "Organization", name: "Svasamm" },
+        datePublished: "2026-12-11",
+        dateModified: "2026-12-11",
+        mainEntityOfPage: "https://svasamm.com/pages/rice-mill-accounting-software.html",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" },
+          { "@type": "ListItem", position: 2, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" },
+          { "@type": "ListItem", position: 3, name: "Rice Mill Accounting Software", item: "https://svasamm.com/pages/rice-mill-accounting-software.html" },
+        ],
+      },
+    ],
+  },
 ];
 
 export const RICE_MILL_ARTICLE_BY_SLUG: Record<string, Article> =

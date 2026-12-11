@@ -927,6 +927,10 @@ export const ARTICLES: Article[] = [
         href: "Guide-CMR.dc.html",
       },
       {
+        title: "Rice mill accounting software: what a mill's books need",
+        href: "/pages/rice-mill-accounting-software.html",
+      },
+      {
         title: "Millingo — rice-mill ERP",
         href: "Millingo.dc.html",
       },

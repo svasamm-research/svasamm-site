@@ -55,6 +55,10 @@ export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
     after: "How to measure it accurately (not guess it)",
     text: "Millingo tracks yield per lot, machine and shift as you mill — head rice, broken, bran and husk — so recovery is a measured figure, not a guess.",
   },
+  "rice-mill-accounting-software": {
+    after: "Whose paddy is it?",
+    text: "Millingo keeps your own paddy and rice apart from the government's, each in its own daily stock register, and books the CMR milling charge to its own income account.",
+  },
   "gst-for-rice-mills": {
     after: "By-products: each has its own treatment",
     text: "Millingo carries the right HSN and rate per item, tells pre-packaged from loose sales, and books by-products separately, so the invoice is right the first time.",
