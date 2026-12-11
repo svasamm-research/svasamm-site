@@ -931,6 +931,10 @@ export const ARTICLES: Article[] = [
         href: "/pages/rice-mill-accounting-software.html",
       },
       {
+        title: "Gunny for CMR, state by state: who supplies the bags",
+        href: "/pages/gunny-bags-cmr-state-by-state.html",
+      },
+      {
         title: "Millingo — rice-mill ERP",
         href: "Millingo.dc.html",
       },

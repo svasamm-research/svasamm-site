@@ -59,6 +59,10 @@ export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
     after: "Whose paddy is it?",
     text: "Millingo keeps your own paddy and rice apart from the government's, each in its own daily stock register, and books the CMR milling charge to its own income account.",
   },
+  "gunny-bags-cmr-state-by-state": {
+    after: "What the mill records for its gunny",
+    text: "Millingo counts the mill's own gunny and the government's in two pools, asks who supplies the gunny at the camp when a season opens, and writes off bags a camp never returns against the release order.",
+  },
   "gst-for-rice-mills": {
     after: "By-products: each has its own treatment",
     text: "Millingo carries the right HSN and rate per item, tells pre-packaged from loose sales, and books by-products separately, so the invoice is right the first time.",

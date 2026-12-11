@@ -60,6 +60,7 @@ export const PRODUCTS: Product[] = [
             { title: "Why CMR out-turn drops below 67% (moisture & shortfall)", href: "/pages/cmr-out-turn-shortfall-moisture.html" },
             { title: "Broken rice: 10%, not 15%. What the new CMR rule means", href: "/pages/broken-rice-10-percent-cmr-improved-rice.html" },
             { title: "Rice mill accounting software: what a mill's books need", href: "/pages/rice-mill-accounting-software.html" },
+            { title: "Gunny for CMR, state by state: who supplies the bags", href: "/pages/gunny-bags-cmr-state-by-state.html" },
           ],
         },
         {

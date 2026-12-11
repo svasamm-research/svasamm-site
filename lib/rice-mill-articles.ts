@@ -1074,6 +1074,165 @@ export const RICE_MILL_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "gunny-bags-cmr-state-by-state",
+    type: "guide",
+    parentProduct: "millingo",
+    eyebrow: "Rice Mill Guide · CMR",
+    title: "Gunny for CMR, State by State: Who Supplies the Bags in West Bengal and Uttar Pradesh",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026",
+    intro:
+      "Every bag of custom-milled rice (CMR) you deliver goes in a jute bag, and someone has to pay for that bag. Who it is depends on the state, and on which bag you mean: the used bag the paddy travels in, or the new bag the rice is delivered in. West Bengal and Uttar Pradesh write the answer in their KMS 2025-26 orders, and the two do not match. We read both orders, and this guide gives their clauses. For Punjab we could not get the department's own text, so we say so below instead of guessing.",
+    sections: [
+      {
+        type: "p",
+        h: "Why the bags are jute at all",
+        text: "Foodgrains must be packed in jute. The Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 lets the Ministry of Textiles fix, by order, how much of a commodity must go in jute. The Government's own statements put the foodgrains figure at 100% (PIB, 9 December 2025 and 7 September 2026). The Ministry of Textiles' Annual Report 2025-26 says the order was extended up to 31 March 2026, and that state procuring agencies buy their jute bags through the Jute Commissioner's office. We have not read the current gazette order itself, so check its dates before you rely on them. The rule for you is simple: CMR goes to the Central Pool in jute, and the bags come out of a government channel, not the open market.",
+      },
+      {
+        type: "table",
+        h: "Who supplies which bag: West Bengal and Uttar Pradesh",
+        cols: ["", "Used bag for paddy at the camp", "New bag for delivering CMR"],
+        rows: [
+          ["West Bengal (KMS 2025-26)", "The mill: 'once used gunny bags' (cl. 15.5, 16.10)", "The Department, through WBECSC Ltd (cl. 25.1); the mill lifts them from the designated godown (cl. 25.14)"],
+          ["Uttar Pradesh (KMS 2025-26)", "The purchase agency, not the mill (cl. 22.4)", "The Food department buys new SBT jute bags through the Jute Commissioner and issues them to the purchase agency, which gives them to the mill (cl. 22.1, 22.11)"],
+        ],
+      },
+      {
+        type: "p",
+        h: "West Bengal: the mill brings the used bag",
+        text: "Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), dated 15 October 2025, is the Food & Supplies Department's policy for KMS 2025-26. Clauses 15.5 and 16.10 say the Rice Mill shall provide once used gunny bags for packing paddy at the purchase centres and camps. Clause 16.24.5 lists repeated failure to do so as a non-compliance, and 16.25 sets the penalties. The mill is paid back: clause 27.1 entitles it to reimbursement of 'gunny bags usage charges for packing of procured paddy as per the Cost Sheet for KMS 2025-26'. The order gives no rupee figure for it. The rate sits in the cost sheet, and we have not seen that sheet, so we do not quote one.",
+      },
+      {
+        type: "p",
+        h: "West Bengal: the new bag comes from the State",
+        text: "For delivery the rule reverses. Clause 25.1 says CMR will be received in new gunny bags of 50 kg, supplied by WBECSC Ltd on behalf of the Department. Clause 25.12 makes WBECSC responsible for procuring them from the Jute Commissioner, and 25.13 makes the District Controller (Food & Supplies) the custodian. Under 25.14 the mill lifts the bags from the designated godown. Clauses 25.2 and 25.7 say unused bags lying in godowns and mills must be used before new ones are allotted, and 25.9 says unused bags go only into State pool rice. Clause 25.4 puts all packaging management online, under the SOP in Order No. 4479-FS/Sectt/Food/4P-12/Pt/2024 dated 9 September 2025. If your stock of these bags is found short or damaged, clause 16.25 makes you liable for their cost at purchase rate.",
+      },
+      {
+        type: "p",
+        h: "Uttar Pradesh: the agency, not the mill, arranges the used bag",
+        text: "Government Order No. 2/2025/746/29-4-2025/E-100/2025, dated 29 September 2025, sets the KMS 2025-26 paddy policy; clause 22 deals with bags. The order is a scanned Hindi document, and we read the clauses from its page images. Clause 22.1 says the Commissioner, Food and Civil Supplies, buys new SBT jute bags through the Jute Commissioner, Kolkata, and the department issues them to purchase agencies against advance payment. Clause 22.11 says the agency gives the mill new bags for CMR through the e-Uparjan bag module, and never more than the immediate need. Clause 22.4 says the agency must arrange the used bags for buying paddy. Clause 22.5 lets the agency be paid for extra used bags at the Central Government's cost sheet. The order also works an example: one quintal of CMR at 67% needs 149.25 kg of paddy, which is 3.73 bags of 40 kg; two 50 kg bags carry the rice, and the agency arranges the other 1.73 bags itself. Clause 22.8 fixes the net weight at 40 kg of paddy and 50 kg of rice per bag. Clause 28.8 says that if FCI rejects a lot and you deliver a replacement, the value of the new jute bags used is adjusted against your bills.",
+      },
+      {
+        type: "p",
+        h: "The used-bag charge: one central rate",
+        text: "The Centre pays the states a usage charge for each used bag. On 29 August 2025 the Ministry of Consumer Affairs, Food & Public Distribution announced that the charge rose from Rs 7.32 to Rs 10.22 per used bag, or the actual cost the state incurred if that is lower, from KMS 2025-26 onwards (PIB release 2161910). The UP order cites the letters behind it: No. 15-20/2024-Py-III (E.387418) dated 26 August 2025, revising No. 15-14/2018-Py-III dated 13 December 2018. That is the rate between the Centre and the state. What a mill is paid per bag is set by the state's own cost sheet or agreement, and neither order we read gives that figure.",
+      },
+      {
+        type: "p",
+        h: "Punjab and other states",
+        text: "The Punjab Department of Food, Civil Supplies and Consumer Affairs notified its Custom Milling Policy for KMS 2025-26 in September 2025, and a new one for 2026-27. Its gunny clause is not covered here yet. Do not take another state's rule on trust. Read the gunny clause in your own policy and agreement, and ask your Punjab Food department office which one governs your lot.",
+      },
+      {
+        type: "p",
+        h: "What the mill records for its gunny",
+        text: "Both states ask for records. The West Bengal miller's agreement, annexed to the order (part E), says the mill shall keep proper records of gunny bags 'received, used and delivered', physically and online, and that gunny stock held for the Department stays open to inspection at any time. Clause 16.24.12 makes a mismatch between the physical stock and the online register a non-compliance. In UP, clause 22.6 requires the full bag details to be entered online in the NIC bag module. So for every lot, keep: bags received and from whom; bags used for paddy and for rice; bags torn or damaged; bags returned or lifted; and, where your state pays for used bags, the count the charge is claimed on. Keep the government's bags apart from your own, always.",
+      },
+      {
+        type: "p",
+        h: "Where Millingo fits",
+        text: "Millingo counts gunny in bags, in two pools: the mill's own, and the government's. It never adds them together, and it puts no rupee value on the government's. When a season is opened it asks who supplies the gunny at the camp, the mill or the government, and it does not guess; West Bengal and Uttar Pradesh answer it differently. Bags sent to a camp are issued against the release order, bags that return are received on the load, and bags a camp never sends back are written off on that order. It will not close the season, or cancel an order, while the mill's bags are still out.",
+      },
+      {
+        type: "list",
+        h: "Questions to put to your food department office",
+        items: [
+          "Who supplies the used bags for paddy at my camp this season, in writing, and under which clause?",
+          "Where do I lift the new delivery bags, and against what indent or advance?",
+          "What usage charge per bag does my cost sheet or agreement give me, and on which count is it paid?",
+          "Who bears the cost of a short, torn or rejected bag?",
+          "Which online module must I update, and how soon after each movement?",
+        ],
+      },
+      {
+        type: "list",
+        h: "Sources",
+        items: [
+          { b: "Food & Supplies Department, Government of West Bengal", t: "— Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), 15 October 2025, Policy and Guidelines for procurement of paddy and delivery of CMR, KMS 2025-26 (cl. 15.5, 16.10, 16.24, 16.25, 25.1-25.14, 27.1; miller's agreement, part E); epaddy1.wb.gov.in/OrderonProcurement/Policy and Guidelines for procurement during KMS 2025-26 with annexures.pdf" },
+          { b: "Food & Logistics Department, Government of Uttar Pradesh", t: "— Government Order No. 2/2025/746/29-4-2025/E-100/2025, 29 September 2025, paddy procurement policy KMS 2025-26 (cl. 22.1-22.13, 28.8); fcs.up.gov.in/PDF/ (the 2025-26 paddy policy PDF)." },
+          { b: "PIB, Ministry of Consumer Affairs, Food & Public Distribution", t: "— 'Centre increases usage charges of Gunny Bags by nearly 40%', 29 August 2025, Release ID 2161910; pib.gov.in/PressReleasePage.aspx?PRID=2161910." },
+          { b: "PIB, Ministry of Textiles", t: "— Lok Sabha reply on Jute Packaging Material, 9 December 2025, Release ID 2200812; and the PIB Backgrounder on jute, 7 September 2026, Release ID 2307586." },
+          { b: "Ministry of Textiles", t: "— Annual Report 2025-26, chapter on jute: the order under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 and purchase of jute bags through the Jute Commissioner; texmin.gov.in." },
+        ],
+      },
+      {
+        type: "note",
+        text: "This is general information, dated above, based on the KMS 2025-26 orders. A 2026-27 order may change a clause or a number. Check the order for your season before you act.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Who supplies gunny bags for CMR in West Bengal?",
+        a: "For delivery, the State: clause 25.1 of the KMS 2025-26 order says CMR is received in new 50 kg gunny bags supplied by WBECSC Ltd. For paddy at the camp, the mill provides once used bags (clauses 15.5 and 16.10), and is reimbursed a usage charge under clause 27.1.",
+      },
+      {
+        q: "Who supplies gunny bags for CMR in Uttar Pradesh?",
+        a: "New jute bags for CMR come from the Food department through the purchase agency, which issues them to the mill against need (clauses 22.1 and 22.11 of the KMS 2025-26 order). The used bags for buying paddy are arranged by the purchase agency (clause 22.4).",
+      },
+      {
+        q: "What is the usage charge for a used gunny bag?",
+        a: "The Centre's charge to states is Rs 10.22 per used bag, or the actual cost if lower, from KMS 2025-26 (PIB, 29 August 2025). What a mill receives is set by its state's cost sheet or agreement.",
+      },
+      {
+        q: "Is jute packaging compulsory for rice?",
+        a: "Yes. Under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987, the Government has mandated jute packaging for 100% of foodgrains. Confirm the current order's dates before you rely on them.",
+      },
+      {
+        q: "Does Millingo handle gunny for CMR?",
+        a: "Yes. It keeps the mill's own bags and the government's in two pools, records who supplies the gunny at the camp for each season, and tracks bags issued, received and written off against a release order.",
+      },
+    ],
+    related: [
+      { title: "Custom Milled Rice (CMR): the complete process", href: "Guide-CMR.dc.html" },
+      { title: "Rice mill accounting software: what a mill's books need", href: "/pages/rice-mill-accounting-software.html" },
+      { title: "Why CMR out-turn drops below 67% (moisture & shortfall)", href: "/pages/cmr-out-turn-shortfall-moisture.html" },
+      { title: "Millingo — rice-mill ERP", href: "Millingo.dc.html" },
+    ],
+    cta: {
+      title: "See your mill's gunny in Millingo",
+      body: "Tell us which state you deliver CMR in, and we will walk one release order through Millingo: bags issued, received and written off. Free, no obligation.",
+      productHref: "Millingo.dc.html",
+      productLabel: "Explore Millingo",
+    },
+    seo: {
+      metaTitle: "Gunny for CMR: Who Supplies the Bags in WB and UP | Millingo",
+      metaDescription:
+        "Who supplies jute bags for CMR in West Bengal and Uttar Pradesh, with the KMS 2025-26 clauses, the Rs 10.22 used-bag charge and what a mill must record.",
+      canonical: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html",
+      ogType: "article",
+      ogTitle: "Gunny for CMR, state by state: who supplies the bags",
+      ogDescription:
+        "West Bengal and Uttar Pradesh KMS 2025-26 gunny clauses, the used-bag usage charge, and what a rice mill must record per lot.",
+    },
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Gunny for CMR, State by State: Who Supplies the Bags in West Bengal and Uttar Pradesh",
+        description:
+          "Who supplies used and new jute bags for custom-milled rice in West Bengal and Uttar Pradesh, from the KMS 2025-26 orders, and what a mill records.",
+        author: {
+          "@type": "Person",
+          name: "Mithun K. Singh",
+          jobTitle: "Co-Founder",
+          worksFor: { "@type": "Organization", name: "Svasamm Research Pvt Ltd" },
+        },
+        publisher: { "@type": "Organization", name: "Svasamm" },
+        datePublished: "2026-12-11",
+        dateModified: "2026-12-11",
+        mainEntityOfPage: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" },
+          { "@type": "ListItem", position: 2, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" },
+          { "@type": "ListItem", position: 3, name: "Gunny for CMR, State by State", item: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html" },
+        ],
+      },
+    ],
+  },
 ];
 
 export const RICE_MILL_ARTICLE_BY_SLUG: Record<string, Article> =
