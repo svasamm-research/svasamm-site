@@ -21,7 +21,7 @@ export type ProductMoment = { after: string; text: string; see?: string };
 // (a link into the contact form, which the tracker counts as "Demo CTA Click" with these words),
 // and the product link says what the reader gets. WhatsApp: the guide bar carries it, and the
 // floating button shows once the closing card is on screen.
-export const DEMO_LABEL: Record<string, string> = { millingo: "Book a 20-minute Millingo demo" };
+export const DEMO_LABEL: Record<string, string> = { millingo: "Book a Millingo demo" };
 export const SEE_DEFAULT: Record<string, string> = { millingo: "See how Millingo runs your rice mill" };
 
 // Keyed by the article's slug (Article.slug: no ".html").
