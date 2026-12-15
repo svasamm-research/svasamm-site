@@ -51,7 +51,7 @@ function ListRow({ it }: { it: ListItem }) {
         size={16}
         style={{ color: "var(--sv-teal)", flex: "none", marginTop: 4 }}
       />
-      <span>
+      <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
         {b && (
           <span style={{ fontWeight: 600, color: "var(--sv-ink)" }}>{b} </span>
         )}
