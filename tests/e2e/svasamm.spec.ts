@@ -348,6 +348,12 @@ for (const [slug, m] of Object.entries(PRODUCT_MOMENTS)) {
     // A food owner guide's box leads to the food hub; every other box to Millingo.
     const to = FOOD_GUIDE_SLUGS.has(slug) ? "/pages/erp-for-food-industry.html" : "/pages/millingo.html";
     await expect(box.locator(`a[href="${to}"]`)).toHaveCount(1);
+    // WS-18: a Millingo guide's box leads with the demo request, and the guide ends on it too.
+    if (!FOOD_GUIDE_SLUGS.has(slug)) {
+      await expect(box.getByRole("link", { name: "Book a 20-minute Millingo demo" })).toHaveAttribute("href", "/pages/contact.html?solution=millingo");
+      await expect(page.locator("[data-guide-cta]").getByRole("link", { name: "Book a 20-minute Millingo demo" })).toHaveCount(1);
+      await expect(page.getByText("Explore Millingo")).toHaveCount(0);
+    }
     const before = await box.evaluate((el) => {
       let n = el.previousElementSibling;
       while (n && n.tagName !== "H2") n = n.previousElementSibling;

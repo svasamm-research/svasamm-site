@@ -12,7 +12,7 @@ import { anchor, relatedCards } from "@/lib/resources";
 import ProductLogo from "./ProductLogo";
 import GuideBar from "./GuideBar";
 import ScreenImage from "./ScreenImage";
-import { PRODUCT_MOMENTS } from "@/lib/product-moments";
+import { PRODUCT_MOMENTS, DEMO_LABEL, SEE_DEFAULT } from "@/lib/product-moments";
 import { withLinks } from "./inline-links";
 
 const CONTACT = toRoute("Contact.dc.html");
@@ -175,6 +175,9 @@ export default function ArticleView({ article: a }: { article: Article }) {
   const hasHero = HERO_SLUGS.has(a.slug);
   const one = ONE[a.parentProduct];
   const moment = PRODUCT_MOMENTS[a.slug];
+  // A Millingo guide asks for the demo first and says what the product page shows (WS-18).
+  const demo = DEMO_LABEL[a.parentProduct];
+  const seeWords = SEE_DEFAULT[a.parentProduct] ?? "";
   // A guide whose parent is not a Svasamm One tile (the purchase guides sit under the ERP) still
   // shows the screen GUIDE_SCREEN names for it.
   const screen = GUIDE_SCREEN[a.slug] ?? (one && (one.page ?? one.card));
@@ -336,12 +339,25 @@ export default function ArticleView({ article: a }: { article: Article }) {
                   )}
                   <p style={{ fontSize: 15.5, lineHeight: 1.6, color: "var(--sv-ink)", margin: "0 0 12px" }}>{moment.text}</p>
                   <div style={{ display: "flex", gap: "8px 18px", flexWrap: "wrap", alignItems: "center", fontSize: 15 }}>
-                    <Link href={toRoute(a.cta.productHref)} style={{ fontWeight: 600, color: "var(--sv-brand)", display: "inline-flex", alignItems: "center", gap: 5 }}>
-                      See how {a.cta.productLabel.replace(/^Explore /, "")} does it <Icon name="ph-arrow-right" size={14} />
-                    </Link>
-                    <Link href={`${CONTACT}?solution=${a.parentProduct}`} style={{ color: "var(--sv-ink-2)" }}>
-                      or book a free walkthrough
-                    </Link>
+                    {demo ? (
+                      <>
+                        <Link href={`${CONTACT}?solution=${a.parentProduct}`} style={{ fontWeight: 600, color: "var(--sv-brand)", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                          {demo} <Icon name="ph-arrow-right" size={14} />
+                        </Link>
+                        <Link href={toRoute(a.cta.productHref)} style={{ color: "var(--sv-ink-2)" }}>
+                          {moment.see ?? seeWords}
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <Link href={toRoute(a.cta.productHref)} style={{ fontWeight: 600, color: "var(--sv-brand)", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                          {moment.see ?? <>See how {a.cta.productLabel.replace(/^Explore /, "")} does it</>} <Icon name="ph-arrow-right" size={14} />
+                        </Link>
+                        <Link href={`${CONTACT}?solution=${a.parentProduct}`} style={{ color: "var(--sv-ink-2)" }}>
+                          or book a free walkthrough
+                        </Link>
+                      </>
+                    )}
                   </div>
                 </aside>
               )}
@@ -376,18 +392,25 @@ export default function ArticleView({ article: a }: { article: Article }) {
               {a.cta.body}
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link
-                href={toRoute(a.cta.productHref)}
-                className="sv-btn sv-btn-primary"
-              >
-                {a.cta.productLabel} <Icon name="ph-arrow-right" size={16} />
-              </Link>
-              <Link
-                href={`${CONTACT}?solution=${a.parentProduct}`}
-                className="sv-btn sv-btn-secondary"
-              >
-                Book a free consultation
-              </Link>
+              {demo ? (
+                <>
+                  <Link href={`${CONTACT}?solution=${a.parentProduct}`} className="sv-btn sv-btn-primary">
+                    {demo} <Icon name="ph-arrow-right" size={16} />
+                  </Link>
+                  <Link href={toRoute(a.cta.productHref)} className="sv-btn sv-btn-secondary">
+                    {moment?.see ?? seeWords}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link href={toRoute(a.cta.productHref)} className="sv-btn sv-btn-primary">
+                    {a.cta.productLabel} <Icon name="ph-arrow-right" size={16} />
+                  </Link>
+                  <Link href={`${CONTACT}?solution=${a.parentProduct}`} className="sv-btn sv-btn-secondary">
+                    Book a free consultation
+                  </Link>
+                </>
+              )}
             </div>
             {screen && (
               <ScreenImage
