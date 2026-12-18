@@ -32,6 +32,7 @@ if aws iam get-role --role-name "$ROLE" >/dev/null 2>&1; then
 else
   say "Creating IAM role $ROLE"
   aws iam create-role --role-name "$ROLE" \
+    --permissions-boundary "arn:aws:iam::${ACCOUNT}:policy/svasamm-mail-boundary" \
     --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}' >/dev/null
   aws iam attach-role-policy --role-name "$ROLE" \
     --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole >/dev/null

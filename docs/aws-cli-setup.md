@@ -92,8 +92,7 @@ Don't use your root login or the existing `listmonk` user. Make a purpose-built,
       "Sid": "IamForSvasammRolesOnly",
       "Effect": "Allow",
       "Action": [
-        "iam:CreateRole", "iam:GetRole", "iam:AttachRolePolicy", "iam:PutRolePolicy",
-        "iam:ListRolePolicies", "iam:ListAttachedRolePolicies"
+        "iam:GetRole", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies"
       ],
       "Resource": "arn:aws:iam::*:role/svasamm-*"
     },
@@ -129,8 +128,13 @@ Don't use your root login or the existing `listmonk` user. Make a purpose-built,
 }
 ```
 
-> The IAM statements are the only "powerful" part — they're scoped to roles named `svasamm-*`
-> and to passing roles only to Lambda, so this user can't create admin roles or escalate.
+> The IAM statements here only READ roles named `svasamm-*` and pass them to Lambda. Making a role,
+> or putting rights on one, comes from the second policy, `svasamm-setup-policy`
+> (`scripts/aws/iam-policy.json` in the platform repo). That policy allows it ONLY for a role carrying the
+> permissions boundary `svasamm-role-boundary`, and attaches only `AWSLambdaBasicExecutionRole`, so a role made
+> by this user can never hold more than the boundary. (Until 15 Dec 2026 this note said the user "can't escalate"; it could,
+> because the role rights had no limit on what they granted. #3213.) The one-time steps by hand:
+> `scripts/aws/README.md` step 1. A deploy script that makes a role passes `--permissions-boundary`.
 > If you'd rather not grant any IAM at all, create the Lambda execution role once by hand and
 > drop the two IAM statements — the deploy script will reuse the existing role.
 

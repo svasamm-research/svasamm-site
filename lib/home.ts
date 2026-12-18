@@ -49,12 +49,12 @@ export const REGIONS: { map: string; name: string; status?: string; tone: "home"
 // the platform does today (checked 12 Oct 2026) — see that file before changing a claim.
 export const WHYS = [
   { icon: "ph-sliders-horizontal", title: "Built for your workflow", body: "Each product starts from how its industry already works. Your firm makes a short list of choices, once, in the order the work needs them.", href: "/pages/configured-to-your-workflow.html" },
-  { icon: "ph-hard-drives", title: "Hosted, or your own", body: "We run it for you, or on your own servers on request. The database itself keeps each firm’s data apart.", href: "/pages/hosting-and-your-data.html" },
+  { icon: "ph-hard-drives", title: "Hosted by us, in India", body: "We host it for you; it opens in a browser, so there is no server to keep at the mill. The database itself keeps each firm’s data apart.", href: "/pages/hosting-and-your-data.html" },
   { icon: "ph-plugs-connected", title: "One open API", body: "Every screen runs on the same REST API. Access for your own systems is being added.", href: "/pages/api-and-integrations.html" },
   { icon: "ph-flag", title: "India-first compliance", body: "PF, ESI, professional tax, TDS, GST returns and CMR built in — and ABDM coming with Lucoze.", href: "/pages/india-compliance.html" },
 ];
 
 export const HOME_JSONLD = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "Svasamm Research Pvt Ltd", alternateName: "Svasamm", url: "https://svasamm.com", logo: "https://svasamm.com/assets/logo-svasamm.svg", email: "query@svasamm.com", telephone: "+91-90077-93575", address: { "@type": "PostalAddress", streetAddress: "Flat b06-09-05, Grand City, Grand One, Tower 6, Vivekananda Road, Daspara, Nabagram Colony", addressLocality: "Hooghly", addressRegion: "West Bengal", postalCode: "712246", addressCountry: "IN" }, areaServed: "IN", description: "Vertical ERPs and business platforms for rice mills, hospitals, distributor networks and more." },
+  { "@context": "https://schema.org", "@type": "Organization", name: "Svasamm Research Pvt Ltd", alternateName: "Svasamm", url: "https://svasamm.com", logo: "https://svasamm.com/assets/logo-svasamm.svg", email: "query@svasamm.com", telephone: "+91-90077-93575", address: { "@type": "PostalAddress", streetAddress: "Flat b06-09-05, Grand City, Grand One, Tower 6, Vivekananda Road, Daspara, Nabagram Colony", addressLocality: "Hooghly", addressRegion: "West Bengal", postalCode: "712246", addressCountry: "IN" }, areaServed: "IN", foundingDate: "2024", founder: { "@type": "Person", name: "Mithun K. Singh", jobTitle: "Co-Founder", url: "https://svasamm.com/team" }, description: "Vertical ERPs and business platforms for rice mills, hospitals, distributor networks and more." },
   { "@context": "https://schema.org", "@type": "WebSite", name: "Svasamm", url: "https://svasamm.com" },
 ];

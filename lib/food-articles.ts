@@ -66,7 +66,8 @@ export const FOOD_ARTICLES: Article[] = [
     parentProduct: "erp",
     eyebrow: "ERP by Industry · Food",
     title: TITLE,
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026 · Updated 18 December 2026",
+    changed: "2026-12-18",
     intro:
       "A food plant runs on weight. Grain, cane or flour comes in by the lorry, goes through a process that turns some of it into the product and some into by-products, and leaves as packed goods with GST on every invoice. Most plants keep that chain in four places: a weighbridge register, a stores book, a payroll spreadsheet and Tally. An ERP for the food industry puts it in one. This page says what Svasamm One runs for a food plant, and how your plant's own process is set up with you.",
     sections: [
@@ -83,7 +84,7 @@ export const FOOD_ARTICLES: Article[] = [
           { b: "Purchase and stores —", t: "indents, purchase orders, goods received, issues to the floor, transfers between godowns, stock counts and reorder planning. Each supplier is rated from what they actually delivered." },
           { b: "People on the floor —", t: "punches from a machine at the gate or a phone at the plant, shifts and rosters, overtime, payroll with PF, ESI, professional tax and TDS, and contract labour without a login." },
           { b: "The books and GST —", t: "the ledger, cost centres, GSTR-1, GSTR-3B and the HSN summary from the same vouchers, and a month lock once a return is filed." },
-          { b: "One sign-in, one phone app —", t: "the gate, the stores, the payroll and the books are one system, so a figure is entered once." },
+          { b: "One sign-in, in the browser —", t: "the gate, the stores, the payroll and the books are one system, so a figure is entered once." },
         ],
       },
       {
