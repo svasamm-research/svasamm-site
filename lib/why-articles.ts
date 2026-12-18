@@ -294,7 +294,7 @@ export const WHY_ARTICLES: Article[] = [
       },
     ],
     faqs: [
-      { q: "Can we run Svasamm One on our own servers?", a: "On request. It is built from the same images we run, but every client today uses our hosted service, so we agree the running, backups and updates with you first." },
+      { q: "Can we run Svasamm One on our own servers?", a: "Millingo is cloud only: we host it, and it opens in a browser. For other products, on request. It is built from the same images we run, but every client today uses our hosted service, so we agree the running, backups and updates with you first." },
       { q: "Can another firm see our data?", a: "No. Firms share a database, and the database's row-level security limits every query to one firm's rows." },
       { q: "Where is our data stored?", a: "On servers in India, for our hosted service. A deployment of your own runs wherever your firm chooses." },
       { q: "Can we take our data with us if we leave?", a: "Yes. When an account ends, the firm has 30 days to export its data, after which it is deleted." },

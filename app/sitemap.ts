@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: a.seo.canonical,
       lastModified: later(
         later(later(SITE_CHANGED, modifiedOf(a.jsonLd)), PRODUCT_MOMENTS[a.slug] ? MOMENTS_CHANGED : undefined),
-        ARTICLE_DEPTH[a.slug]?.changed,
+        later(ARTICLE_DEPTH[a.slug]?.changed ?? SITE_CHANGED, a.changed),
       ),
     })),
     // The worldwide pages (2 Dec 2026): new urls beside the India pages.
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    { url: `${SITE_URL}/`, lastModified: SITE_CHANGED, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/`, lastModified: "2026-12-18", changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/resources`, lastModified: SITE_CHANGED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/team`, lastModified: SITE_CHANGED, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/jobs`, lastModified: SITE_CHANGED, changeFrequency: "weekly", priority: 0.6 },

@@ -34,7 +34,7 @@ const TONE = { home: "#1257c9", on: "#8fb6fb", next: "#d6e4fd" } as const;
 // Three ticks on one line; only India-first needs its detail.
 const TRUST = [
   ["Workflow-native", ""],
-  ["Hosted or your own", ""],
+  ["Hosted by us", ""],
   ["India-first", "GST · PF · CMR"],
 ];
 
@@ -43,8 +43,7 @@ const TRUST = [
 // (Mithun, 19 Nov 2026). Order = the logos' order; slide 0 is what the server renders.
 const STAGE: HeroSlide[] = [
   { id: "millingo", phrase: "rice mill", line: "Millingo — paddy in at the gate, rice out to the depot, and the CMR you still owe, to the day.",
-    desk: { src: SCREENS.millingoToday.src, alt: "Millingo — a rice-mill owner's morning: CMR still owed, lorries at the gate" },
-    phone: { src: SCREENS.millingoPhone.src, alt: "Millingo on the owner's phone" } },
+    desk: { src: SCREENS.millingoToday.src, alt: "Millingo — a rice-mill owner's morning: CMR still owed, lorries at the gate" } },
   { id: "lucoze", phrase: "hospital", line: "Lucoze — OPD, beds, billing, lab and pharmacy for clinics and hospitals, on one record.",
     desk: { src: SCREENS.lucozeBeds.src, alt: "Lucoze — the hospital bed board, ward by ward" } },
   { id: "t4suite", phrase: "CA firm", line: "T4Suite — every client's deadlines, the team's tasks and time, and the bills, in one practice.",
@@ -112,7 +111,7 @@ export default function Home() {
                 Svasamm builds vertical ERPs and business platforms — for rice
                 mills, CA firms, hospitals and the people who work in them —
                 configured to your workflow instead of forcing you into someone
-                else&apos;s, on one API, hosted by us or on your own servers.
+                else&apos;s, on one API, hosted by us in India: Millingo opens in a browser, so there is no server to keep at the mill.
               </p>
               <div
                 style={{
@@ -278,8 +277,7 @@ export default function Home() {
                 Our office is in Hooghly, West Bengal. Rice-mill rules change at every
                 state line — procurement, gunny, CMR delivery — so we work through them
                 state by state, starting with the eastern belt. T4Suite, Lucoze and
-                Svasamm People serve a firm anywhere in India, in the cloud or on its
-                own servers.
+                Svasamm People serve a firm anywhere in India, in the cloud.
               </p>
               <div className="flex flex-col" style={{ gap: 2, marginBottom: 22 }}>
                 {REGIONS.map((r) => {
