@@ -24,10 +24,17 @@ export const PRODUCTS: Product[] = [
     id: "millingo",
     name: "Millingo",
     badge: "Rice Mill ERP · Millingo",
-    tagline: "The ERP built for rice mills — not bent to fit one",
+    tagline: "Rice mill software built for paddy, milling and CMR",
     blurb:
       "Millingo runs the whole mill: paddy procurement and quality grading, milling yield and by-products, gunny-bag accounting, and the government CMR cycle — for a mill milling for the market, for the government, or both.",
-    ctaPrimary: "Get a free consultation",
+    ctaPrimary: "Book a Millingo demo",
+    changed: "2026-12-18",
+    buyer: {
+      definition: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.",
+      updated: "Updated 18 December 2026",
+      price: { text: "Pricing on request —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
+      whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
+    },
     featuresTitle: "Gate to godown, and the government cycle end to end",
     features: [
       { icon: "ph-scroll", title: "Paddy procurement, gate to godown", body: "Purchase orders, a gate pass for every lorry, a weighment that can be claimed only once, and stock that posts only after the QC bench passes the load.", href: "/pages/millingo-paddy-in-rice-out.html#gate" },
@@ -84,7 +91,7 @@ export const PRODUCTS: Product[] = [
     },
     faqs: [
       { q: "What is a rice mill ERP?", a: "Software built specifically for rice milling — paddy procurement and quality grading, milling production with yield and by-product tracking, packaging, sales, accounting, and government FCI/levy (CMR) compliance — on one system, rather than a generic ERP adapted to fit." },
-      { q: "Does Millingo handle government CMR / levy procurement?", a: "Yes. Millingo covers the CMR cycle — release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1 — with West Bengal’s rules built in first." },
+      { q: "Does Millingo handle government CMR / levy procurement?", a: "Yes. Millingo covers the CMR cycle — release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1 — with West Bengal’s and Odisha’s rules built in and other states set up at onboarding." },
       { q: "Can Millingo track milling recovery and by-products?", a: "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for." },
       { q: "Does Millingo run the mill's store — spares and consumables?", a: "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books." },
       { q: "Which tiers does Millingo offer?", a: "Starter (market-only mills), Professional (QC bench and butta, by-products, gunny, GST returns), and Enterprise (government levy and CMR, shortfall and report 7.1)." },
@@ -100,7 +107,7 @@ export const PRODUCTS: Product[] = [
     ],
     cta: { title: "Free CMR season review for your mill", body: "Send one season’s paddy received and rice delivered — we’ll show you where your out-turn and deliveries stand against the state’s figures, and how Millingo keeps that current. Free, no obligation.", primary: "Ask for the free review" },
     seo: {
-      metaTitle: "Millingo: Rice Mill Software for Paddy, Milling & CMR | Svasamm",
+      metaTitle: "Millingo: Rice Mill Software & ERP for Paddy, Milling and CMR",
       metaDescription: "Millingo is rice mill software for Indian mills: paddy gate and QC with butta, recovery per batch, by-products, gunny bags, the CMR cycle and GST on one system.",
       canonical: "https://svasamm.com/pages/millingo.html",
       ogType: "website",
@@ -109,6 +116,7 @@ export const PRODUCTS: Product[] = [
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "Service", name: "Millingo - Rice Mill ERP", serviceType: "Rice Mill ERP Software", description: "An ERP built specifically for rice mills: paddy procurement and quality grading, milling production with yield and by-product tracking, gunny-bag accounting, market sales, and government FCI/state levy (CMR) procurement and compliance.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
+      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-18", offers: { "@type": "Offer", url: "https://svasamm.com/pages/rice-mill-software-price.html", description: "Pricing on request" } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" }] },
     ],
   },
