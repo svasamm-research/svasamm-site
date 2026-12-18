@@ -1042,22 +1042,28 @@ export const ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Buyer's Guide",
     title: "Best Rice Mill Software in India: How to Choose (2026)",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 July 2026 · Updated 4 December 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 14 July 2026 · Updated 18 December 2026",
     intro:
       "Search 'rice mill software' and you'll find dozens of vendors, from one-person shops to SAP resellers. They are not the same kind of product, and the 'best' one depends on how your mill works — especially whether you do government custom milling. Here are the three categories mills actually buy, a must-have checklist, and the questions that separate a real fit from a good demo.",
     sections: [
       {
+        type: "note",
+        h: "Short answer",
+        text: "The best rice mill software is the one built for how your mill works. A market-only mill needs paddy purchase, QC with butta, milling recovery, by-products and GST. A mill doing government custom milling also needs release orders, depot delivery, the shortfall and report 7.1, with its own state's rules. Millingo is built for that second kind. (Updated 18 December 2026.)",
+      },
+      {
         type: "p",
         h: "The three categories of rice-mill software",
-        text: "1. Generic ERP / accounting (e.g. Tally-based). Strong on accounting, GST and inventory in general terms — but paddy quality grading, moisture/butta deductions, milling recovery, by-products and CMR obligations aren’t native. Fine for a small market-only mill; usually outgrown by CMR mills.",
+        text: "Rice-mill software comes in three kinds. They are not the same product, and the best one for you depends on whether you do government custom milling.",
       },
       {
-        type: "p",
-        text: "2. POS / billing software. Good for over-the-counter rice sales and GST invoicing, but a mill is a manufacturing operation, not a shop — procurement, milling batches and government milling need more than a billing tool.",
-      },
-      {
-        type: "p",
-        text: "3. Purpose-built rice-mill ERP. Modelled on the actual workflow: purchase order → gate pass and weighment → QC bench → milling batch → sales or CMR delivery → reconciliation. This fits mills that live and die by recovery and CMR compliance. Millingo sits here.",
+        type: "table",
+        cols: ["Kind", "Strong at", "Weak at", "Fits"],
+        rows: [
+          ["Generic ERP or accounting (e.g. Tally-based)", "Accounting, GST and inventory in general terms.", "Paddy quality grading, moisture and butta deductions, milling recovery, by-products and CMR obligations are not native.", "A small market-only mill. Usually outgrown by CMR mills."],
+          ["POS or billing software", "Over-the-counter rice sales and GST invoicing.", "A mill is a manufacturing operation, not a shop: procurement, milling batches and government milling need more than a billing tool.", "Selling rice over the counter with GST invoices."],
+          ["Purpose-built rice-mill ERP", "The actual workflow: purchase order, gate pass and weighment, QC bench, milling batch, sales or CMR delivery, reconciliation.", "Not meant for a shop or a trading business.", "Mills that live and die by recovery and CMR compliance. Millingo sits here."],
+        ],
       },
       {
         type: "list",
@@ -1266,7 +1272,7 @@ export const ARTICLES: Article[] = [
           name: "Svasamm",
         },
         datePublished: "2026-07-14",
-        dateModified: "2026-11-17",
+        dateModified: "2026-12-18",
         mainEntityOfPage:
           "https://svasamm.com/pages/best-rice-mill-software.html",
       },

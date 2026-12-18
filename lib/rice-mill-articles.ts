@@ -2,8 +2,9 @@
 // lib/articles.ts is the frozen generated set). New Millingo cluster content lives here and is
 // merged in lib/article-registry.ts — same pattern as lib/digital-articles.ts. Shaped to `Article`.
 import type { Article } from "./types";
+import { plainLinks } from "./outside-india";
 
-export const RICE_MILL_ARTICLES: Article[] = [
+const RAW_ARTICLES: Article[] = [
   {
     slug: "punjab-custom-milling-policy-2026-27",
     type: "guide",
@@ -907,7 +908,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Rice Mill Guide · Accounts",
     title: "Rice Mill Accounting Software: What a Mill's Books Need That General Software Doesn't",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026 · Updated 18 December 2026",
     intro:
       "A rice mill's books are not a trader's books. Some of the paddy in the shed is not yours. Some of the money you earn is a milling charge, not a sale. Bran, husk and broken rice come out of one batch and have to share its cost. General accounting software can post a purchase and a sale, but it has no place for any of this. Here is what a mill's books need, and what to check before you pick software.",
     sections: [
@@ -1060,7 +1061,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
         },
         publisher: { "@type": "Organization", name: "Svasamm" },
         datePublished: "2026-12-11",
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-18",
         mainEntityOfPage: "https://svasamm.com/pages/rice-mill-accounting-software.html",
       },
       {
@@ -1080,7 +1081,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Rice Mill Guide · CMR",
     title: "Gunny for CMR, State by State: Who Supplies the Bags in West Bengal and Uttar Pradesh",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026 · Updated 18 December 2026",
     intro:
       "Every bag of custom-milled rice (CMR) you deliver goes in a jute bag, and someone has to pay for that bag. Who it is depends on the state, and on which bag you mean: the used bag the paddy travels in, or the new bag the rice is delivered in. West Bengal and Uttar Pradesh write the answer in their KMS 2025-26 orders, and the two do not match. We read both orders, and this guide gives their clauses. For Punjab we could not get the department's own text, so we say so below instead of guessing.",
     sections: [
@@ -1219,7 +1220,7 @@ export const RICE_MILL_ARTICLES: Article[] = [
         },
         publisher: { "@type": "Organization", name: "Svasamm" },
         datePublished: "2026-12-11",
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-18",
         mainEntityOfPage: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html",
       },
       {
@@ -1234,6 +1235,25 @@ export const RICE_MILL_ARTICLES: Article[] = [
     ],
   },
 ];
+
+// WS-18 (18 Dec 2026, svasamm#118): these two guides show a FAQ, so they declare it too (FAQPage is still read
+// by Bing, Perplexity and AI crawlers). The questions are the visible ones, word for word.
+const FAQ_LD_SLUGS = new Set(["rice-mill-accounting-software", "gunny-bags-cmr-state-by-state"]);
+export const RICE_MILL_ARTICLES: Article[] = RAW_ARTICLES.map((a) =>
+  FAQ_LD_SLUGS.has(a.slug) && !a.jsonLd.some((b) => (b as { "@type"?: string })["@type"] === "FAQPage")
+    ? {
+        ...a,
+        jsonLd: [
+          ...a.jsonLd,
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainLinks(f.a) } })),
+          },
+        ],
+      }
+    : a,
+);
 
 export const RICE_MILL_ARTICLE_BY_SLUG: Record<string, Article> =
   Object.fromEntries(RICE_MILL_ARTICLES.map((a) => [a.slug, a]));
