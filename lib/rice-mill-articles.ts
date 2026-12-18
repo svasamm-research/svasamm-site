@@ -2,8 +2,9 @@
 // lib/articles.ts is the frozen generated set). New Millingo cluster content lives here and is
 // merged in lib/article-registry.ts — same pattern as lib/digital-articles.ts. Shaped to `Article`.
 import type { Article } from "./types";
+import { plainLinks } from "./outside-india";
 
-export const RICE_MILL_ARTICLES: Article[] = [
+const RAW_ARTICLES: Article[] = [
   {
     slug: "punjab-custom-milling-policy-2026-27",
     type: "guide",
@@ -901,7 +902,358 @@ export const RICE_MILL_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "rice-mill-accounting-software",
+    type: "guide",
+    parentProduct: "millingo",
+    eyebrow: "Rice Mill Guide · Accounts",
+    title: "Rice Mill Accounting Software: What a Mill's Books Need That General Software Doesn't",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026 · Updated 18 December 2026",
+    intro:
+      "A rice mill's books are not a trader's books. Some of the paddy in the shed is not yours. Some of the money you earn is a milling charge, not a sale. Bran, husk and broken rice come out of one batch and have to share its cost. General accounting software can post a purchase and a sale, but it has no place for any of this. Here is what a mill's books need, and what to check before you pick software.",
+    sections: [
+      {
+        type: "p",
+        h: "Whose paddy is it?",
+        text: "This is the first thing a general package gets wrong. A mill handles two kinds of paddy. **Paddy you buy** from farmers and arhtiyas is yours: it is stock, and you paid for it. **Paddy a state agency gives you for custom milling (CMR)** belongs to the government. You mill it and deliver rice against it. It is never your purchase and never your stock, and no purchase bill exists for it. A mill that books it as stock shows profit it does not have. The same mix-up also puts a false figure on the balance sheet.",
+      },
+      {
+        type: "list",
+        h: "What a mill's books need",
+        items: [
+          { b: "Two pools of grain", t: "— your own paddy and rice, and the government's paddy and rice, counted apart every day, so that neither shows up in the other's stock." },
+          { b: "Milling charges as income", t: "— what the government pays you for milling is a service you supply. It has its own income account, not the sales account." },
+          { b: "By-products with a value", t: "— bran, husk and broken rice come from the same batch. Each needs a value, or the rice carries the whole cost of the paddy." },
+          { b: "Yield on every batch", t: "— rice out of paddy in. A drop of one or two points in recovery moves your cost per quintal by more than most price changes." },
+          { b: "Stock by lot", t: "— paddy and rice by lot and by godown, so the register opens, adds up and closes on the same figures as the books." },
+          { b: "Gunny bags", t: "— who supplied them, how many went out and how many came back. The rule differs by state and by season." },
+          { b: "Tax on purchases", t: "— the deduction at source on large purchases, and reverse charge on the few supplies where you pay the GST yourself." },
+        ],
+      },
+      {
+        type: "p",
+        h: "Paddy purchase: exempt goods, real costs",
+        text: "Paddy bought from a farmer carries no GST: the GST position on paddy and loose rice is in our guide to GST for rice mills. That does not make the purchase simple. The cost of a lot is the price plus what it took to land it: weighing, hamali, freight and the market fee or cess where your state charges one. The books must carry all of it onto the lot, or the cost per quintal of rice is wrong from the start. Your own accountant knows your state's fee. The software only has to let it ride on the lot.",
+      },
+      {
+        type: "table",
+        h: "Rice: the GST line that follows the pack",
+        cols: ["Item", "GST", "Source"],
+        rows: [
+          ["Rice, pre-packaged and labelled (heading 1006)", "5%", "Notification 9/2025-Integrated Tax (Rate), Schedule I, S. No. 48, in force from 22 September 2025"],
+          ["Rice bran (other than de-oiled rice bran), heading 2302", "5%", "The same notification, Schedule I, S. No. 155"],
+          ["Rice sold loose and unpackaged", "Nil", "Our GST guide; confirm against the nil-rate notification for your goods"],
+        ],
+      },
+      {
+        type: "p",
+        h: "Why the pack decides the tax",
+        text: "The test for rice is 'pre-packaged and labelled'. It has been so since Notification 6/2022-Central Tax (Rate), dated 13 July 2022, in force from 18 July 2022. Before that the test was 'put up in a unit container and bearing a brand name'. The same variety of rice can go out nil-rated on one invoice and at 5% on the next, so your books must hold loose and packed rice as separate items. The September 2025 notification above still lists pre-packaged and labelled rice at 5%.",
+      },
+      {
+        type: "p",
+        h: "Milling charges and CMR income",
+        text: "For CMR you are paid a milling charge, usually a rate per quintal of paddy, and the state sets the rate. This is your income. The paddy and the rice are not. A mill's books should show the milling charge in its own income account, tied to the paddy milled, and keep the government's paddy and rice out of your stock and your cost. The GST on milling is a service-side question: our GST guide covers it, and your chartered accountant should confirm it for your case.",
+      },
+      {
+        type: "p",
+        h: "By-products and the cost of rice",
+        text: "One batch of paddy gives rice, broken rice, bran and husk. Each is sold. The cost of the batch has to be shared between them. The usual accounting rule is that by-products are taken at what they can fetch, and the main product, rice, carries the balance. Husk is worth far less than bran, so one rate for all by-products spoils the figures. Wastage carries no value. Our guide on by-product accounting works this through with figures.",
+      },
+      {
+        type: "p",
+        h: "Out-turn is a money figure, not a note on the side",
+        text: "Yield decides cost. If 100 quintals of paddy give 66 quintals of rice instead of 68, the same paddy bill is spread over less rice. On CMR the stake is higher: the rice you owe the government is fixed by an out-turn norm, so a shortfall in your own yield is rice you must buy or a deduction you must bear. Books that cannot show yield by batch cannot show where the loss sits.",
+      },
+      {
+        type: "p",
+        h: "TDS on purchases: section 194Q and what replaced it",
+        text: "A buyer whose turnover in the previous year passed ₹10 crore must deduct tax at 0.1% on the part of the payments to one seller that exceeds ₹50 lakh in a year. The threshold runs per seller and per year, not per bill. The first bill that crosses it is taxed only on the excess. For payments made from 1 April 2026, the Income-tax Act, 2025 governs, and this rule sits in section 393 of that Act (Table item 8(ii)); the Income Tax Department says the rates and thresholds were carried over. The old section 206C(1H), which taxed the seller's side, no longer applies, so a mill collects no tax at source on rice under it. Check your mill's own turnover first: below ₹10 crore the rule does not bind you, and deducting anyway takes money from a farmer who must then claim it back.",
+      },
+      {
+        type: "p",
+        h: "Where Millingo fits",
+        text: "Millingo is a rice mill's own set of books, not an add-on to a general package. It keeps your paddy and rice apart from the government's, with a daily stock register for each, in which opening, receipts, issues and closing add up. It books the milling charge on CMR to its own government income account. It values each batch's by-products and lets the rice carry the balance. It calculates tax on a purchase bill under section 194Q when the mill's tax settings say it applies, at 0.1% above ₹50 lakh per vendor per year. It has a self-invoice series for reverse-charge purchases, and records, per season, who supplies the gunny at the camp. It does not link to Tally. It is a full set of books, so you do not need one.",
+      },
+      {
+        type: "list",
+        h: "Questions to put to any vendor",
+        items: [
+          "Take one lorry of CMR paddy from the gate to delivery. Where does it sit, and does it ever touch my stock?",
+          "Show me the milling charge in the books. Which account is it in, and on what quantity is it worked out?",
+          "Mill one batch. Where do bran, husk and broken rice go, and what does the rice cost after that?",
+          "Show a vendor who has crossed ₹50 lakh. What does the bill deduct, and on which part?",
+          "Can I see paddy and rice by lot, with the day's closing figure matching the books?",
+        ],
+      },
+      {
+        type: "list",
+        h: "Sources",
+        items: [
+          { b: "CBIC", t: "— Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025, in force from 22 September 2025 (Schedule I, S. Nos. 48 and 155); cbic.gov.in." },
+          { b: "CBIC", t: "— Notification No. 6/2022-Central Tax (Rate), 13 July 2022, in force from 18 July 2022: the 'pre-packaged and labelled' test; cbic-gst.gov.in." },
+          { b: "Income Tax Department", t: "— Section 194Q (TDS on purchase of goods) and the TDS rate chart for the Income-tax Act, 2025, section 393; incometaxindia.gov.in." },
+          { b: "Income Tax Department", t: "— FAQs on interplay and transition between the 1961 and 2025 Acts: payments from 1 April 2026 fall under the 2025 Act; incometaxindia.gov.in." },
+        ],
+      },
+      {
+        type: "note",
+        text: "This is general information, dated above, not tax advice. Rates and section numbers change; confirm the current position for your mill with your chartered accountant.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can a rice mill use Tally or general accounting software?",
+        a: "A mill can post purchases and sales in any package. What general software lacks is the mill's own structure: government paddy kept out of your stock, milling charges as income, by-products valued out of one batch, and yield by batch. Without these the mill ends up keeping them in separate sheets.",
+      },
+      {
+        q: "Is CMR paddy the mill's stock?",
+        a: "No. Paddy given by a state agency for custom milling belongs to the government. The mill mills it and delivers rice against it, and earns a milling charge. It is neither a purchase nor the mill's stock.",
+      },
+      {
+        q: "What is the GST on rice in 2026?",
+        a: "Pre-packaged and labelled rice is taxed at 5% under Schedule I of Notification 9/2025-Integrated Tax (Rate), in force from 22 September 2025. Rice sold loose is nil-rated. Confirm your own goods with your chartered accountant.",
+      },
+      {
+        q: "Does a rice mill have to deduct TDS on paddy purchases?",
+        a: "Only if its own turnover in the previous year passed ₹10 crore. Then 0.1% is deducted on the part of purchases from one seller that exceeds ₹50 lakh in the year (section 194Q of the 1961 Act; section 393 of the Income-tax Act, 2025 from 1 April 2026).",
+      },
+      {
+        q: "Does Millingo link to Tally?",
+        a: "No. Millingo is a complete set of books for the mill, so it is used instead of Tally, not beside it.",
+      },
+    ],
+    related: [
+      { title: "GST for rice mills: paddy, rice, bran & milling", href: "Guide-GST.dc.html" },
+      { title: "By-product accounting: bran, husk & broken rice", href: "Guide-ByproductAccounting.dc.html" },
+      { title: "Custom Milled Rice (CMR): the complete process", href: "Guide-CMR.dc.html" },
+      { title: "Best rice-mill software: how to choose", href: "Guide-BestSoftware.dc.html" },
+      { title: "Millingo — rice-mill ERP", href: "Millingo.dc.html" },
+    ],
+    cta: {
+      title: "See your mill's books in Millingo",
+      body: "Tell us how your mill buys, mills and sells, and we will walk one lot through Millingo from the gate to the invoice. Free, no obligation.",
+      productHref: "Millingo.dc.html",
+      productLabel: "Explore Millingo",
+    },
+    seo: {
+      metaTitle: "Rice Mill Accounting Software: What a Mill's Books Need | Millingo",
+      metaDescription:
+        "What rice mill accounting software must handle: government CMR paddy, milling charges, by-products, yield, GST on rice and TDS on purchases.",
+      canonical: "https://svasamm.com/pages/rice-mill-accounting-software.html",
+      ogType: "article",
+      ogTitle: "Rice mill accounting software: what a mill's books need",
+      ogDescription:
+        "Government paddy, milling charges, by-products, yield, GST on rice and TDS on purchases: the checklist for a rice mill's books.",
+    },
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Rice Mill Accounting Software: What a Mill's Books Need That General Software Doesn't",
+        description:
+          "What a rice mill's books need beyond general accounting software: CMR paddy, milling charges, by-products, yield, GST on rice and TDS.",
+        author: {
+          "@type": "Person",
+          name: "Mithun K. Singh",
+          jobTitle: "Co-Founder",
+          worksFor: { "@type": "Organization", name: "Svasamm Research Pvt Ltd" },
+        },
+        publisher: { "@type": "Organization", name: "Svasamm" },
+        datePublished: "2026-12-11",
+        dateModified: "2026-12-18",
+        mainEntityOfPage: "https://svasamm.com/pages/rice-mill-accounting-software.html",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" },
+          { "@type": "ListItem", position: 2, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" },
+          { "@type": "ListItem", position: 3, name: "Rice Mill Accounting Software", item: "https://svasamm.com/pages/rice-mill-accounting-software.html" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "gunny-bags-cmr-state-by-state",
+    type: "guide",
+    parentProduct: "millingo",
+    eyebrow: "Rice Mill Guide · CMR",
+    title: "Gunny for CMR, State by State: Who Supplies the Bags in West Bengal and Uttar Pradesh",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 11 December 2026 · Updated 18 December 2026",
+    intro:
+      "Every bag of custom-milled rice (CMR) you deliver goes in a jute bag, and someone has to pay for that bag. Who it is depends on the state, and on which bag you mean: the used bag the paddy travels in, or the new bag the rice is delivered in. West Bengal and Uttar Pradesh write the answer in their KMS 2025-26 orders, and the two do not match. We read both orders, and this guide gives their clauses. For Punjab we could not get the department's own text, so we say so below instead of guessing.",
+    sections: [
+      {
+        type: "p",
+        h: "Why the bags are jute at all",
+        text: "Foodgrains must be packed in jute. The Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 lets the Ministry of Textiles fix, by order, how much of a commodity must go in jute. The Government's own statements put the foodgrains figure at 100% (PIB, 9 December 2025 and 7 September 2026). The Ministry of Textiles' Annual Report 2025-26 says the order was extended up to 31 March 2026, and that state procuring agencies buy their jute bags through the Jute Commissioner's office. We have not read the current gazette order itself, so check its dates before you rely on them. The rule for you is simple: CMR goes to the Central Pool in jute, and the bags come out of a government channel, not the open market.",
+      },
+      {
+        type: "table",
+        h: "Who supplies which bag: West Bengal and Uttar Pradesh",
+        cols: ["", "Used bag for paddy at the camp", "New bag for delivering CMR"],
+        rows: [
+          ["West Bengal (KMS 2025-26)", "The mill: 'once used gunny bags' (cl. 15.5, 16.10)", "The Department, through WBECSC Ltd (cl. 25.1); the mill lifts them from the designated godown (cl. 25.14)"],
+          ["Uttar Pradesh (KMS 2025-26)", "The purchase agency, not the mill (cl. 22.4)", "The Food department buys new SBT jute bags through the Jute Commissioner and issues them to the purchase agency, which gives them to the mill (cl. 22.1, 22.11)"],
+        ],
+      },
+      {
+        type: "p",
+        h: "West Bengal: the mill brings the used bag",
+        text: "Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), dated 15 October 2025, is the Food & Supplies Department's policy for KMS 2025-26. Clauses 15.5 and 16.10 say the Rice Mill shall provide once used gunny bags for packing paddy at the purchase centres and camps. Clause 16.24.5 lists repeated failure to do so as a non-compliance, and 16.25 sets the penalties. The mill is paid back: clause 27.1 entitles it to reimbursement of 'gunny bags usage charges for packing of procured paddy as per the Cost Sheet for KMS 2025-26'. The order gives no rupee figure for it. The rate sits in the cost sheet, and we have not seen that sheet, so we do not quote one.",
+      },
+      {
+        type: "p",
+        h: "West Bengal: the new bag comes from the State",
+        text: "For delivery the rule reverses. Clause 25.1 says CMR will be received in new gunny bags of 50 kg, supplied by WBECSC Ltd on behalf of the Department. Clause 25.12 makes WBECSC responsible for procuring them from the Jute Commissioner, and 25.13 makes the District Controller (Food & Supplies) the custodian. Under 25.14 the mill lifts the bags from the designated godown. Clauses 25.2 and 25.7 say unused bags lying in godowns and mills must be used before new ones are allotted, and 25.9 says unused bags go only into State pool rice. Clause 25.4 puts all packaging management online, under the SOP in Order No. 4479-FS/Sectt/Food/4P-12/Pt/2024 dated 9 September 2025. If your stock of these bags is found short or damaged, clause 16.25 makes you liable for their cost at purchase rate.",
+      },
+      {
+        type: "p",
+        h: "Uttar Pradesh: the agency, not the mill, arranges the used bag",
+        text: "Government Order No. 2/2025/746/29-4-2025/E-100/2025, dated 29 September 2025, sets the KMS 2025-26 paddy policy; clause 22 deals with bags. The order is a scanned Hindi document, and we read the clauses from its page images. Clause 22.1 says the Commissioner, Food and Civil Supplies, buys new SBT jute bags through the Jute Commissioner, Kolkata, and the department issues them to purchase agencies against advance payment. Clause 22.11 says the agency gives the mill new bags for CMR through the e-Uparjan bag module, and never more than the immediate need. Clause 22.4 says the agency must arrange the used bags for buying paddy. Clause 22.5 lets the agency be paid for extra used bags at the Central Government's cost sheet. The order also works an example: one quintal of CMR at 67% needs 149.25 kg of paddy, which is 3.73 bags of 40 kg; two 50 kg bags carry the rice, and the agency arranges the other 1.73 bags itself. Clause 22.8 fixes the net weight at 40 kg of paddy and 50 kg of rice per bag. Clause 28.8 says that if FCI rejects a lot and you deliver a replacement, the value of the new jute bags used is adjusted against your bills.",
+      },
+      {
+        type: "p",
+        h: "The used-bag charge: one central rate",
+        text: "The Centre pays the states a usage charge for each used bag. On 29 August 2025 the Ministry of Consumer Affairs, Food & Public Distribution announced that the charge rose from Rs 7.32 to Rs 10.22 per used bag, or the actual cost the state incurred if that is lower, from KMS 2025-26 onwards (PIB release 2161910). The UP order cites the letters behind it: No. 15-20/2024-Py-III (E.387418) dated 26 August 2025, revising No. 15-14/2018-Py-III dated 13 December 2018. That is the rate between the Centre and the state. What a mill is paid per bag is set by the state's own cost sheet or agreement, and neither order we read gives that figure.",
+      },
+      {
+        type: "p",
+        h: "Punjab and other states",
+        text: "The Punjab Department of Food, Civil Supplies and Consumer Affairs notified its Custom Milling Policy for KMS 2025-26 in September 2025, and a new one for 2026-27. Its gunny clause is not covered here yet. Do not take another state's rule on trust. Read the gunny clause in your own policy and agreement, and ask your Punjab Food department office which one governs your lot.",
+      },
+      {
+        type: "p",
+        h: "What the mill records for its gunny",
+        text: "Both states ask for records. The West Bengal miller's agreement, annexed to the order (part E), says the mill shall keep proper records of gunny bags 'received, used and delivered', physically and online, and that gunny stock held for the Department stays open to inspection at any time. Clause 16.24.12 makes a mismatch between the physical stock and the online register a non-compliance. In UP, clause 22.6 requires the full bag details to be entered online in the NIC bag module. So for every lot, keep: bags received and from whom; bags used for paddy and for rice; bags torn or damaged; bags returned or lifted; and, where your state pays for used bags, the count the charge is claimed on. Keep the government's bags apart from your own, always.",
+      },
+      {
+        type: "p",
+        h: "Where Millingo fits",
+        text: "Millingo counts gunny in bags, in two pools: the mill's own, and the government's. It never adds them together, and it puts no rupee value on the government's. When a season is opened it asks who supplies the gunny at the camp, the mill or the government, and it does not guess; West Bengal and Uttar Pradesh answer it differently. Bags sent to a camp are issued against the release order, bags that return are received on the load, and bags a camp never sends back are written off on that order. It will not close the season, or cancel an order, while the mill's bags are still out.",
+      },
+      {
+        type: "list",
+        h: "Questions to put to your food department office",
+        items: [
+          "Who supplies the used bags for paddy at my camp this season, in writing, and under which clause?",
+          "Where do I lift the new delivery bags, and against what indent or advance?",
+          "What usage charge per bag does my cost sheet or agreement give me, and on which count is it paid?",
+          "Who bears the cost of a short, torn or rejected bag?",
+          "Which online module must I update, and how soon after each movement?",
+        ],
+      },
+      {
+        type: "list",
+        h: "Sources",
+        items: [
+          { b: "Food & Supplies Department, Government of West Bengal", t: "— Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), 15 October 2025, Policy and Guidelines for procurement of paddy and delivery of CMR, KMS 2025-26 (cl. 15.5, 16.10, 16.24, 16.25, 25.1-25.14, 27.1; miller's agreement, part E); epaddy1.wb.gov.in/OrderonProcurement/Policy and Guidelines for procurement during KMS 2025-26 with annexures.pdf" },
+          { b: "Food & Logistics Department, Government of Uttar Pradesh", t: "— Government Order No. 2/2025/746/29-4-2025/E-100/2025, 29 September 2025, paddy procurement policy KMS 2025-26 (cl. 22.1-22.13, 28.8); fcs.up.gov.in/PDF/ (the 2025-26 paddy policy PDF)." },
+          { b: "PIB, Ministry of Consumer Affairs, Food & Public Distribution", t: "— 'Centre increases usage charges of Gunny Bags by nearly 40%', 29 August 2025, Release ID 2161910; pib.gov.in/PressReleasePage.aspx?PRID=2161910." },
+          { b: "PIB, Ministry of Textiles", t: "— Lok Sabha reply on Jute Packaging Material, 9 December 2025, Release ID 2200812; and the PIB Backgrounder on jute, 7 September 2026, Release ID 2307586." },
+          { b: "Ministry of Textiles", t: "— Annual Report 2025-26, chapter on jute: the order under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 and purchase of jute bags through the Jute Commissioner; texmin.gov.in." },
+        ],
+      },
+      {
+        type: "note",
+        text: "This is general information, dated above, based on the KMS 2025-26 orders. A 2026-27 order may change a clause or a number. Check the order for your season before you act.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Who supplies gunny bags for CMR in West Bengal?",
+        a: "For delivery, the State: clause 25.1 of the KMS 2025-26 order says CMR is received in new 50 kg gunny bags supplied by WBECSC Ltd. For paddy at the camp, the mill provides once used bags (clauses 15.5 and 16.10), and is reimbursed a usage charge under clause 27.1.",
+      },
+      {
+        q: "Who supplies gunny bags for CMR in Uttar Pradesh?",
+        a: "New jute bags for CMR come from the Food department through the purchase agency, which issues them to the mill against need (clauses 22.1 and 22.11 of the KMS 2025-26 order). The used bags for buying paddy are arranged by the purchase agency (clause 22.4).",
+      },
+      {
+        q: "What is the usage charge for a used gunny bag?",
+        a: "The Centre's charge to states is Rs 10.22 per used bag, or the actual cost if lower, from KMS 2025-26 (PIB, 29 August 2025). What a mill receives is set by its state's cost sheet or agreement.",
+      },
+      {
+        q: "Is jute packaging compulsory for rice?",
+        a: "Yes. Under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987, the Government has mandated jute packaging for 100% of foodgrains. Confirm the current order's dates before you rely on them.",
+      },
+      {
+        q: "Does Millingo handle gunny for CMR?",
+        a: "Yes. It keeps the mill's own bags and the government's in two pools, records who supplies the gunny at the camp for each season, and tracks bags issued, received and written off against a release order.",
+      },
+    ],
+    related: [
+      { title: "Custom Milled Rice (CMR): the complete process", href: "Guide-CMR.dc.html" },
+      { title: "Rice mill accounting software: what a mill's books need", href: "/pages/rice-mill-accounting-software.html" },
+      { title: "Why CMR out-turn drops below 67% (moisture & shortfall)", href: "/pages/cmr-out-turn-shortfall-moisture.html" },
+      { title: "Millingo — rice-mill ERP", href: "Millingo.dc.html" },
+    ],
+    cta: {
+      title: "See your mill's gunny in Millingo",
+      body: "Tell us which state you deliver CMR in, and we will walk one release order through Millingo: bags issued, received and written off. Free, no obligation.",
+      productHref: "Millingo.dc.html",
+      productLabel: "Explore Millingo",
+    },
+    seo: {
+      metaTitle: "Gunny for CMR: Who Supplies the Bags in WB and UP | Millingo",
+      metaDescription:
+        "Who supplies jute bags for CMR in West Bengal and Uttar Pradesh, with the KMS 2025-26 clauses, the Rs 10.22 used-bag charge and what a mill must record.",
+      canonical: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html",
+      ogType: "article",
+      ogTitle: "Gunny for CMR, state by state: who supplies the bags",
+      ogDescription:
+        "West Bengal and Uttar Pradesh KMS 2025-26 gunny clauses, the used-bag usage charge, and what a rice mill must record per lot.",
+    },
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Gunny for CMR, State by State: Who Supplies the Bags in West Bengal and Uttar Pradesh",
+        description:
+          "Who supplies used and new jute bags for custom-milled rice in West Bengal and Uttar Pradesh, from the KMS 2025-26 orders, and what a mill records.",
+        author: {
+          "@type": "Person",
+          name: "Mithun K. Singh",
+          jobTitle: "Co-Founder",
+          worksFor: { "@type": "Organization", name: "Svasamm Research Pvt Ltd" },
+        },
+        publisher: { "@type": "Organization", name: "Svasamm" },
+        datePublished: "2026-12-11",
+        dateModified: "2026-12-18",
+        mainEntityOfPage: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" },
+          { "@type": "ListItem", position: 2, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" },
+          { "@type": "ListItem", position: 3, name: "Gunny for CMR, State by State", item: "https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html" },
+        ],
+      },
+    ],
+  },
 ];
+
+// WS-18 (18 Dec 2026, svasamm#118): these two guides show a FAQ, so they declare it too (FAQPage is still read
+// by Bing, Perplexity and AI crawlers). The questions are the visible ones, word for word.
+const FAQ_LD_SLUGS = new Set(["rice-mill-accounting-software", "gunny-bags-cmr-state-by-state"]);
+export const RICE_MILL_ARTICLES: Article[] = RAW_ARTICLES.map((a) =>
+  FAQ_LD_SLUGS.has(a.slug) && !a.jsonLd.some((b) => (b as { "@type"?: string })["@type"] === "FAQPage")
+    ? {
+        ...a,
+        jsonLd: [
+          ...a.jsonLd,
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainLinks(f.a) } })),
+          },
+        ],
+      }
+    : a,
+);
 
 export const RICE_MILL_ARTICLE_BY_SLUG: Record<string, Article> =
   Object.fromEntries(RICE_MILL_ARTICLES.map((a) => [a.slug, a]));

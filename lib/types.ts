@@ -57,6 +57,16 @@ export type Product = {
   // 17 Nov 2026: a long-form part under the resources, in the guides' prose (components/Article BlockView).
   guide?: { title: string; sections: Block[] };
   changed?: string; // the sitemap's lastmod when this page last changed by itself
+  // 18 Dec 2026 (svasamm#118): the Millingo page's buyer lead. `definition` is the quotable sentence under the
+  // H1; `updated` the visible "Updated ..." line; `price` the line under the tiers; `whatsappText` the chat's
+  // first message; `ctaAfterTiers` puts the closing offer right after the tiers.
+  buyer?: {
+    definition: string;
+    updated: string;
+    price: { text: string; linkText: string; href: string };
+    whatsappText: string;
+    ctaAfterTiers?: boolean;
+  };
   // 2 Dec 2026: the worldwide pages (lib/global-pages.ts) reuse this record and ProductPage.
   heroImage?: string; // a picture in /public when the id has no /hero/<id>.webp
   heroScreen?: Screen; // a real screen, shown as on the Svasamm One pages
@@ -89,4 +99,5 @@ export type Article = {
   cta: { title: string; body: string; productHref: string; productLabel: string };
   seo: Seo;
   jsonLd: object[];
+  changed?: string; // sitemap lastmod when the page changed and its JSON-LD carries no dateModified
 };

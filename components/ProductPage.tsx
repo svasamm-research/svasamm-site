@@ -12,6 +12,7 @@ import GuideBar from "./GuideBar";
 import { heroAlt } from "@/lib/hero-alts";
 import { HERO_SLUGS } from "@/lib/heroes";
 import { guideBarFor } from "@/lib/guide-bar";
+import { BUSINESS } from "@/lib/site";
 
 const CONTACT = toRoute("Contact.dc.html");
 const SOLUTIONS = toRoute("Solutions.dc.html");
@@ -41,6 +42,51 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
   // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
   // and the text takes the full width, rather than a broken picture.
   const img = screen?.src ?? d.heroImage ?? (HERO_SLUGS.has(d.id) ? `/hero/${d.id}.webp` : null);
+  // CTA band — navy deep field
+  const ctaBand = (
+      <section data-section="cta" style={{ padding: "0 0 88px" }}>
+        <div className="sv-wrap">
+          <div
+            className="sv-field-deep"
+            data-guide-cta
+            style={{ padding: "64px 48px", textAlign: "center" }}
+          >
+            <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
+            <p
+              style={{
+                fontSize: 16,
+                color: "rgba(255,255,255,.72)",
+                margin: "0 auto 28px",
+                maxWidth: "34em",
+              }}
+            >
+              {d.cta.body}
+            </p>
+            <div
+              style={{
+                display: "flex",
+                gap: 12,
+                justifyContent: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <Link
+                href={CONTACT_FOR(d.solution ?? d.id)}
+                className="sv-btn sv-btn-inv sv-btn-lg"
+              >
+                {d.cta.primary}
+              </Link>
+              <Link
+                href={SOLUTIONS}
+                className="sv-btn sv-btn-inv-outline sv-btn-lg"
+              >
+                {d.cta.secondary ?? "Back to all solutions"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+  );
   return (
     <div data-read>
       {/* Hero — brand-50 wash + framed photo */}
@@ -86,9 +132,14 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
             >
               {d.badge}
             </span>
-            <h1 style={{ maxWidth: "15ch", margin: "0 0 18px" }}>
+            <h1 style={{ maxWidth: d.buyer ? "20ch" : "15ch", margin: "0 0 18px" }}>
               {d.tagline}
             </h1>
+            {d.buyer && (
+              <p style={{ fontSize: 18, lineHeight: 1.6, maxWidth: "46ch", margin: "0 0 14px", color: "var(--sv-ink)" }}>
+                {d.buyer.definition}
+              </p>
+            )}
             <p
               className="sv-muted"
               style={{
@@ -114,6 +165,20 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 See capabilities
               </a>
             </div>
+            {d.buyer && (
+              <p className="sv-muted" style={{ fontSize: 14, margin: "18px 0 0", lineHeight: 1.7 }}>
+                <a
+                  href={`https://wa.me/${BUSINESS.phone.replace(/\D/g, "")}?text=${encodeURIComponent(d.buyer.whatsappText)}`}
+                  data-evt="WhatsApp Click"
+                  data-evt-loc="product page"
+                  style={{ fontWeight: 600, color: "var(--sv-brand)" }}
+                >
+                  Ask on WhatsApp
+                </a>
+                {" · "}
+                {d.buyer.updated}
+              </p>
+            )}
           </div>
           {img && (
           <div style={{ position: "relative", paddingRight: one?.phone ? 40 : 0 }}>
@@ -333,9 +398,18 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 </div>
               ))}
             </div>
+            {d.buyer && (
+              <p style={{ fontSize: 15.5, margin: "26px 0 0" }}>
+                {d.buyer.price.text}{" "}
+                <Link href={d.buyer.price.href} style={{ fontWeight: 600, color: "var(--sv-brand)" }}>
+                  {d.buyer.price.linkText}
+                </Link>
+              </p>
+            )}
           </div>
         </section>
       )}
+      {d.buyer?.ctaAfterTiers && ctaBand}
 
       {/* The long-form part (17 Nov 2026): what a buyer reads before booking a walkthrough. */}
       {d.guide && (
@@ -455,49 +529,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         </div>
       </section>
 
-      {/* CTA band — navy deep field */}
-      <section data-section="cta" style={{ padding: "0 0 88px" }}>
-        <div className="sv-wrap">
-          <div
-            className="sv-field-deep"
-            data-guide-cta
-            style={{ padding: "64px 48px", textAlign: "center" }}
-          >
-            <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
-            <p
-              style={{
-                fontSize: 16,
-                color: "rgba(255,255,255,.72)",
-                margin: "0 auto 28px",
-                maxWidth: "34em",
-              }}
-            >
-              {d.cta.body}
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: 12,
-                justifyContent: "center",
-                flexWrap: "wrap",
-              }}
-            >
-              <Link
-                href={CONTACT_FOR(d.solution ?? d.id)}
-                className="sv-btn sv-btn-inv sv-btn-lg"
-              >
-                {d.cta.primary}
-              </Link>
-              <Link
-                href={SOLUTIONS}
-                className="sv-btn sv-btn-inv-outline sv-btn-lg"
-              >
-                {d.cta.secondary ?? "Back to all solutions"}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {!d.buyer?.ctaAfterTiers && ctaBand}
       {/* The guide bar (components/GuideBar.tsx), 2 Dec 2026: slides up after 45 s or halfway
           through the page, hides over the closing card above. See lib/guide-bar.ts for where. */}
       {bar && <GuideBar {...bar} contact={CONTACT} />}
