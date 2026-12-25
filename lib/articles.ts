@@ -368,7 +368,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "The difference between the two is your broken-rice percentage. A mill can have healthy total recovery but poor head-rice if the paddy is over-dried or machines are misadjusted — and it quietly loses money on every batch.",
+        text: "The difference between the two is your broken-rice percentage. A mill can have healthy total recovery but poor head-rice if the paddy is over-dried or [the machines](/pages/rice-mill-machines.html) are misadjusted — and it quietly loses money on every batch.",
       },
       {
         type: "note",
@@ -1149,7 +1149,7 @@ export const ARTICLES: Article[] = [
           },
           {
             b: "Hardware integration —",
-            t: "weighbridge and moisture-meter links, printers and gunny-bag labels — cheap to ignore now, expensive to retrofit.",
+            t: "weighbridge and moisture-meter links, printers and gunny-bag labels — cheap to ignore now, expensive to retrofit. See [what to ask about weighbridge software](/pages/weighbridge-software.html).",
           },
           {
             b: "Training —",
@@ -1378,7 +1378,7 @@ export const ARTICLES: Article[] = [
           ["CMR or market-only", "Government custom milling adds release orders, camp picks, depot delivery, the shortfall and report 7.1 — far more than open-market billing.", "Does the CMR part follow **your state's** rules, or one state's rules bent to fit?"],
           ["Season volume", "More lorries, lots and batches mean more to set up, check and support.", "Is there a cap on entries, lots or batches?"],
           ["Users", "Each desk that works in the system — gate, bench, godown, accounts — is a login.", "Is a seasonal worker a full user for the whole year?"],
-          ["Weighbridge and printers", "Connecting the weighbridge and the gate printer is setup work.", "Is the weighbridge connection included, and which models?"],
+          ["Weighbridge and printers", "Connecting the [weighbridge](/pages/weighbridge-software.html) and the gate printer is setup work.", "Is the weighbridge connection included, and which models?"],
           ["Moving your data in", "Opening stock, parties, the gunny balance and last season's figures have to come across correctly.", "Who enters the opening balances, and who checks them?"],
           ["Training", "Gate staff, the QC bench and accounts each need their own walk-through.", "Is training on site, by phone, or a video?"],
         ],

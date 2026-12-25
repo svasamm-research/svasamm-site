@@ -64,6 +64,22 @@ export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
     text: "Millingo covers this list on one system: your CMR position against the paddy allotted, recovery against the figure you expect for each paddy type, by-products booked separately, moisture taken at the gate, and GST on open-market sales.",
     see: "See how Millingo runs an Odisha rice mill",
   },
+  // The rice mill owner guides (25 Dec 2026, svasamm#127).
+  "rice-mill-setup-cost": {
+    after: "What 100 tonnes of paddy gives you",
+    text: "Millingo records paddy in and rice, broken, bran and husk out for each batch, so a new mill knows its own recovery from the first week.",
+    see: "See how Millingo records a batch",
+  },
+  "rice-mill-machines": {
+    after: "After it is fitted: check it by the batch",
+    text: "Millingo shows each batch's recovery against the figure you expect for that paddy type, so a machine set wrong shows up as a number.",
+    see: "See how Millingo records a batch",
+  },
+  "weighbridge-software": {
+    after: "What 100 kg a lorry costs",
+    text: "In Millingo each weighment goes on one entry only, and the net weight goes straight into the purchase, the bill and the batch.",
+    see: "See what Millingo does after the gate",
+  },
   // The food owner guides (17 Nov 2026): each line says only what the food hub says.
   "flour-mill-business": {
     after: "Yield: what 100 kg of wheat should give you",

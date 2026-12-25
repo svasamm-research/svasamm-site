@@ -760,3 +760,22 @@ test.describe("lead events", () => {
     }).toPass({ timeout: 10_000 });
   });
 });
+
+// 25 Dec 2026 (svasamm#127, #132): the rice mill owner guides. Demo and call on the first screen, the
+// form with Millingo chosen, one FAQ block that matches the page, and every outside source a real link.
+for (const slug of ["rice-mill-setup-cost", "rice-mill-machines", "weighbridge-software"]) {
+  test(`owner guide ${slug}: buttons on top, sources linked, no raw link text`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/pages/${slug}.html`);
+    const top = page.locator("[data-guide-top]");
+    await expect(top.getByRole("link", { name: "Book a Millingo demo" })).toHaveAttribute("href", "/pages/contact.html?solution=millingo");
+    await expect(page.locator("[data-product-moment]")).toHaveCount(1);
+    const outside = page.locator('main a[target="_blank"][href^="http"]:not([href*="wa.me"])');
+    expect(await outside.count()).toBeGreaterThan(2);
+    for (const rel of await outside.evaluateAll((as) => as.map((a) => a.getAttribute("rel")))) expect(rel).toContain("noopener");
+    expect(await page.locator("body").innerText()).not.toMatch(/\]\(|\*\*/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto("/pages/millingo.html");
+    await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
+  });
+}
