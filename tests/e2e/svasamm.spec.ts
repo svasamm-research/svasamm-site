@@ -398,11 +398,11 @@ test("contact form: refuses what it must, then posts the lead with the phone's c
     return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}', headers: { "access-control-allow-origin": "*" } });
   });
   await page.goto("/pages/contact.html?solution=millingo");
-  for (const id of ["cf-name", "cf-email", "cf-phone"]) await expect(page.locator(`label[for="${id}"]`), id).toContainText("*");
-  await expect(page.locator('label[for="cf-company"]')).not.toContainText("*");
+  for (const id of ["cf-name", "cf-phone"]) await expect(page.locator(`label[for="${id}"]`), id).toContainText("*");
+  for (const id of ["cf-email", "cf-company"]) await expect(page.locator(`label[for="${id}"]`), id).not.toContainText("*");
   await expect(page.locator("#cf-phone-cc")).toHaveValue("IN");
   await page.getByRole("button", { name: /walkthrough/i }).click();
-  await expect(page.locator("form [role=alert]")).toHaveCount(3);
+  await expect(page.locator("form [role=alert]")).toHaveCount(2);
   await page.fill("#cf-name", "Asha Roy");
   await page.fill("#cf-email", "asha@roy.in");
   await page.fill("#cf-phone", "98300");
@@ -417,6 +417,46 @@ test("contact form: refuses what it must, then posts the lead with the phone's c
   expect(posts).toHaveLength(1);
   expect(posts[0]).toMatchObject({ name: "Asha Roy", email: "asha@roy.in", phone: "+44 7700 900123", source: "svasamm-contact" });
 });
+
+// 25 Dec 2026 (WS-23): a mill owner with no e-mail address can still send the form, and the header's
+// "Talk to us" on a rice guide arrives with Millingo chosen.
+test("contact form: no e-mail needed, and a rice-guide reader arrives with Millingo chosen", async ({ page }) => {
+  const posts: Record<string, unknown>[] = [];
+  await page.route(/execute-api/, async (r) => {
+    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "Content-Type" } });
+    posts.push(JSON.parse(r.request().postData() ?? "{}"));
+    return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}', headers: { "access-control-allow-origin": "*" } });
+  });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/pages/gunny-bags-cmr-state-by-state.html");
+  await page.locator("header").getByRole("link", { name: "Talk to us" }).click();
+  await page.waitForURL(/contact\.html$/);
+  await expect(page.locator("#cf-product")).toHaveValue(/^Millingo/);
+  await page.fill("#cf-name", "Asha Roy");
+  await page.fill("#cf-phone", "98300 12345");
+  await page.getByRole("button", { name: /walkthrough/i }).click();
+  await expect(page.getByText("Thanks, Asha")).toBeVisible();
+  expect(posts[0]).toMatchObject({ email: "", phone: "+91 98300 12345", product: "Millingo — Rice Mill ERP" });
+});
+
+// The way to ask is on the first screen, on a desk and on a phone (25 Dec 2026, WS-22 to WS-24).
+for (const [w, h] of [[1366, 768], [390, 844]] as const)
+  test(`the first screen at ${w}px offers the demo, the phone and the form`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const bottom = async (l: ReturnType<typeof page.locator>) => { const b = (await l.boundingBox())!; return b.y + b.height; };
+    await page.goto("/pages/millingo.html");
+    expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
+    expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
+    await expect(page.locator('[data-section="hero"]')).toContainText("₹5,500 a month per mill");
+    await expect(page.locator('[data-section="screens"] img')).toHaveCount(4);
+    for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
+      await page.goto(`/pages/${slug}.html`);
+      expect(await bottom(page.locator("[data-guide-top] a").first()), slug).toBeLessThan(h);
+      expect(await bottom(page.locator('[data-guide-top] a[href^="tel:"]')), slug).toBeLessThan(h);
+    }
+    await page.goto("/pages/contact.html");
+    expect(await bottom(page.locator("#cf-name"))).toBeLessThan(h);
+  });
 
 // A 404 with ways forward (10 Nov 2026): a real 404 status, and every door on it opens.
 test("the 404 page answers 404 and every door on it opens", async ({ page, request }) => {
@@ -673,11 +713,12 @@ test.describe("lead events", () => {
     });
     const btn = ev.find((e) => e.name === "Demo CTA Click")!.props.location;
     expect(ev.find((e) => e.name === "Lead Form Started")!.props.from_button).toBe(btn);
+    await page.locator("#cf-phone").fill("98300 12345");
     await page.locator("#cf-email").fill("not-an-address");
     await page.locator('form button[type="submit"]').click();
     await expect.poll(() => ev.find((e) => e.name === "Lead Form Error")?.props).toMatchObject({ field: "email", reason: "invalid" });
     await page.evaluate(() => dispatchEvent(new Event("pagehide")));
-    await expect.poll(() => ev.find((e) => e.name === "Lead Form Field Left")?.props).toMatchObject({ field: "email", filled: "2 of 3" });
+    await expect.poll(() => ev.find((e) => e.name === "Lead Form Field Left")?.props).toMatchObject({ field: "email", filled: "3 of 3" });
     // Never a typed value.
     expect(JSON.stringify(ev)).not.toContain("not-an-address");
   });

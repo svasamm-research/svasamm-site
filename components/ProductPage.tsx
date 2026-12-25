@@ -88,7 +88,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       </section>
   );
   return (
-    <div data-read>
+    <div data-read data-solution={d.solution ?? d.id}>
       {/* Hero — brand-50 wash + framed photo */}
       <section data-section="hero"
         className="pp-hero-wash"
@@ -140,6 +140,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 {d.buyer.definition}
               </p>
             )}
+            {!d.buyer && (
             <p
               className="sv-muted"
               style={{
@@ -151,6 +152,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
             >
               {d.blurb}
             </p>
+            )}
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link
                 href={CONTACT_FOR(d.solution ?? d.id)}
@@ -158,15 +160,25 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
               >
                 {d.ctaPrimary}
               </Link>
-              <a
-                href="#pp-features"
-                className="sv-btn sv-btn-secondary sv-btn-lg"
-              >
-                See capabilities
-              </a>
+              {/* A buyer page offers the phone beside the demo (25 Dec 2026, WS-22): mill owners call. */}
+              {d.buyer ? (
+                <a href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`} className="sv-btn sv-btn-secondary sv-btn-lg">
+                  <Icon name="ph-phone" size={17} /> Call us
+                </a>
+              ) : (
+                <a
+                  href="#pp-features"
+                  className="sv-btn sv-btn-secondary sv-btn-lg"
+                >
+                  See capabilities
+                </a>
+              )}
             </div>
             {d.buyer && (
               <p className="sv-muted" style={{ fontSize: 14, margin: "18px 0 0", lineHeight: 1.7 }}>
+                <span style={{ display: "block", fontSize: 16, color: "var(--sv-ink)" }}>
+                  <strong style={{ fontWeight: 600 }}>{d.buyer.price.short}</strong>, plus one-time configuration
+                </span>
                 <a
                   href={`https://wa.me/${BUSINESS.phone.replace(/\D/g, "")}?text=${encodeURIComponent(d.buyer.whatsappText)}`}
                   data-evt="WhatsApp Click"
@@ -177,6 +189,11 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 </a>
                 {" · "}
                 {d.buyer.updated}
+              </p>
+            )}
+            {d.buyer && (
+              <p className="sv-muted" style={{ fontSize: 16, lineHeight: 1.6, maxWidth: "46ch", margin: "18px 0 0" }}>
+                {d.blurb}
               </p>
             )}
           </div>
@@ -256,6 +273,34 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
           )}
         </div>
       </section>
+
+      {/* Real screens (25 Dec 2026, Mithun: the proof is the product itself). */}
+      {d.buyer?.screens && (
+        <section data-section="screens" id="pp-screens" style={{ padding: "88px 0 0" }}>
+          <div className="sv-wrap">
+            <div className="sv-eyebrow">Inside {d.name}</div>
+            <h2 style={{ margin: "0 0 8px" }}>{d.buyer.screens.title}</h2>
+            <p className="sv-muted" style={{ fontSize: 15, margin: "0 0 32px" }}>{d.buyer.screens.note}</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 24 }}>
+              {d.buyer.screens.items.map((x) => (
+                <figure key={x.title} className="sv-card" style={{ padding: 10, margin: 0 }}>
+                  <ScreenImage
+                    screen={x.screen}
+                    pin="inr"
+                    alt={x.screen.caption}
+                    loading="lazy"
+                    style={{ width: "100%", border: "1px solid var(--sv-line)", borderRadius: "var(--sv-r)" }}
+                  />
+                  <figcaption style={{ padding: "12px 10px 10px" }}>
+                    <h3 style={{ fontSize: 17, margin: "0 0 5px" }}>{x.title}</h3>
+                    <p className="sv-muted" style={{ fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>{x.body}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Capabilities */}
       <section data-section="capabilities" id="pp-features" style={{ padding: "88px 0" }}>

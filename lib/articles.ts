@@ -1356,7 +1356,7 @@ export const ARTICLES: Article[] = [
     parentProduct: "millingo",
     eyebrow: "Pricing Guide",
     title: "Rice Mill Software Price: What It Costs & Why",
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · updated 22 October 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · updated 25 December 2026",
     intro:
       "'What does rice mill software cost?' has no single answer, because a billing app and a system that runs the government CMR cycle are different products. This guide sets out the pricing models you will meet, what actually moves the price, the costs that sit outside the quote, a worked example of what the wrong system costs in one season, and the questions to ask before you sign.",
     sections: [
@@ -1416,7 +1416,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Millingo is a hosted subscription, and one account runs one mill. We quote after a short conversation about your season — whether you do CMR, how much paddy you receive, and how many desks will use it — rather than post one number that would be wrong for most mills. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
+        text: "Millingo is a hosted subscription, and one account runs one mill. It costs **₹5,500 a month per mill**, plus a one-time configuration charge. We quote that charge after visiting your mill, because it depends on whether you do CMR, how much paddy you receive, and how many desks will use it. GST at 18% is extra. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
       },
     ],
     faqs: [
@@ -1514,7 +1514,7 @@ export const ARTICLES: Article[] = [
             name: "How much does rice mill software cost in India?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules.",
+              text: "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo costs ₹5,500 a month per mill, plus a one-time configuration charge and GST.",
             },
           },
           {

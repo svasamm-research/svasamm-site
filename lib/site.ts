@@ -166,6 +166,11 @@ export const SCREENS = {
   millingoGate: S("millingo-gate", "Millingo · lorries at the gate"),
   millingoBatches: S("millingo-batches", "Millingo · batches on the floor"),
   millingoReports: S("millingo-reports", "Millingo’s books in Svasamm Finance · the trial balance"),
+  // Photographs of the running app (v0.16.0, a local demo mill, 23 Dec 2026), not renders of a design board.
+  millingoAppPaddy: S("millingo-app-paddy-entry", "Millingo · paddy entry, load by load"),
+  millingoAppBatch: S("millingo-app-batch", "Millingo · one batch, expected against weighed"),
+  millingoAppCmr: S("millingo-app-cmr-owed", "Millingo · CMR owed to the government"),
+  millingoAppBills: S("millingo-app-bills", "Millingo · purchase bills, paid and to pay"),
   millingoPhone: S("millingo-phone", "Millingo on the owner's phone"),
   peopleMonthEnd: S("people-monthend", "Svasamm People · month end"),
   peoplePayroll: S("people-payroll", "Svasamm People · payroll"),

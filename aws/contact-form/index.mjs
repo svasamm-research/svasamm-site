@@ -75,8 +75,9 @@ export const handler = async (event) => {
   const country = clip(data.country, MAX.country); // optional; the form sends it since 2 Dec 2026
   const source = clip(data.source, 60) || "svasamm-contact";
 
-  // name + email + a reachable phone are required; message is optional (we call to scope needs).
-  if (!name || !validEmail(email) || phone.replace(/\D/g, "").length < 8) {
+  // name + a reachable phone are required. E-mail is optional since 25 Dec 2026 (a mill owner is reached by
+  // phone), but one that is given must be valid: it becomes the Reply-To.
+  if (!name || (email && !validEmail(email)) || phone.replace(/\D/g, "").length < 8) {
     log("enquiry", "refused", { suspect });
     return reply(422, { ok: false, error: "Missing or invalid fields" }, origin);
   }
@@ -84,7 +85,7 @@ export const handler = async (event) => {
   const subject = `${mark}New svasamm.com enquiry — ${name}${product ? ` · ${product}` : ""}`;
   const lines = [
     `Name:    ${name}`,
-    `Email:   ${email}`,
+    email ? `Email:   ${email}` : null,
     `Phone:   ${phone}`,
     country ? `Country: ${country}` : null,
     company ? `Company: ${company}` : null,
@@ -98,7 +99,7 @@ export const handler = async (event) => {
     `<table style="border-collapse:collapse;font:14px/1.5 system-ui,sans-serif">` +
     [
       ["Name", esc(name)],
-      ["Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`],
+      email ? ["Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`] : null,
       ["Phone", `<a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a>`],
       country ? ["Country", esc(country)] : null,
       company ? ["Company", esc(company)] : null,
@@ -115,7 +116,7 @@ export const handler = async (event) => {
       new SendEmailCommand({
         FromEmailAddress: MAIL_FROM,
         Destination: { ToAddresses: [MAIL_TO] },
-        ReplyToAddresses: [email],
+        ...(email ? { ReplyToAddresses: [email] } : {}),
         Content: {
           Simple: {
             Subject: { Data: subject, Charset: "UTF-8" },

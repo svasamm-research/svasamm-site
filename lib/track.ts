@@ -25,6 +25,26 @@ export function rememberCta(words: string) {
   }
 }
 
+// The last product page or guide in this tab ([data-solution]): the header's "Talk to us" carries no
+// product, so the form reads it here (25 Dec 2026: a rice-guide reader was asked "Not sure yet").
+const SOLUTION_KEY = "sv-last-solution";
+
+export function rememberSolution(id: string) {
+  try {
+    sessionStorage.setItem(SOLUTION_KEY, id);
+  } catch {
+    /* private window: the form starts at "Not sure yet" */
+  }
+}
+
+export function lastSolution(): string | null {
+  try {
+    return sessionStorage.getItem(SOLUTION_KEY);
+  } catch {
+    return null;
+  }
+}
+
 // The page before this one in the tab. document.referrer is not enough: a Next <Link> moves
 // between pages without a load, and the referrer stays whatever the tab was opened from
 // (4 Dec 2026: every visitor's from_page read "(none)"). Tracker calls notePage on each path.
