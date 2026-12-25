@@ -8,7 +8,7 @@ import { DIGITAL_PRODUCT } from "./digital";
 import { PRODUCT_GUIDES } from "./product-guides";
 import { DIGITAL_SCHOOLS_PRODUCT } from "./digital-schools";
 import { outsideIndiaFaq, plainLinks } from "./outside-india";
-import { SCREENS } from "./site";
+import { MILLINGO_TOUR, SCREENS } from "./site";
 
 // FAQPage from the product's visible on-page FAQs — matches the accordion content Google
 // requires to be visible, and gives every product a FAQPage for GEO/AI-answer coverage.
@@ -36,6 +36,7 @@ export const PRODUCTS: Product[] = [
       // The figures live in lib/millingo-plans.ts.
       price: { short: MILLINGO_FROM, text: "Pay yearly and you pay for 10 months, not 12. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
       whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
+      tour: { title: "Take the guided tour", body: "One lorry of paddy, from your gate to the depot", href: MILLINGO_TOUR },
       screens: {
         title: "One mill, from the load at the gate to the vendor's bill",
         note: "Real Millingo screens, with a sample mill's figures.",

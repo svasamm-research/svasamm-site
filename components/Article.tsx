@@ -6,7 +6,7 @@ import { toRoute } from "@/lib/routes";
 import { HERO_SLUGS } from "@/lib/heroes";
 import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
-import { BUSINESS, ONE, GUIDE_SCREEN } from "@/lib/site";
+import { MILLINGO_TOUR, BUSINESS, ONE, GUIDE_SCREEN } from "@/lib/site";
 import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
 import { anchor, relatedCards } from "@/lib/resources";
 import ProductLogo from "./ProductLogo";
@@ -262,6 +262,10 @@ export default function ArticleView({ article: a }: { article: Article }) {
                 <a href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`} className="sv-btn sv-btn-secondary">
                   <Icon name="ph-phone" size={16} /> Call us
                 </a>
+                <Link href={MILLINGO_TOUR} data-evt="Tour Click" data-evt-loc={a.slug}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 4px", fontSize: 15, fontWeight: 600, color: "var(--sv-brand)" }}>
+                  <Icon name="ph-play" size={15} /> Take the guided tour
+                </Link>
               </div>
             )}
           </div>

@@ -51,7 +51,12 @@ export type NavProduct = {
   href: string; // internal /pages/*.html or external URL
   icon: NavIconName; // phosphor name the client icon map draws, e.g. "ph-grains"
   external?: boolean;
+  tour?: string; // the guided tour (a lib/journeys.ts page), linked under the product in the menu
 };
+
+// The page that walks one lorry of paddy from the gate to the depot, one click from the Millingo page, its
+// guides and the Products menu (Mithun, 25 Dec 2026, svasamm#137: it took several clicks).
+export const MILLINGO_TOUR = "/pages/millingo-paddy-in-rice-out.html";
 
 // Single source for the product registry — drives the header mega-menu, footer,
 // home/solutions filter, and the sitemap.
@@ -63,6 +68,7 @@ export const PRODUCTS: NavProduct[] = [
     category: "vertical",
     href: "/pages/millingo.html",
     icon: "ph-grains",
+    tour: MILLINGO_TOUR,
   },
   {
     id: "lucoze",

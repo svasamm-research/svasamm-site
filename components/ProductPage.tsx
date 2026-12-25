@@ -174,6 +174,26 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 </a>
               )}
             </div>
+            {d.buyer?.tour && (
+              <Link
+                href={d.buyer.tour.href}
+                data-evt="Tour Click"
+                data-evt-loc="product page"
+                style={{
+                  display: "flex", alignItems: "center", gap: 12, marginTop: 16, padding: "12px 14px", maxWidth: 460,
+                  border: "1px solid var(--sv-brand-300)", borderRadius: 10, background: "var(--sv-brand-50)",
+                  color: "var(--sv-ink)", fontSize: 15, lineHeight: 1.4,
+                }}
+              >
+                <span style={{ flex: "none", width: 34, height: 34, borderRadius: "50%", background: "var(--sv-brand)", color: "#fff", display: "grid", placeItems: "center" }}>
+                  <Icon name="ph-play" size={16} />
+                </span>
+                <span>
+                  <strong style={{ display: "block", fontWeight: 600 }}>{d.buyer.tour.title}</strong>
+                  {d.buyer.tour.body}
+                </span>
+              </Link>
+            )}
             {d.buyer && (
               <p className="sv-muted" style={{ fontSize: 14, margin: "18px 0 0", lineHeight: 1.7 }}>
                 <span style={{ display: "block", fontSize: 16, color: "var(--sv-ink)" }}>

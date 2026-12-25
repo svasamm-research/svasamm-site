@@ -45,7 +45,9 @@ test.describe("every page", () => {
       /\bYes\W+(BOMs?|bills? of material)/i, /multi-entity consolidation/i, /inter-company/i, /true cost per unit/i,
       // 17 Nov 2026: Millingo is English only (packages/millingo strings: en), and the IRP link is a stand-in and
       // an e-way bill is only a number typed in (modules/books einvoice.go StubIRP, entry.go).
-      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i];
+      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i,
+      // 26 Dec 2026: Millingo's plans are by capacity; the old ones, split by feature, are gone (svasamm#135).
+      /Starter, Professional|Professional (adds|and Enterprise|or Enterprise)|Enterprise adds/, /₹5,500/];
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
@@ -822,3 +824,25 @@ test("Millingo's four plans agree on the product page, the pricing page and the 
   expect(ld).toContain('"lowPrice":"2499"');
   expect(ld).not.toContain("5500");
 });
+
+// The guided tour is one click from where a mill owner lands (Mithun, 25 Dec 2026, svasamm#137).
+for (const [w, h] of [[1366, 768], [390, 844]] as const)
+  test(`the guided tour is one click away at ${w}px: Millingo page, rice mill guides, menu`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const TOUR = 'a[href="/pages/millingo-paddy-in-rice-out.html"]';
+    for (const [path, spot] of [["/pages/millingo.html", '[data-section="hero"]'], ["/pages/rice-mill-setup-cost.html", "[data-guide-top]"], ["/pages/best-rice-mill-software.html", "[data-guide-top]"], ["/pages/rice-mill-software-price.html", "[data-guide-top]"]]) {
+      await page.goto(path);
+      const link = page.locator(`${spot} ${TOUR}`);
+      await expect(link, path).toContainText("Take the guided tour");
+      const b = (await link.boundingBox())!;
+      expect(b.y + b.height, path).toBeLessThan(h);
+    }
+    await page.goto("/");
+    const header = page.locator("header").first();
+    // The desk menu opens on hover; a click after the hover would close it again.
+    if (w > 1000) await header.getByRole("button", { name: "Products", exact: true }).hover();
+    else await header.getByRole("button", { name: "Menu", exact: true }).click();
+    await header.locator(TOUR).click();
+    await expect(page).toHaveURL(/millingo-paddy-in-rice-out/);
+    await expect(page.locator("h1")).toContainText("Paddy In, Rice Out");
+  });
