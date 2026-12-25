@@ -7,7 +7,7 @@
 // profile is shown with its year; a maker's price is called an asking price. Schemes whose end date has passed
 // (PMFME, the Agriculture Infrastructure Fund) are never called open.
 // PRODUCT CLAIMS are the Millingo page's own: weight typed at the gate (no cable to the indicator), one
-// weighment used once, recovery per batch, CMR position, ₹5,500 a month per mill.
+// weighment used once, recovery per batch, CMR position. The price is lib/millingo-plans.ts's.
 import type { Article, Block, Faq } from "./types";
 
 const DATE = "2026-12-25";
@@ -192,7 +192,7 @@ const SPECS: Spec[] = [
       {
         type: "p",
         h: "Where software comes in, and where it does not",
-        text: "You do not need software to choose a site or a boiler. You need it from the first lorry. A new mill has no old figures to compare with, so the first season's records are the only way to see if the line gives what the maker promised. Millingo keeps the gate weighment, the paddy purchase, each batch's recovery, by-products, custom milling dues and the books in one place. It costs **₹5,500 a month per mill**, plus a one-time configuration charge quoted after a visit, and GST.",
+        text: "You do not need software to choose a site or a boiler. You need it from the first lorry. A new mill has no old figures to compare with, so the first season's records are the only way to see if the line gives what the maker promised. Millingo keeps the gate weighment, the paddy purchase, each batch's recovery, by-products, custom milling dues and the books in one place. It costs **from ₹2,499 a month per mill**, [by the mill's capacity](/pages/rice-mill-software-price.html), plus a one-time configuration charge quoted after a visit, and GST.",
       },
     ],
     faqs: [

@@ -449,7 +449,7 @@ for (const [w, h] of [[1366, 768], [390, 844]] as const)
     await page.goto("/pages/millingo.html");
     expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
     expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
-    await expect(page.locator('[data-section="hero"]')).toContainText("₹5,500 a month per mill");
+    await expect(page.locator('[data-section="hero"]')).toContainText("From ₹2,499 a month per mill");
     await expect(page.locator('[data-section="screens"] img')).toHaveCount(4);
     for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
       await page.goto(`/pages/${slug}.html`);
@@ -802,3 +802,23 @@ for (const slug of ["rice-mill-setup-cost", "rice-mill-machines", "weighbridge-s
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
   });
 }
+
+// Millingo is priced by capacity (Mithun, 25 Dec 2026, svasamm#135): the same four plans wherever the price is told.
+test("Millingo's four plans agree on the product page, the pricing page and the price guide", async ({ page }) => {
+  const plans = [["Up to 16", "₹2,499", "₹24,990"], ["Up to 40", "₹5,999", "₹59,990"], ["Up to 80", "₹11,999", "₹1,19,990"], ["Over 80", "After a visit"]];
+  for (const path of ["/pages/millingo.html", "/pricing", "/pages/rice-mill-software-price.html"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    for (const figure of plans.flat()) await expect(main, `${path} ${figure}`).toContainText(figure);
+    // On a phone no table hides part of a price past its edge.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const cut = await page.locator("main td", { hasText: "₹1,19,990" }).evaluateAll((tds) => tds.filter((td) => { const b = td.closest("table")!.parentElement!; return b.scrollWidth > b.clientWidth + 1; }).length);
+    expect(cut, path).toBe(0);
+    await expect(main).not.toContainText(/₹5,500|₹19,999|tonnes a day|Professional and Enterprise/);
+  }
+  await page.goto("/pages/millingo.html");
+  await expect(page.locator('[data-section="tiers"] .sv-card')).toHaveCount(4);
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("");
+  expect(ld).toContain('"lowPrice":"2499"');
+  expect(ld).not.toContain("5500");
+});

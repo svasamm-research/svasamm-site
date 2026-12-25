@@ -232,6 +232,13 @@
   color: var(--sv-ink-3);
   font-weight: 500;
 }
+@media (max-width: 480px) {
+  .lg-table th,
+  .lg-table td {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
 
 /* Header mega-menu row hover + footer link hover (design: Header/Footer.dc.html). */
 .svh-item {
@@ -392,4 +399,13 @@ body.has-guide-bar .wa-fab { display: none; } /* the bar carries WhatsApp itself
   .hs-fill { animation: none; transform: scaleX(1); }
   .hs-word, .hs-line { animation: none; }
   .hs-desk img, .hs-phone { transition: none; transform: none; }
+}
+
+/* A guide's table on a phone: narrower cells, so a price is not cut at the edge (svasamm#135). */
+@media (max-width: 480px) {
+  .sv-table th,
+  .sv-table td {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
 }

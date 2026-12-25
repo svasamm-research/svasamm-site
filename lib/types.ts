@@ -20,6 +20,8 @@ export type Feature = { icon: string; title: string; body: string; href?: string
 export type Tier = {
   name: string;
   for: string;
+  price?: string;       // e.g. "₹2,499", shown large under `for`
+  priceNote?: string[]; // one line each
   items: string[];
   cta: string;
   featured?: boolean;

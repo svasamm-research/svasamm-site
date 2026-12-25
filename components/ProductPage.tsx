@@ -360,14 +360,14 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         >
           <div className="sv-wrap">
             <div style={{ marginBottom: 38 }}>
-              <div className="sv-eyebrow">Tiers</div>
+              <div className="sv-eyebrow">{d.tiers[0].price ? "Plans and price" : "Tiers"}</div>
               <h2 style={{ margin: 0 }}>{d.tiersTitle}</h2>
             </div>
             <div
               className="pp-two"
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr 1fr",
+                gridTemplateColumns: d.tiers.length > 3 ? "repeat(auto-fit, minmax(240px, 1fr))" : "1fr 1fr 1fr",
                 gap: 18,
               }}
             >
@@ -397,10 +397,16 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                   <h3 style={{ fontSize: 21, margin: "0 0 6px" }}>{t.name}</h3>
                   <p
                     className="sv-muted"
-                    style={{ fontSize: 14, margin: "0 0 20px", minHeight: 42 }}
+                    style={{ fontSize: 14, margin: t.price ? "0 0 12px" : "0 0 20px", minHeight: t.price ? 0 : 42 }}
                   >
                     {t.for}
                   </p>
+                  {t.price && (
+                    <p style={{ margin: "0 0 20px" }}>
+                      <strong style={{ display: "block", fontSize: 27, fontWeight: 600, lineHeight: 1.2 }}>{t.price}</strong>
+                      {t.priceNote?.map((n) => <span key={n} className="sv-muted" style={{ display: "block", fontSize: 13 }}>{n}</span>)}
+                    </p>
+                  )}
                   <div
                     style={{
                       display: "flex",

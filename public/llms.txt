@@ -8,9 +8,9 @@
 
 ## Key facts
 - Millingo: rice mill software and ERP, cloud only, English only, opens in a browser; West Bengal and Odisha CMR rules built in, other states set up at onboarding.
-- Pricing: Millingo is quoted per mill, on request; T4Suite from ₹99 per user a month plus GST (https://svasamm.com/pricing).
+- Pricing: Millingo by mill capacity, per mill a month plus GST: ₹2,499 for up to 16 tonnes of rice a day, ₹5,999 for up to 40, ₹11,999 for up to 80, larger mills priced after a discussion and a visit, yearly at 10 months' price, every feature in every plan, plus one-time configuration quoted after a visit; T4Suite from ₹99 per user a month plus GST (https://svasamm.com/pricing).
 - Company: Svasamm Research Pvt Ltd, founded April 2024, Konnagar, Hooghly, West Bengal.
-- Last updated: 18 December 2026.
+- Last updated: 25 December 2026.
 
 ## Products
 - Millingo — rice mill software and ERP, cloud only, English only: paddy procurement and the gate, weighbridge, quality, milling yield and by-products, CMR delivery to FCI/state agencies, the mill's stores: https://svasamm.com/pages/millingo.html
