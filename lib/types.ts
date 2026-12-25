@@ -63,7 +63,8 @@ export type Product = {
   buyer?: {
     definition: string;
     updated: string;
-    price: { text: string; linkText: string; href: string };
+    price: { short: string; text: string; linkText: string; href: string }; // `short` is the line in the hero
+    screens?: { title: string; note: string; items: { screen: Screen; title: string; body: string }[] };
     whatsappText: string;
     ctaAfterTiers?: boolean;
   };

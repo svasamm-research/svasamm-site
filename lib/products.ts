@@ -28,12 +28,23 @@ export const PRODUCTS: Product[] = [
     blurb:
       "Millingo runs the whole mill: paddy procurement and quality grading, milling yield and by-products, gunny-bag accounting, and the government CMR cycle — for a mill milling for the market, for the government, or both.",
     ctaPrimary: "Book a Millingo demo",
-    changed: "2026-12-18",
+    changed: "2026-12-25",
     buyer: {
       definition: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.",
-      updated: "Updated 18 December 2026",
-      price: { text: "Pricing on request —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
+      updated: "Updated 25 December 2026",
+      // Mithun, 25 Dec 2026: the price is shown (Rs 5,500 a month per mill; configuration quoted after a visit).
+      price: { short: "₹5,500 a month per mill", text: "₹5,500 a month per mill, plus a one-time configuration charge quoted after we visit your mill. GST at 18% is extra —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
       whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
+      screens: {
+        title: "One mill, from the load at the gate to the vendor's bill",
+        note: "Real Millingo screens, with a sample mill's figures.",
+        items: [
+          { screen: SCREENS.millingoAppPaddy, title: "Every load, with its butta", body: "The milling weight, the butta cut at the bench and the net weight you pay for, on one line for each load." },
+          { screen: SCREENS.millingoAppBatch, title: "Recovery, batch by batch", body: "Rice, broken, bran and husk weighed against what the batch should have given, so a loss shows on that batch." },
+          { screen: SCREENS.millingoAppCmr, title: "What you still owe the government", body: "Paddy taken in, rice the depot has accepted, the balance due and the days left to deliver it." },
+          { screen: SCREENS.millingoAppBills, title: "Who is paid, and who is waiting", body: "Every vendor's bill with its loads, what is paid and what is still to pay." },
+        ],
+      },
     },
     featuresTitle: "Gate to godown, and the government cycle end to end",
     features: [
@@ -94,6 +105,7 @@ export const PRODUCTS: Product[] = [
       { q: "Does Millingo handle government CMR / levy procurement?", a: "Yes. Millingo covers the CMR cycle — release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1 — with West Bengal’s and Odisha’s rules built in and other states set up at onboarding." },
       { q: "Can Millingo track milling recovery and by-products?", a: "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for." },
       { q: "Does Millingo run the mill's store — spares and consumables?", a: "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books." },
+      { q: "How much does Millingo cost?", a: "Millingo costs ₹5,500 a month per mill, plus a one-time configuration charge that we quote after visiting your mill. GST at 18% is extra." },
       { q: "Which tiers does Millingo offer?", a: "Starter (market-only mills), Professional (QC bench and butta, by-products, gunny, GST returns), and Enterprise (government levy and CMR, shortfall and report 7.1)." },
       // 17 Nov 2026, each answer checked against svasamm-platform origin/develop: weighment typed and claimed
       // once (gate/arrival.go ErrAlreadyEntered); nine role templates (modules/millingo/manifest.go); imports
@@ -116,7 +128,7 @@ export const PRODUCTS: Product[] = [
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "Service", name: "Millingo - Rice Mill ERP", serviceType: "Rice Mill ERP Software", description: "An ERP built specifically for rice mills: paddy procurement and quality grading, milling production with yield and by-product tracking, gunny-bag accounting, market sales, and government FCI/state levy (CMR) procurement and compliance.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-18", offers: { "@type": "Offer", url: "https://svasamm.com/pages/rice-mill-software-price.html", description: "Pricing on request" } },
+      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-25", offers: { "@type": "Offer", url: "https://svasamm.com/pages/rice-mill-software-price.html", price: "5500", priceCurrency: "INR", priceSpecification: { "@type": "UnitPriceSpecification", price: "5500", priceCurrency: "INR", unitText: "month", valueAddedTaxIncluded: false }, description: "₹5,500 a month per mill, plus a one-time configuration charge quoted after a visit. GST at 18% is extra." } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" }] },
     ],
   },
@@ -449,7 +461,7 @@ for (const p of PRODUCTS) {
   const g = PRODUCT_GUIDES[p.id];
   if (g) {
     p.guide = { title: g.title, sections: g.sections };
-    p.changed = g.changed;
+    if (!p.changed || (g.changed && g.changed > p.changed)) p.changed = g.changed; // the later of the two (svasamm#122)
   }
 }
 

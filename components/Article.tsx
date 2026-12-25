@@ -6,7 +6,7 @@ import { toRoute } from "@/lib/routes";
 import { HERO_SLUGS } from "@/lib/heroes";
 import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
-import { ONE, GUIDE_SCREEN } from "@/lib/site";
+import { BUSINESS, ONE, GUIDE_SCREEN } from "@/lib/site";
 import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
 import { anchor, relatedCards } from "@/lib/resources";
 import ProductLogo from "./ProductLogo";
@@ -16,6 +16,7 @@ import { PRODUCT_MOMENTS, DEMO_LABEL, SEE_DEFAULT } from "@/lib/product-moments"
 import { withLinks } from "./inline-links";
 
 const CONTACT = toRoute("Contact.dc.html");
+const AUTHOR = "Mithun K. Singh";
 // Products with no Svasamm One entry that still carry the guide bar, and the name it says.
 const BAR_LABEL: Record<string, string> = { erp: "Svasamm ERP", platform: "Svasamm One" };
 
@@ -248,8 +249,21 @@ export default function ArticleView({ article: a }: { article: Article }) {
                 fontFamily: "var(--sv-mono)",
               }}
             >
-              {a.byline}
+              {/* The author's name leads to the team page: a guide on money and law says who wrote it. */}
+              {a.byline.startsWith(`By ${AUTHOR}`) ? (
+                <>By <Link href="/team" style={{ color: "inherit", textDecoration: "underline" }}>{AUTHOR}</Link>{a.byline.slice(3 + AUTHOR.length)}</>
+              ) : a.byline}
             </p>
+            {/* On a rice-mill guide the demo and the phone are on the first screen (25 Dec 2026, WS-24): the
+                first demo button used to be 4,000 to 6,700px down a phone. */}
+            {a.parentProduct === "millingo" && demo && (
+              <div data-guide-top style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
+                <Link href={`${CONTACT}?solution=millingo`} className="sv-btn sv-btn-primary">{demo}</Link>
+                <a href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`} className="sv-btn sv-btn-secondary">
+                  <Icon name="ph-phone" size={16} /> Call us
+                </a>
+              </div>
+            )}
           </div>
           {hasHero && (
             <figure
@@ -299,7 +313,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
       </section>
 
       {/* Body — data-read: components/Tracker.tsx measures reading depth against it */}
-      <section data-read style={{ padding: "56px 0 40px" }}>
+      <section data-read data-solution={a.parentProduct} style={{ padding: "56px 0 40px" }}>
         <div className="sv-wrap" style={{ maxWidth: 800 }}>
           <p
             style={{

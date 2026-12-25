@@ -87,4 +87,13 @@ assert.equal(r.statusCode, 200, "an enquiry with a country is accepted");
 assert.match(sent.at(-1).Content.Simple.Body.Text.Data, /Country: United Arab Emirates/, "the country is in the mail");
 r = await post({ name: "Ravi", email: "ravi@example.com", phone: "98300 00000", product: "Millingo" });
 assert.doesNotMatch(sent.at(-1).Content.Simple.Body.Text.Data, /Country:/, "no country line when none was sent");
+// 25 Dec 2026: the e-mail is optional on an enquiry. None: mailed, no Reply-To. A bad one: refused.
+r = await post({ name: "Ravi", email: "", phone: "98300 00000", product: "Millingo" });
+assert.equal(r.statusCode, 200, "an enquiry without an e-mail is accepted");
+assert.equal(sent.at(-1).ReplyToAddresses, undefined, "no Reply-To when no e-mail was given");
+assert.doesNotMatch(sent.at(-1).Content.Simple.Body.Text.Data, /Email:/, "no empty e-mail line");
+r = await post({ name: "Ravi", email: "not-an-address", phone: "98300 00000" });
+assert.equal(r.statusCode, 422, "a bad e-mail is still refused");
+r = await post({ name: "Ravi", email: "" });
+assert.equal(r.statusCode, 422, "a phone number is still required");
 console.log("apply.test: all checks passed");

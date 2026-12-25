@@ -14,7 +14,8 @@ import { useEffect, useRef, useState } from "react";
 import PhoneField, { validPhone, fullNumber, ALL } from "./PhoneField";
 import { guessCountry } from "@/lib/timezone-country";
 import { Icon } from "./IconClient";
-import { track, leadOrigin } from "@/lib/track";
+import { BUSINESS } from "@/lib/site";
+import { track, leadOrigin, lastSolution } from "@/lib/track";
 
 const PRODUCT_OPTIONS = [
   "Not sure yet — help me choose",
@@ -94,9 +95,10 @@ export default function ContactForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
 
-  // Pre-select "Which solution?" from ?solution=<product-id> set by product-page CTAs.
+  // Pre-select "Which solution?" from ?solution=<product-id> set by product-page CTAs, or from the last
+  // product page or guide read in this tab (the header button carries no product).
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("solution");
+    const id = new URLSearchParams(window.location.search).get("solution") ?? lastSolution();
     const opt = id ? SOLUTION_BY_ID[id] : undefined;
     if (opt) setF((prev) => ({ ...prev, product: opt }));
   }, []);
@@ -125,7 +127,9 @@ export default function ContactForm() {
       setF((prev) => ({ ...prev, [k]: e.target.value }));
 
   const errName = touched && !f.name.trim();
-  const errEmail = touched && !validEmail(f.email);
+  // E-mail is optional (25 Dec 2026, WS-23): a mill owner is reached by phone. One that is typed must be valid.
+  const badEmail = f.email.trim() !== "" && !validEmail(f.email.trim());
+  const errEmail = touched && badEmail;
   const errPhone = touched && !validPhone(cc, f.phone);
 
   async function submit(e: React.FormEvent) {
@@ -133,10 +137,10 @@ export default function ContactForm() {
     setTouched(true);
     const refused = !f.name.trim()
       ? ["name", "missing"]
-      : !validEmail(f.email)
-        ? ["email", f.email.trim() ? "invalid" : "missing"]
-        : !validPhone(cc, f.phone)
-          ? ["phone", f.phone.trim() ? "invalid" : "missing"]
+      : !validPhone(cc, f.phone)
+        ? ["phone", f.phone.trim() ? "invalid" : "missing"]
+        : badEmail
+          ? ["email", "invalid"]
           : null;
     if (refused) {
       track("Lead Form Error", { field: refused[0], reason: refused[1] });
@@ -281,30 +285,6 @@ export default function ContactForm() {
                 </span>
               )}
             </div>
-            <div className="sv-field">
-              <label htmlFor="cf-email">Work email<span className="sv-req" aria-hidden="true"> *</span></label>
-              <input
-                id="cf-email"
-                className="sv-input"
-                type="email"
-                value={f.email}
-                onChange={set("email")}
-                aria-required="true"
-                placeholder="you@company.com"
-                aria-invalid={errEmail || undefined}
-                aria-describedby={errEmail ? "cf-email-err" : undefined}
-              />
-              {errEmail && (
-                <span id="cf-email-err" role="alert" style={errStyle}>
-                  Enter a valid email
-                </span>
-              )}
-            </div>
-          </div>
-          <div
-            className="pp-two"
-            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 17 }}
-          >
             <PhoneField
               id="cf-phone"
               label="Phone"
@@ -315,6 +295,29 @@ export default function ContactForm() {
               onNumber={(v) => setF((prev) => ({ ...prev, phone: v }))}
               error={errPhone && "Enter a number we can call you on"}
             />
+          </div>
+          <div
+            className="pp-two"
+            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 17 }}
+          >
+            <div className="sv-field">
+              <label htmlFor="cf-email">Email (optional)</label>
+              <input
+                id="cf-email"
+                className="sv-input"
+                type="email"
+                value={f.email}
+                onChange={set("email")}
+                placeholder="you@company.com"
+                aria-invalid={errEmail || undefined}
+                aria-describedby={errEmail ? "cf-email-err" : undefined}
+              />
+              {errEmail && (
+                <span id="cf-email-err" role="alert" style={errStyle}>
+                  Enter a valid email
+                </span>
+              )}
+            </div>
             <div className="sv-field">
               <label htmlFor="cf-company">Company / operation</label>
               <input
@@ -352,6 +355,10 @@ export default function ContactForm() {
                 }}
               >
                 query@svasamm.com
+              </a>{" "}
+              or call{" "}
+              <a href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`} style={{ color: "var(--sv-ink)", textDecoration: "underline" }}>
+                {BUSINESS.phone}
               </a>
               .
             </span>
