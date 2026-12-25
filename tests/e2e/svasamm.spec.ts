@@ -507,6 +507,23 @@ test("food owner guides: guide bar, product box, linked from the hub", async ({ 
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
 });
 
+// 25 Dec 2026: a reader who scrolls before the page's scripts have run still gets the guide bar
+// (it used to wait for the NEXT scroll; seen as a flaky red on GitHub).
+test("guide bar shows for a reader who scrolled before the scripts ran", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route("**/_next/static/**/*.js*", async (route) => { await held; await route.continue(); });
+  await page.goto("/pages/flour-mill-business.html", { waitUntil: "commit" });
+  await page.locator("[data-guide-cta]").waitFor({ state: "attached" });
+  await page.evaluate(() => {
+    const b = document.querySelector("[data-read]") as HTMLElement;
+    scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
+  });
+  await expect(page.locator("[data-guide-bar]")).toBeHidden();
+  release();
+  await expect(page.locator("[data-guide-bar]")).toBeVisible();
+});
+
 // 2 Dec 2026: the worldwide pages. Each pairs with its India page by hreflang, speaks to any country
 // (no India in title, H1 or description), shows no price figure and offers pricing in the visitor's currency.
 const GLOBAL = [
