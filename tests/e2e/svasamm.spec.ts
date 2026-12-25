@@ -345,8 +345,10 @@ for (const [slug, m] of Object.entries(PRODUCT_MOMENTS)) {
     const box = page.locator("main aside[data-product-moment]");
     await expect(box).toHaveCount(1);
     await expect(box).toContainText(m.text);
-    // A food owner guide's box leads to the food hub; every other box to Millingo.
-    const to = FOOD_GUIDE_SLUGS.has(slug) ? "/pages/erp-for-food-industry.html" : "/pages/millingo.html";
+    // Jaggery's box leads to the food hub, the four other mills' to the mill software page (svasamm#128),
+    // every other box to Millingo.
+    const to = slug === "jaggery-plant" ? "/pages/erp-for-food-industry.html"
+      : FOOD_GUIDE_SLUGS.has(slug) ? "/pages/flour-dal-oil-mill-software.html" : "/pages/millingo.html";
     await expect(box.locator(`a[href="${to}"]`)).toHaveCount(1);
     // WS-18: a Millingo guide's box leads with the demo request, and the guide ends on it too.
     if (!FOOD_GUIDE_SLUGS.has(slug)) {
@@ -489,11 +491,15 @@ test("no page carries a double-escaped ampersand", () => {
 // that leads to the hub; the hub's "read next" carries all three.
 test("food owner guides: guide bar, product box, linked from the hub", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"]) {
+  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business"]) {
+    // Four mills lead to the mill software page (25 Dec 2026, svasamm#128); jaggery still leads to the hub.
+    const [words, to] = slug === "jaggery-plant"
+      ? [/See how Svasamm One for food does it/, "/pages/erp-for-food-industry.html"]
+      : [/See how Svasamm One for your mill does it/, "/pages/flour-dal-oil-mill-software.html"];
     await page.goto(`/pages/${slug}.html`);
     const box = page.locator("[data-product-moment]");
     await expect(box).toHaveCount(1);
-    await expect(box.getByRole("link", { name: /See how Svasamm One for food does it/ })).toHaveAttribute("href", "/pages/erp-for-food-industry.html");
+    await expect(box.getByRole("link", { name: words })).toHaveAttribute("href", to);
     await page.evaluate(() => {
       const b = document.querySelector("[data-read]") as HTMLElement;
       scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
@@ -503,7 +509,7 @@ test("food owner guides: guide bar, product box, linked from the hub", async ({ 
     await expect(bar.getByRole("link", { name: "Book a walkthrough" })).toHaveAttribute("href", "/pages/contact.html?solution=erp");
   }
   await page.goto("/pages/erp-for-food-industry.html");
-  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"])
+  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business", "flour-dal-oil-mill-software"])
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
 });
 
