@@ -8,6 +8,7 @@ import { ARTICLE_BY_SLUG as GENERATED } from "./articles";
 import { DIGITAL_ARTICLE_BY_SLUG } from "./digital-articles";
 import { SCHOOLS_ARTICLE_BY_SLUG } from "./schools-articles";
 import { RICE_MILL_ARTICLE_BY_SLUG } from "./rice-mill-articles";
+import { RICE_OWNER_ARTICLE_BY_SLUG } from "./rice-owner-articles";
 import { WHY_ARTICLE_BY_SLUG } from "./why-articles";
 import { FOOD_ARTICLE_BY_SLUG } from "./food-articles";
 import { PEOPLE_ARTICLE_BY_SLUG } from "./people-articles";
@@ -21,6 +22,7 @@ const HAND_AUTHORED: Record<string, Article> = {
   ...DIGITAL_ARTICLE_BY_SLUG,
   ...SCHOOLS_ARTICLE_BY_SLUG,
   ...RICE_MILL_ARTICLE_BY_SLUG,
+  ...RICE_OWNER_ARTICLE_BY_SLUG,
   ...WHY_ARTICLE_BY_SLUG,
   ...FOOD_ARTICLE_BY_SLUG,
   ...PEOPLE_ARTICLE_BY_SLUG,
