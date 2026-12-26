@@ -2,6 +2,7 @@
 // copied verbatim from each product's wrapper helmet (Millingo/DMS/ERP/People/CRM/
 // ServiceDesk .dc.html). Shaped to `Product` so it can move to Sanity later.
 
+import { NEXT_FAQ } from "./millingo-next";
 import { CMR_COVER, CMR_HOW, CMR_STATES } from "./cmr-states";
 import { IN_EVERY_PLAN, MILLINGO_FROM, MILLINGO_OFFERS, MILLINGO_PLANS, MILLINGO_PRICE_LINE, capacityOf, monthOf, priceNoteOf } from "./millingo-plans";
 import type { Faq, Product } from "./types";
@@ -116,6 +117,7 @@ export const PRODUCTS: Product[] = [
       { q: "Does Millingo read the weighbridge?", a: "The gate types the weight from the kanta's display, and each weighment can go on one entry only, so the same slip cannot be claimed twice." },
       { q: "Can each person at the mill see only their own part?", a: "Yes. Millingo comes with nine ready roles: owner, mill manager, gate and weighbridge, quality, production floor, store and gunny, sales and dispatch, CMR and levy, and accounts. Each one sees or edits only its own area." },
       { q: "Can I bring my parties and opening balances across from Excel or Tally?", a: "Yes. Farmers, arhtiyas, traders, customers, varieties, warehouses and lorries import from an Excel or CSV sheet, and the opening trial balance imports from an Excel or CSV export, including one taken from Tally." },
+      NEXT_FAQ,
       { q: "Which states does Millingo cover for CMR?", a: `${CMR_COVER} ${CMR_HOW}` },
       { q: "Is Millingo on the cloud?", a: "Yes. It runs in the cloud and opens in a browser on the mill's computers, so there is no server to keep at the mill. It needs an internet connection." },
     ],

@@ -9,6 +9,7 @@ import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
 import { HOME_MODULES } from "../../lib/home-modules";
 import { MILLS } from "../../lib/mills";
+import { MILLINGO_NEXT } from "../../lib/millingo-next";
 import { CMR_STATES } from "../../lib/cmr-states";
 import { MILL_PAGE_BY_SLUG } from "../../lib/mill-pages";
 import { MILLINGO_FEATURES } from "../../lib/millingo-features";
@@ -916,7 +917,7 @@ test("pricing: features on their own page, WhatsApp counts always say when sendi
   await expect(page.locator(".ml-ft td svg")).toHaveCount(items.length * 4);
   for (const d of MILLINGO_FEATURES) await expect(page.locator(`#${d.id}`)).toHaveText(d.name);
   // Not built yet, so never beside a price (web-dev docs/rice-mill-competitors.md).
-  await expect(page.locator("main")).not.toContainText(/live e-invoice|Tally export|weighing scale|broker|labour gang/i);
+  await expect(page.locator("main")).not.toContainText(/weighing scale|broker|labour gang/i);
 });
 
 // One software page a mill (Mithun, 26 Dec 2026, svasamm#150). Its lot adds up, and it says what is set up, not ready.
@@ -949,5 +950,16 @@ test("CMR: every state is named wherever the cover is told, with how it is set u
     const text = (await (await page.request.get(path)).text()).replace(/&#x27;/g, "'");
     for (const s of CMR_STATES) expect(text.includes(s), `${path}: ${s}`).toBe(true);
     expect(text, path).toMatch(/figures come filled in/);
+  }
+});
+
+// Phone app, WhatsApp, e-invoice and Tally are shown (Mithun, 26 Dec 2026), and until each is live its version stands beside it.
+test("phone, WhatsApp, e-invoice and Tally: shown on four pages, each with the version it starts in", async ({ page }) => {
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/<!-- -->/g, "");
+    for (const x of MILLINGO_NEXT) {
+      expect(text.toLowerCase(), `${path} ${x.id}`).toContain(x.name.toLowerCase());
+      if (x.from) expect(text, `${path} ${x.id}`).toContain(x.from);
+    }
   }
 });

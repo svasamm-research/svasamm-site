@@ -12,6 +12,7 @@ import { toRoute } from "@/lib/routes";
 import { BUSINESS } from "@/lib/site";
 import { HOME_FIRST, HOME_MODULES } from "@/lib/home-modules";
 import { MILLS } from "@/lib/mills";
+import { MILLINGO_NEXT, NEXT_LINE } from "@/lib/millingo-next";
 import { CMR_HOW, CMR_STATES, CMR_UTS } from "@/lib/cmr-states";
 
 const TOUR = "/pages/millingo-paddy-in-rice-out.html";
@@ -234,7 +235,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="ml-sec" id="cmr-states">
+        <section className="ml-sec" id="connected">
+          <div className="sv-wrap">
+            <h2>On your phone, on WhatsApp, on the GST portal and in Tally</h2>
+            <p className="ml-lead">{NEXT_LINE}</p>
+            <div className="ml-g">
+              {MILLINGO_NEXT.map((x) => (
+                <div key={x.id} className="ml-box">
+                  <span className="ml-ic" style={{ "--c": "#0d449e", "--w": "#dbe8ff" } as React.CSSProperties}><Icon name={x.icon} size={24} /></span>
+                  <h3>{x.name}</h3>
+                  <p>{x.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ml-sec ml-alt" id="cmr-states">
           <div className="sv-wrap">
             <h2>Government rice (CMR), in every state that buys paddy</h2>
             <p className="ml-lead">

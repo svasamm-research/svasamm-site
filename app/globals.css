@@ -422,6 +422,7 @@ body.has-guide-bar .wa-fab { display: none; } /* the bar carries WhatsApp itself
 .ml-mill h3 { margin: 0 0 5px; font-size: 20px; }
 .ml-mill p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--sv-text); }
 .ml-box { background: #fff; border: 1px solid var(--sv-line); border-radius: 14px; padding: 22px; }
+.ml-box .ml-ic { margin-bottom: 14px; }
 .ml-box h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
 .ml-box p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--sv-text); }
 .ml-big { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--sv-brand); margin-bottom: 10px; }

@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { MILLINGO_PLANS, WHATSAPP_FROM, capacityOf, monthOf, yearOf } from "@/lib/millingo-plans";
+import { NEXT_FAQ, NEXT_LINE } from "@/lib/millingo-next";
 import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
 import { BUSINESS, PRODUCTS } from "@/lib/site";
 
@@ -43,6 +44,7 @@ const START = [
 const FAQS = [
   ["Is government rice (CMR) covered in my state?", `${CMR_COVER} ${CMR_HOW}`],
   ["Do I pay for each user?", "No. The munim, the gate, the bench and the accountant can each have their own login at the same price."],
+  [NEXT_FAQ.q, NEXT_FAQ.a],
   ["Can I pay by the month?", "Yes. You can pay monthly or yearly. A year costs 10 months, not 12."],
   ["What if my mill makes more rice than my plan covers?", "Tell us, and we move you to the plan that fits. Your data and your screens stay as they are."],
   ["I run a flour, dal, oil or poha mill. What do I pay?", "These plans are for rice mills. For other mills we quote after seeing what we would set up."],
@@ -77,6 +79,7 @@ export default function Pricing() {
                     <li><Tick /><span><strong>Unlimited</strong> emails</span></li>
                     <li><Tick /><span><strong>Unlimited</strong> users</span></li>
                     <li><Tick /><span><strong>Every feature</strong>, CMR included</span></li>
+                    <li><Tick /><span>Phone app, WhatsApp, Tally and <span style={{ whiteSpace: "nowrap" }}>e-invoice*</span></span></li>
                     <li><Tick /><span>Hosting, backups and updates</span></li>
                     <li><Tick /><span>Help for your staff</span></li>
                   </ul>
@@ -84,7 +87,7 @@ export default function Pricing() {
                 </div>
               ))}
             </div>
-            <p className="ml-note">Prices are per mill. GST at 18% is extra. {WHATSAPP_FROM}</p>
+            <p className="ml-note">Prices are per mill. GST at 18% is extra. {WHATSAPP_FROM}<br />* {NEXT_LINE}</p>
             <div className="ml-more">
               <span><strong>See every feature, department by department.</strong> From the gate to the balance sheet, plan by plan.</span>
               <Link href={FEATURES} className="sv-btn sv-btn-primary">See all features</Link>
