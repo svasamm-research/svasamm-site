@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { MILLINGO_PLANS, WHATSAPP_FROM, capacityOf, monthOf, yearOf } from "@/lib/millingo-plans";
+import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
 import { BUSINESS, PRODUCTS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ const START = [
   ["4. One month together", "Your registers and Millingo side by side, until both agree."],
 ];
 const FAQS = [
+  ["Is government rice (CMR) covered in my state?", `${CMR_COVER} ${CMR_HOW}`],
   ["Do I pay for each user?", "No. The munim, the gate, the bench and the accountant can each have their own login at the same price."],
   ["Can I pay by the month?", "Yes. You can pay monthly or yearly. A year costs 10 months, not 12."],
   ["What if my mill makes more rice than my plan covers?", "Tell us, and we move you to the plan that fits. Your data and your screens stay as they are."],

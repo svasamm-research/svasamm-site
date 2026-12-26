@@ -9,6 +9,7 @@ import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
 import { HOME_MODULES } from "../../lib/home-modules";
 import { MILLS } from "../../lib/mills";
+import { CMR_STATES } from "../../lib/cmr-states";
 import { MILL_PAGE_BY_SLUG } from "../../lib/mill-pages";
 import { MILLINGO_FEATURES } from "../../lib/millingo-features";
 import { WHATSAPP_FROM } from "../../lib/millingo-plans";
@@ -934,9 +935,19 @@ test("each mill's software page: its lot adds up, set-up is called set-up, links
   for (const m of Object.values(MILL_PAGE_BY_SLUG)) await expect(page.locator(`main a[href="/pages/${m.id}-mill-software.html"]`).first()).toBeAttached();
 });
 
-// The code has West Bengal's and Uttar Pradesh's CMR rules; Odisha has only its season dates (read 26 Dec 2026).
+// "Covered" is true of every state, "built in" only of West Bengal and Uttar Pradesh (lib/cmr-states.ts).
 test("no page says Odisha's CMR rules are built in", async () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(html|txt)$/.test(e.name) ? [`${d}/${e.name}`] : []);
   expect(walk("out").filter((f) => /and Odisha((['’]|&#x27;)s)? (CMR rules|rules|are built)/.test(readFileSync(f, "utf8")))).toEqual([]);
+});
+
+// CMR is covered in all 20 paddy-buying states, by name, and each place says how another state's figures get in (26 Dec 2026).
+test("CMR: every state is named wherever the cover is told, with how it is set up", async ({ page }) => {
+  expect(CMR_STATES).toHaveLength(20);
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/pages/india-compliance.html", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/&#x27;/g, "'");
+    for (const s of CMR_STATES) expect(text.includes(s), `${path}: ${s}`).toBe(true);
+    expect(text, path).toMatch(/figures come filled in/);
+  }
 });

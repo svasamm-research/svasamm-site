@@ -12,6 +12,7 @@ import { toRoute } from "@/lib/routes";
 import { BUSINESS } from "@/lib/site";
 import { HOME_FIRST, HOME_MODULES } from "@/lib/home-modules";
 import { MILLS } from "@/lib/mills";
+import { CMR_HOW, CMR_STATES, CMR_UTS } from "@/lib/cmr-states";
 
 const TOUR = "/pages/millingo-paddy-in-rice-out.html";
 const CONTACT = toRoute("Contact.dc.html");
@@ -230,6 +231,18 @@ export default function Home() {
                 Map: mapsvg.com, CC BY 4.0
               </figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className="ml-sec" id="cmr-states">
+          <div className="sv-wrap">
+            <h2>Government rice (CMR), in every state that buys paddy</h2>
+            <p className="ml-lead">
+              Millingo covers custom milling in all {CMR_STATES.length} states, and in {CMR_UTS.join(" and ")}. {CMR_HOW}
+            </p>
+            <ul className="ml-states">
+              {CMR_STATES.map((s) => <li key={s}>{s}</li>)}
+            </ul>
           </div>
         </section>
 

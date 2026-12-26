@@ -60,6 +60,7 @@ export default function Features() {
                         {MILLINGO_PLANS.map((p) => <td key={p.name}><Icon name="ph-check" size={18} weight="bold" /><span className="sr-only">Included</span></td>)}
                       </tr>
                     ))}
+                    {d.note && <tr><td colSpan={5} className="ml-ftnote">{d.note}</td></tr>}
                   </Fragment>
                 ))}
               </tbody>
