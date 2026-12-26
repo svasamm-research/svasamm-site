@@ -2,6 +2,7 @@
 // (scratchpad/extract-articles.mjs). Content verbatim from the redesign; JSON-LD copied
 // from the wrapper helmets. Shaped to `Article` for a later Sanity migration. Do not
 // hand-edit — re-run the extractor.
+import { MILLINGO_PRICE_LINE, MILLINGO_ROWS } from "./millingo-plans";
 import type { Article } from "./types";
 
 export const ARTICLES: Article[] = [
@@ -1176,7 +1177,7 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         h: "Where Millingo fits",
-        text: "Millingo is a purpose-built rice-mill ERP: it models the full mill workflow, computes recovery per batch, books by-products separately, handles gunny-bag accounting, and runs the CMR cycle (release orders, the depot's gunny, deliveries, the shortfall and report 7.1), with West Bengal's and Odisha's rules built in first. It comes in Starter, Professional and Enterprise tiers. It isn’t the only good option — but if CMR and recovery are central, purpose-built beats generic.",
+        text: "Millingo is a purpose-built rice-mill ERP: it models the full mill workflow, computes recovery per batch, books by-products separately, handles gunny-bag accounting, and runs the CMR cycle (release orders, the depot's gunny, deliveries, the shortfall and report 7.1), with West Bengal's and Odisha's rules built in first. It is priced by mill capacity, in four plans, with every feature in each. It isn’t the only good option — but if CMR and recovery are central, purpose-built beats generic.",
       },
     ],
     faqs: [
@@ -1367,6 +1368,7 @@ export const ARTICLES: Article[] = [
           { b: "One-time (perpetual) licence —", t: "you pay once, then pay again each year for updates and support. It looks cheaper over five years only if the vendor keeps the software current with GST and state rules." },
           { b: "Subscription —", t: "a yearly or monthly fee that includes updates and support. Lower at the start, and you always run the current version. Ask what happens to your data if you stop paying." },
           { b: "Per-user —", t: "priced by the number of logins: gate, QC bench, production, accounts, the owner. It grows as more of the mill uses the system — which is what you want." },
+          { b: "By capacity —", t: "priced on the tonnes the mill handles a day, whatever the number of users. It suits a mill that wants every desk on the system. Ask what happens when you add a line." },
           { b: "Tiered —", t: "a package that grows with what the mill does: market-only, then full operations, then the government cycle. You pay for the scope you use." },
         ],
       },
@@ -1406,23 +1408,20 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        type: "list",
+        type: "table",
         h: "How Millingo is priced",
-        items: [
-          { b: "Starter —", t: "small, seasonal, market-only mills: paddy purchase and stock, milling batches and recovery, market sales and accounting." },
-          { b: "Professional —", t: "full operations: the QC bench and butta deductions, by-products valued as stock, gunny-bag accounting, and GSTR-1 and GSTR-3B from the books." },
-          { b: "Enterprise —", t: "mills doing government custom milling: the levy and CMR cycle, the shortfall and report 7.1." },
-        ],
+        cols: ["Plan", "Rice a day, tonnes", "A month", "A year"],
+        rows: MILLINGO_ROWS,
       },
       {
         type: "p",
-        text: "Millingo is a hosted subscription, and one account runs one mill. It costs **₹5,500 a month per mill**, plus a one-time configuration charge. We quote that charge after visiting your mill, because it depends on whether you do CMR, how much paddy you receive, and how many desks will use it. GST at 18% is extra. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
+        text: "Millingo is a hosted subscription. The prices above are per mill, by the tonnes of rice it makes in a day, and one account runs one mill. A mill making over 80 tonnes is priced after a discussion and a visit to the factory. **Every plan has every feature, government CMR included, and there is no charge per user.** Hosting, backups, updates and help for your staff are in the price. Paying yearly costs 10 months, not 12. A one-time configuration charge is quoted after we visit your mill, because it depends on whether you do CMR, how much paddy you receive, and how many desks will use it. GST at 18% is extra. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
       },
     ],
     faqs: [
-      { q: "How much does rice mill software cost in India?", a: "It depends on scope: whether the mill does government CMR, how much paddy it receives, how many people use it, and what setup it needs. Compare the whole cost over a season — licence, setup, training and the mistakes it prevents — not the sticker." },
+      { q: "How much does rice mill software cost in India?", a: "It depends on scope: whether the mill does government CMR, how much paddy it receives, how many people use it, and what setup it needs. Compare the whole cost over a season — licence, setup, training and the mistakes it prevents — not the sticker. Millingo is priced by mill capacity, from ₹2,499 a month per mill for up to 16 tonnes of rice a day, plus a one-time configuration charge and GST." },
       { q: "Is it a one-time cost or a subscription?", a: "Both exist. A perpetual licence charges once plus a yearly fee for updates; a subscription includes updates and support. Millingo is a hosted subscription." },
-      { q: "Why won't vendors just post a price?", a: "Because a seasonal market-only mill and a CMR mill need very different scope. A single posted number usually means one of them overpays, or meets add-ons later." },
+      { q: "Why won't vendors just post a price?", a: "Because a seasonal market-only mill and a CMR mill need very different scope. A single posted number usually means one of them overpays, or meets add-ons later. We post ours by mill capacity, and quote only the one-time configuration." },
       { q: "What should I check before buying?", a: "That your state's CMR rules are built in, that you can export all your data at any time, that GST returns come from the books, and that one weighment cannot be claimed twice." },
     ],
     related: [
@@ -1441,7 +1440,7 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Get a straight quote for your mill",
-      body: "Tell us your throughput, whether you do CMR, and how many users — we'll scope the right tier.",
+      body: "Tell us the rice you make in a day, whether you do CMR, and how many desks will use it — we'll tell you the plan and quote the setup.",
       productHref: "Millingo.dc.html",
       productLabel: "Explore Millingo",
     },
@@ -1514,7 +1513,7 @@ export const ARTICLES: Article[] = [
             name: "How much does rice mill software cost in India?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo costs ₹5,500 a month per mill, plus a one-time configuration charge and GST.",
+              text: `It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo costs ${MILLINGO_PRICE_LINE}, plus a one-time configuration charge and GST.`,
             },
           },
           {
@@ -2288,7 +2287,7 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         h: "What Millingo is",
-        text: "Millingo, by Svasamm Research, is a rice-mill ERP built specifically around the full milling workflow — including the government CMR cycle. It computes milling recovery per batch, books bran/husk/broken as separate stock and sales, handles paddy QC with butta deductions, gunny-bag accounting, and state-specific CMR reconciliation (West Bengal, Uttar Pradesh, Odisha, Bihar). Offered in Starter, Professional and Enterprise tiers.",
+        text: "Millingo, by Svasamm Research, is a rice-mill ERP built specifically around the full milling workflow — including the government CMR cycle. It computes milling recovery per batch, books bran/husk/broken as separate stock and sales, handles paddy QC with butta deductions, gunny-bag accounting, and state-specific CMR reconciliation (West Bengal, Uttar Pradesh, Odisha, Bihar). Priced by mill capacity, in four plans, with every feature in each.",
       },
       {
         type: "p",
@@ -2454,7 +2453,7 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         h: "What Millingo is",
-        text: "Millingo, by Svasamm Research, is a purpose-built rice-mill ERP centred on the government CMR cycle, per-batch milling recovery, and by-product (bran/husk/broken) accounting, with paddy QC/butta deductions, gunny-bag accounting, and state-specific CMR workflow. Delivered in Starter, Professional and Enterprise tiers so smaller mills aren’t forced onto an enterprise platform.",
+        text: "Millingo, by Svasamm Research, is a purpose-built rice-mill ERP centred on the government CMR cycle, per-batch milling recovery, and by-product (bran/husk/broken) accounting, with paddy QC/butta deductions, gunny-bag accounting, and state-specific CMR workflow. Priced by mill capacity, in four plans with every feature in each, so smaller mills aren’t forced onto an enterprise platform.",
       },
       {
         type: "p",
@@ -2491,7 +2490,7 @@ export const ARTICLES: Article[] = [
           ],
           [
             "Tiered plans for smaller mills",
-            "Yes (Starter/Professional/Enterprise)",
+            "Yes, four plans by mill capacity",
             "Not stated publicly",
           ],
         ],

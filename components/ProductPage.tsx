@@ -174,6 +174,26 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 </a>
               )}
             </div>
+            {d.buyer?.tour && (
+              <Link
+                href={d.buyer.tour.href}
+                data-evt="Tour Click"
+                data-evt-loc="product page"
+                style={{
+                  display: "flex", alignItems: "center", gap: 12, marginTop: 16, padding: "12px 14px", maxWidth: 460,
+                  border: "1px solid var(--sv-brand-300)", borderRadius: 10, background: "var(--sv-brand-50)",
+                  color: "var(--sv-ink)", fontSize: 15, lineHeight: 1.4,
+                }}
+              >
+                <span style={{ flex: "none", width: 34, height: 34, borderRadius: "50%", background: "var(--sv-brand)", color: "#fff", display: "grid", placeItems: "center" }}>
+                  <Icon name="ph-play" size={16} />
+                </span>
+                <span>
+                  <strong style={{ display: "block", fontWeight: 600 }}>{d.buyer.tour.title}</strong>
+                  {d.buyer.tour.body}
+                </span>
+              </Link>
+            )}
             {d.buyer && (
               <p className="sv-muted" style={{ fontSize: 14, margin: "18px 0 0", lineHeight: 1.7 }}>
                 <span style={{ display: "block", fontSize: 16, color: "var(--sv-ink)" }}>
@@ -360,14 +380,14 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         >
           <div className="sv-wrap">
             <div style={{ marginBottom: 38 }}>
-              <div className="sv-eyebrow">Tiers</div>
+              <div className="sv-eyebrow">{d.tiers[0].price ? "Plans and price" : "Tiers"}</div>
               <h2 style={{ margin: 0 }}>{d.tiersTitle}</h2>
             </div>
             <div
               className="pp-two"
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr 1fr",
+                gridTemplateColumns: d.tiers.length > 3 ? "repeat(auto-fit, minmax(240px, 1fr))" : "1fr 1fr 1fr",
                 gap: 18,
               }}
             >
@@ -397,10 +417,16 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                   <h3 style={{ fontSize: 21, margin: "0 0 6px" }}>{t.name}</h3>
                   <p
                     className="sv-muted"
-                    style={{ fontSize: 14, margin: "0 0 20px", minHeight: 42 }}
+                    style={{ fontSize: 14, margin: t.price ? "0 0 12px" : "0 0 20px", minHeight: t.price ? 0 : 42 }}
                   >
                     {t.for}
                   </p>
+                  {t.price && (
+                    <p style={{ margin: "0 0 20px" }}>
+                      <strong style={{ display: "block", fontSize: 27, fontWeight: 600, lineHeight: 1.2 }}>{t.price}</strong>
+                      {t.priceNote?.map((n) => <span key={n} className="sv-muted" style={{ display: "block", fontSize: 13 }}>{n}</span>)}
+                    </p>
+                  )}
                   <div
                     style={{
                       display: "flex",

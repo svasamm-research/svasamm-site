@@ -45,7 +45,9 @@ test.describe("every page", () => {
       /\bYes\W+(BOMs?|bills? of material)/i, /multi-entity consolidation/i, /inter-company/i, /true cost per unit/i,
       // 17 Nov 2026: Millingo is English only (packages/millingo strings: en), and the IRP link is a stand-in and
       // an e-way bill is only a number typed in (modules/books einvoice.go StubIRP, entry.go).
-      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i];
+      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i,
+      // 26 Dec 2026: Millingo's plans are by capacity; the old ones, split by feature, are gone (svasamm#135).
+      /Starter, Professional|Professional (adds|and Enterprise|or Enterprise)|Enterprise adds/, /₹5,500/];
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
@@ -449,7 +451,7 @@ for (const [w, h] of [[1366, 768], [390, 844]] as const)
     await page.goto("/pages/millingo.html");
     expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
     expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
-    await expect(page.locator('[data-section="hero"]')).toContainText("₹5,500 a month per mill");
+    await expect(page.locator('[data-section="hero"]')).toContainText("From ₹2,499 a month per mill");
     await expect(page.locator('[data-section="screens"] img')).toHaveCount(4);
     for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
       await page.goto(`/pages/${slug}.html`);
@@ -802,3 +804,45 @@ for (const slug of ["rice-mill-setup-cost", "rice-mill-machines", "weighbridge-s
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
   });
 }
+
+// Millingo is priced by capacity (Mithun, 25 Dec 2026, svasamm#135): the same four plans wherever the price is told.
+test("Millingo's four plans agree on the product page, the pricing page and the price guide", async ({ page }) => {
+  const plans = [["Up to 16", "₹2,499", "₹24,990"], ["Up to 40", "₹5,999", "₹59,990"], ["Up to 80", "₹11,999", "₹1,19,990"], ["Over 80", "After a visit"]];
+  for (const path of ["/pages/millingo.html", "/pricing", "/pages/rice-mill-software-price.html"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    for (const figure of plans.flat()) await expect(main, `${path} ${figure}`).toContainText(figure);
+    // On a phone no table hides part of a price past its edge.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const cut = await page.locator("main td", { hasText: "₹1,19,990" }).evaluateAll((tds) => tds.filter((td) => { const b = td.closest("table")!.parentElement!; return b.scrollWidth > b.clientWidth + 1; }).length);
+    expect(cut, path).toBe(0);
+    await expect(main).not.toContainText(/₹5,500|₹19,999|tonnes a day|Professional and Enterprise/);
+  }
+  await page.goto("/pages/millingo.html");
+  await expect(page.locator('[data-section="tiers"] .sv-card')).toHaveCount(4);
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("");
+  expect(ld).toContain('"lowPrice":"2499"');
+  expect(ld).not.toContain("5500");
+});
+
+// The guided tour is one click from where a mill owner lands (Mithun, 25 Dec 2026, svasamm#137).
+for (const [w, h] of [[1366, 768], [390, 844]] as const)
+  test(`the guided tour is one click away at ${w}px: Millingo page, rice mill guides, menu`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const TOUR = 'a[href="/pages/millingo-paddy-in-rice-out.html"]';
+    for (const [path, spot] of [["/pages/millingo.html", '[data-section="hero"]'], ["/pages/rice-mill-setup-cost.html", "[data-guide-top]"], ["/pages/best-rice-mill-software.html", "[data-guide-top]"], ["/pages/rice-mill-software-price.html", "[data-guide-top]"]]) {
+      await page.goto(path);
+      const link = page.locator(`${spot} ${TOUR}`);
+      await expect(link, path).toContainText("Take the guided tour");
+      const b = (await link.boundingBox())!;
+      expect(b.y + b.height, path).toBeLessThan(h);
+    }
+    await page.goto("/");
+    const header = page.locator("header").first();
+    // The desk menu opens on hover; a click after the hover would close it again.
+    if (w > 1000) await header.getByRole("button", { name: "Products", exact: true }).hover();
+    else await header.getByRole("button", { name: "Menu", exact: true }).click();
+    await header.locator(TOUR).click();
+    await expect(page).toHaveURL(/millingo-paddy-in-rice-out/);
+    await expect(page.locator("h1")).toContainText("Paddy In, Rice Out");
+  });

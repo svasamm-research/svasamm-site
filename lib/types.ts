@@ -20,6 +20,8 @@ export type Feature = { icon: string; title: string; body: string; href?: string
 export type Tier = {
   name: string;
   for: string;
+  price?: string;       // e.g. "₹2,499", shown large under `for`
+  priceNote?: string[]; // one line each
   items: string[];
   cta: string;
   featured?: boolean;
@@ -66,6 +68,7 @@ export type Product = {
     price: { short: string; text: string; linkText: string; href: string }; // `short` is the line in the hero
     screens?: { title: string; note: string; items: { screen: Screen; title: string; body: string }[] };
     whatsappText: string;
+    tour?: { title: string; body: string; href: string }; // the strip under the hero's buttons
     ctaAfterTiers?: boolean;
   };
   // 2 Dec 2026: the worldwide pages (lib/global-pages.ts) reuse this record and ProductPage.

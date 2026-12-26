@@ -8,6 +8,7 @@ import {
   CalendarCheck, BarChart3, Filter, Megaphone, GraduationCap, ShieldCheck, MessageCircle, Ticket, TriangleAlert,
   Soup, SquareKanban, Earth, Globe, Briefcase, HardHat, Store,
   Timer, BookMarked, Monitor, CircleUser, Cable, Server, SlidersHorizontal, Flag, Barcode,
+  Play,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,7 +18,7 @@ const MAP: Record<string, LucideIcon> = {
   "ph-grains": Wheat, "ph-heartbeat": HeartPulse, "ph-truck": Truck, "ph-stack": Layers,
   "ph-users-three": Users, "ph-handshake": Handshake, "ph-headset": Headset,
   "ph-caret-down": ChevronDown, "ph-caret-right": ChevronRight, "ph-arrow-right": ArrowRight,
-  "ph-arrow-up-right": ArrowUpRight, "ph-arrow-left": ArrowLeft, "ph-list": Menu, "ph-x": X, "ph-check": Check,
+  "ph-arrow-up-right": ArrowUpRight, "ph-arrow-left": ArrowLeft, "ph-list": Menu, "ph-x": X, "ph-play": Play, "ph-check": Check,
   "ph-envelope-simple": Mail, "ph-phone": Phone, "ph-plus": Plus, "ph-minus": Minus, "ph-map-pin": MapPin,
   "ph-lightning": Zap, "ph-buildings": Building2, "ph-package": Package, "ph-chart-line-up": TrendingUp,
   "ph-scroll": ScrollText, "ph-scales": Scale, "ph-device-mobile": Smartphone, "ph-user-focus": UserCheck,

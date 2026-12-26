@@ -208,7 +208,7 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
       {
         type: "p",
         h: "Which plan fits your mill",
-        text: "A mill that only buys paddy and sells rice in the open market starts on Starter: purchase, stock, milling batches, sales and the books. Professional adds the QC bench with butta deductions, by-products, gunny bags and GST returns. Enterprise adds the government's side: release orders, camp picks, depot deliveries, the shortfall and report 7.1. Every plan comes with the move from your current registers or Tally, and the nine ready roles, so the gate, the QC bench and the office each see only their own part.",
+        text: "Count the rice your mill makes in a day, not the people who will use Millingo. Up to 16 tonnes of rice a day is Starter, up to 40 is Growth and up to 80 is Scale. A larger mill is Enterprise, priced after a discussion and a visit. Every plan has every feature, from the gate and the QC bench to CMR, gunny bags, GST and the books. Every plan also comes with the move from your current registers or Tally, and the nine ready roles, so the gate, the QC bench and the office each see only their own part.",
       },
     ],
   },
