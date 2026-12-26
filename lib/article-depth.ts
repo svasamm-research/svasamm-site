@@ -1617,7 +1617,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     faqs: [
       {
         q: "Do I need Microsoft licences to run Millingo?",
-        a: "No. Millingo runs in the browser and on a phone, on Svasamm One. There is no other platform to license."
+        a: "No. Millingo runs in the browser on a computer, on Svasamm One. There is no other platform to license."
       },
       {
         q: "Can Millingo handle more than one mill?",
