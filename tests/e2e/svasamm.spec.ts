@@ -48,7 +48,9 @@ test.describe("every page", () => {
       // an e-way bill is only a number typed in (modules/books einvoice.go StubIRP, entry.go).
       /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i,
       // 26 Dec 2026: Millingo's plans are by capacity; the old ones, split by feature, are gone (svasamm#135).
-      /Starter, Professional|Professional (adds|and Enterprise|or Enterprise)|Enterprise adds/, /₹5,500/];
+      /Starter, Professional|Professional (adds|and Enterprise|or Enterprise)|Enterprise adds/, /₹5,500/,
+      // Millingo on a phone only says to open it on a computer; the kanta's weight is typed, never read by cable
+      /Millingo runs[^.]*phone/i];
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
