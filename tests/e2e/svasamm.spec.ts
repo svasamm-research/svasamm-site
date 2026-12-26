@@ -7,6 +7,7 @@ import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
+import { RELEASE_CHANGED, RELEASE_DAY } from "../../lib/release-changed";
 
 const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
@@ -846,3 +847,26 @@ for (const [w, h] of [[1366, 768], [390, 844]] as const)
     await expect(page).toHaveURL(/millingo-paddy-in-rice-out/);
     await expect(page.locator("h1")).toContainText("Paddy In, Rice Out");
   });
+
+// A phone gets its own cut of a Millingo screen, a desk the wider one (Mithun, 26 Dec 2026, svasamm#138).
+for (const [w, h, phone] of [[1366, 768, false], [390, 844, true]] as const)
+  test(`Millingo's screens at ${w}px show the ${phone ? "phone" : "desk"} cut`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/pages/millingo.html");
+    const imgs = page.locator('[data-section="screens"] img');
+    await expect(imgs).toHaveCount(4);
+    for (const img of [page.locator('[data-section="hero"] img[src*="millingo-gate"]'), ...(await imgs.all())]) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+      expect(/-phone\.webp/.test(await img.evaluate((i: HTMLImageElement) => i.currentSrc))).toBe(phone);
+    }
+  });
+
+test("a page this release changed carries the release's day in the sitemap", async ({ page }) => {
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  for (const path of RELEASE_CHANGED) {
+    const m = xml.match(new RegExp(`<loc>https://svasamm\\.com${path.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>([\\d-]{10})`));
+    expect(m?.[1], path).toBeTruthy();
+    expect(m![1] >= RELEASE_DAY, `${path} ${m![1]}`).toBe(true);
+  }
+});

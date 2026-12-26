@@ -160,23 +160,26 @@ export const PRODUCTS: NavProduct[] = [
 // other renders that EXIST on disk, by lower-case code, as `<name>-<cur>.webp` beside it
 // (people-payroll.webp, people-payroll-aed.webp, ...). Declare a code only once its file is in
 // public/screens/; components/ScreenImage.tsx swaps to the visitor's currency only for those.
-export type Screen = { src: string; caption: string; currencies?: string[] };
+// `phone` is a second picture shown at 640px and narrower: a whole screen cannot be read at 320px.
+export type Screen = { src: string; caption: string; currencies?: string[]; phone?: string };
 const S = (file: string, caption: string, currencies?: string[]): Screen => ({
   src: screenUrl(file), // ?v=<content hash>: a re-render gets a new URL (2 Dec 2026)
   caption,
   ...(currencies && { currencies }),
 });
+const C = (file: string, caption: string): Screen => ({ ...S(file, caption), phone: screenUrl(`${file}-phone`) });
 export const SCREENS = {
   millingoToday: S("millingo-today", "Millingo · the owner's morning"),
   millingoCmr: S("millingo-cmr", "Millingo · CMR owed to the government"),
-  millingoGate: S("millingo-gate", "Millingo · lorries at the gate"),
+  millingoGate: { ...S("millingo-gate", "Millingo · lorries at the gate"), phone: screenUrl("millingo-gate-phone") },
   millingoBatches: S("millingo-batches", "Millingo · batches on the floor"),
   millingoReports: S("millingo-reports", "Millingo’s books in Svasamm Finance · the trial balance"),
-  // Photographs of the running app (v0.16.0, a local demo mill, 23 Dec 2026), not renders of a design board.
-  millingoAppPaddy: S("millingo-app-paddy-entry", "Millingo · paddy entry, load by load"),
-  millingoAppBatch: S("millingo-app-batch", "Millingo · one batch, expected against weighed"),
-  millingoAppCmr: S("millingo-app-cmr-owed", "Millingo · CMR owed to the government"),
-  millingoAppBills: S("millingo-app-bills", "Millingo · purchase bills, paid and to pay"),
+  // Cuts (26 Dec 2026, scripts/cut-screens.py): a few rows for the desk, and for a phone only the columns that matter.
+  // From the Millingo canvas of 13 Dec 2026. Photographs of the running app replace them once v0.17.0 is in production.
+  millingoCutLoad: C("millingo-cut-load", "Millingo · paddy entry: each load's milling weight, butta and net weight"),
+  millingoCutBatch: C("millingo-cut-batch", "Millingo · one batch: rice, brokens, bran, husk and wastage, expected against weighed"),
+  millingoCutCmr: C("millingo-cut-cmr", "Millingo · CMR rice still owed to the government"),
+  millingoCutBills: C("millingo-cut-bills", "Millingo · purchase bills, paid and to pay"),
   millingoPhone: S("millingo-phone", "Millingo on the owner's phone"),
   peopleMonthEnd: S("people-monthend", "Svasamm People · month end"),
   peoplePayroll: S("people-payroll", "Svasamm People · payroll"),
