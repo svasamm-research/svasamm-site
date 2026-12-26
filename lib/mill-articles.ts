@@ -27,6 +27,7 @@ type Spec = {
   faqs: Faq[];
   related: { title: string; href: string }[];
   cta: { title: string; body: string };
+  softwareHref?: string; // a guide's own mill page (lib/mill-pages.ts, 26 Dec 2026)
   software?: boolean; // the software page: a Service in the page data, and its closing card leads to the hub
 };
 
@@ -45,7 +46,7 @@ function build(s: Spec): Article {
     related: s.related,
     cta: s.software
       ? { ...s.cta, productHref: HUB, productLabel: "Explore Svasamm One for food" }
-      : { ...s.cta, productHref: MILL_SOFTWARE, productLabel: "Explore Svasamm One for your mill" },
+      : { ...s.cta, productHref: s.softwareHref ?? MILL_SOFTWARE, productLabel: "Explore Svasamm One for your mill" },
     changed: DATE,
     seo: { metaTitle: s.metaTitle, metaDescription: s.meta, canonical: url, ogType: s.software ? "website" : "article", ogTitle: s.title, ogDescription: s.meta },
     jsonLd: [
@@ -117,6 +118,7 @@ const CPCB_OIL = "https://jspcb.org.in/wp-content/uploads/2025/11/CPCB-direction
 const SPECS: Spec[] = [
   {
     slug: "dal-mill-business",
+    softwareHref: "/pages/dal-mill-software.html",
     eyebrow: "Owner's guide · Dal mills",
     title: "Dal Mill Business in India: Plant Cost, Process, Yield and GST",
     crumb: "Dal mill business",
@@ -252,7 +254,7 @@ const SPECS: Spec[] = [
       { q: "Can I run a dal mill on Svasamm One?", a: "Yes. Purchase, stores, payroll, sales bills and the books run from day one. Your oiling, resting, splitting and grading steps, and the yield for each lot, are set up for your mill during onboarding." },
     ],
     related: [
-      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
+      { title: "Dal mill software", href: "/pages/dal-mill-software.html" },
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },
       { title: "Oil mill business in India", href: "/pages/oil-mill-business.html" },
       { title: "ERP for the food industry", href: HUB },
@@ -264,6 +266,7 @@ const SPECS: Spec[] = [
   },
   {
     slug: "oil-mill-business",
+    softwareHref: "/pages/oil-mill-software.html",
     eyebrow: "Owner's guide · Oil mills",
     title: "Oil Mill Business in India: Mustard Oil Plant Cost, Yield and GST",
     crumb: "Oil mill business",
@@ -391,7 +394,7 @@ const SPECS: Spec[] = [
       { q: "Can I run an oil mill on Svasamm One?", a: "Yes. Purchase, stores, payroll, sales bills and the books run from day one. Your pressing and filtering steps, and the oil and cake yield for each lot, are set up for your mill during onboarding." },
     ],
     related: [
-      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
+      { title: "Oil mill software", href: "/pages/oil-mill-software.html" },
       { title: "Dal mill business in India", href: "/pages/dal-mill-business.html" },
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },
       { title: "ERP for the food industry", href: HUB },
@@ -422,6 +425,10 @@ const SPECS: Spec[] = [
           ["Oil", "Mustard, groundnut, sesame", "Oil and oil cake", "Oil left behind in the cake, and what settles in the tanks"],
           ["Poha", "Paddy", "Poha by thickness, brokens, bran, husk", "Yield per lot, and stock that keeps for less time"],
         ],
+      },
+      {
+        type: "p",
+        text: "Each mill has its own page, with one lot worked out and the GST on what you sell: [flour mill software](/pages/flour-mill-software.html), [dal mill software](/pages/dal-mill-software.html), [oil mill software](/pages/oil-mill-software.html) and [poha mill software](/pages/poha-mill-software.html).",
       },
       {
         type: "list",
@@ -487,6 +494,10 @@ const SPECS: Spec[] = [
       { q: "How much does it cost?", a: "The price is on request, because it depends on your mill and your team. Tell us what you mill and how many people will use it, and we will send a quotation." },
     ],
     related: [
+      { title: "Flour mill software", href: "/pages/flour-mill-software.html" },
+      { title: "Dal mill software", href: "/pages/dal-mill-software.html" },
+      { title: "Oil mill software", href: "/pages/oil-mill-software.html" },
+      { title: "Poha mill software", href: "/pages/poha-mill-software.html" },
       { title: "Dal mill business in India", href: "/pages/dal-mill-business.html" },
       { title: "Oil mill business in India", href: "/pages/oil-mill-business.html" },
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },

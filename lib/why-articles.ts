@@ -406,7 +406,7 @@ export const WHY_ARTICLES: Article[] = [
           { b: "GST", t: "— your GSTIN, regular or composition; GSTR-1 and GSTR-3B prepared from the books. Your accountant files on the GST portal and enters the acknowledgement number back." },
           { b: "E-way bills", t: "— a sale over ₹50,000 asks for its e-way bill number before it is saved." },
           { b: "TDS on purchases", t: "— section 194Q, if it applies to your mill." },
-          { b: "CMR", t: "— the CMR season kept apart from the financial year, the 67% and 68% out-turn, release orders, offers and dispatches to the corporation, gunny bags, and shortfall as a debt. The state rules built in today are West Bengal's." },
+          { b: "CMR", t: "— the CMR season kept apart from the financial year, the 67% and 68% out-turn, release orders, offers and dispatches to the corporation, gunny bags, and shortfall as a debt. The state rules built in today are West Bengal's and Uttar Pradesh's." },
         ],
       },
       {
@@ -419,7 +419,7 @@ export const WHY_ARTICLES: Article[] = [
         // ABDM is not mentioned: it needs the government's certification, and "ABDM-ready" is a banned claim.
         type: "p",
         h: "Your state's CMR rules",
-        text: "A mill outside West Bengal has its own state's CMR rules (Uttar Pradesh, Bihar, Odisha, Punjab or another) set up for it during onboarding, from that state's current notification.",
+        text: "West Bengal's and Uttar Pradesh's CMR rules are built in. A mill in another state has its own state's rules (Bihar, Odisha, Punjab or another) set up for it during onboarding, from that state's current notification.",
       },
       {
         type: "table",

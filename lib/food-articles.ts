@@ -502,7 +502,7 @@ export const FOOD_GUIDES: Article[] = [
     faqs: FLOUR_FAQS,
     related: [
       { title: "ERP for the food industry", href: HUB },
-      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
+      { title: "Flour mill software", href: "/pages/flour-mill-software.html" },
       { title: "Dal mill business in India", href: "/pages/dal-mill-business.html" },
       { title: "Poha mill business", href: "/pages/poha-mill-business.html" },
       { title: "Svasamm People — payroll and attendance", href: "/pages/hrms.html" },
@@ -511,7 +511,7 @@ export const FOOD_GUIDES: Article[] = [
     cta: {
       title: "Run your flour mill's stores, payroll and books in one place",
       body: "Show us a month of wheat bills, stock and payroll and we will walk them through Svasamm One with you, and show how your own grinding steps and yield are set up. Free, no obligation.",
-      productHref: MILL_SOFTWARE,
+      productHref: "/pages/flour-mill-software.html",
       productLabel: "Explore Svasamm One for your mill",
     },
     seo: {
@@ -735,14 +735,14 @@ export const FOOD_GUIDES: Article[] = [
     related: [
       { title: "ERP for the food industry", href: HUB },
       { title: "Millingo — rice mill software", href: "/pages/millingo.html" },
-      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
+      { title: "Poha mill software", href: "/pages/poha-mill-software.html" },
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },
       { title: "Jaggery plant: process, yield, cost and GST", href: "/pages/jaggery-plant.html" },
     ],
     cta: {
       title: "Run your poha mill's paddy, stock and books in one place",
       body: "Show us a month of paddy bills, stock and payroll and we will walk them through Svasamm One with you, and show how your soak, roast and flake steps are set up. Free, no obligation.",
-      productHref: MILL_SOFTWARE,
+      productHref: "/pages/poha-mill-software.html",
       productLabel: "Explore Svasamm One for your mill",
     },
     seo: {

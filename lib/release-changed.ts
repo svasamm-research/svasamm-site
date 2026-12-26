@@ -2,9 +2,27 @@
 // Google recrawls a resubmitted page only if its date moved; on 26 Dec 2026 /pricing had new prices and an October date.
 // Replace BOTH for each release, from web-dev: python3 tools/seo_release.py OLD_OUT NEW_OUT --date <day>
 // (it compares the live build with this one and fails while a changed page's date is older than the day).
-// A page left out next time falls back to its own date, so first move this day into that page's `changed`.
-export const RELEASE_DAY = "2026-12-26";
+// This release's day and list move down to BEFORE_* when the next one starts, so no page's date goes backwards.
+export const RELEASE_DAY = "2026-12-28"; // v0.23.0
 export const RELEASE_CHANGED = new Set([
+  "/",
+  "/pricing",
+  "/pricing/features",
+  "/pages/flour-mill-software.html",
+  "/pages/dal-mill-software.html",
+  "/pages/oil-mill-software.html",
+  "/pages/poha-mill-software.html",
+  "/pages/flour-dal-oil-mill-software.html",
+  "/pages/dal-mill-business.html",
+  "/pages/oil-mill-business.html",
+  "/pages/poha-mill-business.html",
+  "/pages/flour-mill-business.html",
+  "/pages/india-compliance.html",
+]);
+
+// The release before this one, not in production when this one was built (v0.22.0): its pages keep their own day.
+export const BEFORE_DAY = "2026-12-26";
+export const BEFORE_CHANGED = new Set([
   "/pages/rice-mill-setup-cost.html",
   "/pages/dal-mill-business.html",
   "/pages/oil-mill-business.html",

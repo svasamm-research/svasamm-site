@@ -192,7 +192,7 @@ export const PRODUCT_GUIDES: Record<string, { title: string; changed: string; se
       {
         type: "p",
         h: "Rules that change by state and season",
-        text: "CMR rules are not the same in every state, and they change between seasons: fortified rice, the broken-rice limit and the KMS dates among them. Millingo carries West Bengal's and Odisha's rules, and the rules for your state and the current season are set during onboarding rather than written into the software as fixed numbers.",
+        text: "CMR rules are not the same in every state, and they change between seasons: fortified rice, the broken-rice limit and the KMS dates among them. Millingo carries West Bengal's and Uttar Pradesh's rules, and the rules for your state and the current season are set during onboarding rather than written into the software as fixed numbers.",
       },
       {
         type: "list",

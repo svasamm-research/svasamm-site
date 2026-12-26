@@ -1,37 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { HomeModule } from "@/lib/home-modules";
+import { track } from "@/lib/track";
 
-// The home hero's product stage (Mithun, 19 Nov 2026: "images changing for each product…
-// not a simple carousel"). One product at a time: its real screen rises in, its phone slides
-// in where it has one, the frame takes its colour, and the headline names who it is for.
-// The product logos are the controls; a line under the active one fills over six seconds and
-// its animationend moves the stage on, so pausing is just pausing that animation — on hover,
-// on keyboard focus, when the hero is scrolled away, and after anyone picks a product. With
-// prefers-reduced-motion the line does not run, so nothing moves by itself.
-// The server renders slide 0 (Millingo), so Google reads "how your rice mill actually runs".
-
-export type HeroSlide = {
-  id: string;
-  name: string;
-  /** the words in the headline: "how your ___ actually runs" */
-  phrase: string;
-  /** one line under the screen */
-  line: string;
-  href: string;
-  external: boolean;
-  colour: string;
-  desk: { src: string; alt: string };
-  phone?: { src: string; alt: string };
-  logo: ReactNode;
-};
-
-export default function HeroStage({ slides, children }: { slides: HeroSlide[]; children: ReactNode }) {
-  const [at, setAt] = useState(0);
-  const [hold, setHold] = useState(false); // hover or focus inside the stage
-  const [away, setAway] = useState(false); // the hero is off screen
-  const [picked, setPicked] = useState(false); // somebody chose a product: stop for good
+// The home hero's stage. Until 26 Dec 2026 it moved through four products; now it moves through the mill's modules
+// (Mithun, 26 Dec 2026). The names under the screen are the controls; a line in the active one fills over six seconds
+// and its animationend moves the stage on, so pausing is pausing that animation: on hover, on keyboard focus, when the
+// hero is off screen, and for good once somebody picks a module. prefers-reduced-motion: nothing moves by itself.
+// Only the picture shown and the next one are in the page: fifteen at once would cost a phone a megabyte.
+export default function HeroStage({ modules, first, children }: { modules: HomeModule[]; first: number; children: ReactNode }) {
+  const [at, setAt] = useState(first);
+  const [seen, setSeen] = useState<number[]>([first]);
+  const [hold, setHold] = useState(false);
+  const [away, setAway] = useState(false);
+  const [picked, setPicked] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = stage.current;
@@ -41,109 +26,74 @@ export default function HeroStage({ slides, children }: { slides: HeroSlide[]; c
     return () => io.disconnect();
   }, []);
 
-  const paused = hold || away || picked;
-  const s = slides[at];
-  const next = () => setAt((i) => (i + 1) % slides.length);
-  const go = (i: number) => {
+  // On a phone the names are one sideways row: keep the active one in view, moving the row and never the page.
+  useEffect(() => {
+    const r = row.current;
+    const b = r?.children[at] as HTMLElement | undefined;
+    if (r && b && r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - r.offsetLeft - 24, behavior: "smooth" });
+  }, [at]);
+
+  const show = (i: number) => {
     setAt(i);
-    setPicked(true);
+    setSeen((s) => (s.includes(i) ? s : [...s, i]));
   };
+  const following = (at + 1) % modules.length;
+  const paused = hold || away || picked;
+  const s = modules[at];
 
   return (
-    <div className="sv-wrap pp-hero" style={{ gap: 64, padding: "80px 24px 88px" }}>
-      <div>
-        <h1 style={{ margin: "0 0 22px", maxWidth: "16ch" }}>
-          Business software that fits how your{" "}
-          <span key={s.id} className="hs-word">
-            {s.phrase}
-          </span>{" "}
-          actually runs.
-        </h1>
-        {children}
-      </div>
-
+    <div className="sv-wrap pp-hero hs-hero">
+      <div>{children}</div>
       <div
         ref={stage}
+        style={{ minWidth: 0 }}
         onMouseEnter={() => setHold(true)}
         onMouseLeave={() => setHold(false)}
         onFocus={() => setHold(true)}
         onBlur={() => setHold(false)}
       >
-        <div style={{ position: "relative", paddingBottom: 28, paddingRight: 34 }}>
-          <figure
-            className="sv-card hs-desk"
-            style={{ margin: 0, padding: 0, borderTop: `4px solid ${s.colour}` }}
-            aria-live="polite"
-          >
-            {slides.map((x, i) => (
-              <img
-                key={x.id}
-                src={x.desk.src}
-                alt={i === at ? x.desk.alt : ""}
-                aria-hidden={i !== at}
-                className={i === at ? "hs-on" : undefined}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : undefined}
-                decoding="async"
-              />
-            ))}
-          </figure>
-          {slides.map((x, i) =>
-            x.phone ? (
-              <img
-                key={x.id}
-                src={x.phone.src}
-                alt={i === at ? x.phone.alt : ""}
-                aria-hidden={i !== at}
-                className={`hs-phone${i === at ? " hs-on" : ""}`}
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
+        <figure className="sv-card hs-desk" style={{ margin: 0, padding: 0 }}>
+          {modules.map((x, i) =>
+            seen.includes(i) || (i === following && !away) ? (
+              <picture key={x.id} style={{ display: "contents" }}>
+                <source media="(max-width: 640px)" srcSet={x.phone} />
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, images.unoptimized */}
+                <img
+                  src={x.desk}
+                  alt={i === at ? `${x.name}: ${x.line}` : ""}
+                  aria-hidden={i !== at}
+                  className={i === at ? "hs-on" : undefined}
+                  loading={i === first ? "eager" : "lazy"}
+                  fetchPriority={i === first ? "high" : undefined}
+                  decoding="async"
+                />
+              </picture>
             ) : null,
           )}
-        </div>
-
-        <p className="hs-line" key={`l-${s.id}`}>
-          {s.line}{" "}
-          <a
-            href={s.href}
-            {...(s.external ? { target: "_blank", rel: "noopener" } : {})}
-            data-evt="Product Click"
-            data-evt-loc={s.id}
-          >
-            See {s.name} →
-          </a>
+        </figure>
+        <p className="hs-line" key={s.id}>
+          <strong>{s.name}.</strong> {s.line}
         </p>
-
-        <div style={{ marginTop: 18 }}>
-          <span className="sv-eyebrow" style={{ margin: "0 0 10px", display: "block", color: "var(--sv-ink-3)" }}>
-            On Svasamm One
-          </span>
-          <div className="hs-tabs" role="tablist" aria-label="Svasamm One products">
-            {slides.map((x, i) => (
-              <button
-                key={x.id}
-                type="button"
-                role="tab"
-                aria-selected={i === at}
-                aria-label={x.name}
-                className="hs-tab"
-                onClick={() => go(i)}
-              >
-                {x.logo}
-                <span className="hs-track" aria-hidden="true">
-                  {i === at && (
-                    <span
-                      key={`${x.id}-${at}`}
-                      className="hs-fill"
-                      style={{ animationPlayState: paused ? "paused" : "running", background: x.colour }}
-                      onAnimationEnd={next}
-                    />
-                  )}
-                </span>
-              </button>
-            ))}
-          </div>
+        <div className="hs-tabs" role="tablist" aria-label="What is inside" ref={row}>
+          {modules.map((x, i) => (
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              aria-selected={i === at}
+              className="hs-tab"
+              onClick={() => {
+                show(i);
+                setPicked(true);
+                track("Module Click", { module: x.id });
+              }}
+            >
+              {x.name}
+              {i === at && (
+                <span key={`${x.id}-${at}`} className="hs-fill" style={{ animationPlayState: paused ? "paused" : "running" }} onAnimationEnd={() => show(following)} aria-hidden="true" />
+              )}
+            </button>
+          ))}
         </div>
       </div>
     </div>

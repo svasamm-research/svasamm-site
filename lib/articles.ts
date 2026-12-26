@@ -1177,7 +1177,7 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         h: "Where Millingo fits",
-        text: "Millingo is a purpose-built rice-mill ERP: it models the full mill workflow, computes recovery per batch, books by-products separately, handles gunny-bag accounting, and runs the CMR cycle (release orders, the depot's gunny, deliveries, the shortfall and report 7.1), with West Bengal's and Odisha's rules built in first. It is priced by mill capacity, in four plans, with every feature in each. It isn’t the only good option — but if CMR and recovery are central, purpose-built beats generic.",
+        text: "Millingo is a purpose-built rice-mill ERP: it models the full mill workflow, computes recovery per batch, books by-products separately, handles gunny-bag accounting, and runs the CMR cycle (release orders, the depot's gunny, deliveries, the shortfall and report 7.1), with West Bengal's and Uttar Pradesh's rules built in. It is priced by mill capacity, in four plans, with every feature in each. It isn’t the only good option — but if CMR and recovery are central, purpose-built beats generic.",
       },
     ],
     faqs: [
