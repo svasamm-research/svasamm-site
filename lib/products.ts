@@ -243,6 +243,7 @@ export const PRODUCTS: Product[] = [
         {
           heading: "By industry", icon: "ph-buildings", links: [
             { title: "ERP for the food industry", href: "ERP-Food.dc.html" },
+            { title: "Flour, dal, oil and poha mill software", href: "/pages/flour-dal-oil-mill-software.html" },
             { title: "ERP for manufacturing", href: "ERP-Manufacturing.dc.html" },
             { title: "ERP for trading & distribution", href: "ERP-Trading.dc.html" },
             { title: "ERP for services & project firms", href: "ERP-Services.dc.html" },

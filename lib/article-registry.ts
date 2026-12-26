@@ -11,6 +11,7 @@ import { RICE_MILL_ARTICLE_BY_SLUG } from "./rice-mill-articles";
 import { RICE_OWNER_ARTICLE_BY_SLUG } from "./rice-owner-articles";
 import { WHY_ARTICLE_BY_SLUG } from "./why-articles";
 import { FOOD_ARTICLE_BY_SLUG } from "./food-articles";
+import { MILL_ARTICLE_BY_SLUG } from "./mill-articles";
 import { PEOPLE_ARTICLE_BY_SLUG } from "./people-articles";
 import { INDUSTRY_ARTICLE_BY_SLUG } from "./industry-articles";
 import { PAYROLL_ARTICLE_BY_SLUG } from "./payroll-articles";
@@ -25,6 +26,7 @@ const HAND_AUTHORED: Record<string, Article> = {
   ...RICE_OWNER_ARTICLE_BY_SLUG,
   ...WHY_ARTICLE_BY_SLUG,
   ...FOOD_ARTICLE_BY_SLUG,
+  ...MILL_ARTICLE_BY_SLUG,
   ...PEOPLE_ARTICLE_BY_SLUG,
   ...INDUSTRY_ARTICLE_BY_SLUG,
   ...PAYROLL_ARTICLE_BY_SLUG,

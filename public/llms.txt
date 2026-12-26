@@ -55,14 +55,20 @@
 - Millingo, paddy in and rice out: https://svasamm.com/pages/millingo-paddy-in-rice-out.html
 - Millingo against Dataman Rice Soft: https://svasamm.com/pages/millingo-vs-dataman.html
 - Millingo against Samadhan Rice Mill ERP: https://svasamm.com/pages/millingo-vs-samadhan.html
-- Flour mill business guide: https://svasamm.com/pages/flour-mill-business.html
-- ERP for the food industry: https://svasamm.com/pages/erp-for-food-industry.html
 - Custom milled rice (CMR), the process: https://svasamm.com/pages/custom-milled-rice-cmr-process.html
 - Rice mill yield and recovery: https://svasamm.com/pages/rice-mill-yield-recovery.html
 - GST for rice mills: https://svasamm.com/pages/gst-for-rice-mills.html
 - UP paddy procurement and CMR 2026-27: https://svasamm.com/pages/up-paddy-procurement-cmr-2026-27.html
 - Punjab custom milling policy 2026-27: https://svasamm.com/pages/punjab-custom-milling-policy-2026-27.html
 - State pages: https://svasamm.com/pages/rice-mill-software-west-bengal.html, https://svasamm.com/pages/rice-mill-software-uttar-pradesh.html, https://svasamm.com/pages/rice-mill-software-bihar.html, https://svasamm.com/pages/rice-mill-software-odisha.html
+
+## Flour, dal, oil and poha mills
+- Flour, dal, oil and poha mill software (purchase, stock, payroll, GST bills and books from day one; milling steps and yield set up for each mill): https://svasamm.com/pages/flour-dal-oil-mill-software.html
+- Flour mill business, plant cost, GST and yield: https://svasamm.com/pages/flour-mill-business.html
+- Dal mill business, plant cost, yield and GST: https://svasamm.com/pages/dal-mill-business.html
+- Oil mill business, mustard oil plant cost, yield and GST: https://svasamm.com/pages/oil-mill-business.html
+- Poha mill business, process and yield: https://svasamm.com/pages/poha-mill-business.html
+- ERP for the food industry: https://svasamm.com/pages/erp-for-food-industry.html
 
 ## Purchase, stores and payroll guides
 - Three-way matching (order, GRN and bill): https://svasamm.com/pages/three-way-match-po-grn-bill.html

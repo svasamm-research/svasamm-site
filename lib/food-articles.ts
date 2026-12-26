@@ -16,6 +16,7 @@
 // (the claims test bans "Yes, bills of material"): "set up for your plant" is the promise, kept at onboarding.
 import type { Article } from "./types";
 import { outsideIndiaFaq, plainLinks } from "./outside-india";
+import { MILL_SOFTWARE } from "./mill-articles";
 
 const SLUG = "erp-for-food-industry";
 const URL = `https://svasamm.com/pages/${SLUG}.html`;
@@ -66,8 +67,8 @@ export const FOOD_ARTICLES: Article[] = [
     parentProduct: "erp",
     eyebrow: "ERP by Industry · Food",
     title: TITLE,
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026 · Updated 18 December 2026",
-    changed: "2026-12-18",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026 · Updated 25 December 2026",
+    changed: "2026-12-25",
     intro:
       "A food plant runs on weight. Grain, cane or flour comes in by the lorry, goes through a process that turns some of it into the product and some into by-products, and leaves as packed goods with GST on every invoice. Most plants keep that chain in four places: a weighbridge register, a stores book, a payroll spreadsheet and Tally. An ERP for the food industry puts it in one. This page says what Svasamm One runs for a food plant, and how your plant's own process is set up with you.",
     sections: [
@@ -93,7 +94,7 @@ export const FOOD_ARTICLES: Article[] = [
         cols: ["Industry", "Ready from day one", "Set up for your plant"],
         rows: [
           ["Rice mills", "Millingo: paddy to rice, by-products, CMR, gate weighing; purchase, stores, people, books", "Your state's rules and your reports"],
-          ["Flour, atta, dal and poha mills", "Purchase, stores, people, books", "Your intake, process and yield steps, on the rice mill's pattern"],
+          ["Flour, atta, dal, oil and poha mills", "Purchase, stores, people, books", "Your intake, process and yield steps, on the rice mill's pattern"],
           ["Sugar and jaggery", "Purchase, stores, people, books", "Your cane intake, boiling batches and costing"],
           ["Biscuits and bakery", "Purchase, stores, people, books", "Your recipes, batch production and batch costing"],
           ["Soft drinks and beverages", "Purchase, stores, people, books", "Your recipes, batch production and batch costing"],
@@ -102,7 +103,7 @@ export const FOOD_ARTICLES: Article[] = [
       {
         type: "p",
         h: "Grain mills: the rice mill's pattern",
-        text: "A rice mill is the hardest grain mill to run on software: two kinds of paddy in separate pools, a government season apart from the financial year, an out-turn the state fixes, and by-products (bran, husk, broken rice) sold on their own. Millingo already runs all of it. **A flour, dal or poha mill has the same shape**: grain in by weight, a yield from the process, by-products to account for. That is why we start with grain mills: the pattern exists, and what differs is your own steps, which we build with you.",
+        text: "A rice mill is the hardest grain mill to run on software: two kinds of paddy in separate pools, a government season apart from the financial year, an out-turn the state fixes, and by-products (bran, husk, broken rice) sold on their own. Millingo already runs all of it. **A flour, dal or poha mill has the same shape**: grain in by weight, a yield from the process, by-products to account for. That is why we start with grain mills: the pattern exists, and what differs is your own steps, which we build with you. See [software for flour, dal, oil and poha mills](/pages/flour-dal-oil-mill-software.html).",
       },
       {
         type: "note",
@@ -126,7 +127,7 @@ export const FOOD_ARTICLES: Article[] = [
       {
         type: "p",
         h: "Food ERP in India: who it is for",
-        text: "It is for the owner-run food business: a rice mill, a flour or atta mill, a dal or poha mill, a jaggery plant, a biscuit or bakery unit, a beverage plant. These businesses share a shape: raw material comes in by weight, a process turns it into the product and by-products, and goods leave with GST on the invoice. Each has its own guide on this site, with the process, the yield and the costs of that trade: the flour mill business, the jaggery plant and the poha mill. Rice mills have Millingo, built around paddy, the out-turn and the government's CMR cycle.",
+        text: "It is for the owner-run food business: a rice mill, a flour or atta mill, a dal or poha mill, a jaggery plant, a biscuit or bakery unit, a beverage plant. These businesses share a shape: raw material comes in by weight, a process turns it into the product and by-products, and goods leave with GST on the invoice. Each has its own guide on this site, with the process, the yield and the costs of that trade: the [flour mill](/pages/flour-mill-business.html), the [dal mill](/pages/dal-mill-business.html), the [oil mill](/pages/oil-mill-business.html), the [jaggery plant](/pages/jaggery-plant.html) and the [poha mill](/pages/poha-mill-business.html). Rice mills have Millingo, built around paddy, the out-turn and the government's CMR cycle.",
       },
       {
         type: "p",
@@ -159,6 +160,9 @@ export const FOOD_ARTICLES: Article[] = [
     related: [
       // The owner guides first: the hub's "read next" shows three, and these are its own.
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },
+      { title: "Dal mill business in India", href: "/pages/dal-mill-business.html" },
+      { title: "Oil mill business in India", href: "/pages/oil-mill-business.html" },
+      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
       { title: "Jaggery plant: process, yield, cost and GST", href: "/pages/jaggery-plant.html" },
       { title: "Poha mill business", href: "/pages/poha-mill-business.html" },
       { title: "Millingo — rice mill software", href: "/pages/millingo.html" },
@@ -239,12 +243,25 @@ export const FOOD_ARTICLES: Article[] = [
 // Svasamm One claims: only what the hub above says (purchase, stores, people, books today; the
 // process steps and batches set up for the plant at onboarding). No gate weighing (that is Millingo's,
 // for rice), no moisture tracking, no recipes.
-export const FOOD_GUIDE_SLUGS = new Set(["flour-mill-business", "jaggery-plant", "poha-mill-business"]);
+export const FOOD_GUIDE_SLUGS = new Set(["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business", "flour-dal-oil-mill-software"]);
 
 const HUB = "/pages/erp-for-food-industry.html";
+// 25 Dec 2026 (svasamm#128): flour and poha deepened (setup cost, roller process, besan, paddy cost) and led to the
+// mill software page. Read that day, notes in _runs/logs/2026-12-25/flour-poha-facts.md. The MSME-DI profile prints TWO
+// roller splits (30/20/40/10 on page 1, 55/5/20/20 in the process); the page used to show only the first.
+const MILLS_UPDATED = "2026-12-25";
+const MSME_FLOUR = "https://www.dcmsme.gov.in/FOOD%20PRODUCTS/Mini%20Flour%20Mill.pdf";
+const ATTA_DPR = "https://www.pau.edu/coaet/content/pfedocs/Detail%20Project%20Report%20of%20Wheat%20Flour%20Mill%20Unit.pdf";
+const ROLLER_NCDC = "https://www.ncdc.in/documents/downloads/1415310519ProjectProfile_rollerflourmill.doc";
+const BESAN_DPR = "https://uphorticulture.in/DPR/Grain%20processing/Besan%20Plant%20DPR.pdf";
+const CHAKKI_MART = "https://dir.indiamart.com/impcat/chakki-atta-plant.html";
+const WHEAT_LIMIT = "https://www.devdiscourse.com/article/law-order/3795297-centre-withdraws-wheat-stock-limit-order-as-supply-remains-strong-ahead-of-festive-season";
+const NIFTEM_POHA = "https://niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/07/blackriceprocessing.pdf";
+const GST_CHART = "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf";
+const FSSAI_ORDER = "https://www.fssai.gov.in/upload/advisories/2026/03/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf";
 const DATE = "2026-11-17";
 
-function guideLd(slug: string, headline: string, description: string, crumb: string, faqs: { q: string; a: string }[]) {
+function guideLd(slug: string, headline: string, description: string, crumb: string, faqs: { q: string; a: string }[], modified = DATE) {
   const url = `https://svasamm.com/pages/${slug}.html`;
   return [
     {
@@ -260,7 +277,7 @@ function guideLd(slug: string, headline: string, description: string, crumb: str
       },
       publisher: { "@type": "Organization", name: "Svasamm" },
       datePublished: DATE,
-      dateModified: DATE,
+      dateModified: modified,
       mainEntityOfPage: url,
     },
     {
@@ -293,16 +310,20 @@ const FLOUR_FAQS = [
   },
   {
     q: "How much atta comes from 100 kg of wheat?",
-    a: "A chakki grinds the whole grain, so nearly all of it leaves as atta; the loss is in cleaning and moisture. A roller flour mill splits the wheat. The Government of India's MSME project profile for a mini flour mill gives about 30 kg maida, 20 kg suji, 40 kg atta and 10 kg bran and other from 100 kg of wheat. Your own wheat and settings decide your real figure, which is why it is worth measuring per lot.",
+    a: "A chakki grinds the whole grain, so nearly all of it leaves as atta; the loss is in cleaning and moisture. A roller flour mill splits the wheat. The government's MSME project profile for a mini flour mill gives two splits: 30 kg maida, 20 kg suji, 40 kg atta and 10 kg bran in one place, and 55 kg maida, 5 kg suji, 20 kg atta and 20 kg bran in another. The mill can be set either way, so your own wheat and settings decide the real figure.",
+  },
+  {
+    q: "How much does it cost to set up a flour mill?",
+    a: "Published project reports put a 200 kg an hour atta unit at ₹35.04 lakh in rented premises, and a mini roller flour mill at about ₹1.23 crore in March 2021. An older report puts a 60 tonnes a day roller mill at ₹4.3 crore. In December 2026, chakki plants of 500 to 1,000 kg an hour were listed at about ₹16 to 20 lakh for the machines alone.",
   },
   {
     q: "Is there flour mill software on Svasamm One?",
-    a: "Not as a ready product the way Millingo is for rice mills. A flour mill can run its purchase, stores, payroll and books on Svasamm One today, and we build its intake and yield steps with it, on the pattern Millingo uses for rice.",
+    a: "Yes. A flour mill's purchase, stores, sales bills, payroll and books run on Svasamm One from day one. Your grinding steps and the yield for each lot are set up for your mill during onboarding.",
   },
 ];
-const FLOUR_TITLE = "Flour Mill Business in India: Licences, GST, Yield and Records";
+const FLOUR_TITLE = "Flour Mill Business in India: Plant Cost, Licences, GST and Yield";
 const FLOUR_META =
-  "Starting a flour mill business in India: chakki or roller mill, the FSSAI licence by turnover, GST on loose and packed atta, and the yield from 100 kg of wheat.";
+  "What a flour mill costs to set up in India: atta chakki, roller flour mill and besan plant, with GST on loose and packed atta, licences and yield from wheat.";
 
 const JAGGERY_FAQS = [
   {
@@ -341,7 +362,7 @@ const POHA_FAQS = [
   },
   {
     q: "Is there poha mill software on Svasamm One?",
-    a: "Not as a ready product. A poha mill starts where a rice mill starts, with paddy by weight, so we build its soak, roast and flake steps with it on the pattern Millingo uses for rice. Its purchase, stores, payroll and books run on Svasamm One today.",
+    a: "Yes. A poha mill's purchase, stores, sales bills, payroll and books run on Svasamm One from day one. Your soak, roast and flake steps, and the yield for each lot, are set up for your mill during onboarding.",
   },
 ];
 const POHA_TITLE = "Poha Mill Business: Process, Yield, GST and Records";
@@ -357,9 +378,10 @@ export const FOOD_GUIDES: Article[] = [
     parentProduct: "erp",
     eyebrow: "Owner's guide · Flour mills",
     title: FLOUR_TITLE,
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026 · Updated 25 December 2026",
+    changed: MILLS_UPDATED,
     intro:
-      "A flour mill business looks simple from outside: wheat goes in, atta comes out. Inside, the money is made or lost in a few points of yield, in the difference between a loose bag and a packed one at GST time, and in stock nobody counted. This guide is for the owner starting a flour mill or running one: the two kinds of mill, the licences, the GST, what 100 kg of wheat should give you, and the records that protect a thin margin.",
+      "A flour mill business looks simple from outside: wheat goes in, atta comes out. Inside, the money is made or lost in a few points of yield, in the difference between a loose bag and a packed one at GST time, and in stock nobody counted. This guide is for the owner starting a flour mill or running one: the two kinds of mill, what each costs, the licences, the GST, what 100 kg of wheat should give you, and the records that protect a thin margin.",
     sections: [
       {
         type: "table",
@@ -373,9 +395,24 @@ export const FOOD_GUIDES: Article[] = [
         ],
       },
       {
+        type: "table",
+        h: "Flour mill plant cost: atta chakki, roller and besan",
+        cols: ["Plant", "Size", "Machinery (₹ lakh)", "Total project (₹ lakh)", "Source"],
+        rows: [
+          ["Atta unit", "200 kg an hour", "24.40", "35.04, premises rented", `[NIFTEM model report](${ATTA_DPR}), undated`],
+          ["Besan plant", "200 kg an hour", "9.42", "18.92, premises owned or rented", `[NIFTEM model report](${BESAN_DPR}), undated`],
+          ["Mini roller flour mill, with besan", "About 7.5 tonnes a day", "78.77 with land and building", "123.19", `[MSME institute, Kolkata](${MSME_FLOUR}), March 2021`],
+          ["Roller flour mill", "60 tonnes a day", "186.00", "430.00", `[NCDC project profile](${ROLLER_NCDC}), older than GST`],
+        ],
+      },
+      {
+        type: "p",
+        text: `Read these for the shape of the spending; prices have risen since. For the machines alone, chakki plants of 500 to 1,000 kg an hour were [listed on IndiaMART](${CHAKKI_MART}) at about ₹16 to 20 lakh on 25 December 2026, and maida plants at ₹80 lakh for 1 tonne an hour and ₹1.56 crore for 2 tonnes. Those are asking prices, not quotations. **Ask every maker to quote on the same written list**, and to say what is left out.`,
+      },
+      {
         type: "p",
         h: "What a mini flour mill costs and earns",
-        text: "The Government of India's MSME Development Institute in Kolkata published a project profile for a mini roller flour mill in March 2021. It plans for about 1,435 tonnes of atta, 240 tonnes of suji, 240 tonnes of maida and 342 tonnes of besan a year on one shift. It puts the fixed capital at about ₹78.8 lakh and a month's working capital at about ₹44.4 lakh, **about ₹1.23 crore in all**, for a turnover of about ₹6 crore a year. Its net profit is **8.51% of turnover**. That last figure is the one to remember: at 8.5%, a small leak in yield or stock decides whether the year is good or poor.",
+        text: `The Government of India's MSME Development Institute in Kolkata published a [project profile for a mini roller flour mill](${MSME_FLOUR}) in March 2021. It plans for about 1,435 tonnes of atta, 240 tonnes of suji, 240 tonnes of maida and 342 tonnes of besan a year on one shift. It puts the fixed capital at about ₹78.8 lakh and a month's working capital at about ₹44.4 lakh, **about ₹1.23 crore in all**, for a turnover of about ₹6 crore a year. Its net profit is **8.51% of turnover**. That last figure is the one to remember: at 8.5%, a small leak in yield or stock decides whether the year is good or poor.`,
       },
       {
         type: "list",
@@ -406,7 +443,32 @@ export const FOOD_GUIDES: Article[] = [
       {
         type: "p",
         h: "Yield: what 100 kg of wheat should give you",
-        text: "A chakki grinds the whole grain, so nearly all the wheat leaves as atta; what you lose is dust, stones and chaff in cleaning, and moisture in grinding. A roller mill splits the wheat, and the MSME profile gives the split as about **30% maida, 20% suji, 40% atta and 10% bran and other**. Your wheat will not read the profile. A soft lot, a wet lot or a worn roll moves the split, and the products do not sell at one price: the MSME profile prices suji at ₹39 a kg against ₹21 for atta. So the figure worth having is your own, per lot: wheat in by weight, each product out by weight, and the gap.",
+        text: "A chakki grinds the whole grain, so nearly all the wheat leaves as atta; what you lose is dust, stones and chaff in cleaning, and moisture in grinding. A roller mill splits the wheat, and the MSME profile gives two answers: **30% maida, 20% suji, 40% atta and 10% bran** on its first page, and **55% maida, 5% suji, 20% atta and 20% bran** where it describes the process. Both can be true, because the miller chooses how far to push for maida. Your wheat will not read the profile either. A soft lot, a wet lot or a worn roll moves the split, and the products do not sell at one price: the MSME profile prices suji at ₹39 a kg against ₹21 for atta. So the figure worth having is your own, per lot: wheat in by weight, each product out by weight, and the gap.",
+      },
+      {
+        type: "list",
+        h: "How a roller flour mill works",
+        items: [
+          { b: "Cleaning —", t: "stones, dust, straw and other seeds are taken out." },
+          { b: "Tempering —", t: "water is added until the wheat holds about 16% moisture, and it rests for 8 to 24 hours. The bran turns tough and comes off in flakes." },
+          { b: "Breaking —", t: "grooved rollers open the grain in several passes, and sifters separate the pieces by size." },
+          { b: "Purifying —", t: "air and sieves lift bran off the suji." },
+          { b: "Reducing —", t: "smooth rollers grind the clean suji into maida." },
+        ],
+      },
+      {
+        type: "p",
+        text: "Tempering changes the weight. Add water and the lot gets heavier, so flour and bran together can weigh more than the dry wheat did. Write down the water, or your yield will look better than it is.",
+      },
+      {
+        type: "p",
+        h: "Adding a besan plant",
+        text: `Many flour mills grind chana dal into besan as a second product. [NIFTEM's model report](${BESAN_DPR}) for a 200 kg an hour unit needs 33 to 35 HP and six or seven people: clean the dal, condition it, then grind. For GST, besan is treated like atta: nil when loose, 5% when pre-packaged and labelled. If you want to split your own chana first, read our guide to the [dal mill business](/pages/dal-mill-business.html).`,
+      },
+      {
+        type: "note",
+        h: "Wheat stock limits: check before you buy for the season",
+        text: `The central wheat stock limit of 27 May 2025 has been withdrawn, but those who hold wheat were still told to declare their stock every Friday ([Devdiscourse](${WHEAT_LIMIT})). These orders come and go with prices. We found no newer limit on 25 December 2026, but ask your district food office before you fill the godown.`,
       },
       {
         type: "list",
@@ -428,10 +490,11 @@ export const FOOD_GUIDES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "MSME Development Institute, Kolkata", t: "— project profile \"Mini Flour Mill\", March 2021 (dcmsme.gov.in)." },
+          { b: "MSME Development Institute, Kolkata", t: `— [project profile "Mini Flour Mill"](${MSME_FLOUR}), March 2021.` },
+          { b: "West Bengal Commercial Taxes", t: `— [GST rate chart of goods](${GST_CHART}), amended to 31 March 2026.` },
           { b: "CBIC Notification 9/2025-Central Tax (Rate), 17 September 2025", t: "— Schedule I, S. Nos. 51 to 53 (5% when pre-packaged and labelled)." },
           { b: "CBIC Notification 10/2025-Central Tax (Rate), 17 September 2025", t: "— S. Nos. 70 to 72 and 105 (nil when loose; wheat bran)." },
-          { b: "FSSAI order of 13 March 2026", t: "— F. No. RCD-01002/1/2021-Regulatory-FSSAI-Part(1): revised turnover thresholds from 1 April 2026." },
+          { b: "FSSAI order of 13 March 2026", t: `— [read the order](${FSSAI_ORDER}). F. No. RCD-01002/1/2021-Regulatory-FSSAI-Part(1): revised turnover thresholds from 1 April 2026.` },
           { b: "FSSAI FAQs of 27 March 2026", t: "— perpetual validity of licences and registrations." },
         ],
       },
@@ -439,26 +502,27 @@ export const FOOD_GUIDES: Article[] = [
     faqs: FLOUR_FAQS,
     related: [
       { title: "ERP for the food industry", href: HUB },
-      { title: "Jaggery plant: process, yield, cost and GST", href: "/pages/jaggery-plant.html" },
+      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
+      { title: "Dal mill business in India", href: "/pages/dal-mill-business.html" },
       { title: "Poha mill business", href: "/pages/poha-mill-business.html" },
       { title: "Svasamm People — payroll and attendance", href: "/pages/hrms.html" },
       { title: "Svasamm One ERP — purchase and stores", href: "/pages/erp.html" },
     ],
     cta: {
       title: "Run your flour mill's stores, payroll and books in one place",
-      body: "Show us a month of wheat bills, stock and payroll and we will walk them through Svasamm One with you, and build your intake and yield steps on the pattern Millingo uses for rice. Free, no obligation.",
-      productHref: "ERP-Food.dc.html",
-      productLabel: CTA_LABEL,
+      body: "Show us a month of wheat bills, stock and payroll and we will walk them through Svasamm One with you, and show how your own grinding steps and yield are set up. Free, no obligation.",
+      productHref: MILL_SOFTWARE,
+      productLabel: "Explore Svasamm One for your mill",
     },
     seo: {
-      metaTitle: "Flour Mill Business in India: Licences, GST, Yield | Svasamm",
+      metaTitle: "Flour Mill Business in India: Plant Cost, GST, Yield",
       metaDescription: FLOUR_META,
       canonical: "https://svasamm.com/pages/flour-mill-business.html",
       ogType: "article",
       ogTitle: FLOUR_TITLE,
       ogDescription: FLOUR_META,
     },
-    jsonLd: guideLd("flour-mill-business", FLOUR_TITLE, FLOUR_META, "Flour mill business", FLOUR_FAQS),
+    jsonLd: guideLd("flour-mill-business", FLOUR_TITLE, FLOUR_META, "Flour mill business", FLOUR_FAQS, MILLS_UPDATED),
   },
   {
     slug: "jaggery-plant",
@@ -574,7 +638,8 @@ export const FOOD_GUIDES: Article[] = [
     parentProduct: "erp",
     eyebrow: "Owner's guide · Poha mills",
     title: POHA_TITLE,
-    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026",
+    byline: "By Mithun K. Singh, Co-Founder, Svasamm Research · 17 November 2026 · Updated 25 December 2026",
+    changed: MILLS_UPDATED,
     intro:
       "A poha mill buys paddy, as a rice mill does, and sells flakes by grade. Between the two, the paddy is soaked, roasted and pressed, and a third of its weight leaves as husk, bran, broken pieces and water. This guide is for the owner starting a poha mill or running one: the process, the yield, the GST and the licence, and the records that show where the third went.",
     sections: [
@@ -593,6 +658,25 @@ export const FOOD_GUIDES: Article[] = [
         type: "p",
         h: "Yield: 65 to 70 kg of poha from 100 kg of paddy",
         text: "NIFTEM's handbook under the PMFME scheme gives **65 to 70% of the paddy's weight** as poha, depending on the variety, the paddy's quality, the process and the grade of flake. The rest is husk, bran, broken pieces and the water driven off. On 10 tonnes of paddy, the gap between 65% and 70% is **500 kg of poha**. A mill that knows its yield per lot knows which paddy and which shift gave it, and buys accordingly.",
+      },
+      {
+        type: "table",
+        h: "What the paddy in one kg of poha costs",
+        cols: ["Yield", "Poha from 100 kg of paddy", "Paddy cost in each kg of poha"],
+        rows: [
+          ["65%", "65 kg", "₹37.55"],
+          ["67.5%", "67.5 kg", "₹36.16"],
+          ["70%", "70 kg", "₹34.87"],
+        ],
+      },
+      {
+        type: "p",
+        text: "This uses the 2026-27 support price of common paddy, ₹2,441 a quintal. Put in the price you pay. Between the worst and best yield, the paddy in a kg of poha costs **₹2.68 more**, which is ₹2,680 on every tonne you sell. Fuel, power, wages and bags come on top, and what you get for bran and husk comes off.",
+      },
+      {
+        type: "note",
+        h: "What does a poha plant cost?",
+        text: "We looked for an official project report with a full cost for a poha plant and did not find one we could open, so we give no figure here. Get three quotations on the same list: soaking tanks, roaster, edge runner or roller flaker, sieves, dryer, packing machine, motors and panel. Then add a month of paddy at your own price, because that is often the larger sum.",
       },
       {
         type: "table",
@@ -639,10 +723,11 @@ export const FOOD_GUIDES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "NIFTEM, PMFME", t: "— handbook \"Processing of Black Rice\", the poha section (process, machines, 65 to 70% yield)." },
+          { b: "NIFTEM, PMFME", t: `— handbook ["Processing of Black Rice"](${NIFTEM_POHA}), the poha section (process, machines, 65 to 70% yield).` },
+          { b: "West Bengal Commercial Taxes", t: `— [GST rate chart of goods](${GST_CHART}), amended to 31 March 2026.` },
           { b: "CBIC Notification 9/2025-Central Tax (Rate), 17 September 2025", t: "— Schedule I, S. Nos. 121 and 155." },
           { b: "CBIC Notification 10/2025-Central Tax (Rate), 17 September 2025", t: "— S. Nos. 89 and 98 (husk; poha, nil when loose)." },
-          { b: "FSSAI order of 13 March 2026", t: "— revised turnover thresholds from 1 April 2026." },
+          { b: "FSSAI order of 13 March 2026", t: `— [read the order](${FSSAI_ORDER}): revised turnover thresholds from 1 April 2026.` },
         ],
       },
     ],
@@ -650,14 +735,15 @@ export const FOOD_GUIDES: Article[] = [
     related: [
       { title: "ERP for the food industry", href: HUB },
       { title: "Millingo — rice mill software", href: "/pages/millingo.html" },
+      { title: "Software for flour, dal, oil and poha mills", href: MILL_SOFTWARE },
       { title: "Flour mill business in India", href: "/pages/flour-mill-business.html" },
       { title: "Jaggery plant: process, yield, cost and GST", href: "/pages/jaggery-plant.html" },
     ],
     cta: {
       title: "Run your poha mill's paddy, stock and books in one place",
-      body: "Show us a month of paddy bills, stock and payroll and we will walk them through Svasamm One with you, and build your soak, roast and flake steps on the pattern Millingo uses for rice. Free, no obligation.",
-      productHref: "ERP-Food.dc.html",
-      productLabel: CTA_LABEL,
+      body: "Show us a month of paddy bills, stock and payroll and we will walk them through Svasamm One with you, and show how your soak, roast and flake steps are set up. Free, no obligation.",
+      productHref: MILL_SOFTWARE,
+      productLabel: "Explore Svasamm One for your mill",
     },
     seo: {
       metaTitle: "Poha Mill Business: Process, Yield, GST | Svasamm",
@@ -667,7 +753,7 @@ export const FOOD_GUIDES: Article[] = [
       ogTitle: POHA_TITLE,
       ogDescription: POHA_META,
     },
-    jsonLd: guideLd("poha-mill-business", POHA_TITLE, POHA_META, "Poha mill business", POHA_FAQS),
+    jsonLd: guideLd("poha-mill-business", POHA_TITLE, POHA_META, "Poha mill business", POHA_FAQS, MILLS_UPDATED),
   },
 ];
 
