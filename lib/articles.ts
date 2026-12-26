@@ -2316,7 +2316,7 @@ export const ARTICLES: Article[] = [
             "Yes",
             "Not stated publicly",
           ],
-          ["Weighbridge / kata-slip capture", "Yes", "Not stated publicly"],
+          ["Weighbridge / kata slips", "Yes; the gate types the weight", "Not stated publicly"],
         ],
       },
       {
@@ -2469,7 +2469,7 @@ export const ARTICLES: Article[] = [
             "Yes (butta/moisture)",
             "Stated",
           ],
-          ["Weighbridge / gate integration", "Yes", "Stated"],
+          ["Weighbridge and gate", "Gate passes and weights; the weight is typed", "Stated"],
           ["Multi-plant / multi-unit", "One account per mill", "Stated"],
           ["Contract-labour / wage tracking", "Not a core focus", "Stated"],
           [

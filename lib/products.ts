@@ -39,12 +39,12 @@ export const PRODUCTS: Product[] = [
       tour: { title: "Take the guided tour", body: "One lorry of paddy, from your gate to the depot", href: MILLINGO_TOUR },
       screens: {
         title: "One mill, from the load at the gate to the vendor's bill",
-        note: "Real Millingo screens, with a sample mill's figures.",
+        note: "Parts of Millingo's screens, with a sample mill's figures.",
         items: [
-          { screen: SCREENS.millingoAppPaddy, title: "Every load, with its butta", body: "The milling weight, the butta cut at the bench and the net weight you pay for, on one line for each load." },
-          { screen: SCREENS.millingoAppBatch, title: "Recovery, batch by batch", body: "Rice, broken, bran and husk weighed against what the batch should have given, so a loss shows on that batch." },
-          { screen: SCREENS.millingoAppCmr, title: "What you still owe the government", body: "Paddy taken in, rice the depot has accepted, the balance due and the days left to deliver it." },
-          { screen: SCREENS.millingoAppBills, title: "Who is paid, and who is waiting", body: "Every vendor's bill with its loads, what is paid and what is still to pay." },
+          { screen: SCREENS.millingoCutLoad, title: "Every load, with its butta", body: "The butta cut at the bench and the net weight you pay for, on one line for each load." },
+          { screen: SCREENS.millingoCutBatch, title: "Recovery, batch by batch", body: "Rice, broken, bran and husk weighed against what the batch should have given, so a loss shows on that batch." },
+          { screen: SCREENS.millingoCutCmr, title: "What you still owe the government", body: "Paddy taken in, rice the depot has accepted, and the rice still to deliver." },
+          { screen: SCREENS.millingoCutBills, title: "Who is paid, and who is waiting", body: "Every vendor's bill, what is paid so far and which ones still wait." },
         ],
       },
     },
