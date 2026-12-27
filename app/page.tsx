@@ -3,22 +3,26 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import HeroStage, { type HeroSlide } from "@/components/HeroStage";
+import HeroStage from "@/components/HeroStage";
+import MillCards from "@/components/MillCards";
 import { Icon } from "@/components/Icon";
-import ProductLogo from "@/components/ProductLogo";
 import { HOME_PRODUCTS, REGIONS, WHYS, HOME_JSONLD } from "@/lib/home";
 import { INDIA_STATES, INDIA_VIEWBOX } from "@/lib/india-map";
 import { toRoute } from "@/lib/routes";
-import { BUSINESS, ONE, SCREENS } from "@/lib/site";
+import { BUSINESS } from "@/lib/site";
+import { HOME_FIRST, HOME_MODULES } from "@/lib/home-modules";
+import { MILLS } from "@/lib/mills";
+import { MILLINGO_NEXT, NEXT_LINE } from "@/lib/millingo-next";
+import { CMR_HOW, CMR_STATES, CMR_UTS } from "@/lib/cmr-states";
 
-const SOLUTIONS = toRoute("Solutions.dc.html");
+const TOUR = "/pages/millingo-paddy-in-rice-out.html";
 const CONTACT = toRoute("Contact.dc.html");
-// On Svasamm One (each in its colour and logo) vs also built for clients.
-const one = HOME_PRODUCTS.filter((p) => ONE[p.id]);
-const also = HOME_PRODUCTS.filter((p) => !ONE[p.id]);
+// The products that are not for mills: one small row (Mithun, 26 Dec 2026). The rest stay in the menu and the footer.
+const ALSO = [["hrms", "Attendance and payroll"], ["t4suite", "CA firms"], ["lucoze", "Clinics and hospitals"]].map(
+  ([id, what]) => ({ p: HOME_PRODUCTS.find((h) => h.id === id)!, what }),
+);
 
-// One card or row: an external product opens its own site in a new tab.
-// Counted as "Product Click" { location: product id } by components/Tracker.tsx.
+// Counted as "Product Click" { location: product id } by components/Tracker.tsx; an external product opens in a new tab.
 function ProductLink({ p, className, style, children }: { p: (typeof HOME_PRODUCTS)[number]; className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
   const evt = { "data-evt": "Product Click", "data-evt-loc": p.id };
   return p.external ? (
@@ -28,51 +32,34 @@ function ProductLink({ p, className, style, children }: { p: (typeof HOME_PRODUC
   );
 }
 
-// How strongly the map fills a state: the head office, a state we work in, the next one.
-const TONE = { home: "#1257c9", on: "#8fb6fb", next: "#d6e4fd" } as const;
-
-// Three ticks on one line; only India-first needs its detail.
-const TRUST = [
-  ["Workflow-native", ""],
-  ["Hosted by us", ""],
-  ["India-first", "GST · PF · CMR"],
+// What an owner asks each evening, and what answers it. Each is a screen in the product today.
+const ASKS = [
+  ["Yield", "Did today's batch give what it should?", "The yield of every batch beside the yield you expected, by-products included."],
+  ["Dues", "Who owes me, and since when?", "Customers' dues by age, and what you owe your vendors."],
+  ["Stock", "What is lying in my godown?", "Raw material, finished goods, bags and spares, in weight and in rupees."],
+  ["Cost", "What did a quintal cost me?", "Material, power, labour and packing, set against the price it sold at."],
 ];
 
-
-// The hero's product stage: the four Svasamm One products, each with its real screens
-// (Mithun, 19 Nov 2026). Order = the logos' order; slide 0 is what the server renders.
-const STAGE: HeroSlide[] = [
-  { id: "millingo", phrase: "rice mill", line: "Millingo — paddy in at the gate, rice out to the depot, and the CMR you still owe, to the day.",
-    desk: { src: SCREENS.millingoToday.src, alt: "Millingo — a rice-mill owner's morning: CMR still owed, lorries at the gate" } },
-  { id: "lucoze", phrase: "hospital", line: "Lucoze — OPD, beds, billing, lab and pharmacy for clinics and hospitals, on one record.",
-    desk: { src: SCREENS.lucozeBeds.src, alt: "Lucoze — the hospital bed board, ward by ward" } },
-  { id: "t4suite", phrase: "CA firm", line: "T4Suite — every client's deadlines, the team's tasks and time, and the bills, in one practice.",
-    desk: { src: SCREENS.t4suiteDashboard.src, alt: "T4Suite — a CA firm's dashboard of tasks and due dates" } },
-  { id: "hrms", phrase: "team", line: "Svasamm People — attendance on the phone, leave, and payroll with PF, ESI and PT done.",
-    desk: { src: SCREENS.peopleMonthEnd.src, alt: "Svasamm People — month end: attendance closed, payroll ready" },
-    phone: { src: SCREENS.peoplePhoneToday.src, alt: "Svasamm People on a worker's phone — punched in, leave and pay" } },
-].map((x) => {
-  const p = HOME_PRODUCTS.find((h) => h.id === x.id)!;
-  return { ...x, name: p.name, href: p.href, external: !!p.external, colour: ONE[x.id].fill, logo: <ProductLogo id={x.id} size={15} /> };
-});
+// How strongly the map fills a state: the head office, a state we work in, the next one.
+const TONE = { home: "#1257c9", on: "#8fb6fb", next: "#d6e4fd" } as const;
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      // "Svasamm One" in the title (Mithun, 10 Nov 2026): the umbrella had no page that ranked for
-      // anything but the brand. Its own page and launch post wait for v1.0.0.
-      "Svasamm One — Rice Mill, CA Firm, Hospital & HR Software",
+      // Mills in general (Mithun, 26 Dec 2026). "Rice mill software" stays the Millingo page's search: in the
+      // 90 days before, this page showed for no search with "mill" in it, so nothing was given up here.
+      "Svasamm One — Software for Agro Processing Mills",
   },
   description:
-    "Svasamm One: Millingo for rice mills, T4Suite for CA firms, Lucoze for hospitals and Svasamm People for HR and payroll, in one app. Built in India.",
+    "Run your rice, flour, dal, oil or poha mill from the gate to the accounts: purchase, stock, production, sales, GST and the books in one place. Built in India.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     siteName: "Svasamm",
-    title: "Svasamm One — Rice Mill, CA Firm, Hospital & HR Software",
+    title: "Svasamm One — Software for Agro Processing Mills",
     description:
-      "Purpose-built vertical ERPs and platform modules for Indian operations. Millingo, T4Suite, Lucoze, DMS and more.",
+      "Run your whole mill from the gate to the accounts: purchase, stock, production, sales, GST and the books in one place.",
     url: "/",
     images: [
       {
@@ -92,173 +79,62 @@ export default function Home() {
     <>
       <JsonLd data={HOME_JSONLD} />
       <SiteHeader active="home" />
-      <main id="main" className="flex-1">
-        {/* HERO — brand-50 wash + product-suite panel */}
-        <section
-          className="pp-hero-wash"
-          style={{ borderBottom: "1px solid var(--sv-line)" }}
-        >
-          <HeroStage slides={STAGE}>
-              <p
-                className="sv-muted"
-                style={{
-                  fontSize: 18,
-                  lineHeight: 1.62,
-                  maxWidth: "50ch",
-                  margin: "0 0 34px",
-                }}
-              >
-                Svasamm builds vertical ERPs and business platforms — for rice
-                mills, CA firms, hospitals and the people who work in them —
-                configured to your workflow instead of forcing you into someone
-                else&apos;s, on one API, hosted by us in India: Millingo opens in a browser, so there is no server to keep at the mill.
-              </p>
-              <div
-                style={{
-                  display: "flex",
-                  gap: 12,
-                  flexWrap: "wrap",
-                  marginBottom: 40,
-                }}
-              >
-                <Link href={SOLUTIONS} className="sv-btn sv-btn-primary sv-btn-lg">
-                  Explore solutions <Icon name="ph-arrow-right" size={17} />
-                </Link>
-                <Link href={CONTACT} className="sv-btn sv-btn-secondary sv-btn-lg">
-                  Book a walkthrough
-                </Link>
-              </div>
-              <div style={{ display: "flex", gap: 22, flexWrap: "wrap" }}>
-                {TRUST.map(([t, s]) => (
-                  <div
-                    key={t}
-                    style={{ display: "flex", alignItems: "center", gap: 9 }}
-                  >
-                    <Icon
-                      name="ph-check"
-                      size={17}
-                      style={{ color: "var(--sv-teal)", flex: "none" }}
-                    />
-                    <span style={{ fontSize: 14, color: "var(--sv-ink-2)" }}>
-                      <strong style={{ color: "var(--sv-ink)", fontWeight: 600 }}>
-                        {t}
-                      </strong>
-                      {s && ` · ${s}`}
-                    </span>
-                  </div>
-                ))}
-              </div>
+      <main id="main" className="flex-1 ml">
+        <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
+          <HeroStage modules={HOME_MODULES} first={HOME_FIRST}>
+            <span className="ml-kick">For agro processing mills</span>
+            <h1 style={{ margin: "0 0 18px", maxWidth: "14ch" }}>
+              Run your whole mill <span className="ml-hl">from the gate to the accounts.</span>
+            </h1>
+            <p style={{ fontSize: 19, lineHeight: 1.55, color: "var(--sv-text)", margin: "0 0 26px", maxWidth: "42ch" }}>
+              Weigh the lorry once. That weight reaches the <strong>bill</strong>, the <strong>batch</strong>, the{" "}
+              <strong>stock</strong> and the <strong>books</strong>, with nothing written twice.
+            </p>
+            <div className="ml-row">
+              <Link href={CONTACT} className="sv-btn sv-btn-primary sv-btn-lg">Book a walkthrough</Link>
+              <Link href={TOUR} className="sv-btn sv-btn-secondary sv-btn-lg" data-evt="Tour Click" data-evt-loc="home-hero">Take the tour</Link>
+            </div>
           </HeroStage>
         </section>
 
-        {/* PRODUCTS — the Svasamm One products once, each with its real screen; the rest below */}
-        <section
-          id="products"
-          style={{
-            padding: "88px 0",
-            background: "var(--sv-bg-subtle)",
-            borderTop: "1px solid var(--sv-line)",
-            borderBottom: "1px solid var(--sv-line)",
-          }}
-        >
+        <section id="products" className="ml-sec">
           <div className="sv-wrap">
-            <div className="sv-eyebrow">Our solutions</div>
-            <h2 style={{ margin: "0 0 36px" }}>One platform, purpose-built products</h2>
-            <div
-              className="sv-two"
-              style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}
-            >
-              {one.map((p) => {
-                const c = ONE[p.id];
-                return (
-                  <ProductLink
-                    key={p.id}
-                    p={p}
-                    className="sv-card sv-card-i"
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      padding: 0,
-                      overflow: "hidden",
-                      color: "var(--sv-ink)",
-                      borderTop: `4px solid ${c.fill}`,
-                    }}
-                  >
-                    <img
-                      src={c.card.src}
-                      alt={c.card.caption}
-                      loading="lazy"
-                      style={{
-                        display: "block",
-                        width: "100%",
-                        aspectRatio: "12 / 5",
-                        objectFit: "cover",
-                        objectPosition: "top left",
-                        borderBottom: "1px solid var(--sv-line)",
-                      }}
-                    />
-                    <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1, gap: 8 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                        <h3 style={{ margin: 0, lineHeight: 0 }}>
-                          <ProductLogo id={p.id} size={20} />
-                        </h3>
-                        <span
-                          className="sv-tag"
-                          style={{ marginLeft: "auto", color: c.ink, background: c.wash, borderColor: c.wash }}
-                        >
-                          {p.badge ?? p.short}
-                        </span>
-                      </div>
-                      <p className="sv-muted" style={{ fontSize: 15, lineHeight: 1.55, flex: 1, margin: 0 }}>
-                        {p.blurb}
-                      </p>
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 6,
-                          fontWeight: 500,
-                          fontSize: 15,
-                          color: c.ink,
-                        }}
-                      >
-                        {p.cta} <Icon name={p.ctaIcon} size={14} />
-                      </span>
-                    </div>
-                  </ProductLink>
-                );
-              })}
-            </div>
-            <div className="sv-eyebrow" style={{ margin: "40px 0 12px", color: "var(--sv-ink-3)" }}>
-              Also built for clients
-            </div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: 12,
-              }}
-            >
-              {also.map((p) => (
-                <ProductLink
-                  key={p.id}
-                  p={p}
-                  className="sv-card sv-card-i"
-                  style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", color: "var(--sv-ink)" }}
-                >
-                  <Icon name={p.icon} size={18} style={{ color: "var(--sv-ink-3)", flex: "none" }} />
-                  <span style={{ minWidth: 0 }}>
-                    <span style={{ display: "block", fontWeight: 600, fontSize: 15 }}>{p.name}</span>
-                    <span style={{ display: "block", fontSize: 13.5, color: "var(--sv-ink-3)" }}>{p.short}</span>
-                  </span>
-                </ProductLink>
+            <h2>Which mill do you run?</h2>
+            <p className="ml-lead">The same purchase, stock, sales and accounts, set up for what goes in and what comes out.</p>
+            <MillCards mills={MILLS} />
+          </div>
+        </section>
+
+        <section className="ml-sec ml-alt">
+          <div className="sv-wrap">
+            <h2>What the owner knows every evening</h2>
+            <p className="ml-lead">Without calling the munim, and without waiting for the month to close.</p>
+            <div className="ml-g">
+              {ASKS.map(([k, q, a]) => (
+                <div key={k} className="ml-box">
+                  <span className="ml-big">{k}</span>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
+        <section className="ml-sec">
+          <div className="sv-wrap">
+            <div className="ml-band">
+              <div>
+                <h2>Follow one lorry through the mill</h2>
+                <p>A guided tour of the screens. No form, no call.</p>
+              </div>
+              <Link href={TOUR} className="sv-btn sv-btn-inv sv-btn-lg" data-evt="Tour Click" data-evt-loc="home">Start the tour</Link>
+            </div>
+          </div>
+        </section>
+
         {/* WHERE WE WORK — the states on a map of India, each linked to its guide */}
-        <section id="regions" style={{ padding: "88px 0" }}>
+        <section id="regions" className="ml-alt" style={{ padding: "72px 0" }}>
           <div
             className="sv-wrap sv-two"
             style={{
@@ -273,11 +149,10 @@ export default function Home() {
               <h2 style={{ margin: "0 0 16px", maxWidth: "18ch" }}>
                 Rooted in West Bengal. Serving India.
               </h2>
-              <p className="sv-muted" style={{ fontSize: 16, margin: "0 0 24px" }}>
+              <p style={{ fontSize: 16.5, lineHeight: 1.6, color: "var(--sv-text)", margin: "0 0 24px" }}>
                 Our office is in Hooghly, West Bengal. Rice-mill rules change at every
                 state line — procurement, gunny, CMR delivery — so we work through them
-                state by state, starting with the eastern belt. T4Suite, Lucoze and
-                Svasamm People serve a firm anywhere in India, in the cloud.
+                state by state, starting with the eastern belt.
               </p>
               <div className="flex flex-col" style={{ gap: 2, marginBottom: 22 }}>
                 {REGIONS.map((r) => {
@@ -360,23 +235,48 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="ml-sec" id="connected">
+          <div className="sv-wrap">
+            <h2>On your phone, on WhatsApp, on the GST portal and in Tally</h2>
+            <p className="ml-lead">{NEXT_LINE}</p>
+            <div className="ml-g">
+              {MILLINGO_NEXT.map((x) => (
+                <div key={x.id} className="ml-box">
+                  <span className="ml-ic" style={{ "--c": "#0d449e", "--w": "#dbe8ff" } as React.CSSProperties}><Icon name={x.icon} size={24} /></span>
+                  <h3>{x.name}</h3>
+                  <p>{x.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ml-sec ml-alt" id="cmr-states">
+          <div className="sv-wrap">
+            <h2>Government rice (CMR), in every state that buys paddy</h2>
+            <p className="ml-lead">
+              Millingo covers custom milling in all {CMR_STATES.length} states, and in {CMR_UTS.join(" and ")}. {CMR_HOW}
+            </p>
+            <ul className="ml-states">
+              {CMR_STATES.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+        </section>
+
         {/* WHY */}
         <section
           id="why"
           style={{
-            padding: "88px 0",
-            background: "var(--sv-bg-subtle)",
-            borderTop: "1px solid var(--sv-line)",
-            borderBottom: "1px solid var(--sv-line)",
+            padding: "72px 0",
           }}
         >
           <div className="sv-wrap">
-            <div style={{ maxWidth: "60ch", marginBottom: 44 }}>
+            <div style={{ maxWidth: "60ch", marginBottom: 36 }}>
               <div className="sv-eyebrow">Why Svasamm</div>
               <h2 style={{ margin: "0 0 14px" }}>
                 Engineered for teams that evaluate carefully
               </h2>
-              <p className="sv-muted" style={{ fontSize: 17, margin: 0 }}>
+              <p className="ml-lead" style={{ margin: 0 }}>
                 What the products are built on — each opens the detail.
               </p>
             </div>
@@ -432,46 +332,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA BAND — navy deep field */}
-        <section style={{ padding: "88px 0" }}>
+        <section style={{ padding: "0 0 30px" }}>
           <div className="sv-wrap">
-            <div
-              className="sv-field-deep"
-              style={{ padding: "66px 48px", textAlign: "center" }}
-            >
-              <h2 style={{ margin: "0 auto 16px", maxWidth: "22ch" }}>
-                Tell us what you run. We&apos;ll show you the fit.
-              </h2>
-              <p
-                style={{
-                  fontSize: 17,
-                  color: "rgba(255,255,255,.72)",
-                  margin: "0 auto 34px",
-                  maxWidth: "56ch",
-                }}
-              >
-                A short walkthrough with the people who build the software — not
-                a sales script. We&apos;ll map your workflow to a product and be
-                honest about where it fits.
+            <p style={{ fontWeight: 600, fontSize: 15, color: "var(--sv-ink-3)", margin: "0 0 12px" }}>Also from Svasamm</p>
+            <div className="ml-g" style={{ "--n": 3 } as React.CSSProperties}>
+              {ALSO.map(({ p, what }) => (
+                <ProductLink key={p.id} p={p} className="sv-card sv-card-i" style={{ padding: "13px 16px", fontSize: 15, color: "var(--sv-ink)" }}>
+                  <strong>{p.name}</strong> <span style={{ color: "var(--sv-ink-3)" }}>· {what}</span>
+                </ProductLink>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section style={{ padding: "30px 0 72px" }}>
+          <div className="sv-wrap">
+            <div className="sv-field-deep" style={{ padding: "54px 28px", textAlign: "center" }}>
+              <h2 style={{ margin: "0 auto 14px", maxWidth: "22ch" }}>Show us one day at your mill. We will show it on the screen.</h2>
+              <p style={{ fontSize: 18, color: "#d6e2f5", margin: "0 auto 26px", maxWidth: "50ch" }}>
+                With the people who build it, and a plain answer where it does not fit.
               </p>
-              <div
-                style={{
-                  display: "flex",
-                  gap: 12,
-                  justifyContent: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">
-                  Book a walkthrough <Icon name="ph-arrow-right" size={17} />
-                </Link>
-                <Link
-                  href={SOLUTIONS}
-                  className="sv-btn sv-btn-inv-outline sv-btn-lg"
-                >
-                  Browse all solutions
-                </Link>
-              </div>
+              <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">Book a walkthrough</Link>
             </div>
           </div>
         </section>

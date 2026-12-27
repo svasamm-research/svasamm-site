@@ -219,6 +219,13 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - Do NOT state unverified metrics (no "300% ROI / 50+ clients / ISO 27001"); no "Videozjet".
 
 ## Key files
+- **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page speaks to agro processing mills in
+  general: no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
+  pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their
+  pages: `lib/mills.ts`; flour, dal, oil and poha copy: `lib/mill-pages.ts` (figures are the owner guides': change both).
+  `/pricing` = Millingo's plan cards first (`lib/millingo-plans.ts`), `/pricing/features` = `lib/millingo-features.ts`,
+  only what the software does today. A WhatsApp count never appears without `WHATSAPP_FROM`. `.ml-*` styles, `--sv-text`.
+  CMR states: `lib/cmr-states.ts`, all 20 by name; "covered" everywhere, "built in" only for West Bengal and Uttar Pradesh.
 - **`ONE` and `INDUSTRIES` in `lib/site.ts` (v4 tunes, 11 Oct 2026).** `ONE` = the products on Svasamm One,
   each with its kit colour and a real screen in `public/screens/`; being in `ONE` is what puts a product in
   the home hero, the home cards, the menu's "Svasamm One products" column and the footer — everything else

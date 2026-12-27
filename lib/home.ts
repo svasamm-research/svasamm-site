@@ -51,7 +51,7 @@ export const WHYS = [
   { icon: "ph-sliders-horizontal", title: "Built for your workflow", body: "Each product starts from how its industry already works. Your firm makes a short list of choices, once, in the order the work needs them.", href: "/pages/configured-to-your-workflow.html" },
   { icon: "ph-hard-drives", title: "Hosted by us, in India", body: "We host it for you; it opens in a browser, so there is no server to keep at the mill. The database itself keeps each firm’s data apart.", href: "/pages/hosting-and-your-data.html" },
   { icon: "ph-plugs-connected", title: "One open API", body: "Every screen runs on the same REST API. Access for your own systems is being added.", href: "/pages/api-and-integrations.html" },
-  { icon: "ph-flag", title: "India-first compliance", body: "PF, ESI, professional tax, TDS, GST returns and CMR built in — and ABDM coming with Lucoze.", href: "/pages/india-compliance.html" },
+  { icon: "ph-flag", title: "India-first compliance", body: "PF, ESI, professional tax, TDS, GST returns and CMR are built in.", href: "/pages/india-compliance.html" },
 ];
 
 export const HOME_JSONLD = [

@@ -3,7 +3,7 @@
 // Replace BOTH for each release, from web-dev: python3 tools/seo_release.py OLD_OUT NEW_OUT --date <day>
 // (it compares the live build with this one and fails while a changed page's date is older than the day).
 // A page left out next time falls back to its own date, so first move this day into that page's `changed`.
-export const RELEASE_DAY = "2026-12-26";
+export const RELEASE_DAY = "2026-12-28"; // v0.22.0, everything since v0.17.0 in one release
 export const RELEASE_CHANGED = new Set([
   "/pages/rice-mill-setup-cost.html",
   "/pages/dal-mill-business.html",
@@ -11,18 +11,25 @@ export const RELEASE_CHANGED = new Set([
   "/pages/rice-mill-machines.html",
   "/pages/weighbridge-software.html",
   "/pages/flour-dal-oil-mill-software.html",
-  "/pages/flour-mill-business.html",
+  "/pages/dal-mill-software.html",
+  "/pages/oil-mill-software.html",
+  "/pages/flour-mill-software.html",
+  "/pages/poha-mill-software.html",
+  "/pricing/features",
+  "/pricing",
   "/pages/millingo.html",
+  "/pages/flour-mill-business.html",
+  "/",
   "/resources",
   "/pages/poha-mill-business.html",
   "/pages/rice-mill-software-price.html",
   "/pages/contact.html",
-  "/pricing",
+  "/pages/india-compliance.html",
   "/pages/millingo-vs-samadhan.html",
+  "/pages/best-rice-mill-software.html",
   "/pages/erp-for-food-industry.html",
   "/pages/millingo-vs-dataman.html",
   "/pages/gunny-bags-cmr-state-by-state.html",
-  "/pages/best-rice-mill-software.html",
   "/pages/physical-stock-verification.html",
   "/pages/punjab-release-order-paddy-allotment.html",
   "/pages/cmr-out-turn-shortfall-moisture.html",

@@ -2,15 +2,17 @@
 // Rs 5,500 and the tiers by feature). Every page that states the price reads this file. The figures' home is
 // svasamm-platform/docs/console/pricing.md: change both together.
 // ⛔ Every feature is in every plan; only capacity differs. Enterprise shows no figure: it is priced after a
-// discussion and a visit. The one-time configuration is never given a figure on the site. WhatsApp allowances
-// are not shown: Millingo sends none yet, and nothing unbuilt is offered beside the price (Mithun, 25 Dec 2026).
-export type MillingoPlan = { name: string; rice: string; month?: number; year?: number };
+// discussion and a visit. The one-time configuration is never given a figure on the site. The WhatsApp allowance is
+// shown on /pricing and /pricing/features ONLY, and always with WHATSAPP_FROM: Millingo sends none until v0.18.0
+// (Mithun, 26 Dec 2026: "Show, with one line"). `paddy` is the rice at 67% out-turn, the government's CMR ratio.
+export type MillingoPlan = { name: string; rice: string; paddy: string; whatsapp: string; month?: number; year?: number };
+export const WHATSAPP_FROM = "WhatsApp sending starts with version 0.18.0.";
 
 export const MILLINGO_PLANS: MillingoPlan[] = [
-  { name: "Starter", rice: "Up to 16", month: 2499, year: 24990 },
-  { name: "Growth", rice: "Up to 40", month: 5999, year: 59990 },
-  { name: "Scale", rice: "Up to 80", month: 11999, year: 119990 },
-  { name: "Enterprise", rice: "Over 80" },
+  { name: "Starter", rice: "Up to 16", paddy: "About 24 tonnes", whatsapp: "1,000", month: 2499, year: 24990 },
+  { name: "Growth", rice: "Up to 40", paddy: "About 60 tonnes", whatsapp: "3,000", month: 5999, year: 59990 },
+  { name: "Scale", rice: "Up to 80", paddy: "About 120 tonnes", whatsapp: "6,000", month: 11999, year: 119990 },
+  { name: "Enterprise", rice: "Over 80", paddy: "More than that", whatsapp: "As needed" },
 ];
 
 const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;

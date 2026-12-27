@@ -7,6 +7,13 @@ import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
+import { HOME_MODULES } from "../../lib/home-modules";
+import { MILLS } from "../../lib/mills";
+import { MILLINGO_NEXT } from "../../lib/millingo-next";
+import { CMR_STATES } from "../../lib/cmr-states";
+import { MILL_PAGE_BY_SLUG } from "../../lib/mill-pages";
+import { MILLINGO_FEATURES } from "../../lib/millingo-features";
+import { WHATSAPP_FROM } from "../../lib/millingo-plans";
 import { RELEASE_CHANGED, RELEASE_DAY } from "../../lib/release-changed";
 
 const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
@@ -350,10 +357,10 @@ for (const [slug, m] of Object.entries(PRODUCT_MOMENTS)) {
     const box = page.locator("main aside[data-product-moment]");
     await expect(box).toHaveCount(1);
     await expect(box).toContainText(m.text);
-    // Jaggery's box leads to the food hub, the four other mills' to the mill software page (svasamm#128),
+    // Jaggery's box leads to the food hub, the four other mills' each to its own software page (svasamm#150),
     // every other box to Millingo.
     const to = slug === "jaggery-plant" ? "/pages/erp-for-food-industry.html"
-      : FOOD_GUIDE_SLUGS.has(slug) ? "/pages/flour-dal-oil-mill-software.html" : "/pages/millingo.html";
+      : FOOD_GUIDE_SLUGS.has(slug) ? `/pages/${slug.replace("business", "software")}.html` : "/pages/millingo.html";
     await expect(box.locator(`a[href="${to}"]`)).toHaveCount(1);
     // WS-18: a Millingo guide's box leads with the demo request, and the guide ends on it too.
     if (!FOOD_GUIDE_SLUGS.has(slug)) {
@@ -497,10 +504,10 @@ test("no page carries a double-escaped ampersand", () => {
 test("food owner guides: guide bar, product box, linked from the hub", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business"]) {
-    // Four mills lead to the mill software page (25 Dec 2026, svasamm#128); jaggery still leads to the hub.
+    // Four mills lead each to its own software page (26 Dec 2026, svasamm#150); jaggery still leads to the hub.
     const [words, to] = slug === "jaggery-plant"
       ? [/See how Svasamm One for food does it/, "/pages/erp-for-food-industry.html"]
-      : [/See how Svasamm One for your mill does it/, "/pages/flour-dal-oil-mill-software.html"];
+      : [/See how Svasamm One for your mill does it/, `/pages/${slug.replace("business", "software")}.html`];
     await page.goto(`/pages/${slug}.html`);
     const box = page.locator("[data-product-moment]");
     await expect(box).toHaveCount(1);
@@ -721,10 +728,10 @@ test("every product screen's URL carries its file's content hash", async ({ page
   const { createHash } = await import("node:crypto");
   const hash = (f: string) => createHash("sha256").update(readFileSync(`public/screens/${f}.webp`)).digest("hex").slice(0, 8);
   await page.goto("/");
-  await expect(page.locator(`img[src="/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}"]`).first()).toBeAttached();
+  await expect(page.locator(`img[src="/screens/mod-production.webp?v=${hash("mod-production")}"]`).first()).toBeAttached();
   await page.goto("/ae");
   await expect(page.locator(`img[src="/screens/finance-ageing-aed.webp?v=${hash("finance-ageing-aed")}"]`).first()).toBeAttached();
-  const res = await page.request.get(`/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}`);
+  const res = await page.request.get(`/screens/mod-production.webp?v=${hash("mod-production")}`);
   expect(res.status()).toBe(200);
 });
 
@@ -870,5 +877,89 @@ test("a page this release changed carries the release's day in the sitemap", asy
     const m = xml.match(new RegExp(`<loc>https://svasamm\\.com${path.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>([\\d-]{10})`));
     expect(m?.[1], path).toBeTruthy();
     expect(m![1] >= RELEASE_DAY, `${path} ${m![1]}`).toBe(true);
+  }
+});
+
+// The home page speaks to agro processing mills (Mithun, 26 Dec 2026, svasamm#141): the mill's modules in the hero, a card
+// for each mill, no price and no "Coming" label.
+test("home: fifteen modules in the hero, a card for each mill, no price and no Coming", async ({ page }) => {
+  const bad: string[] = [];
+  page.on("response", (r) => { if (r.url().includes("/screens/") && r.status() !== 200) bad.push(r.url()); });
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Run your whole mill from the gate to the accounts.");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(HOME_MODULES.length);
+  await expect(page.locator(".hs-desk img")).toHaveCount(2); // the one shown and the next, never all fifteen
+  for (const m of HOME_MODULES) {
+    await page.getByRole("tab", { name: m.name, exact: true }).click();
+    await expect(page.locator(".hs-line")).toContainText(m.line);
+    await expect.poll(() => page.locator(".hs-desk img.hs-on").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), m.id).toBe(true);
+  }
+  expect(bad).toEqual([]);
+  for (const m of MILLS) await expect(page.locator(`#products a[href="${m.href}"]`)).toHaveCount(1);
+  await expect(page.locator("main")).not.toContainText(/₹|coming soon|\bComing\b/i);
+  const top = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect.poll(() => page.locator(".hs-desk img.hs-on").evaluate((i: HTMLImageElement) => i.currentSrc)).toContain("-phone.webp");
+  await page.setViewportSize(top);
+});
+
+// 26 Dec 2026, svasamm#142: the features have a page of their own, and the WhatsApp counts never stand without their line.
+test("pricing: features on their own page, WhatsApp counts always say when sending starts", async ({ page }) => {
+  await page.goto("/pricing");
+  for (const n of ["1,000", "3,000", "6,000"]) await expect(page.locator("main")).toContainText(`${n} WhatsApp messages a month`);
+  await expect(page.locator("main")).toContainText(WHATSAPP_FROM);
+  await page.getByRole("link", { name: "See all features" }).click();
+  await expect(page).toHaveURL(/\/pricing\/features$/);
+  await expect(page.locator("main")).toContainText("from version 0.18.0");
+  const items = MILLINGO_FEATURES.flatMap((d) => d.items);
+  await expect(page.locator(".ml-ft td svg")).toHaveCount(items.length * 4);
+  for (const d of MILLINGO_FEATURES) await expect(page.locator(`#${d.id}`)).toHaveText(d.name);
+  // Not built yet, so never beside a price (web-dev docs/rice-mill-competitors.md).
+  await expect(page.locator("main")).not.toContainText(/weighing scale|broker|labour gang/i);
+});
+
+// One software page a mill (Mithun, 26 Dec 2026, svasamm#150). Its lot adds up, and it says what is set up, not ready.
+test("each mill's software page: its lot adds up, set-up is called set-up, links to its guide and the other mills", async ({ page }) => {
+  const kg = (s: string) => Number(s.match(/([\d,]+) kg/)![1].replace(/,/g, ""));
+  for (const m of Object.values(MILL_PAGE_BY_SLUG)) {
+    const more = [...m.lot.out[1].matchAll(/([\d,]+) kg/g)].reduce((t, x) => t + Number(x[1].replace(/,/g, "")), 0);
+    expect(kg(m.lot.out[0]) + more + kg(m.lot.gone[0]), m.id).toBe(kg(m.lot.input[0]));
+    await page.goto(`/pages/${m.id}-mill-software.html`);
+    await expect(page.getByRole("heading", { name: "We set up for your mill" })).toBeVisible();
+    await expect(page.locator(`main a[href="${m.guide.href}"]`)).toHaveCount(1);
+    for (const o of MILLS.filter((x) => x.id !== m.id)) await expect(page.locator(`main a[href="${o.href}"]`)).toHaveCount(1);
+    expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ")).toContain('"FAQPage"');
+  }
+  await page.goto("/pages/flour-dal-oil-mill-software.html");
+  for (const m of Object.values(MILL_PAGE_BY_SLUG)) await expect(page.locator(`main a[href="/pages/${m.id}-mill-software.html"]`).first()).toBeAttached();
+});
+
+// "Covered" is true of every state, "built in" only of West Bengal and Uttar Pradesh (lib/cmr-states.ts).
+test("no page says Odisha's CMR rules are built in", async () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(html|txt)$/.test(e.name) ? [`${d}/${e.name}`] : []);
+  expect(walk("out").filter((f) => /and Odisha((['’]|&#x27;)s)? (CMR rules|rules|are built)/.test(readFileSync(f, "utf8")))).toEqual([]);
+});
+
+// CMR is covered in all 20 paddy-buying states, by name, and each place says how another state's figures get in (26 Dec 2026).
+test("CMR: every state is named wherever the cover is told, with how it is set up", async ({ page }) => {
+  expect(CMR_STATES).toHaveLength(20);
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/pages/india-compliance.html", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/&#x27;/g, "'");
+    for (const s of CMR_STATES) expect(text.includes(s), `${path}: ${s}`).toBe(true);
+    expect(text, path).toMatch(/figures come filled in/);
+  }
+});
+
+// Phone app, WhatsApp, e-invoice and Tally are shown (Mithun, 26 Dec 2026), and until each is live its version stands beside it.
+test("phone, WhatsApp, e-invoice and Tally: shown on four pages, each with the version it starts in", async ({ page }) => {
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/<!-- -->/g, "");
+    for (const x of MILLINGO_NEXT) {
+      expect(text.toLowerCase(), `${path} ${x.id}`).toContain(x.name.toLowerCase());
+      if (x.from) expect(text, `${path} ${x.id}`).toContain(x.from);
+    }
   }
 });
