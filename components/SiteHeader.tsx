@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./IconClient";
@@ -99,6 +99,16 @@ function MegaItem({ p }: { p: NavProduct }) {
         </span>
       </span>
     </ProductLink>
+  );
+}
+
+// A product's guided tour, on its own line under the product (svasamm#137).
+function TourLink({ p, left }: { p: NavProduct; left: number }) {
+  return (
+    <Link href={p.tour!} className="svh-item" data-evt="Tour Click" data-evt-loc="menu"
+      style={{ display: "flex", alignItems: "center", gap: 7, padding: `8px 11px 8px ${left}px`, marginTop: -4, fontSize: 14, fontWeight: 500, color: "var(--sv-brand)" }}>
+      <Icon name="ph-play" size={14} /> {p.name} guided tour
+    </Link>
   );
 }
 
@@ -217,7 +227,10 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               </div>
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {one.map((p) => (
-                  <MegaItem key={p.id} p={p} />
+                  <Fragment key={p.id}>
+                    <MegaItem p={p} />
+                    {p.tour && <TourLink p={p} left={59} />}
+                  </Fragment>
                 ))}
               </div>
             </div>
@@ -426,8 +439,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           <div className="sv-eyebrow">Svasamm One</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
             {one.map((p) => (
+              <Fragment key={p.id}>
               <ProductLink
-                key={p.id}
                 p={p}
                 className="svh-item flex items-center"
                 style={{
@@ -445,6 +458,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                 {p.name}
                 {p.external ? " ↗" : ""}
               </ProductLink>
+              {p.tour && <TourLink p={p} left={46} />}
+              </Fragment>
             ))}
           </div>
           {[

@@ -5,6 +5,7 @@ import {
   Wheat, HeartPulse, Truck, Layers, Users, Handshake, Headset, Megaphone, GraduationCap, CalendarCheck, Package,
   // the menus' business, country and industry rows
   Soup, SquareKanban, Earth, Globe, MapPin, Building2, Map, Briefcase, HardHat, Store, Scale, Factory, Warehouse,
+  Play,
   type LucideIcon,
 } from "lucide-react";
 
@@ -12,7 +13,7 @@ import {
 // Same Lucide switch + `ph-*` compatibility as components/Icon.tsx. Keep in sync with island usage.
 const MAP = {
   "ph-arrow-right": ArrowRight, "ph-caret-down": ChevronDown,
-  "ph-check": Check, "ph-list": Menu, "ph-x": X, "ph-plus": Plus, "ph-minus": Minus,
+  "ph-play": Play, "ph-check": Check, "ph-list": Menu, "ph-x": X, "ph-plus": Plus, "ph-minus": Minus,
   "ph-grains": Wheat, "ph-heartbeat": HeartPulse, "ph-truck": Truck, "ph-stack": Layers,
   "ph-users-three": Users, "ph-handshake": Handshake, "ph-headset": Headset, "ph-megaphone": Megaphone,
   "ph-graduation-cap": GraduationCap, "ph-calendar-check": CalendarCheck, "ph-package": Package,

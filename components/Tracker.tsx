@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { track, rememberCta, notePage } from "@/lib/track";
+import { track, rememberCta, rememberSolution, notePage } from "@/lib/track";
 
 // One listener for every visitor action the site counts (15 Oct 2026). Names match
 // lucoze-website and t4suite-site so one Plausible report reads across all three; each
@@ -44,6 +44,9 @@ export default function Tracker() {
         send("Outbound Click", { location: new URL(href).host });
     };
     document.addEventListener("click", onClick);
+
+    const solution = document.querySelector<HTMLElement>("[data-solution]")?.dataset.solution;
+    if (solution) rememberSolution(solution);
 
     if (document.querySelector("[data-404]")) send("404", { location: document.referrer });
 

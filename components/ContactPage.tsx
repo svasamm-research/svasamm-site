@@ -33,12 +33,11 @@ export default function ContactPage() {
         </div>
       </div>
       <div
-        className="sv-wrap pp-two"
+        className="sv-wrap pp-two ct-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
-          gap: 56,
-          padding: "48px 24px 80px",
+          columnGap: 56,
           alignItems: "start",
         }}
       >
@@ -46,7 +45,7 @@ export default function ContactPage() {
           <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
             Get started
           </span>
-          <h1 style={{ margin: "0 0 18px", fontSize: 46, maxWidth: "17ch" }}>
+          <h1 style={{ margin: "0 0 18px", fontSize: "clamp(30px, 7.5vw, 46px)", maxWidth: "17ch" }}>
             Tell us what you run. We&apos;ll show you the fit.
           </h1>
           <p
@@ -54,7 +53,7 @@ export default function ContactPage() {
             style={{
               fontSize: 17.5,
               lineHeight: 1.62,
-              margin: "0 0 34px",
+              margin: 0,
               maxWidth: "48ch",
             }}
           >
@@ -62,9 +61,12 @@ export default function ContactPage() {
             sales script. We&apos;ll map your workflow to a product and be
             honest about where it fits.
           </p>
+        </div>
+        <div className="ct-form"><ContactForm /></div>
+        <div className="ct-details">
           <p
             className="sv-muted"
-            style={{ fontSize: 15, lineHeight: 1.6, margin: "-14px 0 30px", maxWidth: "48ch" }}
+            style={{ fontSize: 15, lineHeight: 1.6, margin: "0 0 30px", maxWidth: "48ch" }}
           >
             Outside India? Yes, we serve businesses in other countries too.
             Your currency, tax and payroll rules are set up during
@@ -192,7 +194,6 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-        <ContactForm />
       </div>
     </section>
   );

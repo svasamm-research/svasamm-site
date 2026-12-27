@@ -9,6 +9,8 @@ import { isIndexed } from "@/lib/indexing";
 import { PRODUCT_MOMENTS, MOMENTS_CHANGED } from "@/lib/product-moments";
 import { ARTICLE_DEPTH } from "@/lib/article-depth";
 import { GLOBAL_PRODUCT_BY_SLUG } from "@/lib/global-pages";
+import { MILL_PAGE_BY_SLUG, MILL_PAGES_CHANGED } from "@/lib/mill-pages";
+import { RELEASE_CHANGED, RELEASE_DAY } from "@/lib/release-changed";
 
 // All indexable routes: home + legal + every /pages/*.html (products, articles, Solutions,
 // Contact). Canonicals come straight from each record's SEO, so the sitemap can't drift
@@ -39,11 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // The worldwide pages (2 Dec 2026): new urls beside the India pages.
     ...Object.values(GLOBAL_PRODUCT_BY_SLUG).map((g) => ({ url: g.seo.canonical, lastModified: "2026-12-02" })),
+    ...Object.values(MILL_PAGE_BY_SLUG).map((m) => ({ url: m.seo.canonical, lastModified: MILL_PAGES_CHANGED })),
     ...Object.values(CORE_BY_SLUG).map((c) => ({ url: c.seo.canonical, lastModified: SITE_CHANGED })),
     ...Object.values(JOURNEY_BY_SLUG).map((j) => ({ url: j.seo.canonical, lastModified: later(SITE_CHANGED, j.changed) })),
   ];
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: "2026-12-18", changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/resources`, lastModified: SITE_CHANGED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/team`, lastModified: SITE_CHANGED, changeFrequency: "monthly", priority: 0.5 },
@@ -54,8 +57,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/terms`, lastModified: "2026-10-01", changeFrequency: "yearly", priority: 0.3 },
     // Billing pages the payment provider (Cashfree) reviews before approving the account.
     { url: `${SITE_URL}/pricing`, lastModified: "2026-10-01", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/pricing/features`, lastModified: MILL_PAGES_CHANGED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/refund-policy`, lastModified: "2026-10-01", changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/shipping-policy`, lastModified: "2026-10-01", changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/delete-account`, lastModified: "2026-10-01", changeFrequency: "yearly", priority: 0.2 },
   ];
+  // What this release changed carries its day, whatever kind of page it is.
+  return entries.map((e) => {
+    const path = e.url.replace(SITE_URL, "") || "/";
+    const day = RELEASE_CHANGED.has(path) ? RELEASE_DAY : undefined;
+    return day ? { ...e, lastModified: later(String(e.lastModified), day) } : e;
+  });
 }

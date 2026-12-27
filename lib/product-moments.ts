@@ -64,10 +64,34 @@ export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
     text: "Millingo covers this list on one system: your CMR position against the paddy allotted, recovery against the figure you expect for each paddy type, by-products booked separately, moisture taken at the gate, and GST on open-market sales.",
     see: "See how Millingo runs an Odisha rice mill",
   },
+  // The rice mill owner guides (25 Dec 2026, svasamm#127).
+  "rice-mill-setup-cost": {
+    after: "What 100 tonnes of paddy gives you",
+    text: "Millingo records paddy in and rice, broken, bran and husk out for each batch, so a new mill knows its own recovery from the first week.",
+    see: "See how Millingo records a batch",
+  },
+  "rice-mill-machines": {
+    after: "After it is fitted: check it by the batch",
+    text: "Millingo shows each batch's recovery against the figure you expect for that paddy type, so a machine set wrong shows up as a number.",
+    see: "See how Millingo records a batch",
+  },
+  "weighbridge-software": {
+    after: "What 100 kg a lorry costs",
+    text: "In Millingo each weighment goes on one entry only, and the net weight goes straight into the purchase, the bill and the batch.",
+    see: "See what Millingo does after the gate",
+  },
   // The food owner guides (17 Nov 2026): each line says only what the food hub says.
   "flour-mill-business": {
     after: "Yield: what 100 kg of wheat should give you",
-    text: "Svasamm One runs a flour mill's purchase, stores, payroll and books today, so stock and sales are entered once. We build your intake and yield steps with you, on the pattern Millingo uses for rice.",
+    text: "Svasamm One runs a flour mill's purchase, stores, payroll and books today, so stock and sales are entered once. Your grinding steps, and the yield for each lot, are set up for your mill during onboarding.",
+  },
+  "dal-mill-business": {
+    after: "Yield: how much dal comes from 100 kg of tur",
+    text: "Svasamm One runs a dal mill's purchase, stores, payroll, GST bills and books. Your oiling, resting and splitting steps, and the yield for each lot, are set up for your mill during onboarding.",
+  },
+  "oil-mill-business": {
+    after: "Yield: oil and cake from 100 kg of mustard seed",
+    text: "Svasamm One runs an oil mill's purchase, stores, payroll, GST bills and books. Your pressing steps, and the oil and cake from each lot, are set up for your mill during onboarding.",
   },
   "jaggery-plant": {
     after: "Yield: about 10 kg of jaggery from 100 kg of cane",
@@ -75,7 +99,7 @@ export const PRODUCT_MOMENTS: Record<string, ProductMoment> = {
   },
   "poha-mill-business": {
     after: "Yield: 65 to 70 kg of poha from 100 kg of paddy",
-    text: "A poha mill starts where a rice mill starts: paddy by weight. Svasamm One runs your purchase, stores, payroll and books today, and we build your soak, roast and flake steps with you on Millingo's paddy pattern.",
+    text: "A poha mill starts where a rice mill starts: paddy by weight. Svasamm One runs your purchase, stores, payroll and books today. Your soak, roast and flake steps are set up for your mill during onboarding.",
   },
   "punjab-custom-milling-policy-2026-27": {
     after: "What the 90% line asks of your records",

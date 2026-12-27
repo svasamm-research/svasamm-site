@@ -71,11 +71,11 @@ const RAW_ARTICLES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "The Tribune, 5 September 2026", t: "— “Punjab's new policy for millers: Deliver 90% rice from 2025-26, be eligible for fresh paddy batch”." },
-          { b: "The Tribune, 3 October 2026", t: "— “Punjab CM Bhagwant Mann seeks urgent clearance of stocks ahead of paddy arrivals”." },
-          { b: "The Tribune, 9 October 2024", t: "— “Cabinet gives nod to online allocation of paddy to millers” (the 2024-25 policy)." },
-          { b: "The Tribune, 29 July 2022", t: "— “Punjab cabinet nod to tech-driven rice milling policy” (agencies and monitoring)." },
-          { b: "anaajkharid.in", t: "— Punjab's procurement portal: miller registration and FRK letters." },
+          { b: "The Tribune, 5 September 2026", t: "— “Punjab's new policy for millers: Deliver 90% rice from 2025-26, be eligible for fresh paddy batch”. [Read the report](https://www.tribuneindia.com/news/punjab/punjabs-new-policy-for-millers-deliver-90-rice-from-2025-26-be-eligible-for-fresh-paddy-batch/)" },
+          { b: "The Tribune, 3 October 2026", t: "— “Punjab CM Bhagwant Mann seeks urgent clearance of stocks ahead of paddy arrivals”. [Read the report](https://www.tribuneindia.com/news/punjab/punjab-cm-bhagwant-mann-seeks-urgent-clearance-of-stocks-ahead-of-paddy-arrivals/)" },
+          { b: "The Tribune, 9 October 2024", t: "— “Cabinet gives nod to online allocation of paddy to millers” (the 2024-25 policy). [Read the report](https://www.tribuneindia.com/news/punjab/cabinet-gives-nod-to-online-allocation-of-paddy-to-millers)" },
+          { b: "The Tribune, 29 July 2022", t: "— “Punjab cabinet nod to tech-driven rice milling policy” (agencies and monitoring). [Read the report](https://www.tribuneindia.com/news/punjab/punjab-cabinet-nod-to-tech-driven-rice-milling-policy-416571)" },
+          { b: "anaajkharid.in", t: "— Punjab's procurement portal: miller registration and FRK letters. [Open the portal](https://anaajkharid.in/)" },
         ],
       },
     ],
@@ -676,10 +676,10 @@ const RAW_ARTICLES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "Department of Food and Public Distribution, letter F.No. 8-1/2022-S&I, 17 August 2026", t: "— uniform specifications for Grade A, Common and Improved Rice, KMS 2026-27 (the four columns and their broken-grain limits)." },
-          { b: "Press Information Bureau, 2 July 2026", t: "— “Government approves supply of improved-quality rice under PMGKAY” (the Cabinet decision, the limits, the phasing to KMS 2027-28, the broken rice auctioned from millers' premises, QR codes)." },
-          { b: "Press Information Bureau, 1 September 2026", t: "— “States/UTs Food Secretaries Conference reviews various issues” (from KMS 2026-27, expanded state by state, the phased roadmap)." },
-          { b: "Rural Voice, 26 July 2025", t: "— “Broken rice to be separated from FCI stock for ethanol market use” (the reported 85 + 15 split)." },
+          { b: "Department of Food and Public Distribution, letter F.No. 8-1/2022-S&I, 17 August 2026", t: "— uniform specifications for Grade A, Common and Improved Rice, KMS 2026-27 (the four columns and their broken-grain limits). [Open Odisha government's copy](https://www.foododisha.in/Download/uniform-specification-of-paddy-rice-and-coarse-grains.pdf)" },
+          { b: "Press Information Bureau, 2 July 2026", t: "— “Government approves supply of improved-quality rice under PMGKAY” (the Cabinet decision, the limits, the phasing to KMS 2027-28, the broken rice auctioned from millers' premises, QR codes). [Open the release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2280307)" },
+          { b: "Press Information Bureau, 1 September 2026", t: "— “States/UTs Food Secretaries Conference reviews various issues” (from KMS 2026-27, expanded state by state, the phased roadmap). [Open the release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2305725)" },
+          { b: "Rural Voice, 26 July 2025", t: "— “Broken rice to be separated from FCI stock for ethanol market use” (the reported 85 + 15 split). [Read the report](https://eng.ruralvoice.in/national/broken-rice-to-be-separated-from-fci-stock-for-ethanol-market-use.html)" },
         ],
       },
     ],
@@ -763,7 +763,7 @@ const RAW_ARTICLES: Article[] = [
   // unaffected; for KMS 2025-26 and pending KMS 2024-25 receipts States/UTs may supply fortified or
   // non-fortified rice "at their discretion". The press dated it 28 Feb (the morning after).
   // WB/Odisha "no FRK" is mills' word to Mithun (12 Nov), stated as
-  // reported; Odisha's RFP cancellation had no source and is left out. FSSAI clause 24(c) (FRK only
+  // reported; Odisha's RFP cancellation had no source and is left out. FSSAI clause 24C (FRK only
   // for making fortified rice) and BIS IS 17780:2021 kept from the first version. Rule from the
   // Millingo session (13 Nov): "fortification where the state requires it"; never sell FRK blending;
   // never say Millingo switches FRK off by state (v0.12.0, not shipped).
@@ -799,7 +799,7 @@ const RAW_ARTICLES: Article[] = [
       {
         type: "p",
         h: "What FRK was",
-        text: "Fortified rice kernels are rice-shaped kernels made by extrusion from rice flour and a vitamin-mineral premix, so they look and cook like rice. They were blended into CMR rice at **one part in a hundred**: one kilogram of kernels to every 100 kg of rice. FSSAI's standard for them (clause 24(c) of the cereals standards) sets the iron, folic acid and vitamin B12 they must carry, and allows FRK to be sold **only for making fortified rice**, never loose and never to a consumer.",
+        text: "Fortified rice kernels are rice-shaped kernels made by extrusion from rice flour and a vitamin-mineral premix, so they look and cook like rice. They were blended into CMR rice at **one part in a hundred**: one kilogram of kernels to every 100 kg of rice. FSSAI's standard for them (clause 24C of the cereals standards) sets the iron, folic acid and vitamin B12 they must carry, and allows FRK to be sold **only for making fortified rice**, never loose and never to a consumer.",
       },
       {
         type: "table",
@@ -841,9 +841,9 @@ const RAW_ARTICLES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "Press Information Bureau, 27 February 2026", t: "— Ministry of Consumer Affairs, Food & Public Distribution, “Recalibration of Nutrition Intervention – Temporary Discontinuation of Rice Fortification” (the decision, the IIT Kharagpur study, storage of two to three years, states' discretion)." },
-          { b: "Press Information Bureau, 9 October 2024", t: "— the Cabinet's approval to supply fortified rice from July 2024 to December 2028, which the pause overtook." },
-          { b: "FSSAI cereals standards, clause 24(c); BIS IS 17780:2021", t: "— the FRK standard, its sale only for making fortified rice, and the ±10% blend band." },
+          { b: "Press Information Bureau, 27 February 2026", t: "— Ministry of Consumer Affairs, Food & Public Distribution, “Recalibration of Nutrition Intervention – Temporary Discontinuation of Rice Fortification” (the decision, the IIT Kharagpur study, storage of two to three years, states' discretion). [Open the release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233779)" },
+          { b: "Press Information Bureau, 9 October 2024", t: "— the Cabinet's approval to supply fortified rice from July 2024 to December 2028, which the pause overtook. [Open the release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2063447)" },
+          { b: "FSSAI cereals standards, clause 24C; BIS IS 17780:2021", t: "— FSSAI: the FRK standard and its sale only for making fortified rice. BIS: the ±10% blend band. [Open the FSSAI standard](https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4_Cereals_and_Cereal_products.pdf)" },
         ],
       },
     ],
@@ -990,8 +990,8 @@ const RAW_ARTICLES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "CBIC", t: "— Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025, in force from 22 September 2025 (Schedule I, S. Nos. 48 and 155); cbic.gov.in." },
-          { b: "CBIC", t: "— Notification No. 6/2022-Central Tax (Rate), 13 July 2022, in force from 18 July 2022: the 'pre-packaged and labelled' test; cbic-gst.gov.in." },
+          { b: "CBIC", t: "— Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025, in force from 22 September 2025 (Schedule I, S. Nos. 48 and 155); cbic.gov.in. [Open a reprint on CBIC's site](https://courier.cbic.gov.in/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf)" },
+          { b: "CBIC", t: "— Notification No. 6/2022-Central Tax (Rate), 13 July 2022, in force from 18 July 2022: the 'pre-packaged and labelled' test; cbic-gst.gov.in. [Open the notification](https://cbic-gst.gov.in/pdf/central-tax-rate/06_2022-ctr-eng.pdf)" },
           { b: "Income Tax Department", t: "— Section 194Q (TDS on purchase of goods) and the TDS rate chart for the Income-tax Act, 2025, section 393; incometaxindia.gov.in." },
           { b: "Income Tax Department", t: "— FAQs on interplay and transition between the 1961 and 2025 Acts: payments from 1 April 2026 fall under the 2025 Act; incometaxindia.gov.in." },
         ],
@@ -1149,11 +1149,11 @@ const RAW_ARTICLES: Article[] = [
         type: "list",
         h: "Sources",
         items: [
-          { b: "Food & Supplies Department, Government of West Bengal", t: "— Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), 15 October 2025, Policy and Guidelines for procurement of paddy and delivery of CMR, KMS 2025-26 (cl. 15.5, 16.10, 16.24, 16.25, 25.1-25.14, 27.1; miller's agreement, part E); epaddy1.wb.gov.in/OrderonProcurement/Policy and Guidelines for procurement during KMS 2025-26 with annexures.pdf" },
+          { b: "Food & Supplies Department, Government of West Bengal", t: "— Order No. 4929-FS/Sectt./Food/4P-08/2025 (E-992268), 15 October 2025, Policy and Guidelines for procurement of paddy and delivery of CMR, KMS 2025-26 (cl. 15.5, 16.10, 16.24, 16.25, 25.1-25.14, 27.1; miller's agreement, part E). [Open the order](https://epaddy1.wb.gov.in/OrderonProcurement/Policy%20and%20Guidelines%20for%20procurement%20during%20KMS%202025-26%20with%20annexures.pdf)" },
           { b: "Food & Logistics Department, Government of Uttar Pradesh", t: "— Government Order No. 2/2025/746/29-4-2025/E-100/2025, 29 September 2025, paddy procurement policy KMS 2025-26 (cl. 22.1-22.13, 28.8); fcs.up.gov.in/PDF/ (the 2025-26 paddy policy PDF)." },
-          { b: "PIB, Ministry of Consumer Affairs, Food & Public Distribution", t: "— 'Centre increases usage charges of Gunny Bags by nearly 40%', 29 August 2025, Release ID 2161910; pib.gov.in/PressReleasePage.aspx?PRID=2161910." },
-          { b: "PIB, Ministry of Textiles", t: "— Lok Sabha reply on Jute Packaging Material, 9 December 2025, Release ID 2200812; and the PIB Backgrounder on jute, 7 September 2026, Release ID 2307586." },
-          { b: "Ministry of Textiles", t: "— Annual Report 2025-26, chapter on jute: the order under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 and purchase of jute bags through the Jute Commissioner; texmin.gov.in." },
+          { b: "PIB, Ministry of Consumer Affairs, Food & Public Distribution", t: "— 'Centre increases usage charges of Gunny Bags by nearly 40%', 29 August 2025, Release ID 2161910. [Open the release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161910)" },
+          { b: "PIB, Ministry of Textiles", t: "— Lok Sabha reply on Jute Packaging Material, 9 December 2025: [Release ID 2200812](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2200812). PIB Backgrounder on jute, 7 September 2026: [Release ID 2307586](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307586)." },
+          { b: "Ministry of Textiles", t: "— Annual Report 2025-26, chapter on jute: the order under the Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987 and purchase of jute bags through the Jute Commissioner; texmin.gov.in. [Open the report](https://www.texmin.gov.in/static/uploads/2026/05/5c48e80d2180ca3194b9e9b01340696d.pdf)" },
         ],
       },
       {

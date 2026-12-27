@@ -7,10 +7,11 @@
 > Contact: query@svasamm.com (sales: sales@svasamm.com) · +91 90077 93575.
 
 ## Key facts
-- Millingo: rice mill software and ERP, cloud only, English only, opens in a browser; West Bengal and Odisha CMR rules built in, other states set up at onboarding.
-- Pricing: Millingo is quoted per mill, on request; T4Suite from ₹99 per user a month plus GST (https://svasamm.com/pricing).
+- Millingo: rice mill software and ERP, cloud only, English only, opens in a browser; government rice (CMR) covered in all 20 states where the government buys paddy: Andhra Pradesh, Assam, Bihar, Chhattisgarh, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Odisha, Punjab, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand and West Bengal. West Bengal's and Uttar Pradesh's figures come filled in; another state's are entered at onboarding from its own order.
+- In every Millingo plan, each starting with its version: phone app (0.17.0), WhatsApp for orders, bills and invoices (0.18.0), e-invoice raised from the invoice itself (0.18.0), vouchers and ledgers to Tally as a file (0.19.0).
+- Pricing: Millingo by mill capacity, per mill a month plus GST: ₹2,499 for up to 16 tonnes of rice a day, ₹5,999 for up to 40, ₹11,999 for up to 80, larger mills priced after a discussion and a visit, yearly at 10 months' price, every feature in every plan, plus one-time configuration quoted after a visit; T4Suite from ₹99 per user a month plus GST (https://svasamm.com/pricing).
 - Company: Svasamm Research Pvt Ltd, founded April 2024, Konnagar, Hooghly, West Bengal.
-- Last updated: 18 December 2026.
+- Last updated: 25 December 2026.
 
 ## Products
 - Millingo — rice mill software and ERP, cloud only, English only: paddy procurement and the gate, weighbridge, quality, milling yield and by-products, CMR delivery to FCI/state agencies, the mill's stores: https://svasamm.com/pages/millingo.html
@@ -47,19 +48,33 @@
 - Best rice mill software (how to choose): https://svasamm.com/pages/best-rice-mill-software.html
 - Rice mill accounting software, what a mill's books need: https://svasamm.com/pages/rice-mill-accounting-software.html
 - Gunny bags for CMR, state by state: https://svasamm.com/pages/gunny-bags-cmr-state-by-state.html
+- Rice mill setup cost in India, plant, building and paddy money: https://svasamm.com/pages/rice-mill-setup-cost.html
+- Rice mill machines, the full list, what each does and asking prices: https://svasamm.com/pages/rice-mill-machines.html
+- Weighbridge software, slip format, prices and checks: https://svasamm.com/pages/weighbridge-software.html
 - Rice mill software price, what it costs and why: https://svasamm.com/pages/rice-mill-software-price.html
 - By-product accounting: bran, husk and broken rice: https://svasamm.com/pages/rice-mill-byproduct-accounting.html
 - Millingo, paddy in and rice out: https://svasamm.com/pages/millingo-paddy-in-rice-out.html
 - Millingo against Dataman Rice Soft: https://svasamm.com/pages/millingo-vs-dataman.html
 - Millingo against Samadhan Rice Mill ERP: https://svasamm.com/pages/millingo-vs-samadhan.html
-- Flour mill business guide: https://svasamm.com/pages/flour-mill-business.html
-- ERP for the food industry: https://svasamm.com/pages/erp-for-food-industry.html
 - Custom milled rice (CMR), the process: https://svasamm.com/pages/custom-milled-rice-cmr-process.html
 - Rice mill yield and recovery: https://svasamm.com/pages/rice-mill-yield-recovery.html
 - GST for rice mills: https://svasamm.com/pages/gst-for-rice-mills.html
 - UP paddy procurement and CMR 2026-27: https://svasamm.com/pages/up-paddy-procurement-cmr-2026-27.html
 - Punjab custom milling policy 2026-27: https://svasamm.com/pages/punjab-custom-milling-policy-2026-27.html
 - State pages: https://svasamm.com/pages/rice-mill-software-west-bengal.html, https://svasamm.com/pages/rice-mill-software-uttar-pradesh.html, https://svasamm.com/pages/rice-mill-software-bihar.html, https://svasamm.com/pages/rice-mill-software-odisha.html
+
+## Flour, dal, oil and poha mills
+- Flour, dal, oil and poha mill software (purchase, stock, payroll, GST bills and books from day one; milling steps and yield set up for each mill): https://svasamm.com/pages/flour-dal-oil-mill-software.html
+- Flour mill software (one lot worked out, what runs from day one, what is set up for the mill, GST): https://svasamm.com/pages/flour-mill-software.html
+- Dal mill software (one lot worked out, what runs from day one, what is set up for the mill, GST): https://svasamm.com/pages/dal-mill-software.html
+- Oil mill software (one lot worked out, what runs from day one, what is set up for the mill, GST): https://svasamm.com/pages/oil-mill-software.html
+- Poha mill software (one lot worked out, what runs from day one, what is set up for the mill, GST): https://svasamm.com/pages/poha-mill-software.html
+- Every Millingo feature, plan by plan: https://svasamm.com/pricing/features
+- Flour mill business, plant cost, GST and yield: https://svasamm.com/pages/flour-mill-business.html
+- Dal mill business, plant cost, yield and GST: https://svasamm.com/pages/dal-mill-business.html
+- Oil mill business, mustard oil plant cost, yield and GST: https://svasamm.com/pages/oil-mill-business.html
+- Poha mill business, process and yield: https://svasamm.com/pages/poha-mill-business.html
+- ERP for the food industry: https://svasamm.com/pages/erp-for-food-industry.html
 
 ## Purchase, stores and payroll guides
 - Three-way matching (order, GRN and bill): https://svasamm.com/pages/three-way-match-po-grn-bill.html

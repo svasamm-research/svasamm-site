@@ -2,12 +2,15 @@
 // copied verbatim from each product's wrapper helmet (Millingo/DMS/ERP/People/CRM/
 // ServiceDesk .dc.html). Shaped to `Product` so it can move to Sanity later.
 
+import { NEXT_FAQ } from "./millingo-next";
+import { CMR_COVER, CMR_HOW, CMR_STATES } from "./cmr-states";
+import { IN_EVERY_PLAN, MILLINGO_FROM, MILLINGO_OFFERS, MILLINGO_PLANS, MILLINGO_PRICE_LINE, capacityOf, monthOf, priceNoteOf } from "./millingo-plans";
 import type { Faq, Product } from "./types";
 import { DIGITAL_PRODUCT } from "./digital";
 import { PRODUCT_GUIDES } from "./product-guides";
 import { DIGITAL_SCHOOLS_PRODUCT } from "./digital-schools";
 import { outsideIndiaFaq, plainLinks } from "./outside-india";
-import { SCREENS } from "./site";
+import { MILLINGO_TOUR, SCREENS } from "./site";
 
 // FAQPage from the product's visible on-page FAQs — matches the accordion content Google
 // requires to be visible, and gives every product a FAQPage for GEO/AI-answer coverage.
@@ -28,12 +31,24 @@ export const PRODUCTS: Product[] = [
     blurb:
       "Millingo runs the whole mill: paddy procurement and quality grading, milling yield and by-products, gunny-bag accounting, and the government CMR cycle — for a mill milling for the market, for the government, or both.",
     ctaPrimary: "Book a Millingo demo",
-    changed: "2026-12-18",
+    changed: "2026-12-25",
     buyer: {
       definition: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.",
-      updated: "Updated 18 December 2026",
-      price: { text: "Pricing on request —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
+      updated: "Updated 25 December 2026",
+      // The figures live in lib/millingo-plans.ts.
+      price: { short: MILLINGO_FROM, text: "Pay yearly and you pay for 10 months, not 12. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
       whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
+      tour: { title: "Take the guided tour", body: "One lorry of paddy, from your gate to the depot", href: MILLINGO_TOUR },
+      screens: {
+        title: "One mill, from the load at the gate to the vendor's bill",
+        note: "Parts of Millingo's screens, with a sample mill's figures.",
+        items: [
+          { screen: SCREENS.millingoCutLoad, title: "Every load, with its butta", body: "The butta cut at the bench and the net weight you pay for, on one line for each load." },
+          { screen: SCREENS.millingoCutBatch, title: "Recovery, batch by batch", body: "Rice, broken, bran and husk weighed against what the batch should have given, so a loss shows on that batch." },
+          { screen: SCREENS.millingoCutCmr, title: "What you still owe the government", body: "Paddy taken in, rice the depot has accepted, and the rice still to deliver." },
+          { screen: SCREENS.millingoCutBills, title: "Who is paid, and who is waiting", body: "Every vendor's bill, what is paid so far and which ones still wait." },
+        ],
+      },
     },
     featuresTitle: "Gate to godown, and the government cycle end to end",
     features: [
@@ -41,15 +56,11 @@ export const PRODUCTS: Product[] = [
       { icon: "ph-scales", title: "Quality grading with butta deductions", body: "Recovery, moisture and dust read at the bench; a shortfall takes value off the bill — 1% of the load per point — without touching the weight.", href: "/pages/millingo-paddy-in-rice-out.html#qc" },
       { icon: "ph-chart-line-up", title: "Milling yield & by-products", body: "Every batch tracks recovery against what was promised; bran, husk, broken rice and the rest become stock, valued at what they will sell for and taken off the rice’s cost.", href: "/pages/millingo-paddy-in-rice-out.html#milling" },
       { icon: "ph-package", title: "Gunny-bag (bardana) accounting", body: "Two pools that never mix — the mill’s own bags and the corporation’s — drawn by packing, issued to camps and received back, jute and PP kept apart." },
-      { icon: "ph-buildings", title: "Government levy & CMR", body: "Release orders, camp picks, rice offered and delivered to the depot, the shortfall as a debt, and report 7.1 set against the portal.", href: "/pages/millingo-paddy-in-rice-out.html#depot" },
+      { icon: "ph-buildings", title: "Government levy & CMR", body: "Release orders, camp picks, rice offered and delivered to the depot, the shortfall as a debt, and report 7.1 set against the portal. In all 20 states where the government buys paddy.", href: "/pages/millingo-paddy-in-rice-out.html#depot" },
       { icon: "ph-receipt", title: "Market sales & the books", body: "Sale orders, dispatch only against rice the godown holds, tax invoices, and GSTR-1 and GSTR-3B prepared from the books." },
     ],
-    tiersTitle: "From a market-only mill to full government CMR",
-    tiers: [
-      { name: "Starter", for: "Small, seasonal, market-only mills.", featured: false, cta: "Start here", items: ["Paddy purchase & stock", "Milling batches & recovery", "Market sales & accounting"] },
-      { name: "Professional", for: "Full operations with financials & QC slabs.", featured: true, cta: "Get a walkthrough", items: ["Everything in Starter", "QC bench & butta deductions", "By-products valued as stock", "Gunny-bag accounting", "GSTR-1 & GSTR-3B from the books"] },
-      { name: "Enterprise", for: "Mills doing government custom milling (CMR).", featured: false, cta: "Talk to us", items: ["Everything in Professional", "Government levy & CMR cycle", "Shortfall & report 7.1"] },
-    ],
+    tiersTitle: "Pay by your mill's size, not by the user",
+    tiers: MILLINGO_PLANS.map((p) => ({ name: p.name, for: capacityOf(p), price: monthOf(p), priceNote: priceNoteOf(p), cta: "Book a demo", items: IN_EVERY_PLAN })),
     builtFor: ["Private Rice Mills", "Paddy Processing", "FCI / CMR Mills", "Open-market Rice Sellers", "Agri Processing"],
     resources: {
       title: "Guides, state-wise details & comparisons",
@@ -64,6 +75,9 @@ export const PRODUCTS: Product[] = [
             { title: "GST for rice mills: paddy, rice, bran & milling", href: "Guide-GST.dc.html" },
             { title: "Best rice-mill software: how to choose (buyer's guide)", href: "Guide-BestSoftware.dc.html" },
             { title: "Rice-mill software price: what it costs & why", href: "Guide-Pricing.dc.html" },
+            { title: "Rice mill setup cost: plant, building and the paddy money", href: "/pages/rice-mill-setup-cost.html" },
+            { title: "Rice mill machines: the full list, prices and what to ask", href: "/pages/rice-mill-machines.html" },
+            { title: "Weighbridge software: the slip format and the checks", href: "/pages/weighbridge-software.html" },
             { title: "Why CMR out-turn drops below 67% (moisture & shortfall)", href: "/pages/cmr-out-turn-shortfall-moisture.html" },
             { title: "Broken rice: 10%, not 15%. What the new CMR rule means", href: "/pages/broken-rice-10-percent-cmr-improved-rice.html" },
             { title: "Rice mill accounting software: what a mill's books need", href: "/pages/rice-mill-accounting-software.html" },
@@ -91,18 +105,20 @@ export const PRODUCTS: Product[] = [
     },
     faqs: [
       { q: "What is a rice mill ERP?", a: "Software built specifically for rice milling — paddy procurement and quality grading, milling production with yield and by-product tracking, packaging, sales, accounting, and government FCI/levy (CMR) compliance — on one system, rather than a generic ERP adapted to fit." },
-      { q: "Does Millingo handle government CMR / levy procurement?", a: "Yes. Millingo covers the CMR cycle — release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1 — with West Bengal’s and Odisha’s rules built in and other states set up at onboarding." },
+      { q: "Does Millingo handle government CMR / levy procurement?", a: `Yes, in all ${CMR_STATES.length} states where the government buys paddy. Millingo covers the CMR cycle: release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1.` },
       { q: "Can Millingo track milling recovery and by-products?", a: "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for." },
       { q: "Does Millingo run the mill's store — spares and consumables?", a: "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books." },
-      { q: "Which tiers does Millingo offer?", a: "Starter (market-only mills), Professional (QC bench and butta, by-products, gunny, GST returns), and Enterprise (government levy and CMR, shortfall and report 7.1)." },
+      { q: "How much does Millingo cost?", a: `Millingo costs ${MILLINGO_PRICE_LINE}. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra, and there is no charge per user.` },
+      { q: "Which plans does Millingo offer?", a: "Four, by the tonnes of rice your mill makes in a day: Starter up to 16, Growth up to 40, Scale up to 80 and Enterprise above 80. Every plan has every feature, government CMR included." },
       // 17 Nov 2026, each answer checked against svasamm-platform origin/develop: weighment typed and claimed
       // once (gate/arrival.go ErrAlreadyEntered); nine role templates (modules/millingo/manifest.go); imports
-      // (modules/millingo/imports, books/openimport.go); WB and Odisha rules (gate/levy.go, rice_profile.go);
+      // (modules/millingo/imports, books/openimport.go); WB and UP rules (Odisha: season dates and the fortified-rice default only, read 26 Dec 2026) (gate/levy.go, rice_profile.go);
       // cloud, desk screens only (packages/millingo App.tsx). Millingo is English only: never claim Hindi or Bengali.
       { q: "Does Millingo read the weighbridge?", a: "The gate types the weight from the kanta's display, and each weighment can go on one entry only, so the same slip cannot be claimed twice." },
       { q: "Can each person at the mill see only their own part?", a: "Yes. Millingo comes with nine ready roles: owner, mill manager, gate and weighbridge, quality, production floor, store and gunny, sales and dispatch, CMR and levy, and accounts. Each one sees or edits only its own area." },
       { q: "Can I bring my parties and opening balances across from Excel or Tally?", a: "Yes. Farmers, arhtiyas, traders, customers, varieties, warehouses and lorries import from an Excel or CSV sheet, and the opening trial balance imports from an Excel or CSV export, including one taken from Tally." },
-      { q: "Which states' CMR rules are built in?", a: "West Bengal's and Odisha's are built in. A mill in another state has its own state's rules set up during onboarding, from that state's current notification." },
+      NEXT_FAQ,
+      { q: "Which states does Millingo cover for CMR?", a: `${CMR_COVER} ${CMR_HOW}` },
       { q: "Is Millingo on the cloud?", a: "Yes. It runs in the cloud and opens in a browser on the mill's computers, so there is no server to keep at the mill. It needs an internet connection." },
     ],
     cta: { title: "Free CMR season review for your mill", body: "Send one season’s paddy received and rice delivered — we’ll show you where your out-turn and deliveries stand against the state’s figures, and how Millingo keeps that current. Free, no obligation.", primary: "Ask for the free review" },
@@ -116,7 +132,7 @@ export const PRODUCTS: Product[] = [
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "Service", name: "Millingo - Rice Mill ERP", serviceType: "Rice Mill ERP Software", description: "An ERP built specifically for rice mills: paddy procurement and quality grading, milling production with yield and by-product tracking, gunny-bag accounting, market sales, and government FCI/state levy (CMR) procurement and compliance.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-18", offers: { "@type": "Offer", url: "https://svasamm.com/pages/rice-mill-software-price.html", description: "Pricing on request" } },
+      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-25", offers: MILLINGO_OFFERS },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" }] },
     ],
   },
@@ -228,6 +244,7 @@ export const PRODUCTS: Product[] = [
         {
           heading: "By industry", icon: "ph-buildings", links: [
             { title: "ERP for the food industry", href: "ERP-Food.dc.html" },
+            { title: "Flour, dal, oil and poha mill software", href: "/pages/flour-dal-oil-mill-software.html" },
             { title: "ERP for manufacturing", href: "ERP-Manufacturing.dc.html" },
             { title: "ERP for trading & distribution", href: "ERP-Trading.dc.html" },
             { title: "ERP for services & project firms", href: "ERP-Services.dc.html" },
@@ -449,7 +466,7 @@ for (const p of PRODUCTS) {
   const g = PRODUCT_GUIDES[p.id];
   if (g) {
     p.guide = { title: g.title, sections: g.sections };
-    p.changed = g.changed;
+    if (!p.changed || (g.changed && g.changed > p.changed)) p.changed = g.changed; // the later of the two (svasamm#122)
   }
 }
 

@@ -56,6 +56,7 @@ export default function GuideBar({ product, label, contact, question, waText }: 
       if ((innerHeight - r.top) / r.height >= 0.5) setDue(true);
     };
     addEventListener("scroll", onScroll, { passive: true });
+    onScroll(); // the reader may have scrolled before this script ran, or come back halfway down
 
     const cta = document.querySelector("[data-guide-cta]");
     const io = cta ? new IntersectionObserver(([e]) => setCtaInView(e.isIntersecting)) : null;

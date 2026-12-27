@@ -1564,7 +1564,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
           [
             "What do you license?",
             "The platform's users, plus the partner's work",
-            "One Millingo plan: Starter, Professional or Enterprise"
+            "One Millingo plan, by the rice your mill makes in a day"
           ],
           [
             "Who changes it later?",
@@ -1574,7 +1574,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
           [
             "Fits a seasonal, market-only mill?",
             "Usually more than it needs",
-            "Starter covers purchase, stock, milling and sales"
+            "A small mill pays the smallest plan and gets every feature"
           ]
         ]
       },
@@ -1617,7 +1617,7 @@ export const ARTICLE_DEPTH: Record<string, Depth> = {
     faqs: [
       {
         q: "Do I need Microsoft licences to run Millingo?",
-        a: "No. Millingo runs in the browser and on a phone, on Svasamm One. There is no other platform to license."
+        a: "No. Millingo runs in the browser on a computer, on Svasamm One. There is no other platform to license."
       },
       {
         q: "Can Millingo handle more than one mill?",

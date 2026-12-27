@@ -7,6 +7,14 @@ import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
+import { HOME_MODULES } from "../../lib/home-modules";
+import { MILLS } from "../../lib/mills";
+import { MILLINGO_NEXT } from "../../lib/millingo-next";
+import { CMR_STATES } from "../../lib/cmr-states";
+import { MILL_PAGE_BY_SLUG } from "../../lib/mill-pages";
+import { MILLINGO_FEATURES } from "../../lib/millingo-features";
+import { WHATSAPP_FROM } from "../../lib/millingo-plans";
+import { RELEASE_CHANGED, RELEASE_DAY } from "../../lib/release-changed";
 
 const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
@@ -45,7 +53,11 @@ test.describe("every page", () => {
       /\bYes\W+(BOMs?|bills? of material)/i, /multi-entity consolidation/i, /inter-company/i, /true cost per unit/i,
       // 17 Nov 2026: Millingo is English only (packages/millingo strings: en), and the IRP link is a stand-in and
       // an e-way bill is only a number typed in (modules/books einvoice.go StubIRP, entry.go).
-      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i];
+      /(Bengali|Hindi|local-language) support\b/i, /work in (Bengali|Hindi)\b/i, /e-invoice (and|&) e-way bill/i, /e-invoice board/i,
+      // 26 Dec 2026: Millingo's plans are by capacity; the old ones, split by feature, are gone (svasamm#135).
+      /Starter, Professional|Professional (adds|and Enterprise|or Enterprise)|Enterprise adds/, /₹5,500/,
+      // Millingo on a phone only says to open it on a computer; the kanta's weight is typed, never read by cable
+      /Millingo runs[^.]*phone/i];
     const bad: string[] = [];
     for (const u of urls) {
       await page.goto(u);
@@ -345,8 +357,10 @@ for (const [slug, m] of Object.entries(PRODUCT_MOMENTS)) {
     const box = page.locator("main aside[data-product-moment]");
     await expect(box).toHaveCount(1);
     await expect(box).toContainText(m.text);
-    // A food owner guide's box leads to the food hub; every other box to Millingo.
-    const to = FOOD_GUIDE_SLUGS.has(slug) ? "/pages/erp-for-food-industry.html" : "/pages/millingo.html";
+    // Jaggery's box leads to the food hub, the four other mills' each to its own software page (svasamm#150),
+    // every other box to Millingo.
+    const to = slug === "jaggery-plant" ? "/pages/erp-for-food-industry.html"
+      : FOOD_GUIDE_SLUGS.has(slug) ? `/pages/${slug.replace("business", "software")}.html` : "/pages/millingo.html";
     await expect(box.locator(`a[href="${to}"]`)).toHaveCount(1);
     // WS-18: a Millingo guide's box leads with the demo request, and the guide ends on it too.
     if (!FOOD_GUIDE_SLUGS.has(slug)) {
@@ -398,11 +412,11 @@ test("contact form: refuses what it must, then posts the lead with the phone's c
     return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}', headers: { "access-control-allow-origin": "*" } });
   });
   await page.goto("/pages/contact.html?solution=millingo");
-  for (const id of ["cf-name", "cf-email", "cf-phone"]) await expect(page.locator(`label[for="${id}"]`), id).toContainText("*");
-  await expect(page.locator('label[for="cf-company"]')).not.toContainText("*");
+  for (const id of ["cf-name", "cf-phone"]) await expect(page.locator(`label[for="${id}"]`), id).toContainText("*");
+  for (const id of ["cf-email", "cf-company"]) await expect(page.locator(`label[for="${id}"]`), id).not.toContainText("*");
   await expect(page.locator("#cf-phone-cc")).toHaveValue("IN");
   await page.getByRole("button", { name: /walkthrough/i }).click();
-  await expect(page.locator("form [role=alert]")).toHaveCount(3);
+  await expect(page.locator("form [role=alert]")).toHaveCount(2);
   await page.fill("#cf-name", "Asha Roy");
   await page.fill("#cf-email", "asha@roy.in");
   await page.fill("#cf-phone", "98300");
@@ -417,6 +431,46 @@ test("contact form: refuses what it must, then posts the lead with the phone's c
   expect(posts).toHaveLength(1);
   expect(posts[0]).toMatchObject({ name: "Asha Roy", email: "asha@roy.in", phone: "+44 7700 900123", source: "svasamm-contact" });
 });
+
+// 25 Dec 2026 (WS-23): a mill owner with no e-mail address can still send the form, and the header's
+// "Talk to us" on a rice guide arrives with Millingo chosen.
+test("contact form: no e-mail needed, and a rice-guide reader arrives with Millingo chosen", async ({ page }) => {
+  const posts: Record<string, unknown>[] = [];
+  await page.route(/execute-api/, async (r) => {
+    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "Content-Type" } });
+    posts.push(JSON.parse(r.request().postData() ?? "{}"));
+    return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}', headers: { "access-control-allow-origin": "*" } });
+  });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/pages/gunny-bags-cmr-state-by-state.html");
+  await page.locator("header").getByRole("link", { name: "Talk to us" }).click();
+  await page.waitForURL(/contact\.html$/);
+  await expect(page.locator("#cf-product")).toHaveValue(/^Millingo/);
+  await page.fill("#cf-name", "Asha Roy");
+  await page.fill("#cf-phone", "98300 12345");
+  await page.getByRole("button", { name: /walkthrough/i }).click();
+  await expect(page.getByText("Thanks, Asha")).toBeVisible();
+  expect(posts[0]).toMatchObject({ email: "", phone: "+91 98300 12345", product: "Millingo — Rice Mill ERP" });
+});
+
+// The way to ask is on the first screen, on a desk and on a phone (25 Dec 2026, WS-22 to WS-24).
+for (const [w, h] of [[1366, 768], [390, 844]] as const)
+  test(`the first screen at ${w}px offers the demo, the phone and the form`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const bottom = async (l: ReturnType<typeof page.locator>) => { const b = (await l.boundingBox())!; return b.y + b.height; };
+    await page.goto("/pages/millingo.html");
+    expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
+    expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
+    await expect(page.locator('[data-section="hero"]')).toContainText("From ₹2,499 a month per mill");
+    await expect(page.locator('[data-section="screens"] img')).toHaveCount(4);
+    for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
+      await page.goto(`/pages/${slug}.html`);
+      expect(await bottom(page.locator("[data-guide-top] a").first()), slug).toBeLessThan(h);
+      expect(await bottom(page.locator('[data-guide-top] a[href^="tel:"]')), slug).toBeLessThan(h);
+    }
+    await page.goto("/pages/contact.html");
+    expect(await bottom(page.locator("#cf-name"))).toBeLessThan(h);
+  });
 
 // A 404 with ways forward (10 Nov 2026): a real 404 status, and every door on it opens.
 test("the 404 page answers 404 and every door on it opens", async ({ page, request }) => {
@@ -449,11 +503,15 @@ test("no page carries a double-escaped ampersand", () => {
 // that leads to the hub; the hub's "read next" carries all three.
 test("food owner guides: guide bar, product box, linked from the hub", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"]) {
+  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business"]) {
+    // Four mills lead each to its own software page (26 Dec 2026, svasamm#150); jaggery still leads to the hub.
+    const [words, to] = slug === "jaggery-plant"
+      ? [/See how Svasamm One for food does it/, "/pages/erp-for-food-industry.html"]
+      : [/See how Svasamm One for your mill does it/, `/pages/${slug.replace("business", "software")}.html`];
     await page.goto(`/pages/${slug}.html`);
     const box = page.locator("[data-product-moment]");
     await expect(box).toHaveCount(1);
-    await expect(box.getByRole("link", { name: /See how Svasamm One for food does it/ })).toHaveAttribute("href", "/pages/erp-for-food-industry.html");
+    await expect(box.getByRole("link", { name: words })).toHaveAttribute("href", to);
     await page.evaluate(() => {
       const b = document.querySelector("[data-read]") as HTMLElement;
       scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
@@ -463,8 +521,25 @@ test("food owner guides: guide bar, product box, linked from the hub", async ({ 
     await expect(bar.getByRole("link", { name: "Book a walkthrough" })).toHaveAttribute("href", "/pages/contact.html?solution=erp");
   }
   await page.goto("/pages/erp-for-food-industry.html");
-  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business"])
+  for (const slug of ["flour-mill-business", "jaggery-plant", "poha-mill-business", "dal-mill-business", "oil-mill-business", "flour-dal-oil-mill-software"])
     await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
+});
+
+// 25 Dec 2026: a reader who scrolls before the page's scripts have run still gets the guide bar
+// (it used to wait for the NEXT scroll; seen as a flaky red on GitHub).
+test("guide bar shows for a reader who scrolled before the scripts ran", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route("**/_next/static/**/*.js*", async (route) => { await held; await route.continue(); });
+  await page.goto("/pages/flour-mill-business.html", { waitUntil: "commit" });
+  await page.locator("[data-guide-cta]").waitFor({ state: "attached" });
+  await page.evaluate(() => {
+    const b = document.querySelector("[data-read]") as HTMLElement;
+    scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
+  });
+  await expect(page.locator("[data-guide-bar]")).toBeHidden();
+  release();
+  await expect(page.locator("[data-guide-bar]")).toBeVisible();
 });
 
 // 2 Dec 2026: the worldwide pages. Each pairs with its India page by hreflang, speaks to any country
@@ -653,10 +728,10 @@ test("every product screen's URL carries its file's content hash", async ({ page
   const { createHash } = await import("node:crypto");
   const hash = (f: string) => createHash("sha256").update(readFileSync(`public/screens/${f}.webp`)).digest("hex").slice(0, 8);
   await page.goto("/");
-  await expect(page.locator(`img[src="/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}"]`).first()).toBeAttached();
+  await expect(page.locator(`img[src="/screens/mod-production.webp?v=${hash("mod-production")}"]`).first()).toBeAttached();
   await page.goto("/ae");
   await expect(page.locator(`img[src="/screens/finance-ageing-aed.webp?v=${hash("finance-ageing-aed")}"]`).first()).toBeAttached();
-  const res = await page.request.get(`/screens/lucoze-beds.webp?v=${hash("lucoze-beds")}`);
+  const res = await page.request.get(`/screens/mod-production.webp?v=${hash("mod-production")}`);
   expect(res.status()).toBe(200);
 });
 
@@ -673,11 +748,12 @@ test.describe("lead events", () => {
     });
     const btn = ev.find((e) => e.name === "Demo CTA Click")!.props.location;
     expect(ev.find((e) => e.name === "Lead Form Started")!.props.from_button).toBe(btn);
+    await page.locator("#cf-phone").fill("98300 12345");
     await page.locator("#cf-email").fill("not-an-address");
     await page.locator('form button[type="submit"]').click();
     await expect.poll(() => ev.find((e) => e.name === "Lead Form Error")?.props).toMatchObject({ field: "email", reason: "invalid" });
     await page.evaluate(() => dispatchEvent(new Event("pagehide")));
-    await expect.poll(() => ev.find((e) => e.name === "Lead Form Field Left")?.props).toMatchObject({ field: "email", filled: "2 of 3" });
+    await expect.poll(() => ev.find((e) => e.name === "Lead Form Field Left")?.props).toMatchObject({ field: "email", filled: "3 of 3" });
     // Never a typed value.
     expect(JSON.stringify(ev)).not.toContain("not-an-address");
   });
@@ -718,4 +794,172 @@ test.describe("lead events", () => {
       expect(ev.find((e) => e.name === "Contact Copy")?.props.what).toBe("phone");
     }).toPass({ timeout: 10_000 });
   });
+});
+
+// 25 Dec 2026 (svasamm#127, #132): the rice mill owner guides. Demo and call on the first screen, the
+// form with Millingo chosen, one FAQ block that matches the page, and every outside source a real link.
+for (const slug of ["rice-mill-setup-cost", "rice-mill-machines", "weighbridge-software"]) {
+  test(`owner guide ${slug}: buttons on top, sources linked, no raw link text`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/pages/${slug}.html`);
+    const top = page.locator("[data-guide-top]");
+    await expect(top.getByRole("link", { name: "Book a Millingo demo" })).toHaveAttribute("href", "/pages/contact.html?solution=millingo");
+    await expect(page.locator("[data-product-moment]")).toHaveCount(1);
+    const outside = page.locator('main a[target="_blank"][href^="http"]:not([href*="wa.me"])');
+    expect(await outside.count()).toBeGreaterThan(2);
+    for (const rel of await outside.evaluateAll((as) => as.map((a) => a.getAttribute("rel")))) expect(rel).toContain("noopener");
+    expect(await page.locator("body").innerText()).not.toMatch(/\]\(|\*\*/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto("/pages/millingo.html");
+    await expect(page.locator(`a[href="/pages/${slug}.html"]`).first()).toBeAttached();
+  });
+}
+
+// Millingo is priced by capacity (Mithun, 25 Dec 2026, svasamm#135): the same four plans wherever the price is told.
+test("Millingo's four plans agree on the product page, the pricing page and the price guide", async ({ page }) => {
+  const plans = [["Up to 16", "₹2,499", "₹24,990"], ["Up to 40", "₹5,999", "₹59,990"], ["Up to 80", "₹11,999", "₹1,19,990"], ["Over 80", "After a visit"]];
+  for (const path of ["/pages/millingo.html", "/pricing", "/pages/rice-mill-software-price.html"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    for (const figure of plans.flat()) await expect(main, `${path} ${figure}`).toContainText(figure);
+    // On a phone no table hides part of a price past its edge.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const cut = await page.locator("main td", { hasText: "₹1,19,990" }).evaluateAll((tds) => tds.filter((td) => { const b = td.closest("table")!.parentElement!; return b.scrollWidth > b.clientWidth + 1; }).length);
+    expect(cut, path).toBe(0);
+    await expect(main).not.toContainText(/₹5,500|₹19,999|tonnes a day|Professional and Enterprise/);
+  }
+  await page.goto("/pages/millingo.html");
+  await expect(page.locator('[data-section="tiers"] .sv-card')).toHaveCount(4);
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("");
+  expect(ld).toContain('"lowPrice":"2499"');
+  expect(ld).not.toContain("5500");
+});
+
+// The guided tour is one click from where a mill owner lands (Mithun, 25 Dec 2026, svasamm#137).
+for (const [w, h] of [[1366, 768], [390, 844]] as const)
+  test(`the guided tour is one click away at ${w}px: Millingo page, rice mill guides, menu`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const TOUR = 'a[href="/pages/millingo-paddy-in-rice-out.html"]';
+    for (const [path, spot] of [["/pages/millingo.html", '[data-section="hero"]'], ["/pages/rice-mill-setup-cost.html", "[data-guide-top]"], ["/pages/best-rice-mill-software.html", "[data-guide-top]"], ["/pages/rice-mill-software-price.html", "[data-guide-top]"]]) {
+      await page.goto(path);
+      const link = page.locator(`${spot} ${TOUR}`);
+      await expect(link, path).toContainText("Take the guided tour");
+      const b = (await link.boundingBox())!;
+      expect(b.y + b.height, path).toBeLessThan(h);
+    }
+    await page.goto("/");
+    const header = page.locator("header").first();
+    // The desk menu opens on hover; a click after the hover would close it again.
+    if (w > 1000) await header.getByRole("button", { name: "Products", exact: true }).hover();
+    else await header.getByRole("button", { name: "Menu", exact: true }).click();
+    await header.locator(TOUR).click();
+    await expect(page).toHaveURL(/millingo-paddy-in-rice-out/);
+    await expect(page.locator("h1")).toContainText("Paddy In, Rice Out");
+  });
+
+// A phone gets its own cut of a Millingo screen, a desk the wider one (Mithun, 26 Dec 2026, svasamm#138).
+for (const [w, h, phone] of [[1366, 768, false], [390, 844, true]] as const)
+  test(`Millingo's screens at ${w}px show the ${phone ? "phone" : "desk"} cut`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/pages/millingo.html");
+    const imgs = page.locator('[data-section="screens"] img');
+    await expect(imgs).toHaveCount(4);
+    for (const img of [page.locator('[data-section="hero"] img[src*="millingo-gate"]'), ...(await imgs.all())]) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+      expect(/-phone\.webp/.test(await img.evaluate((i: HTMLImageElement) => i.currentSrc))).toBe(phone);
+    }
+  });
+
+test("a page this release changed carries the release's day in the sitemap", async ({ page }) => {
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  for (const path of RELEASE_CHANGED) {
+    const m = xml.match(new RegExp(`<loc>https://svasamm\\.com${path.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>([\\d-]{10})`));
+    expect(m?.[1], path).toBeTruthy();
+    expect(m![1] >= RELEASE_DAY, `${path} ${m![1]}`).toBe(true);
+  }
+});
+
+// The home page speaks to agro processing mills (Mithun, 26 Dec 2026, svasamm#141): the mill's modules in the hero, a card
+// for each mill, no price and no "Coming" label.
+test("home: fifteen modules in the hero, a card for each mill, no price and no Coming", async ({ page }) => {
+  const bad: string[] = [];
+  page.on("response", (r) => { if (r.url().includes("/screens/") && r.status() !== 200) bad.push(r.url()); });
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Run your whole mill from the gate to the accounts.");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(HOME_MODULES.length);
+  await expect(page.locator(".hs-desk img")).toHaveCount(2); // the one shown and the next, never all fifteen
+  for (const m of HOME_MODULES) {
+    await page.getByRole("tab", { name: m.name, exact: true }).click();
+    await expect(page.locator(".hs-line")).toContainText(m.line);
+    await expect.poll(() => page.locator(".hs-desk img.hs-on").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), m.id).toBe(true);
+  }
+  expect(bad).toEqual([]);
+  for (const m of MILLS) await expect(page.locator(`#products a[href="${m.href}"]`)).toHaveCount(1);
+  await expect(page.locator("main")).not.toContainText(/₹|coming soon|\bComing\b/i);
+  const top = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect.poll(() => page.locator(".hs-desk img.hs-on").evaluate((i: HTMLImageElement) => i.currentSrc)).toContain("-phone.webp");
+  await page.setViewportSize(top);
+});
+
+// 26 Dec 2026, svasamm#142: the features have a page of their own, and the WhatsApp counts never stand without their line.
+test("pricing: features on their own page, WhatsApp counts always say when sending starts", async ({ page }) => {
+  await page.goto("/pricing");
+  for (const n of ["1,000", "3,000", "6,000"]) await expect(page.locator("main")).toContainText(`${n} WhatsApp messages a month`);
+  await expect(page.locator("main")).toContainText(WHATSAPP_FROM);
+  await page.getByRole("link", { name: "See all features" }).click();
+  await expect(page).toHaveURL(/\/pricing\/features$/);
+  await expect(page.locator("main")).toContainText("from version 0.18.0");
+  const items = MILLINGO_FEATURES.flatMap((d) => d.items);
+  await expect(page.locator(".ml-ft td svg")).toHaveCount(items.length * 4);
+  for (const d of MILLINGO_FEATURES) await expect(page.locator(`#${d.id}`)).toHaveText(d.name);
+  // Not built yet, so never beside a price (web-dev docs/rice-mill-competitors.md).
+  await expect(page.locator("main")).not.toContainText(/weighing scale|broker|labour gang/i);
+});
+
+// One software page a mill (Mithun, 26 Dec 2026, svasamm#150). Its lot adds up, and it says what is set up, not ready.
+test("each mill's software page: its lot adds up, set-up is called set-up, links to its guide and the other mills", async ({ page }) => {
+  const kg = (s: string) => Number(s.match(/([\d,]+) kg/)![1].replace(/,/g, ""));
+  for (const m of Object.values(MILL_PAGE_BY_SLUG)) {
+    const more = [...m.lot.out[1].matchAll(/([\d,]+) kg/g)].reduce((t, x) => t + Number(x[1].replace(/,/g, "")), 0);
+    expect(kg(m.lot.out[0]) + more + kg(m.lot.gone[0]), m.id).toBe(kg(m.lot.input[0]));
+    await page.goto(`/pages/${m.id}-mill-software.html`);
+    await expect(page.getByRole("heading", { name: "We set up for your mill" })).toBeVisible();
+    await expect(page.locator(`main a[href="${m.guide.href}"]`)).toHaveCount(1);
+    for (const o of MILLS.filter((x) => x.id !== m.id)) await expect(page.locator(`main a[href="${o.href}"]`)).toHaveCount(1);
+    expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ")).toContain('"FAQPage"');
+  }
+  await page.goto("/pages/flour-dal-oil-mill-software.html");
+  for (const m of Object.values(MILL_PAGE_BY_SLUG)) await expect(page.locator(`main a[href="/pages/${m.id}-mill-software.html"]`).first()).toBeAttached();
+});
+
+// "Covered" is true of every state, "built in" only of West Bengal and Uttar Pradesh (lib/cmr-states.ts).
+test("no page says Odisha's CMR rules are built in", async () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(html|txt)$/.test(e.name) ? [`${d}/${e.name}`] : []);
+  expect(walk("out").filter((f) => /and Odisha((['’]|&#x27;)s)? (CMR rules|rules|are built)/.test(readFileSync(f, "utf8")))).toEqual([]);
+});
+
+// CMR is covered in all 20 paddy-buying states, by name, and each place says how another state's figures get in (26 Dec 2026).
+test("CMR: every state is named wherever the cover is told, with how it is set up", async ({ page }) => {
+  expect(CMR_STATES).toHaveLength(20);
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/pages/india-compliance.html", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/&#x27;/g, "'");
+    for (const s of CMR_STATES) expect(text.includes(s), `${path}: ${s}`).toBe(true);
+    expect(text, path).toMatch(/figures come filled in/);
+  }
+});
+
+// Phone app, WhatsApp, e-invoice and Tally are shown (Mithun, 26 Dec 2026), and until each is live its version stands beside it.
+test("phone, WhatsApp, e-invoice and Tally: shown on four pages, each with the version it starts in", async ({ page }) => {
+  for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/llms.txt"]) {
+    const text = (await (await page.request.get(path)).text()).replace(/<!-- -->/g, "");
+    for (const x of MILLINGO_NEXT) {
+      expect(text.toLowerCase(), `${path} ${x.id}`).toContain(x.name.toLowerCase());
+      if (x.from) expect(text, `${path} ${x.id}`).toContain(x.from);
+    }
+  }
 });
