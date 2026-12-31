@@ -120,7 +120,7 @@
    "WebSite.name",
    "WebSite.url"
   ],
-  "words": 1060
+  "words": 1063
  },
  "/ae": {
   "alts": [
@@ -167,9 +167,7 @@
    "What it costs",
    "Official sources for the facts on this page",
    "Built for",
-   "Svasamm for any country",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get quote"
   ],
@@ -178,7 +176,6 @@
   },
   "links": [
    "/",
-   "/ae",
    "/construction-erp-software",
    "/consulting-erp-software",
    "/crm-software",
@@ -192,6 +189,7 @@
    "/pages/contact.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -240,7 +238,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1961
+  "words": 1953
  },
  "/construction-erp-software": {
   "alts": [
@@ -292,10 +290,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Purchase, stock and the books",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get construction ERP pricing in your currency"
   ],
@@ -306,7 +301,6 @@
   "links": [
    "/",
    "/ae",
-   "/construction-erp-software",
    "/consulting-erp-software",
    "/crm-software",
    "/distribution-management-software",
@@ -322,6 +316,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -368,7 +363,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2560
+  "words": 2528
  },
  "/consulting-erp-software": {
   "alts": [
@@ -414,10 +409,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Professional services",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get consulting ERP pricing in your currency"
   ],
@@ -429,7 +421,6 @@
    "/",
    "/ae",
    "/construction-erp-software",
-   "/consulting-erp-software",
    "/crm-software",
    "/distribution-management-software",
    "/erp-software",
@@ -442,6 +433,7 @@
    "/pages/erp.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -489,12 +481,11 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2089
+  "words": 2049
  },
  "/crm-software": {
   "alts": [
-   "Drawing of a sale: the customer's shop, the salesperson's desk, the quotation and the payment",
-   "Svasamm One CRM · the pipeline"
+   "Drawing of a sale: the customer's shop, the salesperson's desk, the quotation and the payment"
   ],
   "canon": "https://svasamm.com/crm-software",
   "desc": "A simple CRM for small business: leads, contacts and companies, deals in a pipeline, follow-up reminders and a full activity history. Ask for a demo.",
@@ -503,7 +494,6 @@
   ],
   "heads": [
    "CRM software for small business",
-   "What it looks like",
    "From the first enquiry to the signed deal",
    "Leads",
    "Contacts and companies",
@@ -525,9 +515,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "More Svasamm pages",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "See the CRM with your own pipeline"
   ],
@@ -541,7 +529,6 @@
    "/ae",
    "/construction-erp-software",
    "/consulting-erp-software",
-   "/crm-software",
    "/distribution-management-software",
    "/erp-software",
    "/food-manufacturing-software",
@@ -553,6 +540,7 @@
    "/pages/crm.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -599,7 +587,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1665
+  "words": 1647
  },
  "/delete-account": {
   "alts": [],
@@ -669,10 +657,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Distribution and trading",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get distribution software pricing in your currency"
   ],
@@ -686,7 +671,6 @@
    "/construction-erp-software",
    "/consulting-erp-software",
    "/crm-software",
-   "/distribution-management-software",
    "/erp-software",
    "/food-manufacturing-software",
    "/healthcare-erp-software",
@@ -701,6 +685,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -749,7 +734,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2811
+  "words": 2779
  },
  "/erp-software": {
   "alts": [
@@ -784,10 +769,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Purchase and stores guides",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get ERP pricing in your currency"
   ],
@@ -817,6 +799,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/pages/vendor-rating-method.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -863,7 +846,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1954
+  "words": 1930
  },
  "/food-manufacturing-software": {
   "alts": [
@@ -915,10 +898,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Food and mills",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get food ERP pricing in your currency"
   ],
@@ -935,7 +915,6 @@
    "/crm-software",
    "/distribution-management-software",
    "/erp-software",
-   "/food-manufacturing-software",
    "/healthcare-erp-software",
    "/helpdesk-software",
    "/hrms-software",
@@ -949,6 +928,7 @@
    "/pages/poha-mill-business.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -995,7 +975,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2597
+  "words": 2571
  },
  "/healthcare-erp-software": {
   "alts": [
@@ -1040,10 +1020,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Hospitals and clinics",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get healthcare ERP pricing in your currency"
   ],
@@ -1060,7 +1037,6 @@
    "/distribution-management-software",
    "/erp-software",
    "/food-manufacturing-software",
-   "/healthcare-erp-software",
    "/helpdesk-software",
    "/hrms-software",
    "/manufacturing-erp-software",
@@ -1070,6 +1046,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -1115,12 +1092,11 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1663
+  "words": 1628
  },
  "/helpdesk-software": {
   "alts": [
-   "Drawing of customer support: the team, the ticket desk, the workshop and the spare parts",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing of customer support: the team, the ticket desk, the workshop and the spare parts"
   ],
   "canon": "https://svasamm.com/helpdesk-software",
   "desc": "Helpdesk ticketing software: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history. Ask for a demo.",
@@ -1129,7 +1105,6 @@
   ],
   "heads": [
    "Helpdesk software: a ticketing system with SLA timers",
-   "What it looks like",
    "From a customer's request to a closed ticket",
    "Tickets by email or portal",
    "Assignment",
@@ -1152,9 +1127,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "More Svasamm pages",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "See the helpdesk with your own SLA"
   ],
@@ -1173,13 +1146,13 @@
    "/erp-software",
    "/food-manufacturing-software",
    "/healthcare-erp-software",
-   "/helpdesk-software",
    "/hrms-software",
    "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/service-desk.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -1226,7 +1199,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1700
+  "words": 1678
  },
  "/hrms-software": {
   "alts": [
@@ -1260,9 +1233,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "More Svasamm pages",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get HRMS pricing in your currency"
   ],
@@ -1282,12 +1253,12 @@
    "/food-manufacturing-software",
    "/healthcare-erp-software",
    "/helpdesk-software",
-   "/hrms-software",
    "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/hrms.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -1334,7 +1305,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1700
+  "words": 1690
  },
  "/jobs": {
   "alts": [],
@@ -1440,10 +1411,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Specific pages",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get manufacturing ERP pricing in your currency"
   ],
@@ -1464,7 +1432,6 @@
    "/healthcare-erp-software",
    "/helpdesk-software",
    "/hrms-software",
-   "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/erp-for-manufacturing.html",
    "/pages/erp.html",
@@ -1473,6 +1440,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -1519,7 +1487,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 3108
+  "words": 3073
  },
  "/pages/about.html": {
   "alts": [],
@@ -1991,8 +1959,7 @@
  },
  "/pages/crm-for-b2b-sales.html": {
   "alts": [
-   "Drawing for the guide “CRM for B2B Sales Teams”",
-   "Svasamm One CRM · the pipeline"
+   "Drawing for the guide “CRM for B2B Sales Teams”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-b2b-sales.html",
   "desc": "CRM for B2B sales: contacts and companies for deals with several people, a long-cycle pipeline with your own stages, follow-ups and activity history.",
@@ -2065,8 +2032,7 @@
  },
  "/pages/crm-for-distribution.html": {
   "alts": [
-   "Drawing for the guide “CRM for Distribution Businesses”",
-   "Svasamm One CRM · the pipeline"
+   "Drawing for the guide “CRM for Distribution Businesses”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-distribution.html",
   "desc": "CRM for distribution: companies and contacts, deals in a pipeline, follow-ups and reminders, and a history of every visit and call.",
@@ -2139,8 +2105,7 @@
  },
  "/pages/crm-for-services-firms.html": {
   "alts": [
-   "Drawing for the guide “CRM for Services Firms”",
-   "Svasamm One CRM · the pipeline"
+   "Drawing for the guide “CRM for Services Firms”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-services-firms.html",
   "desc": "CRM for services firms: an enquiry pipeline with clear stages, follow-ups and reminders, lead source and a client history across engagements.",
@@ -2213,8 +2178,7 @@
  },
  "/pages/crm.html": {
   "alts": [
-   "Drawing of a sale: a salesperson's desk, the quotation, the delivery and the payment",
-   "Svasamm One CRM · the pipeline"
+   "Drawing of a sale: a salesperson's desk, the quotation, the delivery and the payment"
   ],
   "canon": "https://svasamm.com/pages/crm.html",
   "desc": "Simple CRM software for small businesses in India: leads, contacts and companies, deals in a pipeline, follow-up reminders and activity history.",
@@ -2223,7 +2187,6 @@
   ],
   "heads": [
    "CRM software in India for small business",
-   "What it looks like",
    "From the first enquiry to the signed deal",
    "Leads",
    "Contacts and companies",
@@ -2242,9 +2205,7 @@
    "What to ask in any CRM demo",
    "What it costs",
    "Built for",
-   "Guides & industry pages",
-   "CRM guide",
-   "By industry",
+   "Where to go next",
    "Frequently asked questions",
    "See the CRM shaped to your pipeline"
   ],
@@ -2263,6 +2224,7 @@
    "/pages/crm-for-services-firms.html",
    "/pages/sales-pipeline-guide.html",
    "/pages/services.html",
+   "/resources",
    "/sa",
    "/sg",
    "/uk"
@@ -2304,7 +2266,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 1493
+  "words": 1471
  },
  "/pages/custom-milled-rice-cmr-process.html": {
   "alts": [
@@ -3303,10 +3265,7 @@
    "Why the distributor's books live inside your system",
    "Rolling out to your distributors",
    "Built for",
-   "Guides, OEM-industry pages & comparisons",
-   "OEM channel guide",
-   "By OEM industry",
-   "Compare",
+   "Where to go next",
    "Frequently asked questions",
    "See DMS run your distribution network"
   ],
@@ -3324,7 +3283,8 @@
    "/pages/dms-vs-bizom.html",
    "/pages/dms-vs-fieldassist.html",
    "/pages/oem-distributor-management.html",
-   "/pages/services.html"
+   "/pages/services.html",
+   "/resources"
   ],
   "qs": {
    "Can each distributor log in and see only their data?": "Yes. A distributor's people see only their own entity — orders, stock, invoices and collections. A zone or region manager sees every distributor under them, read-only. Your own staff see the whole network.",
@@ -3362,7 +3322,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 1373
+  "words": 1352
  },
  "/pages/erp-for-food-industry.html": {
   "alts": [
@@ -3669,11 +3629,11 @@
  "/pages/erp.html": {
   "alts": [
    "Drawing of a business on one ERP: the office, the store, the factory and the money",
-   "Svasamm One ERP · a factory's purchase orders",
-   "Svasamm One ERP · a factory's stock, store by store",
-   "Svasamm One ERP · goods received at a factory, matched to the bill",
-   "Svasamm One ERP · what a factory is running low on",
-   "Svasamm One ERP · who owes a factory, by age"
+   "Svasamm Finance · who owes you, and for how long",
+   "Svasamm Inventory · what is in stock, warehouse by warehouse",
+   "Svasamm Purchase · goods received, matched to the order and the bill",
+   "Svasamm Purchase · purchase orders",
+   "Svasamm Purchase · what is running low"
   ],
   "canon": "https://svasamm.com/pages/erp.html",
   "desc": "Svasamm One is cloud ERP software for Indian small and growing businesses: books, GST returns, purchase, stores, sales and payroll in one system.",
@@ -3707,9 +3667,7 @@
    "What to ask in any ERP demo",
    "What it costs",
    "Built for",
-   "Guides & industry pages",
-   "ERP & purchase guides",
-   "By industry",
+   "Where to go next",
    "Frequently asked questions",
    "See the ERP mapped to your books"
   ],
@@ -3737,6 +3695,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/pages/vendor-rating-method.html",
+   "/resources",
    "/sa",
    "/sg",
    "/uk"
@@ -3778,7 +3737,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 1865
+  "words": 1858
  },
  "/pages/flour-dal-oil-mill-software.html": {
   "alts": [
@@ -4553,10 +4512,10 @@
  "/pages/hrms.html": {
   "alts": [
    "Drawing of a month of payroll: the staff, the factory they work in, the attendance calendar and the salary",
-   "Svasamm One HRMS · the monthly payroll run",
    "Svasamm One HRMS · who works which shift",
    "Svasamm People · attendance for the month",
-   "Svasamm People · month end"
+   "Svasamm People · month end",
+   "Svasamm People · payroll"
   ],
   "canon": "https://svasamm.com/pages/hrms.html",
   "desc": "HRMS software for Indian firms: staff register, attendance from a machine or phone, leave, and payroll with PF, ESI, professional tax, TDS and Form 16.",
@@ -4590,9 +4549,7 @@
    "What to ask in any HRMS demo",
    "What it costs",
    "Built for",
-   "Guides & industry pages",
-   "HR & statutory guides",
-   "By industry",
+   "Where to go next",
    "Frequently asked questions",
    "Free payroll check for one month"
   ],
@@ -4614,6 +4571,7 @@
    "/pages/payroll-statutory-compliance-india.html",
    "/pages/professional-tax-due-dates-by-state-2026-27.html",
    "/pages/services.html",
+   "/resources",
    "/sa",
    "/sg",
    "/uk"
@@ -4655,7 +4613,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 2022
+  "words": 1999
  },
  "/pages/india-compliance.html": {
   "alts": [
@@ -4721,8 +4679,7 @@
  },
  "/pages/itsm-fundamentals-guide.html": {
   "alts": [
-   "Drawing for the guide “ITSM Fundamentals: Tickets, SLAs & Escalation”",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing for the guide “ITSM Fundamentals: Tickets, SLAs & Escalation”"
   ],
   "canon": "https://svasamm.com/pages/itsm-fundamentals-guide.html",
   "desc": "The building blocks of a service desk: tickets and queues, incident vs problem, SLAs that mean something, automatic escalation, and self-service.",
@@ -5132,10 +5089,7 @@
    "What to ask any rice mill software vendor",
    "Which plan fits your mill",
    "Built for",
-   "Guides, state-wise details & comparisons",
-   "Rice-mill guides",
-   "By state",
-   "Compare",
+   "Where to go next",
    "Frequently asked questions",
    "Rooted in West Bengal. Serving India.",
    "Government rice (CMR), in every state that buys paddy",
@@ -5173,6 +5127,7 @@
    "/pages/services.html",
    "/pages/up-paddy-procurement-cmr-2026-27.html",
    "/pages/weighbridge-software.html",
+   "/resources",
    "/rice-mill-software"
   ],
   "qs": {
@@ -5246,7 +5201,7 @@
    "UnitPriceSpecification.unitText",
    "UnitPriceSpecification.valueAddedTaxIncluded"
   ],
-  "words": 2420
+  "words": 2403
  },
  "/pages/oem-distributor-management.html": {
   "alts": [
@@ -6023,7 +5978,7 @@
  "/pages/reorder-level-formula.html": {
   "alts": [
    "Drawing for the guide “Reorder Level: the Formula and How to Set It”",
-   "Svasamm One ERP · what a factory is running low on"
+   "Svasamm Purchase · what is running low"
   ],
   "canon": "https://svasamm.com/pages/reorder-level-formula.html",
   "desc": "The reorder level formula with worked examples: safety stock, minimum, maximum and danger levels, EOQ, and the mistakes that cause stock-outs.",
@@ -6188,7 +6143,7 @@
  "/pages/rice-mill-byproduct-accounting.html": {
   "alts": [
    "Drawing for the guide “Rice Mill By-Product Accounting: Bran, Husk & Broken Rice”",
-   "Millingo · batches on the floor"
+   "Millingo · one batch: what went in, and what came out"
   ],
   "canon": "https://svasamm.com/pages/rice-mill-byproduct-accounting.html",
   "desc": "Why bran, husk and broken rice decide mill profitability, how to value and account for them as separate stock, and how to allocate cost per ton/bag.",
@@ -6808,7 +6763,7 @@
  "/pages/rice-mill-yield-recovery.html": {
   "alts": [
    "Drawing for the guide “Rice Mill Yield & Milling Recovery: How to Calculate It”",
-   "Millingo · batches on the floor"
+   "Millingo · one batch: what went in, and what came out"
   ],
   "canon": "https://svasamm.com/pages/rice-mill-yield-recovery.html",
   "desc": "Learn how to calculate rice milling recovery and paddy-to-rice conversion, what a good yield is (67-72%), head rice vs broken, and tracking it per batch.",
@@ -6889,8 +6844,7 @@
  },
  "/pages/sales-pipeline-guide.html": {
   "alts": [
-   "Drawing for the guide “Building a Sales Pipeline That Actually Closes”",
-   "Svasamm One CRM · the pipeline"
+   "Drawing for the guide “Building a Sales Pipeline That Actually Closes”"
   ],
   "canon": "https://svasamm.com/pages/sales-pipeline-guide.html",
   "desc": "How to define CRM pipeline stages around buyer actions, keep data clean, keep follow-ups on time, and measure conversion, win rate and cycle length.",
@@ -6971,8 +6925,7 @@
  },
  "/pages/service-desk-for-customer-support.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Customer Support Teams”",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing for the guide “Service Desk for Customer Support Teams”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-customer-support.html",
   "desc": "Service desk for customer support: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
@@ -7045,8 +6998,7 @@
  },
  "/pages/service-desk-for-internal-it.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Internal IT Teams”",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing for the guide “Service Desk for Internal IT Teams”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-internal-it.html",
   "desc": "Service desk for internal IT: a self-service portal, tickets by email, assignment, SLA timers and full ticket history.",
@@ -7119,8 +7071,7 @@
  },
  "/pages/service-desk-for-msps.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Managed Service Providers”",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing for the guide “Service Desk for Managed Service Providers”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-msps.html",
   "desc": "Service desk for MSPs: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
@@ -7193,8 +7144,7 @@
  },
  "/pages/service-desk.html": {
   "alts": [
-   "Drawing of a support team: the desk, the team, the spare parts and the repair bay",
-   "Svasamm One Helpdesk · a ticket and its SLA"
+   "Drawing of a support team: the desk, the team, the spare parts and the repair bay"
   ],
   "canon": "https://svasamm.com/pages/service-desk.html",
   "desc": "Helpdesk and ticketing software for Indian businesses: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
@@ -7203,7 +7153,6 @@
   ],
   "heads": [
    "Helpdesk software in India: ticketing with SLA timers",
-   "What it looks like",
    "From a customer's request to a closed ticket",
    "Tickets by email or portal",
    "Assignment",
@@ -7223,9 +7172,7 @@
    "Choosing categories and priorities",
    "What it costs",
    "Built for",
-   "Guides & industry pages",
-   "Helpdesk guide",
-   "By team",
+   "Where to go next",
    "Frequently asked questions",
    "See the helpdesk with your own SLA"
   ],
@@ -7243,6 +7190,7 @@
    "/pages/service-desk-for-customer-support.html",
    "/pages/service-desk-for-internal-it.html",
    "/pages/services.html",
+   "/resources",
    "/sa",
    "/sg",
    "/uk"
@@ -7284,7 +7232,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 1475
+  "words": 1446
  },
  "/pages/services.html": {
   "alts": [],
@@ -7334,7 +7282,7 @@
  "/pages/three-way-match-po-grn-bill.html": {
   "alts": [
    "Drawing for the guide “Three-Way Matching in Accounts Payable: Order, GRN and Bill”",
-   "Svasamm One ERP · goods received at a factory, matched to the bill"
+   "Svasamm Purchase · goods received, matched to the order and the bill"
   ],
   "canon": "https://svasamm.com/pages/three-way-match-po-grn-bill.html",
   "desc": "Three-way matching in accounts payable: two-way vs three-way vs four-way, a worked example in rupees, why the GRN matters for input GST, and how to set it up.",
@@ -7478,7 +7426,7 @@
  "/pages/vendor-rating-method.html": {
   "alts": [
    "Drawing for the guide “Vendor Rating: Methods, Formula and a Format to Copy”",
-   "Svasamm One ERP · a factory's purchase orders"
+   "Svasamm Purchase · purchase orders"
   ],
   "canon": "https://svasamm.com/pages/vendor-rating-method.html",
   "desc": "Vendor rating methods (categorical, weighted point, cost ratio), the formula with a worked example, a format to copy, and how to count it from your documents.",
@@ -7773,7 +7721,7 @@
   "rows": 0,
   "title": "Privacy Policy | Svasamm",
   "types": [],
-  "words": 939
+  "words": 974
  },
  "/project-management-software": {
   "alts": [
@@ -7806,10 +7754,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "More pages",
-   "For accounting firms",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get project management pricing in your currency"
   ],
@@ -7832,7 +7777,7 @@
    "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/services.html",
-   "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -7879,7 +7824,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1495
+  "words": 1476
  },
  "/refund-policy": {
   "alts": [],
@@ -8106,10 +8051,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Retail and stores",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get retail ERP pricing in your currency"
   ],
@@ -8137,7 +8079,7 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
-   "/retail-erp-software",
+   "/resources",
    "/rice-mill-software",
    "/sa",
    "/sg",
@@ -8183,7 +8125,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2297
+  "words": 2266
  },
  "/rice-mill-software": {
   "alts": [
@@ -8235,10 +8177,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides for rice mill owners",
-   "For a rice mill",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Show us one batch from your mill"
   ],
@@ -8269,6 +8208,7 @@
    "/pages/services.html",
    "/pages/weighbridge-software.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
@@ -8314,7 +8254,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2177
+  "words": 2151
  },
  "/sa": {
   "alts": [
@@ -8361,9 +8301,7 @@
    "What it costs",
    "Official sources for the facts on this page",
    "Built for",
-   "Svasamm for any country",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get quote"
   ],
@@ -8386,9 +8324,9 @@
    "/pages/contact.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
-   "/sa",
    "/sg",
    "/steel-industry-erp-software",
    "/transport-management-software",
@@ -8433,7 +8371,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1662
+  "words": 1656
  },
  "/sg": {
   "alts": [
@@ -8479,9 +8417,7 @@
    "What it costs",
    "Official sources for the facts on this page",
    "Built for",
-   "Svasamm for any country",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get quote"
   ],
@@ -8504,10 +8440,10 @@
    "/pages/contact.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
-   "/sg",
    "/steel-industry-erp-software",
    "/transport-management-software",
    "/uk"
@@ -8551,7 +8487,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1567
+  "words": 1562
  },
  "/shipping-policy": {
   "alts": [],
@@ -8626,10 +8562,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "For a steel business",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Show us one heat, one batch or one job"
   ],
@@ -8658,11 +8591,11 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/pages/vendor-rating-method.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
    "/sg",
-   "/steel-industry-erp-software",
    "/transport-management-software",
    "/uk"
   ],
@@ -8704,7 +8637,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2903
+  "words": 2869
  },
  "/team": {
   "alts": [],
@@ -8829,10 +8762,7 @@
    "What it costs",
    "Where is your business?",
    "Built for",
-   "Guides and more pages",
-   "Stock, purchase and the books",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get transport ERP pricing in your currency"
   ],
@@ -8859,12 +8789,12 @@
    "/pages/services.html",
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
-   "/transport-management-software",
    "/uk"
   ],
   "qs": {
@@ -8905,7 +8835,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2350
+  "words": 2317
  },
  "/uk": {
   "alts": [
@@ -8950,9 +8880,7 @@
    "What it costs",
    "Official sources for the facts on this page",
    "Built for",
-   "Svasamm for any country",
-   "Software",
-   "Countries",
+   "Where to go next",
    "Frequently asked questions",
    "Get quote"
   ],
@@ -8975,13 +8903,13 @@
    "/pages/contact.html",
    "/pages/services.html",
    "/project-management-software",
+   "/resources",
    "/retail-erp-software",
    "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
-   "/transport-management-software",
-   "/uk"
+   "/transport-management-software"
   ],
   "qs": {
    "Can we work in GBP?": "Yes. GBP is your base currency, and other currencies can be used for trade.",
@@ -9022,6 +8950,6 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1554
+  "words": 1547
  }
 }

@@ -234,7 +234,12 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - ⛔ **Balance (Mithun, 31 Dec 2026).** One thing moves at a time, plays once and rests; a long scene has "Skip this". Nothing loops for ever (a test checks).
 - **Counting (svasamm#160).** `components/Tracker.tsx`; names in web-dev `docs/plausible-goals.md`; Monday's `tools/seo_experience.py` reads them.
   A new `<section>` is counted by its `data-section`, id or heading. Never send a typed word.
-- **Outside India (svasamm#158).** `components/AbroadBar.tsx` (time zone, never an address lookup) takes the guide bar's place; `Lands` is the band.
+- **Country, picks, screens (Mithun, 31 Dec 2026, svasamm#162).** `lib/country.ts`: what they chose in the header (`CountryPicker`), else the time zone,
+  else Cloudflare's `/cdn-cgi/trace`. ⛔ It suggests; nobody is ever sent to another page. "Where to go next" = three picks (`lib/picks.ts`), the rest
+  behind one closed line so the links stay for Google. India pages show PHOTOGRAPHS of the running app (`scripts/app-screens.py`, v0.18.0); pages for
+  other countries keep drawn screens in their own currency until platform #4034. ⛔ An app screen that is empty or grey is not shown: CRM and helpdesk
+  have a drawing only. Menus use one line style, `ArtLink`; an industry's drawing is `art` in `INDUSTRIES`.
+- **Outside India (svasamm#158).** `components/AbroadBar.tsx` (the country above) takes the guide bar's place; `Lands` is the band.
 - **Resources** (menu and page) are for factories and mills: `HUB_CARDS`. The clinic and school marketing guides keep their addresses, noindex.
 - ⛔ **`yarn test:seo`** compares the build with `tests/seo-baseline.json`: a lost title, heading, question, answer, link, structured data or text
   fails the pull request. Meant? `yarn test:seo:update`, read the baseline's diff, commit it with the change.

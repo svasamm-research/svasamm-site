@@ -328,7 +328,6 @@ const CRM = build("crm-software", {
   blurb: "Keep every lead, contact and deal in one place. Move deals through a pipeline, never miss a follow-up, and see everything that has happened with a customer.",
   ctaPrimary: "Book a demo",
   featuresTitle: "From the first enquiry to the signed deal",
-  heroScreen: SCREENS.crmPipeline,
   features: [
     { icon: "ph-funnel", title: "Leads", body: "Every enquiry is a lead with an owner and a status. Nothing sits in someone's inbox or notebook." },
     { icon: "ph-user-circle", title: "Contacts and companies", body: "People are linked to the company they work for, so you see every person you deal with at one customer." },
@@ -415,7 +414,6 @@ const HELPDESK = build("helpdesk-software", {
   blurb: "Every customer request becomes a ticket with an owner and a clock. Customers write by email or use a portal, and you see who is late before they complain.",
   ctaPrimary: "Book a demo",
   featuresTitle: "From a customer's request to a closed ticket",
-  heroScreen: SCREENS.helpdeskTicketSla,
   features: [
     { icon: "ph-envelope-simple", title: "Tickets by email or portal", body: "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket." },
     { icon: "ph-user-focus", title: "Assignment", body: "Each ticket has one owner, and you can reassign it to a colleague. Nobody has to guess who is dealing with a request." },

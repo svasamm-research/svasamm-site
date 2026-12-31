@@ -1,5 +1,5 @@
 // The home hero's modules (Mithun, 26 Dec 2026): every module is shown, released or not, with no "Coming" label.
-// Pictures: scripts/module-screens.py. Daily report, Stacks, Brokers and Labour gangs come with v0.17.0; they are
+// Pictures: photographs of v0.18.0 (scripts/app-screens.py); gate, daily, stacks, planning and brokers from the boards (scripts/module-screens.py). Daily report, Stacks, Brokers and Labour gangs come with v0.17.0; they are
 // NOT on the pricing page's feature list until it is live, because nothing unbuilt is listed beside a price.
 import { screenUrl } from "./screen-currency";
 
@@ -9,7 +9,7 @@ const m = (id: string, name: string, line: string): HomeModule => ({ id, name, l
 
 export const HOME_MODULES: HomeModule[] = [
   m("gate", "Gate", "Every lorry in the yard, its weight, and how long it has waited."),
-  m("purchase", "Purchase", "The deduction is worked out from the bench, and the bill follows the net weight."),
+  m("purchase", "Purchase", "What you bought this month, from whom, and what is left to pay."),
   m("quality", "Quality", "Moisture and dust are read once at the bench. The deduction is worked out for you."),
   m("production", "Production", "What went in must come out, batch by batch, with the yield against what was expected."),
   m("daily", "Daily report", "What was used, what was made and the yield for the day, on one page."),
@@ -20,7 +20,7 @@ export const HOME_MODULES: HomeModule[] = [
   m("sales", "Sales", "Orders, challans and GST invoices, and who still owes you."),
   m("brokers", "Brokers", "Each broker's rate, commission and what you owe."),
   m("gangs", "Labour gangs", "Loading, stacking and bag cutting, paid by the bag."),
-  m("stores", "Stores", "Spares and bags, with an indent before they run out."),
+  m("stores", "Stores", "What each warehouse holds, and what is about to run out."),
   m("accounts", "Accounts", "Cash, dues, GST and TDS, from the same entries."),
   m("cost", "Cost and profit", "What a quintal cost you, and what it earned."),
 ];

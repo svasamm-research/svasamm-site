@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
 import { send } from "@/lib/bar-events";
-import { guessCountry } from "@/lib/timezone-country";
+import { useCountry } from "@/lib/country";
 
 // For a visitor outside India, on every page (Mithun, 31 Dec 2026, svasamm#158: "ensure we grab those leads"). The country
-// comes from the browser's time zone, never from an address lookup, and nothing is stored but "closed". It takes the place
+// comes from lib/country.ts: what they chose in the header, else the browser's time zone, else Cloudflare's two letters. It takes the place
 // of the guide bar for them: it comes after 8 seconds or the first screen, names their country, and opens WhatsApp with the
 // country already written, so the answer starts from it. Crawlers do not wait or scroll, so what is counted is mostly people:
 // "Guide Bar Shown" and "WhatsApp Click" { location: "abroad: Singapore" }, both goals that already exist.
@@ -26,12 +26,12 @@ function closedRecently(): boolean {
 
 export default function AbroadBar() {
   const path = usePathname();
+  const code = useCountry();
   const [place, setPlace] = useState<{ code: string; name: string } | null>(null);
   const [due, setDue] = useState(false);
   const [wa, setWa] = useState("");
   useEffect(() => {
-    const code = guessCountry();
-    if (!code || code === "IN" || closedRecently()) return;
+    if (!code || code === "IN" || code === "XX" || closedRecently()) return;
     const n = new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code, name = THE.has(code) ? `the ${n}` : n;
     const text = encodeURIComponent(`Hi Svasamm, I run a business in ${name} and would like to know how you can help.`);
     // The browser alone knows the time zone, so the words can only be set once it has loaded.
@@ -43,8 +43,8 @@ export default function AbroadBar() {
     const id = setTimeout(show, 8000);
     addEventListener("scroll", far, { passive: true });
     return () => { clearTimeout(id); removeEventListener("scroll", far); };
-  }, []);
-  const shown = !!place && due && path !== "/pages/contact.html"; // the form is already the ask
+  }, [code]);
+  const shown = !!place && place.code === code && due && path !== "/pages/contact.html"; // the form is already the ask
   const where = place ? `abroad: ${place.name}` : "";
   useEffect(() => {
     if (!shown) return;

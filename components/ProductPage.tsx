@@ -16,6 +16,7 @@ import ProcessLine from "./ProcessLine";
 import { PLANT } from "@/lib/processes";
 import Lands from "./Lands";
 import { GLOBAL_PAIRS, type GlobalSlug } from "@/lib/global-pages";
+import GuidePicks from "./GuidePicks";
 import GuideBar from "./GuideBar";
 import { HERO_ART } from "@/lib/hero-art";
 import { guideBarFor } from "@/lib/guide-bar";
@@ -383,64 +384,8 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         </div>
       </section>
 
-      {/* Resources (optional) */}
-      {d.resources && (
-        <section data-section="guides" style={{ padding: "16px 0 0" }}>
-          <div className="sv-wrap">
-            <div className="sv-card" style={{ padding: 36 }}>
-              <h2 style={{ fontSize: 38, margin: "0 0 10px" }}>
-                {d.resources.title}
-              </h2>
-              <p
-                className="sv-muted"
-                style={{ fontSize: 16.5, margin: "0 0 30px", maxWidth: "44em" }}
-              >
-                {d.resources.intro}
-              </p>
-              <div
-                className="pp-two"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: d.resources.grid,
-                  gap: 26,
-                }}
-              >
-                {d.resources.columns.map((col, i) => (
-                  <div key={i}>
-                    <h3 style={{ fontSize: 22, margin: "0 0 14px" }}>{col.heading}</h3>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 11,
-                      }}
-                    >
-                      {col.links.map((g, j) => (
-                        <Link
-                          key={j}
-                          href={toRoute(g.href)}
-                          className="pp-reslink"
-                        >
-                          <Icon
-                            name={col.icon}
-                            size={17}
-                            style={{
-                              color: "var(--sv-brand)",
-                              flex: "none",
-                              marginTop: 2,
-                            }}
-                          />
-                          {g.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Three picks, never the long lists (Mithun, 31 Dec 2026, svasamm#162). */}
+      {d.resources && <GuidePicks path={new URL(d.seo.canonical).pathname} pool={d.resources.columns.flatMap((c) => c.links).map((l) => ({ href: toRoute(l.href), title: l.title }))} />}
 
       {/* FAQ */}
       <section data-section="faq" style={{ padding: "88px 0 72px" }}>

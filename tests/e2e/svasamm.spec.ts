@@ -16,6 +16,7 @@ import { HERO_ART } from "../../lib/hero-art";
 import { PAPER, STORIES, TRADES } from "../../lib/home-stories";
 import { DEPT } from "../../lib/departments";
 import { GLOBAL_PAIRS } from "../../lib/global-pages";
+import { pickThree } from "../../lib/picks";
 import { PLANT, PROCESSES, type ProcessId } from "../../lib/processes";
 import { MILLS } from "../../lib/mills";
 import { MILLINGO_NEXT } from "../../lib/millingo-next";
@@ -649,7 +650,8 @@ for (const g of INDUSTRY) {
     expect(ld).toContain('"FAQPage"');
     expect(ld).toContain('"Service"');
     await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
-    await page.getByRole("button", { name: g.path === "/rice-mill-software" ? "Products" : /Industries/ }).first().hover();
+    if (g.path === "/rice-mill-software") await page.getByRole("button", { name: /^Your country/ }).click();
+    else await page.getByRole("button", { name: /Industries/ }).first().hover();
     await expect(page.locator(`header a[href="${g.path}"]`).first()).toBeVisible();
   });
 }
@@ -756,7 +758,7 @@ test("every product screen's URL carries its file's content hash", async ({ page
   await page.goto("/");
   await expect(page.locator(`img[src="/screens/mod-production.webp?v=${hash("mod-production")}"]`).first()).toBeAttached();
   await page.goto("/pages/erp.html");
-  await expect(page.locator(`img[src="/screens/ind-factory-ageing-inr.webp?v=${hash("ind-factory-ageing-inr")}"]`).first()).toBeAttached();
+  await expect(page.locator(`img[src="/screens/erp-receipts.webp?v=${hash("erp-receipts")}"]`).first()).toBeAttached();
   const res = await page.request.get(`/screens/mod-production.webp?v=${hash("mod-production")}`);
   expect(res.status()).toBe(200);
 });
@@ -789,7 +791,8 @@ test.describe("lead events", () => {
     // Reached by a <Link> from another product page: no page load in between, so the tracker
     // must look again on the new page (4 Dec 2026).
     await page.goto("/pages/erp.html");
-    await page.locator('main a[href="/pages/millingo.html"]').first().click();
+    await page.getByText("More on this subject").click();
+    await page.locator('main .gp-more a[href="/pages/millingo.html"], main .gp-row a[href="/pages/millingo.html"]').first().click();
     await page.waitForURL(/millingo\.html/);
     await expect.poll(() => ev.filter((e) => e.name === "Section Seen" && e.props.page === "/pages/millingo.html")
       .map((e) => e.props.section)).toContain("hero");
@@ -1273,4 +1276,62 @@ test("the thank-you card's name never reaches the counting", async ({ page }) =>
   await thanks.click({ clickCount: 3, delay: 20 });
   await expect.poll(() => ev.filter((e) => e.name === "Rage Click").length).toBe(1);
   expect(JSON.stringify(ev)).not.toMatch(/Zebulon|Quux|98300/);
+});
+
+// svasamm#162 (Mithun, 31 Dec 2026): the country is offered, never forced; three picks, not a wall of links; no empty app screens.
+test("the country picker: suggested from the time zone, chosen by the visitor, remembered, and nobody is moved", async ({ browser }) => {
+  const ctx = await browser.newContext({ timezoneId: "Asia/Dubai", viewport: { width: 1366, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator(".cp-btn")).toContainText("UAE");
+  expect(new URL(page.url()).pathname).toBe("/"); // suggested, not sent
+  await page.locator(".cp-btn").click();
+  await page.locator("#svh-country-menu").getByRole("link", { name: "Singapore" }).click();
+  await page.waitForURL(/\/sg$/);
+  await page.goto("/pages/erp.html");
+  await expect(page.locator(".cp-btn")).toContainText("Singapore");
+  await page.locator(".cp-btn").click();
+  await page.locator("#svh-country-menu").getByRole("link", { name: "India", exact: true }).click();
+  await page.waitForURL((u) => u.pathname === "/");
+  await page.evaluate(() => scrollTo(0, innerHeight * 2));
+  await page.waitForTimeout(9000); // the strip for other countries comes within 8 seconds
+  await expect(page.locator("[data-abroad-bar]")).toHaveCount(0);
+  await ctx.close();
+});
+test("the header fits with the country picker at 900 and 1366 px", async ({ page }) => {
+  for (const width of [900, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const right = await page.locator("header").getByRole("link", { name: "Talk to us" }).first().evaluate((e) => e.getBoundingClientRect().right);
+    expect(right).toBeLessThanOrEqual(width);
+    for (const name of ["Products", "Industries", "Resources"]) {
+      await page.getByRole("button", { name, exact: true }).hover();
+      const box = await page.locator(`#svh-${name.toLowerCase()}-menu`).boundingBox();
+      expect(box!.x, `${name} at ${width}`).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width, `${name} at ${width}`).toBeLessThanOrEqual(width);
+    }
+  }
+});
+test("where to go next: three picks, by subject, by what was read, by country", () => {
+  const pool = ["/pages/hrms.html", "/pages/three-way-match-po-grn-bill.html", "/pages/reorder-level-formula.html", "/pages/physical-stock-verification.html", "/ae", "/sg", "https://t4suite.com"].map((href) => ({ href, title: href }));
+  const at = (read: string[], country: string | null) => pickThree(pool, { path: "/pages/erp.html", read, country }).map((p) => p.href);
+  expect(at([], null)).toEqual(pool.slice(1, 4).map((p) => p.href));
+  expect(at(["/pages/three-way-match-po-grn-bill.html"], "IN")).not.toContain("/pages/three-way-match-po-grn-bill.html");
+  expect(at([], "AE")[0]).toBe("/ae");
+  expect(at([], "IN")).not.toContain("/sg");
+  for (const c of [null, "AE", "NP"]) expect(at([], c)).not.toContain("https://t4suite.com");
+});
+test("product pages show three picks, and the other pages stay behind one closed line", async ({ page }) => {
+  for (const path of ["/pages/erp.html", "/pages/millingo.html", "/manufacturing-erp-software", "/crm-software"]) {
+    await page.goto(path);
+    await expect(page.locator(".gp-card")).toHaveCount(3);
+    await expect(page.locator(".gp-more")).not.toHaveAttribute("open", /.*/);
+  }
+});
+test("CRM and helpdesk pages show their drawing and no app screen", async ({ page }) => {
+  for (const path of ["/pages/crm.html", "/crm-software", "/pages/service-desk.html", "/helpdesk-software"]) {
+    await page.goto(path);
+    await expect(page.locator('main img[src^="/screens/"]')).toHaveCount(0);
+    await expect(page.locator('main img[src^="/art/"]').first()).toBeAttached();
+  }
 });
