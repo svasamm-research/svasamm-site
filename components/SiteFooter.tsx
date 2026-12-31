@@ -1,15 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
+import Ending from "./Ending";
 import { PRODUCTS, ONE, INDUSTRIES, BUSINESS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES } from "@/lib/site";
 
 // Built for clients, not Svasamm One products: still one click from every page.
 const ALSO = PRODUCTS.filter((p) => !ONE[p.id]);
 
-export default function SiteFooter({ road = true }: { road?: boolean }) {
+export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" | "none" }) {
   return (
     <>
+    {end === "lorry" && <Ending h="Show us one day at your factory" p="We will show it on the screen, with the people who build it, and say plainly where it does not fit." />}
     {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
-    {road && <div className="sv-road"><img src="/art/factory.svg" alt="" width={1440} height={410} loading="lazy" /></div>}
+    {end === "road" && <div className="sv-road"><img src="/art/factory.svg" alt="" width={1440} height={410} loading="lazy" /></div>}
     <footer style={{ background: "#0b1b2b", color: "#fff", padding: "64px 0 32px" }}>
       <div className="sv-wrap">
         <div className="grid grid-cols-2 mob:[grid-template-columns:1.5fr_repeat(5,1fr)]" style={{ gap: 36 }}>

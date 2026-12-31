@@ -52,7 +52,7 @@ export function iso(ox: number, oy: number) {
       ([[0, 5], [0.42, 8]] as const).map(([d, n]) => Array.from({ length: n }, (_, i) => dot(x - 0.2 + d * 0.6, y + 0.1 - d * 0.6, 0.4 + i * 0.1, 25, 13, Y, ` stroke="${INK}" stroke-width="2.3"`)).join("")).join(""),
     people: (x, y) => box(x - 0.75, y - 0.75, 0, 0.9, 0.5, 0.75, B) + win(x - 0.6, y - 0.25, 0.3, 0.6, 0.28, W) + man(x - 0.45, y + 0.35, R) + man(x + 0.15, y + 0.15, G) + man(x + 0.3, y + 0.75, W),
   };
-  return { P, pts, poly, box, tile, build };
+  return { P, pts, poly, box, tile, build, win, dot, truck, man, shade };
 }
 
 // The road through the factory: the order's way from Sales to Accounts. `card` is what each department learns from it.

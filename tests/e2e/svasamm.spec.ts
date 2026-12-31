@@ -9,6 +9,9 @@ import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
 import { HOME_MODULES } from "../../lib/home-modules";
 import { ROAD } from "../../lib/iso";
+import { WALKS } from "../../lib/screen-walks";
+import { coverOf } from "../../lib/covers";
+import { ALL_CARDS } from "../../lib/resources";
 import { STORIES, TRADES } from "../../lib/home-stories";
 import { MILLS } from "../../lib/mills";
 import { MILLINGO_NEXT } from "../../lib/millingo-next";
@@ -464,7 +467,7 @@ for (const [w, h] of [[1366, 768], [390, 844]] as const)
     expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
     expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
     await expect(page.locator('[data-section="hero"]')).toContainText("From ₹2,499 a month per mill");
-    await expect(page.locator('[data-section="screens"] img')).toHaveCount(4);
+    await expect(page.locator('[data-section="screens"] img')).toHaveCount(WALKS.millingo.steps.length);
     for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
       await page.goto(`/pages/${slug}.html`);
       expect(await bottom(page.locator("[data-guide-top] a").first()), slug).toBeLessThan(h);
@@ -534,7 +537,7 @@ test("guide bar shows for a reader who scrolled before the scripts ran", async (
   const held = new Promise<void>((r) => { release = r; });
   await page.route("**/_next/static/**/*.js*", async (route) => { await held; await route.continue(); });
   await page.goto("/pages/flour-mill-business.html", { waitUntil: "commit" });
-  await page.locator("[data-guide-cta]").waitFor({ state: "attached" });
+  await page.locator("[data-guide-cta]").first().waitFor({ state: "attached" });
   await page.evaluate(() => {
     const b = document.querySelector("[data-read]") as HTMLElement;
     scrollTo(0, b.offsetTop + b.offsetHeight * 0.55 - innerHeight);
@@ -865,7 +868,7 @@ for (const [w, h, phone] of [[1366, 768, false], [390, 844, true]] as const)
     await page.setViewportSize({ width: w, height: h });
     await page.goto("/pages/millingo.html");
     const imgs = page.locator('[data-section="screens"] img');
-    await expect(imgs).toHaveCount(4);
+    await expect(imgs).toHaveCount(WALKS.millingo.steps.length);
     for (const img of [page.locator('[data-section="hero"] img[src*="millingo-gate"]'), ...(await imgs.all())]) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
@@ -1005,4 +1008,57 @@ test("phone, WhatsApp, e-invoice and Tally: shown on four pages, each with the v
       if (x.from) expect(text, `${path} ${x.id}`).toContain(x.from);
     }
   }
+});
+
+// Things that stay while the page scrolls (Mithun, 31 Dec 2026, svasamm#154).
+test("each mill page follows its own lot: the slip fills in as you scroll and adds up", async ({ page }) => {
+  const kg = (v: string) => Number(v.match(/^([\d,]+) kg$/)?.[1].replace(/,/g, "") ?? 0);
+  const drawings = new Set<string>();
+  for (const m of Object.values(MILL_PAGE_BY_SLUG)) {
+    const out = m.slip.filter((r) => r[3]).reduce((t, r) => t + kg(r[2]), 0);
+    expect(out, m.id).toBe(kg(m.slip[0][2]));
+    await page.goto(`/pages/${m.id}-mill-software.html`);
+    drawings.add(await page.locator(".ml-machine").innerHTML());
+    const waiting = page.locator(".ml-slip .wait");
+    await expect(waiting).toHaveCount(m.slip.length - m.slip.filter((r) => r[0] === 0).length);
+    for (let i = 0; i <= m.steps.length; i++) {
+      await page.locator(`[data-step="${i}"]`).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect(page.locator(".ml-line-stage [data-m].on"), `${m.id} ${i}`).toHaveAttribute("data-m", String(i));
+      await expect(waiting).toHaveCount(m.slip.filter((r) => r[0] > i).length);
+    }
+  }
+  expect(drawings.size).toBe(4);
+});
+
+test("the laptop shows the screen each step speaks of, on Millingo, the ERP, People and manufacturing", async ({ page }) => {
+  for (const [id, path] of [["millingo", "/pages/millingo.html"], ["erp", "/pages/erp.html"], ["hrms", "/pages/hrms.html"], ["manufacturing-erp-software", "/manufacturing-erp-software"]]) {
+    await page.goto(path);
+    for (const [i, st] of WALKS[id].steps.entries()) {
+      await page.locator(`.sw [data-step="${i}"]`).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      const shot = page.locator(".sw [data-shot].on");
+      await expect(shot, `${id} ${st.stop}`).toHaveAttribute("data-shot", String(i));
+      await expect.poll(() => shot.locator("img").evaluate((im: HTMLImageElement) => im.complete && im.naturalWidth > 0)).toBe(true);
+    }
+  }
+});
+
+test("without script, a mill page still tells the whole lot", async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await page.goto("/pages/oil-mill-software.html");
+  await expect(page.locator(".ml-slip .wait")).toHaveCount(0);
+  await expect(page.locator(".ml-line-steps li")).toHaveCount(5);
+});
+
+test("every guide has a drawing, and every page but contact ends on the lorry, once", async ({ page }) => {
+  const files = readdirSync("public/art/covers");
+  for (const c of ALL_CARDS) expect(files, c.slug).toContain(`${coverOf(c.slug)}.svg`);
+  await page.goto("/resources");
+  await expect(page.locator(".cv")).toHaveCount(ALL_CARDS.length + 2);
+  for (const path of ["/", "/pricing", "/resources", "/team", "/terms", "/pages/about.html", "/pages/services.html", "/pages/millingo.html", "/pages/dal-mill-software.html", "/pages/gst-for-rice-mills.html", "/uk"]) {
+    await page.goto(path);
+    await expect(page.locator(".en-lorry"), path).toHaveCount(1);
+    await expect(page.locator(".sv-field-deep"), path).toHaveCount(0);
+  }
+  await page.goto("/pages/contact.html");
+  await expect(page.locator(".en-lorry")).toHaveCount(0);
 });

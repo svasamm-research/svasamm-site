@@ -3,8 +3,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import FaqAccordion from "./FaqAccordion";
 import { toRoute } from "@/lib/routes";
-import Spot from "./Spot";
-import type { SpotName } from "@/lib/iso";
+import Cover from "./Cover";
 import { HERO_SLUGS } from "@/lib/heroes";
 import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
@@ -169,8 +168,6 @@ function crumbsFrom(jsonLd: object[]): Crumb[] {
   }));
 }
 
-// A guide with no photo shows the building its readers work in.
-const SPOT_OF: Record<string, SpotName> = { millingo: "production", erp: "stores", hrms: "people", crm: "sales", dms: "dispatch", "service-desk": "quality" };
 
 // Reusable long-form article body. Ports Article.dc.html onto the --sv-* design system:
 // brand-50 wash hero with a framed photo (when the slug has one, else copy-only), .sv-card
@@ -271,7 +268,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
               </div>
             )}
           </div>
-          {!hasHero && <Spot id={SPOT_OF[a.parentProduct ?? ""] ?? "accounts"} />}
+          {!hasHero && <Cover slug={a.slug} className="cv-top" />}
           {hasHero && (
             <figure
               className="sv-card"
@@ -466,10 +463,13 @@ export default function ArticleView({ article: a }: { article: Article }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
                 {next.map((c) => (
                   <Link key={c.slug} href={c.href} className="sv-card sv-card-i" data-evt="Related Click" data-evt-loc={c.slug}
-                    style={{ padding: 20, display: "flex", flexDirection: "column", gap: 8, color: "var(--sv-ink)" }}>
+                    style={{ display: "flex", flexDirection: "column", color: "var(--sv-ink)", overflow: "hidden" }}>
+                    <Cover slug={c.slug} />
+                    <span style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
                     <span className="sv-eyebrow" style={{ margin: 0, fontSize: 11 }}>{c.categoryLabel}</span>
                     <span style={{ fontWeight: 600, fontSize: 16, lineHeight: 1.35, flex: 1 }}>{c.title}</span>
                     <span style={{ fontFamily: "var(--sv-mono)", fontSize: 12, color: "var(--sv-ink-3)" }}>{c.minutes} min read</span>
+                    </span>
                   </Link>
                 ))}
               </div>

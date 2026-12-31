@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProductPage from "@/components/ProductPage";
+import ProductPage, { endOf } from "@/components/ProductPage";
+import Ending from "@/components/Ending";
 import ArticleView from "@/components/Article";
 import SolutionsPage from "@/components/SolutionsPage";
 import ContactPage from "@/components/ContactPage";
@@ -83,6 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <main id="main" className="flex-1">
         {product && <ProductPage product={product} pin="inr" />}
         {product?.id === "millingo" && <MillStates />}
+        {product && <Ending {...endOf(product)} />}
         {mill && <MillPage m={mill} />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}
@@ -90,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {core?.kind === "contact" && <ContactPage />}
         {core?.kind === "about" && <AboutPage />}
       </main>
-      <SiteFooter />
+      <SiteFooter end={product || mill || core?.kind === "about" || core?.kind === "solutions" ? "none" : core?.kind === "contact" ? "road" : "lorry"} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import Ending from "@/components/Ending";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
@@ -185,19 +186,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section style={{ padding: "0 0 84px" }}>
-          <div className="sv-wrap">
-            <div className="sv-field-deep hm-big" style={{ padding: "64px 28px", textAlign: "center" }}>
-              <h2 style={{ margin: "0 auto 16px", maxWidth: "17ch" }}>Show us one day at your factory.</h2>
-              <p style={{ fontSize: 19, margin: "0 auto 28px", maxWidth: "50ch" }}>
-                We will show it on the screen, with the people who build it, and say plainly where it does not fit.
-              </p>
-              <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">Book a walkthrough</Link>
-            </div>
-          </div>
-        </section>
+        <Ending h="Show us one day at your factory" p="We will show it on the screen, with the people who build it, and say plainly where it does not fit." />
       </main>
-      <SiteFooter road={false} />
+      <SiteFooter end="none" />
     </>
   );
 }

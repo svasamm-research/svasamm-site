@@ -7,6 +7,9 @@ import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
 import ScreenImage from "./ScreenImage";
+import ScreenWalk from "./ScreenWalk";
+import { WALKS } from "@/lib/screen-walks";
+import type { End } from "./Ending";
 import type { ScreenCurrency } from "@/lib/screen-currency";
 import GuideBar from "./GuideBar";
 import { heroAlt } from "@/lib/hero-alts";
@@ -33,6 +36,9 @@ const HERO_CAPTION: Record<string, string> = {
 // CTA band). Server-rendered except the FAQ accordion. SEO/JSON-LD live on the route.
 // `pin` fixes the screen's currency: an India page passes "inr", a country page its own; a worldwide page
 // passes none and follows the visitor (USD in the HTML).
+/** The page's last word, for components/Ending.tsx: the route puts it after everything else. */
+export const endOf = (d: Product): End => ({ h: d.cta.title, p: d.cta.body, cta: d.cta.primary, href: CONTACT_FOR(d.solution ?? d.id) });
+
 export default function ProductPage({ product: d, pin }: { product: Product; pin?: ScreenCurrency }) {
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
@@ -42,51 +48,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
   // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
   // and the text takes the full width, rather than a broken picture.
   const img = screen?.src ?? d.heroImage ?? (HERO_SLUGS.has(d.id) ? `/hero/${d.id}.webp` : null);
-  // CTA band — navy deep field
-  const ctaBand = (
-      <section data-section="cta" style={{ padding: "0 0 88px" }}>
-        <div className="sv-wrap">
-          <div
-            className="sv-field-deep"
-            data-guide-cta
-            style={{ padding: "64px 48px", textAlign: "center" }}
-          >
-            <h2 style={{ margin: "0 0 12px" }}>{d.cta.title}</h2>
-            <p
-              style={{
-                fontSize: 16,
-                color: "rgba(255,255,255,.72)",
-                margin: "0 auto 28px",
-                maxWidth: "34em",
-              }}
-            >
-              {d.cta.body}
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: 12,
-                justifyContent: "center",
-                flexWrap: "wrap",
-              }}
-            >
-              <Link
-                href={CONTACT_FOR(d.solution ?? d.id)}
-                className="sv-btn sv-btn-inv sv-btn-lg"
-              >
-                {d.cta.primary}
-              </Link>
-              <Link
-                href={SOLUTIONS}
-                className="sv-btn sv-btn-inv-outline sv-btn-lg"
-              >
-                {d.cta.secondary ?? "Back to all solutions"}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-  );
   return (
     <div data-read data-solution={d.solution ?? d.id}>
       {/* Hero — brand-50 wash + framed photo */}
@@ -285,32 +246,8 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         </div>
       </section>
 
-      {/* Real screens (25 Dec 2026, Mithun: the proof is the product itself). */}
-      {d.buyer?.screens && (
-        <section data-section="screens" id="pp-screens" style={{ padding: "88px 0 0" }}>
-          <div className="sv-wrap">
-            <h2 style={{ margin: "0 0 8px" }}>{d.buyer.screens.title}</h2>
-            <p className="sv-muted" style={{ fontSize: 15, margin: "0 0 32px" }}>{d.buyer.screens.note}</p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 24 }}>
-              {d.buyer.screens.items.map((x) => (
-                <figure key={x.title} className="sv-card" style={{ padding: 10, margin: 0 }}>
-                  <ScreenImage
-                    screen={x.screen}
-                    pin="inr"
-                    alt={x.screen.caption}
-                    loading="lazy"
-                    style={{ width: "100%", border: "1px solid var(--sv-line)", borderRadius: "var(--sv-r)" }}
-                  />
-                  <figcaption style={{ padding: "12px 10px 10px" }}>
-                    <h3 style={{ fontSize: 17, margin: "0 0 5px" }}>{x.title}</h3>
-                    <p className="sv-muted" style={{ fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>{x.body}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* The product itself, on a laptop that stays while the story scrolls (lib/screen-walks.ts). */}
+      {WALKS[d.id] && <ScreenWalk walk={WALKS[d.id]} pin={pin} />}
 
       {/* Capabilities */}
       <section data-section="capabilities" id="pp-features" style={{ padding: "88px 0" }}>
@@ -468,7 +405,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
           </div>
         </section>
       )}
-      {d.buyer?.ctaAfterTiers && ctaBand}
 
       {/* The long-form part (17 Nov 2026): what a buyer reads before booking a walkthrough. */}
       {d.guide && (
@@ -587,7 +523,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         </div>
       </section>
 
-      {!d.buyer?.ctaAfterTiers && ctaBand}
       {/* The guide bar (components/GuideBar.tsx), 2 Dec 2026: slides up after 45 s or halfway
           through the page, hides over the closing card above. See lib/guide-bar.ts for where. */}
       {bar && <GuideBar {...bar} contact={CONTACT} />}

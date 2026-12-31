@@ -1,3 +1,4 @@
+import Ending from "@/components/Ending";
 import Spot from "./Spot";
 import Link from "next/link";
 import { Icon } from "./Icon";
@@ -343,40 +344,8 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section style={{ padding: "8px 0 88px" }}>
-        <div className="sv-wrap">
-          <div
-            className="sv-field-deep"
-            style={{
-              padding: "52px 44px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 32,
-              flexWrap: "wrap",
-            }}
-          >
-            <div style={{ maxWidth: "52ch" }}>
-              <h2 style={{ fontSize: 30, margin: "0 0 10px" }}>
-                Not sure which fits?
-              </h2>
-              <p
-                style={{
-                  fontSize: 16.5,
-                  color: "rgba(255,255,255,.72)",
-                  margin: 0,
-                }}
-              >
-                Describe your operation and we&apos;ll point you to the right
-                product — or tell you honestly if we&apos;re not the fit.
-              </p>
-            </div>
-            <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">
-              Talk to us <Icon name="ph-arrow-right" size={17} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Ending h="Not sure which fits?" cta="Talk to us"
+        p="Describe your operation and we'll point you to the right product, or tell you honestly if we're not the fit." />
     </>
   );
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Link from "next/link";
+import Cover from "@/components/Cover";
+import { FEATURED } from "@/lib/covers";
 import Spot from "@/components/Spot";
 import ResourcesGrid from "@/components/ResourcesGrid";
 import { ALL_CARDS, CATEGORIES } from "@/lib/resources";
@@ -40,6 +43,14 @@ export default function Resources() {
         </section>
         <section style={{ padding: "40px 0 88px" }}>
           <div className="sv-wrap">
+            <div className="cv-two">
+              {FEATURED.map((slug) => ALL_CARDS.find((c) => c.slug === slug)!).map((c) => (
+                <Link key={c.slug} href={c.href} className="sv-card sv-card-i" data-evt="Featured Click" data-evt-loc={c.slug}>
+                  <Cover slug={c.slug} />
+                  <span><h2>{c.title}</h2><p>{c.excerpt}</p></span>
+                </Link>
+              ))}
+            </div>
             <h2 style={{ fontSize: 20, margin: "0 0 12px" }}>Walk-throughs</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 16, marginBottom: 40 }}>
               {WALKTHROUGHS.map((w) => (

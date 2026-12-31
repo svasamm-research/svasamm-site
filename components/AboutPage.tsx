@@ -1,3 +1,4 @@
+import Ending from "@/components/Ending";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { toRoute } from "@/lib/routes";
@@ -100,18 +101,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section style={{ padding: "24px 0 88px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <div className="sv-field-deep" style={{ padding: "56px 44px", textAlign: "center" }}>
-            <h2 style={{ margin: "0 0 12px" }}>Work with the people who build it</h2>
-            <p style={{ fontSize: 16, color: "rgba(255,255,255,.72)", margin: "0 auto 26px", maxWidth: "34em" }}>Tell us what you run and we&apos;ll show you the fit — or tell you honestly if we&apos;re not it.</p>
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">Talk to us</Link>
-              <Link href={SOLUTIONS} className="sv-btn sv-btn-inv-outline sv-btn-lg">Browse solutions</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Ending h="Work with the people who build it" cta="Talk to us" second={{ label: "Browse solutions", href: SOLUTIONS }}
+        p="Tell us what you run and we'll show you the fit, or tell you honestly if we're not it." />
     </>
   );
 }
