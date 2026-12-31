@@ -237,8 +237,17 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - **Country, picks, screens (Mithun, 31 Dec 2026, svasamm#162).** `lib/country.ts`: what they chose in the header (`CountryPicker`), else the time zone,
   else Cloudflare's `/cdn-cgi/trace`. ⛔ It suggests; nobody is ever sent to another page. "Where to go next" = three picks (`lib/picks.ts`), the rest
   behind one closed line so the links stay for Google. India pages show PHOTOGRAPHS of the running app (`scripts/app-screens.py`, v0.18.0); pages for
-  other countries keep drawn screens in their own currency until platform #4034. ⛔ An app screen that is empty or grey is not shown: CRM and helpdesk
+  other countries keep drawn screens in their own currency until platform #4034. ⛔ An app screen that is empty or grey is not shown: CRM and after-sales
   have a drawing only. Menus use one line style, `ArtLink`; an industry's drawing is `art` in `INDUSTRIES`.
+- **Inside a country (Mithun, 31 Dec 2026, svasamm#163 to #165).** A chosen country keeps the logo, menus, footer, picks and form in `/ae`, `/sa`, `/sg` or
+  `/uk` until it is switched: `lib/country-nav.ts` lists each folder's four selling pages and four guides, `lib/countries/<cc>.ts` is their text (index:
+  `lib/countries/pages.ts`; `lib/countries.json` is the PHONE field's list). ⛔ Every legal figure is a row in `lib/countries/law/<cc>.json`, read from an official
+  page and read again every Monday by web-dev `tools/law_watch.py`. ⛔ E-invoicing and salary files are "planned with you": never ready, approved,
+  certified, "a local partner" or "during onboarding". The button is "Talk to us". `hreflangFor()` joins only real equivalents; a guide names only itself.
+- **Plant automation (svasamm#166).** `lib/automation-pages.ts`; block `AutomationBlock` on the factory pages. Built for each plant beside SAP or any ERP; machines are
+  read, never controlled; not part of the app; no client is named.
+- **CRM and after-sales (svasamm#167).** `lib/crm-service.ts`, whose header says what is true. After-sales service (address `service-desk.html`) is set up for each
+  client, not a ready module. Field sales is Millingo's, not the CRM's.
 - **Outside India (svasamm#158).** `components/AbroadBar.tsx` (the country above) takes the guide bar's place; `Lands` is the band.
 - **Resources** (menu and page) are for factories and mills: `HUB_CARDS`. The clinic and school marketing guides keep their addresses, noindex.
 - ⛔ **`yarn test:seo`** compares the build with `tests/seo-baseline.json`: a lost title, heading, question, answer, link, structured data or text

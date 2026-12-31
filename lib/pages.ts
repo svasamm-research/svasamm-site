@@ -9,7 +9,7 @@ export const CORE_BY_SLUG: Record<string, CorePage> = {
     kind: "solutions",
     seo: {
       metaTitle: "Solutions — Svasamm One Products & Client Software | Svasamm",
-      metaDescription: "On Svasamm One: Millingo for rice mills, T4Suite for CA firms, Lucoze for hospitals, Svasamm People for HR. Also ERP, CRM, DMS and service desk.",
+      metaDescription: "On Svasamm One: Millingo for rice mills, T4Suite for CA firms, Lucoze for hospitals, Svasamm People for HR. Also ERP, CRM, DMS and plant automation.",
       canonical: "https://svasamm.com/pages/services.html",
       ogType: "website",
       ogTitle: "Solutions | Svasamm",

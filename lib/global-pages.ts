@@ -3,21 +3,23 @@
 // content, title and url (so their ranking cannot fall). Each pairs with its India page by hreflang.
 //
 // RULES (Mithun, 2 Dec 2026):
-//  - Sell first: a client's country needs are set up in 3-4 weeks. A page says "set up for your country
-//    during onboarding". It never says "not built", and it never claims a feature the product lacks.
+//  - Sell first: a client's country needs are set up in 3-4 weeks. A page says "set up for your country". It never says "not built", and it never claims a feature the product lacks.
 //  - No price figures. "Pricing in your currency on request", with a button to the lead form.
 //  - Part 2 (2 Dec 2026): projects and food pages, and four country pages (/ae /sa /sg /uk) whose facts
 //    come from official sources only, cited on each page with the date read.
 //  - No "India" or "Indian" in a title, an H1 or a description; no INR; areaServed is Worldwide.
 //  - Claims about the product: ERP = lib/materials-articles.ts header and lib/products.ts (erp);
-//    HRMS = lib/people-articles.ts and the People product; CRM and Helpdesk = the basic version being
-//    built, and ONLY this scope: CRM = leads, contacts and companies, deals and a pipeline, follow-ups
-//    and reminders, activity history. Helpdesk = tickets by email or portal, assignment, SLA timers, a
-//    customer portal, ticket history. No AI, no telephony, no marketing automation.
+//    HRMS = lib/people-articles.ts and the People product; CRM and after-sales service = lib/crm-service.ts, whose header says what is true. (//    customer portal, ticket history. No AI, no telephony, no marketing automation.
 //  - Fixed assets ARE claimed: modules/books/book/assets.go and assetrecord.go (checked 2 Dec 2026), as on the India ERP page.
 import type { Faq, Product, Block } from "./types";
+import { CRM_WORLD, SERVICE_WORLD } from "./crm-service";
+import { AUTOMATION_PAGES, type AutomationSlug } from "./automation-pages";
 import { SCREENS, SITE_URL } from "./site";
 import { faqPageLd } from "./products";
+import { AE_HOME } from "./countries/ae";
+import { SA_HOME } from "./countries/sa";
+import { SG_HOME } from "./countries/sg";
+import { UK_HOME } from "./countries/uk";
 
 /** One worldwide page and the India page it pairs with. */
 export type GlobalSlug =
@@ -27,6 +29,7 @@ export type GlobalSlug =
   | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
   | "healthcare-erp-software" | "steel-industry-erp-software" | "rice-mill-software"
   | "consulting-erp-software"
+  | AutomationSlug
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -48,6 +51,8 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "consulting-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "distribution-management-software": { solution: "erp" }, // the old India page folded in and 301s here: x-default and en only
   "retail-erp-software": { solution: "erp" }, // the India page for retail is HR only (hrms-for-retail): no pair
+  "plant-automation": { solution: "automation" }, "truck-gate-weighbridge-automation": { solution: "automation" },
+  "factory-energy-monitoring": { solution: "automation" }, "machine-monitoring": { solution: "automation" },
   ae: { solution: "erp", lang: "en-AE" },
   sa: { solution: "erp", lang: "en-SA" },
   sg: { solution: "erp", lang: "en-SG" },
@@ -56,12 +61,23 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
 
 export const COUNTRY_SLUGS = ["ae", "sa", "sg", "uk"] as const;
 
-/** hreflang: a pair carries x-default, "en" and "en-IN" on both pages; an unpaired page x-default and "en"; a country page its own tag only. */
-export function hreflangFor(slug: GlobalSlug): Record<string, string> {
-  const self = `${SITE_URL}/${slug}`;
-  const { india, lang } = GLOBAL_PAIRS[slug];
-  if (lang) return { [lang]: self };
-  return { "x-default": self, en: self, ...(india && { "en-IN": `${SITE_URL}${india}` }) };
+// The same page in each country (svasamm#164, as Zoho and SAP do it): the worldwide page, its India page and the four countries'
+// own versions name one another, so Google shows a visitor theirs. A guide to one country's law has no equal and names only itself.
+const SAME: Partial<Record<string, string>> = {
+  "erp-software": "", "hrms-software": "/hr-payroll-software", "manufacturing-erp-software": "/manufacturing-erp-software", "food-manufacturing-software": "/food-erp-software",
+};
+const LANGS = { ae: "en-AE", sa: "en-SA", sg: "en-SG", uk: "en-GB" } as const;
+
+/** hreflang for a worldwide page's slug, or for a country's selling page ("ae", "ae/hr-payroll-software"). */
+export function hreflangFor(slug: string): Record<string, string> {
+  const [, cc, rest] = /^(ae|sa|sg|uk)(\/.*)?$/.exec(slug) ?? [];
+  const world = cc ? Object.keys(SAME).find((k) => SAME[k] === (rest ?? "")) : slug;
+  if (!world) throw new Error(`hreflangFor: no worldwide page for ${slug}`);
+  const self = `${SITE_URL}/${world}`, india = GLOBAL_PAIRS[world as GlobalSlug].india, same = SAME[world];
+  return {
+    "x-default": self, en: self, ...(india && { "en-IN": `${SITE_URL}${india}` }),
+    ...(same !== undefined && Object.fromEntries(COUNTRY_SLUGS.map((c) => [LANGS[c], `${SITE_URL}/${c}${same}`]))),
+  };
 }
 
 /** The India page's own path (e.g. "erp.html") -> its worldwide page, so the dispatcher can add the same alternates. */
@@ -74,7 +90,7 @@ export const GLOBAL_BY_INDIA_SLUG: Record<string, GlobalSlug> = Object.fromEntri
 
 const PRICING = "Pricing in your currency on request. Tell us your country and your team size, and we send a quotation in your currency.";
 const ONBOARDING_NOTE =
-  "Svasamm One is set up for your country during onboarding. That means your currency, your tax, your forms and your working week. It takes three to four weeks, and we do it with you.";
+  "Svasamm One is set up for your country. That means your currency, your tax, your forms and your working week. It takes three to four weeks, and we do it with you.";
 
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
@@ -85,8 +101,8 @@ const OTHER_PAGES = {
       heading: "Software", icon: "ph-buildings", links: [
         { title: "ERP software: finance, purchase and stores", href: "/erp-software" },
         { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
-        { title: "CRM software for small business", href: "/crm-software" },
-        { title: "Helpdesk software: ticketing with SLA timers", href: "/helpdesk-software" },
+        { title: "CRM software for small sales teams", href: "/crm-software" },
+        { title: "After-sales service software for equipment makers", href: "/helpdesk-software" },
         { title: "Project management and timesheet software", href: "/project-management-software" },
         { title: "Food manufacturing software", href: "/food-manufacturing-software" },
         { title: "Construction ERP software for contractors", href: "/construction-erp-software" },
@@ -158,7 +174,7 @@ const ERP = build("erp-software", {
   badge: "ERP · for any country",
   tagline: "ERP software for small and growing businesses",
   blurb: "One cloud ERP for your books, your purchases and your stores. Your team signs in from a browser. We set it up for your country's tax and currency.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   heroScreen: SCREENS.factoryAgeing,
   featuresTitle: "Finance, purchase and stores on one system",
   features: [
@@ -167,7 +183,7 @@ const ERP = build("erp-software", {
     { icon: "ph-warehouse", title: "Stores and warehouses", body: "Stock by warehouse at moving-average cost. Issues to a department or machine, transfers between warehouses, and stock counts." },
     { icon: "ph-shield-check", title: "Vendor rating", body: "Each supplier is rated from what they delivered: on time, in full, and as ordered. You see it when you choose the next supplier." },
     { icon: "ph-buildings", title: "Fixed assets", body: "A register of assets with depreciation charged, and the sale or disposal of an asset recorded in the books." },
-    { icon: "ph-receipt", title: "Sales and billing", body: "Invoices with your country's tax on every line, once it is set up for you during onboarding." },
+    { icon: "ph-receipt", title: "Sales and billing", body: "Invoices with your country's tax on every line, once it is set up for you." },
     { icon: "ph-users-three", title: "People and payroll", body: "The same system carries your staff, attendance and leave. See the HRMS page for payroll in your country." },
   ],
   builtFor: ["Small and mid-sized businesses", "Manufacturers and food makers", "Trading and distribution", "Service and project firms"],
@@ -202,8 +218,8 @@ const ERP = build("erp-software", {
         ["People and payroll", "Staff, attendance, leave and payroll on the same system. See the HRMS page for payroll in your country."],
       ] },
       p("Who it is for", "Svasamm One's ERP suits a business of about ten to a few hundred people that buys material, keeps stock and has to close its books each month. Typical users are manufacturers and food makers, traders and distributors, and service or project firms that buy in goods and services. It is not an ERP for a very large group with many companies in many countries. If that is you, say so on the first call, and we will tell you plainly whether it fits."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " The first call is about how your business works: what you buy, what you sell, how many warehouses you run, who approves what. We then set up your chart of accounts, your tax (VAT, GST or sales tax), your currency, and your invoice and report layouts. We load your opening balances with you, and we sit with your team through the first month end. A tax or a form that is particular to your country is set up in this stage. We tell you at the start what it needs, so there are no surprises later."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " The first call is about how your business works: what you buy, what you sell, how many warehouses you run, who approves what. We then set up your chart of accounts, your tax (VAT, GST or sales tax), your currency, and your invoice and report layouts. We load your opening balances with you, and we sit with your team through the first month end. A tax or a form that is particular to your country is set up in this stage. We tell you at the start what it needs, so there are no surprises later."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your base currency for the books, invoices and reports. Other currencies can be used for trade.", "Each country keeps its books in its own currency."],
         ["Tax", "VAT, GST or sales tax: your rates, tax on every invoice and bill line, and the figures for your return from the books.", "Rates, exemptions and return dates are set by each country."],
         ["E-invoicing route", "How your invoices reach the system your country uses, and the date you must be ready by. We agree it with you before go-live.", "Some countries already require e-invoices, some are phasing them in, some only ask for digital records."],
@@ -212,7 +228,7 @@ const ERP = build("erp-software", {
         ["Time zone and support", "Support hours agreed with you, in your time zone, answered by the team that set you up.", "Your day is not ours."],
         ["Layouts", "Your invoice, purchase order and report layouts, in English.", "Tax invoices carry different fields in different countries."],
       ] },
-      p("Worked examples", "In the UAE, VAT is set up, and e-invoicing through an accredited provider is arranged with a local partner on request. In Saudi Arabia, VAT, with ZATCA e-invoicing on request. In Singapore, GST, with InvoiceNow on request. In the UK, VAT, with Making Tax Digital filing on request. Each country has its own page, with its official sources, and the same method applies to any other country."),
+      p("Worked examples", "In the UAE, VAT, and e-invoicing planned with you through a provider the government has approved. In Saudi Arabia, VAT, and ZATCA e-invoicing planned with you. In Singapore, GST, and InvoiceNow planned with you. In the UK, VAT, and Making Tax Digital filing planned with you. Each country has its own page, with its official sources, and the same method applies to any other country."),
       p("Cloud ERP: nothing to install", "You open the system in a browser. Your accountant, your store keeper and your owner each sign in and see their own work. Svasamm's team keeps the system running and updated, so there is no server for you to buy or look after."),
       { type: "list", h: "What to ask in any ERP demo", items: [
         "Raise an indent, turn it into a purchase order and receive part of it. How much is still open on the order?",
@@ -228,15 +244,15 @@ const ERP = build("erp-software", {
   },
   faqs: [
     { q: "What is ERP software?", a: "ERP is one system for your accounts, purchases, stock and sales, so each figure is entered once and the books always agree with the store. Svasamm One's ERP covers finance, purchase, stores and billing." },
-    { q: "Can it be set up for my country's tax and currency?", a: "Yes. Your tax (VAT, GST or sales tax), your currency and your invoice layout are set up for your country during onboarding, which takes about three to four weeks. We do it with you. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
-    { q: "Does it handle e-invoicing in my country?", a: "Your invoices carry your country's tax from the start. Sending them to your country's e-invoicing system is arranged with a local partner on request, before your go-live date. Tell us your country and your go-live date on the first call." },
+    { q: "Can it be set up for my country's tax and currency?", a: "Yes. Your tax (VAT, GST or sales tax), your currency and your invoice layout are set up for your country, which takes about three to four weeks. We do it with you. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Does it handle e-invoicing in my country?", a: "Your invoices carry your country's tax from the start. Sending them to your country's e-invoicing system is planned with you, before your go-live date. Tell us your country and your go-live date on the first call." },
     { q: "Is it cloud ERP?", a: "Yes. You sign in from a browser and there is nothing to install. Svasamm's team keeps it running and updated." },
     { q: "Can we take only purchase and stores?", a: "Yes. The purchase and stores part can be taken on its own with the books it posts to: indents, purchase orders with approval and a budget check, goods received against the order, and the bill matched three ways." },
     { q: "How is stock valued, and can we run several warehouses?", a: "Stock is valued at moving-average cost, per material and warehouse, and the cost of an issue is worked out by the books, never typed. Each warehouse is its own place with its own stock, in one set of books." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get GST, with the returns prepared from the same vouchers, and TDS on vendor bills, set up as standard. Read the [India ERP page](/pages/erp.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply with a quotation and the date we can start your setup.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get ERP pricing in your currency", body: "Tell us your country and what you need. We reply with a quotation and the date we can start your setup.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- HRMS
@@ -247,15 +263,15 @@ const HRMS = build("hrms-software", {
   name: "HRMS software",
   badge: "HR and payroll · for any country",
   tagline: "HRMS software for HR, attendance and payroll",
-  blurb: "One place for your employee records, attendance, shifts, leave and holidays, with payroll set up for your country's rules during onboarding.",
-  ctaPrimary: "Get quote",
+  blurb: "One place for your employee records, attendance, shifts, leave and holidays, with payroll set up for your country's rules.",
+  ctaPrimary: "Talk to us",
   heroScreen: SCREENS.peoplePayrollRun,
   featuresTitle: "Everything about your staff, from joining to the payslip",
   features: [
     { icon: "ph-user-plus", title: "Employee records", body: "Every employee, their joining date, pay and bank details, added one by one or imported from a spreadsheet." },
     { icon: "ph-clock", title: "Shifts and attendance", body: "Shift timings and rosters. Staff punch in from their phone, and only from inside the office. Overtime is worked out from the punches." },
     { icon: "ph-calendar-check", title: "Leave and holidays", body: "Leave policies and balances; a supervisor decides each request. Your public holidays are entered at setup." },
-    { icon: "ph-money", title: "Payroll", body: "A monthly payroll run from the days worked. The deductions and the statements follow your country's rules, set up during onboarding." },
+    { icon: "ph-money", title: "Payroll", body: "A monthly payroll run from the days worked. The deductions and the statements follow your country's rules, set up." },
     { icon: "ph-device-mobile", title: "On the phone", body: "On the Svasamm One app staff punch in, ask for leave and see their payslips. Nobody needs a desk." },
     { icon: "ph-plugs-connected", title: "One system with your books", body: "Svasamm People sits beside the ERP, so staff and the accounts are in one place." },
   ],
@@ -274,14 +290,14 @@ const HRMS = build("hrms-software", {
         ["Employee records", "Every employee with joining date, pay and bank details, added one by one or imported from a spreadsheet. Contract workers have a record without a login."],
         ["Shifts and attendance", "Shift timings and rosters. Punches from a biometric machine, a phone inside the office or a supervisor's entry, each judged against the shift. A night shift belongs to the day it started. Overtime is worked out from the punches."],
         ["Leave and holidays", "Leave types and balances. A supervisor decides each request. Loss of pay where there is no balance, and encashment as a payslip line. Your public holidays are entered at setup."],
-        ["Payroll", "A monthly run from the days worked and the overtime. The deductions, the contributions and the statements follow your country's rules, set up during onboarding."],
+        ["Payroll", "A monthly run from the days worked and the overtime. The deductions, the contributions and the statements follow your country's rules, set up."],
         ["Final settlement", "When somebody leaves, the last pay is worked out from the same records and paid once."],
         ["On the phone", "On the Svasamm One app staff punch in, ask for leave and read their payslips. Supervisors approve from the same app."],
         ["One system with your books", "Svasamm People sits beside the ERP on the same system, so staff and the accounts are in one place."],
       ] },
       p("Who it is for", "It suits a business with about ten to a few hundred staff, on one site or many: a factory with shifts, a chain of shops, a clinic, a services firm. If you run payroll from a spreadsheet and chase attendance on paper or in chat messages, this is the step up. It is not aimed at a company with tens of thousands of staff."),
-      p("How onboarding works for your country", "Attendance, leave, shifts, holidays and employee records work the same in every country. Payroll does not, because each country has its own taxes, social contributions, payslip format and filing dates. " + ONBOARDING_NOTE + " For payroll, we sit with you and your accountant, write down the rules that apply to your staff, and set them up. Then we run your last month's payroll side by side with the old way and compare the figures line by line, before you go live."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", "Attendance, leave, shifts, holidays and employee records work the same in every country. Payroll does not, because each country has its own taxes, social contributions, payslip format and filing dates. " + ONBOARDING_NOTE + " For payroll, we sit with you and your accountant, write down the rules that apply to your staff, and set them up. Then we run your last month's payroll side by side with the old way and compare the figures line by line, before you go live."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Pay, payslips and reports in your currency.", "Each country pays in its own."],
         ["Tax on pay", "The income tax withheld from salary, and the statements your tax office expects.", "Income tax on pay is calculated differently in every country."],
         ["Contributions", "Employer and employee contributions: pension, social insurance or provident funds, at the rates and wage limits that apply to each employee.", "Contribution schemes, rates and limits are set by each country."],
@@ -290,7 +306,7 @@ const HRMS = build("hrms-software", {
         ["Working week and holidays", "Your week, shifts and public holidays in attendance, and overtime at your firm's multiple.", "The working week differs: Monday to Friday in some countries, Sunday to Thursday in others."],
         ["Time zone and support", "Punch times in your time zone, and support hours agreed with you.", "Your day is not ours."],
       ] },
-      p("Worked examples", "Payroll runs from the days worked. The statutory side is arranged with a local partner on request: in the UAE, paying salaries through the Wage Protection System; in Saudi Arabia, GOSI contributions; in Singapore, CPF; in the UK, the Full Payment Submission to HMRC. Each country has its own page with official sources, and the same method applies to any other country."),
+      p("Worked examples", "Payroll runs from the days worked. The statutory side is planned with you: in the UAE, paying salaries through the Wage Protection System; in Saudi Arabia, GOSI contributions; in Singapore, CPF; in the UK, the Full Payment Submission to HMRC. Each country has its own page with official sources, and the same method applies to any other country."),
       p("Staff on their phones", "Staff use the Svasamm One app on their own phones. They punch in, ask for leave and read their payslips there. Supervisors approve requests from the same app, so a leave request does not wait for someone to be at a desk."),
       { type: "list", h: "What to ask in any HRMS demo", items: [
         "Punch in from a phone outside the office. What happens, and who sees it?",
@@ -306,7 +322,7 @@ const HRMS = build("hrms-software", {
   },
   faqs: [
     { q: "What is HRMS software?", a: "HRMS (human resource management system) software keeps your employee records, attendance, leave and payroll in one place. Svasamm People covers all four, and each one feeds the next." },
-    { q: "Does payroll work for my country?", a: "Payroll is set up for your country's rules during onboarding. That covers the deductions, the contributions, the payslip and the filing dates. It takes about three to four weeks, and we run your last month side by side before you go live. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Does payroll work for my country?", a: "Payroll is set up for your country's rules. That covers the deductions, the contributions, the payslip and the filing dates. It takes about three to four weeks, and we run your last month side by side before you go live. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Can staff use it on their phones?", a: "Yes. On the Svasamm One app staff punch in from inside the office, ask for leave and see their payslips." },
     { q: "Does attendance connect to payroll?", a: "Yes. The days a person was present, on leave or absent, and their overtime, make the month that payroll pays." },
     { q: "Can attendance follow my country's working week and holidays?", a: "Yes. Your working week, shifts and public holidays are set up in attendance, so late marks and overtime follow your own calendar." },
@@ -314,180 +330,20 @@ const HRMS = build("hrms-software", {
     { q: "Do you serve businesses in India?", a: "Yes. Indian businesses get PF, ESI, professional tax and TDS on salary set up as standard. Read the [India HRMS page](/pages/hrms.html) for the Indian rules." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and head count, and we reply with a quotation." },
   ],
-  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply with a quotation and a date for your setup.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get HRMS pricing in your currency", body: "Tell us your country and how many people you employ. We reply with a quotation and a date for your setup.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- CRM
 const CRM = build("crm-software", {
-  title: "CRM Software for Small Business: Leads and Deals | Svasamm",
-  description: "A simple CRM for small business: leads, contacts and companies, deals in a pipeline, follow-up reminders and a full activity history. Ask for a demo.",
-  ld: ["CRM software", "Customer Relationship Management Software", "A CRM for small business with leads, contacts and companies, deals and a pipeline, follow-ups and activity history.", "CRM software"],
-  name: "CRM software",
-  badge: "CRM · for any country",
-  tagline: "CRM software for small business",
-  blurb: "Keep every lead, contact and deal in one place. Move deals through a pipeline, never miss a follow-up, and see everything that has happened with a customer.",
-  ctaPrimary: "Book a demo",
-  featuresTitle: "From the first enquiry to the signed deal",
-  features: [
-    { icon: "ph-funnel", title: "Leads", body: "Every enquiry is a lead with an owner and a status. Nothing sits in someone's inbox or notebook." },
-    { icon: "ph-user-circle", title: "Contacts and companies", body: "People are linked to the company they work for, so you see every person you deal with at one customer." },
-    { icon: "ph-chart-bar", title: "Deals and a pipeline", body: "Each deal has a value, a stage and an owner. Move it across the pipeline stages you define." },
-    { icon: "ph-timer", title: "Follow-ups and reminders", body: "Set the next step on a lead or deal with a date. The person responsible is reminded, and overdue follow-ups are easy to find." },
-    { icon: "ph-scroll", title: "Activity history", body: "Every call, meeting, note and change is on the record, in order. Anyone on the team can pick up where a colleague left off." },
-    { icon: "ph-plugs-connected", title: "One app, one sign-in", body: "CRM sits on the same Svasamm One app as the ERP, with one sign-in for your team." },
-  ],
-  builtFor: ["Small sales teams", "Distributors and traders", "Service and consulting firms", "Manufacturers selling to businesses"],
-  resources: {
-    title: "More Svasamm pages",
-    intro: "The other Svasamm pages for businesses in any country.",
-    grid: "1fr 1fr",
-    columns: OTHER_PAGES.columns,
-  },
-  guide: {
-    title: "Choosing CRM software",
-    sections: [
-      p("What a CRM does", "CRM stands for customer relationship management. A CRM is the shared notebook of your sales team. It holds who you are talking to, which company they work for, what you have offered, what was said last time and what must happen next. Without one, that knowledge lives in individual phones and inboxes, and it leaves when a salesperson does. With one, the team sees the same picture, and the owner can see what is coming without asking for a report."),
-      { type: "table", h: "What Svasamm's CRM covers", cols: ["Part", "What it does"], rows: [
-        ["Leads", "Every enquiry is a lead with a source, an owner and a status, followed until it becomes a deal or is closed."],
-        ["Contacts and companies", "People are linked to the company they work for, so you see every person you deal with at one customer."],
-        ["Deals and a pipeline", "A deal has a value, a stage and an owner, and moves across the stages you name."],
-        ["Follow-ups and reminders", "A dated next step on every lead and deal. The person responsible is reminded, and overdue follow-ups are easy to find."],
-        ["Activity history", "Calls, meetings, notes and changes in order on every lead, contact, company and deal, so a colleague can pick up where you left off."],
-      ] },
-      { type: "table", h: "What each stage of a deal should record", cols: ["Stage", "What to record", "Why it matters"], rows: [
-        ["Lead", "Who, which company, where the enquiry came from", "You learn which sources bring business"],
-        ["Qualified", "The need, the budget range, who decides", "Time goes to deals that can close"],
-        ["Proposal", "What was offered and the deal's value", "The pipeline's value is a sum, not a guess"],
-        ["Negotiation", "The last conversation and the next step with a date", "Stuck deals are seen before they die"],
-        ["Won or lost", "The outcome and, if lost, the reason", "You learn why deals are lost"],
-      ] },
-      p("Who it is for", "It is for a team of two to fifty people who sell to other businesses and want order without a heavy tool. If your pipeline today is a spreadsheet and a chat group, a simple CRM is the right next step. It does what a small team uses every day and leaves out the rest, so people actually use it. If you need a large marketing suite, this is not the right product, and we will say so."),
-      p("How a small team uses it", "Each morning a salesperson opens their list of follow-ups that are due. They call, write a short note, and set the next step with a date. When a lead is serious, they turn it into a deal with a value and move it along the pipeline. At the weekly meeting, the owner looks at the pipeline by stage and sees which deals are stuck, and which have no next step."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For the CRM, this is light: your currency, your pipeline stages, your team and your list of existing contacts, which we help you import. We set up your pipeline with you, in your own words for each stage."),
-      { type: "table", h: "Spreadsheet and chat group, or a CRM", cols: ["", "Spreadsheet and chat group", "Svasamm's CRM"], rows: [
-        ["Who owns a lead", "Whoever answered the phone", "One named owner on every lead and deal"],
-        ["The next step", "In someone's memory", "A dated follow-up with a reminder"],
-        ["A customer's history", "Scattered over phones and inboxes", "One timeline of calls, meetings and notes"],
-        ["Several people at one customer", "Separate rows, no link", "Contacts linked to their company"],
-        ["When a salesperson leaves", "The knowledge leaves too", "The record stays with the company"],
-        ["The owner's view", "Ask each person", "The pipeline by stage, with the stuck deals visible"],
-      ] },
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you"], rows: [
-        ["Currency", "The currency of your deal values and pipeline totals."],
-        ["Pipeline stages", "Your own stages, in your own words, set up with you."],
-        ["Your team", "Each salesperson and who owns which leads and deals."],
-        ["Existing contacts", "Your contacts and open leads, brought in from a spreadsheet."],
-        ["Time zone and support", "Support hours agreed with you, in your time zone."],
-      ] },
-      p("What to measure in the first ninety days", "Do not start with a dashboard of twenty charts. Watch three numbers: how many new leads each week and from where, how many deals have not moved in thirty days, and how many deals were won and lost each month with the reason. When those three are filled in honestly, the CRM is working."),
-      { type: "list", h: "What to ask in any CRM demo", items: [
-        "Enter a new enquiry from a phone call. How many fields must you fill before you can save it?",
-        "Turn it into a deal and move it two stages. Can you rename the stages in your own words?",
-        "Set a follow-up for tomorrow and then look for what is overdue today. How long does it take?",
-        "Open one company and see every person you deal with there, and everything said to each.",
-        "Ask how your existing contact list comes in, and who checks it.",
-      ] },
-      p("What it costs", PRICING),
-    ],
-  },
-  faqs: [
-    { q: "What is CRM software?", a: "CRM (customer relationship management) software keeps your leads, contacts, companies and deals in one place, with the next step and the full history of each, so your team sells from one shared record." },
-    { q: "What does the Svasamm CRM include?", a: "Leads, contacts and companies, deals in a pipeline you define, follow-ups with reminders, and an activity history for each record." },
-    { q: "Can I set my own pipeline stages?", a: "Yes. The stages are yours and are set up with you during onboarding." },
-    { q: "How do follow-ups and reminders work?", a: "Every lead and deal carries a dated next step. The person who owns it is reminded, and overdue follow-ups are easy to find, so nothing waits in someone's memory." },
-    { q: "Can I import my existing contacts?", a: "Yes. We help you bring your contacts and open leads in from a spreadsheet when we set you up." },
-    { q: "Does it work in my country and currency?", a: "Yes. It is set up in your currency during onboarding. Svasamm One is set up for businesses in [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg), [the UK](/uk) and other countries." },
-    { q: "Do you serve businesses in India?", a: "Yes. Indian businesses use the same app. Read the [India CRM page](/pages/crm.html)." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
-  ],
-  cta: { title: "See the CRM with your own pipeline", body: "Tell us how your team sells today. We show you the CRM set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get quote" },
-});
+  ...CRM_WORLD, ld: [CRM_WORLD.name, "Customer Relationship Management Software", CRM_WORLD.description, CRM_WORLD.name], ctaPrimary: "Talk to us", cta: { ...CRM_WORLD.cta, primary: "Talk to us" },
+  resources: { title: "More Svasamm pages", intro: "The other Svasamm pages for businesses in any country.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
+}); // text: lib/crm-service.ts
 
 // ---------------------------------------------------------------- Helpdesk
 const HELPDESK = build("helpdesk-software", {
-  title: "Helpdesk Software: Ticketing System with SLA | Svasamm",
-  description: "Helpdesk ticketing software: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history. Ask for a demo.",
-  ld: ["Helpdesk software", "Helpdesk and Ticketing Software", "A help desk ticketing system with tickets by email or portal, assignment, SLA timers, a customer portal and ticket history.", "Helpdesk software"],
-  name: "Helpdesk software",
-  badge: "Helpdesk · for any country",
-  tagline: "Helpdesk software: a ticketing system with SLA timers",
-  blurb: "Every customer request becomes a ticket with an owner and a clock. Customers write by email or use a portal, and you see who is late before they complain.",
-  ctaPrimary: "Book a demo",
-  featuresTitle: "From a customer's request to a closed ticket",
-  features: [
-    { icon: "ph-envelope-simple", title: "Tickets by email or portal", body: "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket." },
-    { icon: "ph-user-focus", title: "Assignment", body: "Each ticket has one owner, and you can reassign it to a colleague. Nobody has to guess who is dealing with a request." },
-    { icon: "ph-timer", title: "SLA timers", body: "Set the time to first reply and the time to resolve. A running timer on every ticket shows what is due and what is late." },
-    { icon: "ph-desktop", title: "Customer portal", body: "Customers sign in to raise a ticket, follow its progress and see their earlier requests." },
-    { icon: "ph-scroll", title: "Ticket history", body: "Every reply, note, assignment and status change is recorded in order, so anyone can pick up a ticket." },
-    { icon: "ph-plugs-connected", title: "One app, one sign-in", body: "The helpdesk sits on the same Svasamm One app as your other modules, with one sign-in for your team." },
-  ],
-  builtFor: ["Small support teams", "Software and IT service firms", "Manufacturers with after-sales support", "Internal IT and facilities desks"],
-  resources: {
-    title: "More Svasamm pages",
-    intro: "The other Svasamm pages for businesses in any country.",
-    grid: "1fr 1fr",
-    columns: OTHER_PAGES.columns,
-  },
-  guide: {
-    title: "Choosing helpdesk software",
-    sections: [
-      p("What helpdesk software does", "A help desk ticketing system turns each customer request into a ticket. A ticket has an owner, a status, a due time and a record of everything said. That replaces a shared inbox, where two people answer the same email and a third request is never answered. For a manager, the ticket list answers the questions that matter: what is open, who has it, what is late, and how long we usually take."),
-      { type: "table", h: "What Svasamm's helpdesk covers", cols: ["Part", "What it does"], rows: [
-        ["Tickets by email or portal", "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket."],
-        ["Assignment", "Each ticket has one owner and can be handed to a colleague, so nobody has to guess who is dealing with a request."],
-        ["SLA timers", "A target for the first reply and for the fix, with a running timer on every ticket that shows what is due and what is late."],
-        ["Customer portal", "Customers sign in to raise a ticket, follow its progress and see their earlier requests."],
-        ["Ticket history", "Every reply, note, assignment and status change in order, so anyone can pick up a ticket."],
-      ] },
-      { type: "table", h: "A simple set of service levels to start with", cols: ["Priority", "First response", "Resolution target"], rows: [
-        ["Urgent: work has stopped", "30 minutes", "4 working hours"],
-        ["High: work is slowed", "2 hours", "1 working day"],
-        ["Normal: a request or a question", "1 working day", "3 working days"],
-        ["Low: a suggestion", "2 working days", "When planned"],
-      ] },
-      p("What an SLA is, and why the timer matters", "SLA stands for service level agreement. In a help desk it is a promise about time: for example, a first reply within four working hours and a fix within two working days. A promise only means something if someone can see whether it is being kept. The timer on each ticket does that. The agent sees how long is left. The manager sees the tickets that are about to miss their time, while there is still time to act."),
-      p("Who it is for", "It suits a support team of two to fifty people: a software or IT services firm, a manufacturer with an after-sales team, a facilities or internal IT desk. It does the core of a help desk well, and leaves out what a small team rarely uses."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For the helpdesk, we set up your support email address, your ticket categories, your SLA targets with your working hours and holidays, and your customer portal. We import your existing customer list."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you"], rows: [
-        ["Support address and categories", "Your support email address and five or six ticket categories that match how your team is organised."],
-        ["Priorities and SLA targets", "Three or four priorities, each with its own first-reply and resolution time."],
-        ["Working hours and holidays", "The days and hours your SLA clocks run, with your public holidays, so a ticket is not late over a weekend your country does not work. The working week differs by country."],
-        ["Customer portal", "The portal your customers sign in to, with your customers brought in from a spreadsheet."],
-        ["Time zone and support", "Support hours agreed with you, in your time zone, answered by the team that set you up."],
-      ] },
-      { type: "table", h: "A shared inbox, or a ticketing system", cols: ["", "Shared inbox", "Svasamm's helpdesk"], rows: [
-        ["Who is dealing with it", "Whoever replied first, or nobody", "One named owner on every ticket"],
-        ["How late it is", "Found out when the customer chases", "A running SLA timer on every ticket"],
-        ["The customer's view", "Waits for a reply", "Signs in to the portal and sees the ticket's progress"],
-        ["What was said", "Spread over several threads", "Every reply, note and change on one timeline"],
-        ["Handing it over", "Forwarded with a note", "Reassigned, with the whole history"],
-        ["The manager's view", "Ask each agent", "Open tickets, owners and the ones about to be late"],
-      ] },
-      p("What to watch every week", "Three numbers tell you whether the desk is healthy: tickets that breached their service level, tickets open longer than a week, and the share of tickets solved at first contact. When breaches rise, look at the queue, not the agent. Most breaches come from tickets that sat unassigned."),
-      { type: "list", h: "What to ask in any helpdesk demo", items: [
-        "Send an email to the support address. Does a ticket appear, and does your reply stay on it?",
-        "Raise a ticket from the customer portal and follow it as the customer would.",
-        "Assign it, then reassign it. Is the history kept?",
-        "Set a first-reply time of two hours. Where do you see which tickets are about to miss it?",
-        "Close a ticket and open it again from the customer's side. What does the record show?",
-      ] },
-      p("Choosing categories and priorities", "Start with few ticket categories, five or six that match how your team is organised, and three or four priorities with a different service level for each. A long list of categories makes agents guess and makes the reports useless. After a month, look at the tickets that landed under the wrong category and merge or rename them. We set up your first categories and priorities with you, and they are yours to change."),
-      p("What it costs", PRICING),
-    ],
-  },
-  faqs: [
-    { q: "What is helpdesk software?", a: "Helpdesk software turns each customer request into a ticket with an owner, a status and a due time, so requests are answered in order and nothing is lost in a shared inbox." },
-    { q: "What does the Svasamm helpdesk include?", a: "Tickets by email or portal, assignment, SLA timers, a customer portal and the full history of each ticket." },
-    { q: "How do SLA timers work?", a: "You set a time for the first reply and a time to resolve. Each ticket shows a running timer, so agents and managers see what is due and what is late." },
-    { q: "Can customers see their tickets?", a: "Yes. Customers sign in to the portal to raise a ticket, follow its progress and see their earlier requests." },
-    { q: "Can it use our support email address?", a: "Yes. Requests that arrive at your support address become tickets, and replies stay on the same ticket." },
-    { q: "Can a ticket be handed to a colleague?", a: "Yes. Each ticket has one owner and can be reassigned, and the whole history stays with it." },
-    { q: "Do you serve businesses in India?", a: "Yes. Indian businesses use the same app. Read the [India helpdesk page](/pages/service-desk.html)." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
-  ],
-  cta: { title: "See the helpdesk with your own SLA", body: "Tell us how your team handles requests today. We show you the helpdesk set up the same way, and send pricing in your currency.", primary: "Book a demo", secondary: "Get quote" },
-});
+  ...SERVICE_WORLD, ld: [SERVICE_WORLD.name, "After-Sales Service Software", SERVICE_WORLD.description, SERVICE_WORLD.name], ctaPrimary: "Talk to us", cta: { ...SERVICE_WORLD.cta, primary: "Talk to us" },
+  resources: { title: "More Svasamm pages", intro: "The other Svasamm pages for businesses in any country.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
+}); // text: lib/crm-service.ts
 
 // ---------------------------------------------------------------- Projects and timesheets
 // Claims: T4Suite's practice core (svasamm-platform modules/t4suite): clients, jobs and recurring
@@ -502,7 +358,7 @@ const PROJECTS = build("project-management-software", {
   badge: "Projects and timesheets · for any country",
   tagline: "Project management and timesheet software for service firms",
   blurb: "Every client, every job and every hour in one place. Your team sees what is due, you see who is overloaded, and completed work turns into a bill.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   heroScreen: SCREENS.clientsAgeing,
   featuresTitle: "From the client's request to the bill",
   features: [
@@ -511,7 +367,7 @@ const PROJECTS = build("project-management-software", {
     { icon: "ph-calendar-check", title: "Tasks and deadlines", body: "Every task has a person and a date. What is due this week and what is already late are one click away." },
     { icon: "ph-users-three", title: "Team workload", body: "See how much open work each person carries before you hand them more." },
     { icon: "ph-timer", title: "Time tracking", body: "Your team records time against the client and the job, so you know what each job really cost." },
-    { icon: "ph-receipt", title: "Billing from completed work", body: "Completed jobs and recorded time become a bill, with your country's tax set up during onboarding." },
+    { icon: "ph-receipt", title: "Billing from completed work", body: "Completed jobs and recorded time become a bill, with your country's tax set up." },
   ],
   builtFor: ["Agencies and studios", "Consultancies", "Engineering and IT services firms", "Accounting and compliance firms"],
   resources: {
@@ -542,8 +398,8 @@ const PROJECTS = build("project-management-software", {
         ["Billing and dashboards", "Completed work and recorded time become a bill, and the dashboard shows what is due, late and unbilled."],
       ] },
       p("Built in an accounting practice, written for any service business", "This core was first built as T4Suite for accounting and compliance firms, which run hundreds of recurring deadlines a year for many clients. The same core suits any firm that does work for clients on a schedule: agencies, consultancies, engineering and IT services firms. If you run an accounting firm, T4Suite at t4suite.com is the edition made for you."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For project management, we load your clients and open jobs, set up your recurring work and your team, and set your billing up with your country's tax and currency."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For project management, we load your clients and open jobs, set up your recurring work and your team, and set your billing up with your country's tax and currency."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your bills and reports in your currency.", "Each country bills in its own."],
         ["Tax on your bills", "VAT, GST or sales tax on each bill line, with your rates.", "Rates and what is taxable are set by each country."],
         ["E-invoicing route", "How your bills reach the e-invoicing system your country uses, if it has one, and by which date. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
@@ -568,12 +424,12 @@ const PROJECTS = build("project-management-software", {
     { q: "Does it track time?", a: "Yes. Your team records time against the client and the job, and the time feeds the job's cost and the bill." },
     { q: "Can it create work that repeats every month?", a: "Yes. Recurring jobs are created on their own schedule, monthly, quarterly or yearly, each with its owner and due date." },
     { q: "Can our clients see their work?", a: "Yes. A client portal lets each client see their own work and share documents with you." },
-    { q: "Does billing carry my country's tax?", a: "Yes. Completed work and recorded time become a bill, with your country's tax and currency set up during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Does billing carry my country's tax?", a: "Yes. Completed work and recorded time become a bill, with your country's tax and currency set up. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Is there an edition for accounting firms?", a: "Yes. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
-    { q: "Do you serve businesses in India?", a: "Yes. Indian service firms use the same app, with billing set up with GST during onboarding. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian service firms use the same app, with billing set up with GST. T4Suite, at t4suite.com, is the edition made for accounting and compliance firms." },
     { q: "How much does it cost?", a: "Pricing in your currency on request. Send us your country and team size, and we reply with a quotation." },
   ],
-  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply with a quotation.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get project management pricing in your currency", body: "Tell us what kind of work your firm does and how many people do it. We reply with a quotation.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Food manufacturing
@@ -592,7 +448,7 @@ const FOOD = build("food-manufacturing-software", {
   badge: "Food ERP and FMCG · for any country",
   tagline: "Food manufacturing software, from the weighbridge to the books",
   blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "The whole plant on one system",
   features: [
     { icon: "ph-truck", title: "Intake at the gate", body: "A lorry is weighed in loaded and out empty at your weighbridge. A sample is taken at the gate and checked at the bench before the load is accepted." },
@@ -634,13 +490,13 @@ const FOOD = build("food-manufacturing-software", {
         ["Dispatch and billing", "Order, loading weighed, the lorry sent, and the invoice with your country's tax on every line.", "Ready from day one"],
         ["Accounts", "Ledger, cost centres and budgets, with every receipt, batch and dispatch posting as it happens, and a month lock.", "Ready from day one"],
         ["People and payroll", "Punches from a machine or phone, shifts, overtime and contract labour, with payroll set up for your country.", "Ready from day one"],
-        ["Your own recipes and process steps", "Your stages, yields and batch costing, mapped to how your floor really runs.", "Set up for your plant during onboarding"],
+        ["Your own recipes and process steps", "Your stages, yields and batch costing, mapped to how your floor really runs.", "Set up for your plant"],
       ] },
       p("Where it comes from", "This is the core of Millingo, Svasamm's software for grain and rice mills, where it runs the gate, the floor and the books every day. The stages of a batch are a grain mill's today: drying where needed, a check before milling, milling, a check after, approval and packing. If your process has different stages, describe it on the first call and we tell you plainly how it fits."),
       p("FMCG and packaged food", "A maker of packaged goods, such as biscuits, snacks, beverages or staples in retail packs, runs on the same base as a grain mill: raw material and packing material bought against a purchase order, stored by warehouse at moving-average cost, issued to the floor, and finished goods held by warehouse and moved between them by a transfer. Each production run can be a cost centre, so the cost of a batch is the material and packing charged to it. Dispatch goes with an invoice that carries your country's tax on every line, and the books follow every step. Svasamm One does not track expiry dates or trace recalls today. For a brand that sells through distributors, see the [Svasamm DMS page](/pages/dms.html)."),
       p("Specific pages", "Under this page are the more specific ones. For rice mills, read [Millingo](/pages/millingo.html). For the flour, poha and jaggery trades in India, read the guides on a [flour mill business](/pages/flour-mill-business.html), a [poha mill business](/pages/poha-mill-business.html) and a [jaggery plant](/pages/jaggery-plant.html), and the page on [ERP for the food industry](/pages/erp-for-food-industry.html). For metal and engineering makers, see [manufacturing ERP software](/manufacturing-erp-software)."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a food plant, we set up your materials and products, your weighbridge and quality checks, your stock places, your tax and currency, and your opening stock and balances."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a food plant, we set up your materials and products, your weighbridge and quality checks, your stock places, your tax and currency, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases of produce and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on every invoice and bill line, with the rates for your goods, and the figures for your return from the books.", "Rates and what is exempt, such as basic foods, differ by country."],
         ["E-invoicing route", "How your invoices reach the system your country uses, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
@@ -668,11 +524,11 @@ const FOOD = build("food-manufacturing-software", {
     { q: "How are yield and by-products handled?", a: "Each batch records its outputs against what was expected, main product and by-products. By-products are valued and their value is deducted from the cost of the main product." },
     { q: "Is it food ERP for FMCG makers too?", a: "Yes, for what a packaged-goods maker buys, stores, makes, dispatches and books: purchase, stock by warehouse, batches as cost centres, invoices and the books. It does not track expiry dates or trace recalls today." },
     { q: "Is it only for rice mills?", a: "It was built for grain and rice mills, and that is where it runs today. If you make something else, tell us your process on the first call and we say plainly how it fits." },
-    { q: "Will it follow my country's tax and food rules?", a: "Your currency, tax and payroll are set up for your country during onboarding. E-invoicing and statutory filing are arranged with a local partner on request. Food-safety licences stay between your plant and your food regulator. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and food rules?", a: "Your currency, tax and payroll are set up for your country. E-invoicing and statutory filing are planned with you. Food-safety licences stay between your plant and your food regulator. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian food plants get GST on every invoice line, set up as standard, and rice mills run on Millingo. Read the [India food ERP page](/pages/erp-for-food-industry.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and plant size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and plant size." },
   ],
-  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get food ERP pricing in your currency", body: "Tell us what you make and how material reaches you. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Industry pages (2 Dec 2026)
@@ -697,7 +553,7 @@ const CONSTRUCTION = build("construction-erp-software", {
   badge: "Construction ERP · for any country",
   tagline: "Construction ERP software for contractors, from the site store to the books",
   blurb: "One system for what a contractor buys, what sits in each site store, who worked on site and what each project cost, with the books kept as you work.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "The money and the people behind every site",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for each site", body: "A site raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -734,14 +590,14 @@ const CONSTRUCTION = build("construction-erp-software", {
         ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
         ["Fixed assets", "Your plant and machinery in a register with its depreciation, and spares issued to a machine.", "Ready from day one"],
         ["Attendance", "Punches from a phone at a place you set up, from a biometric machine or by a supervisor, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
-        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country during onboarding"],
+        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country"],
         ["Jobs and timesheets", "Jobs with an owner, tasks and a due date, and time recorded against each job. This is the practice core of T4Suite.", "Ready from day one"],
-        ["Your projects as cost centres", "A cost centre for each project, site or contract, and the purchases and issues charged to it.", "Set up for your firm during onboarding"],
+        ["Your projects as cost centres", "A cost centre for each project, site or contract, and the purchases and issues charged to it.", "Set up for your firm"],
       ] },
       p("Construction accounting software and project costing", "Construction accounting software is the same ledger, kept by project. In Svasamm One every purchase bill, issue from a store and payroll run posts to the books as it happens. When each project has a cost centre, its cost is the sum of what was charged to it, with nothing retyped from site sheets at month end."),
       p("Contractor management software: who is on site", "A contractor's workforce is a mix of salaried staff and contract labour who may have no phone login. Svasamm One keeps a record for each person, with or without a login. Attendance is judged against the place and the shift, and payroll reads the same attendance, so the days you pay are the days that were worked."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a contractor, we set up your sites and projects as cost centres, your stores, your materials and suppliers, your staff and labour, and your opening stock and balances."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a contractor, we set up your sites and projects as cost centres, your stores, your materials and suppliers, your staff and labour, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each purchase and invoice line, with the rates for your materials and services.", "Rates and what is taxable are set by each country."],
         ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
@@ -770,11 +626,11 @@ const CONSTRUCTION = build("construction-erp-software", {
     { q: "Can we see the cost of each project?", a: "Yes, when each project has a cost centre. Purchases and issues from stores are charged to it as they happen, and the books report by cost centre." },
     { q: "Does it do estimating, drawings or scheduling?", a: "No. It does not do estimating, bills of quantities, BIM or drawings, or programme scheduling. It runs purchase, stores, labour, payroll and the books." },
     { q: "Can it track attendance of labour on site?", a: "Yes. Workers punch from a phone at a place you set up, or from a biometric machine, or a supervisor enters the day. Contract labour has a record without a login." },
-    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. E-invoicing and statutory filing are arranged with a local partner on request. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country. E-invoicing and statutory filing are planned with you. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian contractors get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get construction ERP pricing in your currency", body: "Tell us how many sites you run and how many people work on them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get construction ERP pricing in your currency", body: "Tell us how many sites you run and how many people work on them. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 const TRANSPORT = build("transport-management-software", {
@@ -785,7 +641,7 @@ const TRANSPORT = build("transport-management-software", {
   badge: "Transport ERP · for any country",
   tagline: "A transport management system for operators who run their own trucks",
   blurb: "One system for each trip, each truck and each driver's account, with diesel, upkeep, pay and the books kept as you work.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "From the truck leaving to the trip settled",
   features: [
     { icon: "ph-truck", title: "Trips from base to base", body: "A trip is opened with the cash handed to the driver and the starting odometer, loads are booked onto it, and it is settled when the truck is back." },
@@ -827,12 +683,12 @@ const TRANSPORT = build("transport-management-software", {
         ["Purchase and stores", "Indent, purchase order and goods received for spares and tyres, stock at moving-average cost, and spares issued to a truck kept in the fixed assets register.", "Ready from day one"],
         ["Accounts", "Ledger with cost centres and budgets, receivables and payables, trial balance, profit and loss, and a month lock.", "Ready from day one"],
         ["Attendance and payroll", "Attendance for office, workshop and yard staff, and payroll set up for your country.", "Ready from day one"],
-        ["Your own way of settling", "Your trucks, drivers, agents and pumps loaded, and your approvals mapped to how you settle with drivers today.", "Set up for your firm during onboarding"],
+        ["Your own way of settling", "Your trucks, drivers, agents and pumps loaded, and your approvals mapped to how you settle with drivers today.", "Set up for your firm"],
       ] },
       p("Transport ERP and logistics ERP", "A transport ERP is the trip records and the books in one system, so a diesel fill entered on the trip is also a cost in the accounts. The purchase and stores part serves your own spares and materials. It is not a warehouse system for other people's goods, so a logistics ERP for that is a different tool."),
       p("Trip management software for the driver's account", "Most owners settle with a driver when the truck is back: cash given, diesel and tolls paid, what is left. Svasamm One keeps that account per trip. The driver signs in on his phone and sends photos, and the owner sees what the trip holds."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a transport operator, we set up your trucks and drivers, your agents and pumps, your charges and approvals, your tax and currency, and your opening balances."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a transport operator, we set up your trucks and drivers, your agents and pumps, your charges and approvals, your tax and currency, and your opening balances."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your trips, costs and books in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each invoice and bill line, with the rates for transport services.", "Rates and what is taxable differ by country."],
         ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
@@ -861,245 +717,16 @@ const TRANSPORT = build("transport-management-software", {
     { q: "Is it a transport ERP or a logistics ERP?", a: "It is a transport ERP for operators who run their own trucks: trips and drivers with purchase, stores, payroll and the books. It is not a warehouse system for other people's goods." },
     { q: "Does it work as fleet management software?", a: "It keeps the records of a fleet: each truck's trips, profit, service, tyres, papers and loan instalments. It does not show trucks on a map." },
     { q: "Can it keep a driver's ledger?", a: "Yes. Each trip carries what the driver was given and what he spent, and a photographed page of his ledger is read into a draft that you confirm before anything posts." },
-    { q: "Will it follow my country's tax and payroll rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. E-invoicing and statutory filing are arranged with a local partner on request. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and payroll rules?", a: "Your currency, tax and payroll rules are set up for your country. E-invoicing and statutory filing are planned with you. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian operators get GST on every invoice line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India ERP page](/pages/erp.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and fleet size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and fleet size." },
   ],
-  cta: { title: "Get transport ERP pricing in your currency", body: "Tell us how many trucks you run and how you settle with your drivers. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get transport ERP pricing in your currency", body: "Tell us how many trucks you run and how you settle with your drivers. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Country pages
-// Each country page carries that country's own facts, from OFFICIAL sources only, read on
-// 2 Dec 2026 and cited on the page. A fact we could not read on an official page is left out.
-// Support hours: Mithun has not set hours abroad, so the pages say "agreed at onboarding".
-const READ_ON = "2 Dec 2026";
-const SUPPORT = "We agree support hours with you at onboarding, in your time zone, and a person from the team that set your system up answers.";
-const sources = (rows: [string, string][]): Block => ({
-  type: "table", h: "Official sources for the facts on this page",
-  cols: ["Fact", "Official source", "Read on"],
-  rows: rows.map(([fact, url]) => [fact, url, READ_ON]),
-});
-
-const AE = build("ae", {
-  title: "ERP Software for the UAE: Factories and Trading | Svasamm",
-  description: "ERP, HR and payroll software for UAE businesses: VAT at 5% set up during onboarding, e-invoicing and WPS payroll on request. Pricing in AED on request.",
-  ld: ["Business software for the UAE", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Arab Emirates, set up for VAT during onboarding, with e-invoicing and WPS on request.", "UAE"],
-  name: "Svasamm for the UAE",
-  badge: "United Arab Emirates",
-  tagline: "ERP software for UAE factories, food makers and traders",
-  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for UAE VAT, with e-invoicing and the Wage Protection System arranged on request. Pricing in AED on request.",
-  ctaPrimary: "Get quote",
-  featuresTitle: "Set up for the UAE during onboarding",
-  features: [
-    { icon: "ph-currency-circle-dollar", title: "AED and VAT at 5%", body: "Your books, invoices and reports in dirhams, with VAT at the standard 5% on every line and your VAT return figures from the books." },
-    { icon: "ph-scales", title: "Corporate Tax", body: "Corporate Tax is 0% on taxable income up to AED 375,000 and 9% above it. Your chart of accounts is set up so the taxable profit can be read from the books." },
-    { icon: "ph-file-text", title: "E-invoicing from 2027", body: "Businesses with revenue of AED 50 million or more go live on 1 January 2027, and the rest on 1 July 2027. Below AED 50 million, you must appoint your accredited service provider by 31 March 2027. We plan with you how your invoices reach your accredited service provider." },
-    { icon: "ph-money", title: "Payroll and WPS", body: "Private-sector wages are paid through the Wage Protection System. Paying salaries through WPS via your bank or exchange house is arranged with a local partner on request." },
-    { icon: "ph-calendar", title: "Your working week", body: "The federal government works Monday to Friday, with Saturday and Sunday off. Your own week, shifts and holidays are set up in attendance and payroll." },
-    { icon: "ph-headset", title: "Support", body: SUPPORT },
-  ],
-  builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Service and project firms", "Businesses with staff on WPS payroll"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
-  guide: {
-    title: "Running your business software in the UAE",
-    sections: [
-      p("Who we serve in the UAE", "Small and mid-sized businesses that buy, stock, make or sell, and service firms that bill for their time: traders and distributors in the free zones and on the mainland, manufacturers and food makers, agencies and consultancies. If you run more than about ten people and your books, stores and payroll live in separate tools, Svasamm One brings them into one."),
-      p("For a factory or a workshop in the UAE", "Fabrication shops, food plants, plastics and block makers share one worry: material is bought in one place, used in another, and nobody can say what a job really cost. In Svasamm One the material is received against its order, checked, issued to the job or batch, and joined there by the labour and the outside work. When the goods leave, the stock, the invoice with VAT and the customer's dues move together. The three businesses drawn above are worked step by step on the pages for [steel and fabrication](/steel-industry-erp-software), [food manufacturing](/food-manufacturing-software) and [distribution](/distribution-management-software)."),
-      { type: "table", h: "UAE e-invoicing: the dates for your business", cols: ["Your yearly revenue", "Appoint an accredited service provider by", "Send e-invoices from"], rows: [
-        ["AED 50 million or more", "Already due: ask us if you have not", "1 January 2027"],
-        ["Below AED 50 million", "31 March 2027", "1 July 2027"],
-      ] },
-      { type: "list", h: "What we set up for you during onboarding", items: [
-        { b: "Currency.", t: "AED as your base currency, with other currencies for import and export." },
-        { b: "VAT.", t: "VAT at the 5% standard rate on your invoices and bills, and the figures your return needs." },
-        { b: "Corporate Tax.", t: "A chart of accounts from which taxable income can be read: 0% up to AED 375,000, 9% above it." },
-        { b: "E-invoicing.", t: "Sending invoices to the UAE e-invoicing system through your accredited service provider, arranged on request before your go-live date." },
-        { b: "Payroll.", t: "Salaries, allowances and deductions. Paying through WPS is arranged on request." },
-      ] },
-      p("Support hours", SUPPORT),
-      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in AED."),
-      sources([
-        ["VAT standard rate 5%", "https://tax.gov.ae/en/taxes/vat.aspx (Federal Tax Authority)"],
-        ["Corporate Tax 0% up to AED 375,000, 9% above; from financial years starting on or after 1 June 2023", "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax (UAE Government portal)"],
-        ["E-invoicing: revenue AED 50 million or more from 1 January 2027; others from 1 July 2027 (Ministerial Decision No. 244 of 2025, as amended)", "https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/ (Ministry of Finance)"],
-        ["Wages paid through the Wage Protection System", "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages (UAE Government portal; MOHRE)"],
-        ["Federal working week Monday to Friday, weekend Saturday and Sunday", "https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector (UAE Government portal)"],
-      ]),
-    ],
-  },
-  faqs: [
-    { q: "Does Svasamm handle UAE VAT?", a: "Yes. VAT at the 5% standard rate is set up on your invoices and bills during onboarding, and the figures for your VAT return come from the books." },
-    { q: "Is it ready for UAE e-invoicing?", a: "Sending invoices to the UAE e-invoicing system is arranged with a local partner on request, through your accredited service provider, before your go-live date: 1 January 2027 for revenue of AED 50 million or more, 1 July 2027 for the rest." },
-    { q: "When must a UAE business below AED 50 million be ready for e-invoicing?", a: "It must appoint an accredited service provider by 31 March 2027 and send e-invoices from 1 July 2027, as the Ministry of Finance has published." },
-    { q: "Does it suit a factory in the UAE?", a: "Yes. Material is received, checked and issued to a job or batch, and the labour and outside work are added to it, so you see what each one cost. See the pages for [steel and fabrication](/steel-industry-erp-software) and [food manufacturing](/food-manufacturing-software)." },
-    { q: "Can payroll pay salaries through WPS?", a: "Paying salaries through the Wage Protection System, via your bank or exchange house, is arranged with a local partner on request." },
-    { q: "Can we work in AED?", a: "Yes. AED is your base currency, and other currencies can be used for imports and exports." },
-    { q: "What are your support hours for the UAE?", a: "We agree support hours with you at onboarding, in your time zone." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in AED." },
-  ],
-  cta: { title: "Get quote", body: "Tell us what your UAE business does and how many people work in it. We reply with a quotation in AED.", primary: "Get quote", secondary: "Book a demo" },
-});
-
-const SA = build("sa", {
-  title: "ERP and HR Software for Saudi Arabia | Svasamm",
-  description: "ERP, HR and payroll software for Saudi businesses: VAT at 15% set up during onboarding, ZATCA e-invoicing (Fatoora) and GOSI on request. Pricing in SAR on request.",
-  ld: ["Business software for Saudi Arabia", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Saudi Arabia, set up for VAT during onboarding, with ZATCA e-invoicing and GOSI on request.", "Saudi Arabia"],
-  name: "Svasamm for Saudi Arabia",
-  badge: "Saudi Arabia",
-  tagline: "ERP software for Saudi factories, contractors and traders",
-  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for VAT at 15%, with ZATCA e-invoicing and GOSI arranged on request. Pricing in SAR on request.",
-  ctaPrimary: "Get quote",
-  featuresTitle: "Set up for Saudi Arabia during onboarding",
-  features: [
-    { icon: "ph-currency-circle-dollar", title: "SAR and VAT at 15%", body: "Your books, invoices and reports in riyals, with VAT at 15% on taxable goods and services, the rate since 1 July 2020." },
-    { icon: "ph-file-text", title: "ZATCA e-invoicing", body: "Since the Generation phase (4 December 2021), invoices come from a compliant solution. In the Integration phase, ZATCA notifies each wave in advance. ZATCA e-invoicing is arranged with a local partner on request, for the phase you are in." },
-    { icon: "ph-shield-check", title: "GOSI", body: "Employees are registered with GOSI and contributions are paid monthly. GOSI contributions for your Saudi and non-Saudi staff are arranged with a local partner on request." },
-    { icon: "ph-calendar", title: "Sunday to Thursday", body: "The official working week is Sunday to Thursday, with Friday and Saturday off. Your own shifts and holidays are set up in attendance." },
-    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
-    { icon: "ph-headset", title: "Support", body: SUPPORT },
-  ],
-  builtFor: ["Trading and distribution companies", "Manufacturers and food makers", "Contracting and service firms", "Businesses moving off spreadsheets for ZATCA"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
-  guide: {
-    title: "Running your business software in Saudi Arabia",
-    sections: [
-      p("Who we serve in Saudi Arabia", "Small and mid-sized businesses that must invoice through a compliant e-invoicing solution and want their books, stores and payroll in the same place: traders and distributors, manufacturers and food makers, contracting and service firms."),
-      p("For a factory or a contractor in Saudi Arabia", "A plastics or packaging plant wants to know what each batch cost, with its scrap and its power in it. A contractor wants the same for each project, with labour at the site and material that moves between sites. Svasamm One charges material, labour and outside bills to the batch or the project as they happen, so the answer is there while the work is still open. Read more on the pages for [manufacturing](/manufacturing-erp-software) and [construction](/construction-erp-software)."),
-      { type: "list", h: "What we set up for you during onboarding", items: [
-        { b: "Currency.", t: "SAR as your base currency, with other currencies for imports." },
-        { b: "VAT.", t: "VAT at 15% on your invoices and bills, and the figures for your return from the books." },
-        { b: "E-invoicing.", t: "Invoices from the system, never from a spreadsheet. ZATCA e-invoicing for your phase and wave is arranged on request." },
-        { b: "Payroll.", t: "Salaries, allowances and deductions. GOSI contributions are arranged on request." },
-        { b: "Working week.", t: "Sunday to Thursday, with your own shifts and holidays." },
-      ] },
-      p("Phase two waves", "ZATCA brings taxpayers into the Integration phase in waves, chosen by their VAT revenue, and tells each wave at least six months ahead. Tell us whether you have been notified, and we plan your onboarding to finish before your date."),
-      p("Support hours", SUPPORT),
-      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in SAR."),
-      sources([
-        ["VAT 15% from 1 July 2020 (Royal Order A/638)", "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx (ZATCA)"],
-        ["E-invoicing: Generation phase from 4 December 2021; Integration phase in waves from 1 January 2023", "https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/What-is-e-invoicing.aspx (ZATCA)"],
-        ["GOSI registration and monthly contributions", "https://www.gosi.gov.sa/GOSIOnline/FAQ_Employer?locale=en_US (GOSI)"],
-        ["Working week Sunday to Thursday, weekend Friday and Saturday", "https://my.gov.sa/en/news/6250 (Saudi National Portal)"],
-      ]),
-    ],
-  },
-  faqs: [
-    { q: "Does it suit a factory or a contractor in Saudi Arabia?", a: "Yes. Material, labour and outside bills are charged to each batch or project as they happen, so you see its cost while it is still open. See the pages for [manufacturing](/manufacturing-erp-software) and [construction](/construction-erp-software)." },
-    { q: "Does Svasamm handle Saudi VAT?", a: "Yes. VAT at 15% is set up on your invoices and bills during onboarding, and the figures for your return come from the books." },
-    { q: "Does it meet ZATCA e-invoicing?", a: "Invoices are issued from the system. ZATCA e-invoicing for your phase and wave is arranged with a local partner on request. Tell us your integration date." },
-    { q: "Does payroll include GOSI?", a: "GOSI contributions are arranged with a local partner on request." },
-    { q: "Can attendance follow a Sunday to Thursday week?", a: "Yes. Your working week, shifts and holidays are set up in attendance." },
-    { q: "What are your support hours for Saudi Arabia?", a: "We agree support hours with you at onboarding, in your time zone." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SAR." },
-  ],
-  cta: { title: "Get quote", body: "Tell us what your business does and your ZATCA wave if you know it. We reply with a quotation in SAR.", primary: "Get quote", secondary: "Book a demo" },
-});
-
-const SG = build("sg", {
-  title: "ERP and HR Software for Singapore | Svasamm",
-  description: "ERP, HR and payroll software for Singapore businesses: GST at 9% set up during onboarding, InvoiceNow and CPF payroll on request. Pricing in SGD on request.",
-  ld: ["Business software for Singapore", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Singapore, set up for GST during onboarding, with InvoiceNow and CPF on request.", "Singapore"],
-  name: "Svasamm for Singapore",
-  badge: "Singapore",
-  tagline: "ERP software for Singapore makers, food firms and service companies",
-  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for GST at 9%, with InvoiceNow and CPF arranged on request. Pricing in SGD on request.",
-  ctaPrimary: "Get quote",
-  featuresTitle: "Set up for Singapore during onboarding",
-  features: [
-    { icon: "ph-currency-circle-dollar", title: "SGD and GST at 9%", body: "Your books and invoices in Singapore dollars, with GST at 9% on standard-rated supplies, the rate since 1 January 2024." },
-    { icon: "ph-file-text", title: "InvoiceNow", body: "IRAS is bringing GST-registered businesses onto InvoiceNow in phases, starting with new voluntary registrants. Sending your invoices to the InvoiceNow network is arranged with a local partner on request." },
-    { icon: "ph-piggy-bank", title: "CPF", body: "Employers pay CPF for Singapore Citizens and Permanent Residents earning more than $50 a month. CPF by age band is arranged with a local partner on request." },
-    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
-    { icon: "ph-users-three", title: "HR and attendance", body: "Employee records, attendance, shifts and leave on the same system as payroll." },
-    { icon: "ph-headset", title: "Support", body: SUPPORT },
-  ],
-  builtFor: ["Trading and distribution companies", "Food makers and manufacturers", "Service and project firms", "Growing teams on CPF payroll"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
-  guide: {
-    title: "Running your business software in Singapore",
-    sections: [
-      p("Who we serve in Singapore", "Small and mid-sized businesses whose books, stock and payroll have outgrown separate tools: traders and distributors, food makers and manufacturers, and service firms that bill for their time."),
-      p("For a maker in Singapore", "Space and people are the two dearest things in a Singapore workshop. That makes two records worth keeping well: what is on the shelf, by place, and what each batch or job took in hours. Svasamm One issues parts and ingredients against the batch, marks what will run short before the line starts, and adds the hours from the attendance your payroll already uses. Read more on the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)."),
-      { type: "list", h: "What we set up for you during onboarding", items: [
-        { b: "Currency.", t: "SGD as your base currency, with other currencies for trade." },
-        { b: "GST.", t: "GST at 9% on standard-rated supplies, and the figures for your return from the books." },
-        { b: "InvoiceNow.", t: "Sending invoices to InvoiceNow for your phase, arranged on request." },
-        { b: "Payroll.", t: "Salaries and deductions. CPF for Citizens and Permanent Residents is arranged on request." },
-      ] },
-      p("When InvoiceNow applies to you", "IRAS started with companies registering for GST voluntarily from 1 November 2025, extended it to all new voluntary registrants from 1 April 2026, and has announced that every GST-registered business will be brought on by April 2031. Tell us your registration date and we plan your setup for it."),
-      p("Support hours", SUPPORT),
-      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in SGD."),
-      sources([
-        ["GST 9% from 1 January 2024", "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-rate-change/gst-rate-change-for-business/overview-of-gst-rate-change (IRAS)"],
-        ["InvoiceNow requirement and its phases", "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-invoicenow-requirement (IRAS)"],
-        ["InvoiceNow for all GST-registered businesses by April 2031", "https://www.iras.gov.sg/news-events/newsroom/committee-of-supply-2026--extension-of-gst-invoicenow-requirement-to-all-gst-registered-businesses-by-april-2031 (IRAS)"],
-        ["CPF for Citizens and PRs earning above $50 a month; rates by age band", "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay (CPF Board)"],
-      ]),
-    ],
-  },
-  faqs: [
-    { q: "Does it suit a small factory or a food maker in Singapore?", a: "Yes. Parts and ingredients are issued against each batch, short items are marked before the work starts, and hours come from attendance. See the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)." },
-    { q: "Does Svasamm handle Singapore GST?", a: "Yes. GST at 9% is set up on standard-rated supplies during onboarding, and the figures for your return come from the books." },
-    { q: "Does it work with InvoiceNow?", a: "Sending your invoices to the InvoiceNow network is arranged with a local partner on request, for the phase that applies to your business." },
-    { q: "Does payroll calculate CPF?", a: "CPF by age band for Citizens and Permanent Residents is arranged with a local partner on request." },
-    { q: "Can we work in SGD?", a: "Yes. SGD is your base currency, and other currencies can be used for trade." },
-    { q: "What are your support hours for Singapore?", a: "We agree support hours with you at onboarding, in your time zone." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in SGD." },
-  ],
-  cta: { title: "Get quote", body: "Tell us what your business does and how many people work in it. We reply with a quotation in SGD.", primary: "Get quote", secondary: "Book a demo" },
-});
-
-const UK = build("uk", {
-  title: "ERP and HR Software for the UK | Svasamm",
-  description: "ERP, HR and payroll software for UK businesses: VAT at 20% set up during onboarding, Making Tax Digital and PAYE payroll on request. Pricing in GBP on request.",
-  ld: ["Business software for the United Kingdom", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Kingdom, set up for VAT during onboarding, with Making Tax Digital and PAYE on request.", "United Kingdom"],
-  name: "Svasamm for the UK",
-  badge: "United Kingdom",
-  tagline: "ERP software for UK workshops, food makers and contractors",
-  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for VAT, with Making Tax Digital and PAYE arranged on request. Pricing in GBP on request.",
-  ctaPrimary: "Get quote",
-  featuresTitle: "Set up for the UK during onboarding",
-  features: [
-    { icon: "ph-currency-circle-dollar", title: "GBP and VAT", body: "Your books and invoices in pounds, with VAT at the standard 20%, the reduced 5% and the zero rate where each applies." },
-    { icon: "ph-file-text", title: "Making Tax Digital", body: "VAT-registered businesses keep digital records and file VAT returns through software. Your VAT records are kept in the books from the first invoice. Filing through Making Tax Digital is arranged with a local partner on request." },
-    { icon: "ph-money", title: "PAYE in real time", body: "Employers report pay to HMRC on or before payday in a Full Payment Submission. Real-time PAYE reporting is arranged with a local partner on request." },
-    { icon: "ph-warehouse", title: "Purchase and stores", body: "Purchase orders, goods received and the bill matched three ways, with stock valued by warehouse." },
-    { icon: "ph-users-three", title: "HR and attendance", body: "Employee records, attendance, shifts and leave on the same system as payroll." },
-    { icon: "ph-headset", title: "Support", body: SUPPORT },
-  ],
-  builtFor: ["Manufacturers and food makers", "Wholesalers and distributors", "Service and project firms", "Growing teams leaving spreadsheets"],
-  resources: { title: "Svasamm for any country", intro: "The product pages behind this one.", grid: "1fr 1fr", columns: OTHER_PAGES.columns },
-  guide: {
-    title: "Running your business software in the UK",
-    sections: [
-      p("Who we serve in the UK", "Small and mid-sized businesses that buy, stock, make or sell, and want their books, stores and payroll in one system: manufacturers and food makers, wholesalers and distributors, and service firms."),
-      p("For a workshop or a food maker in the UK", "Most small UK manufacturers run on a good accounts package and a wall of spreadsheets. The accounts are right, and nobody knows whether last month's big job made money. Svasamm One keeps the job or batch and the books in one place: bar, flour or board is issued to the job, hours and outside work join it, and the invoice sits beside the cost. Read more on the pages for [manufacturing](/manufacturing-erp-software), [food manufacturing](/food-manufacturing-software) and [construction](/construction-erp-software)."),
-      { type: "list", h: "What we set up for you during onboarding", items: [
-        { b: "Currency.", t: "GBP as your base currency, with other currencies for import and export." },
-        { b: "VAT.", t: "The standard 20%, reduced 5% and zero rates on your invoices and bills." },
-        { b: "Making Tax Digital.", t: "Digital VAT records kept in the books. Filing your VAT return through software is arranged on request." },
-        { b: "Payroll.", t: "Salaries and deductions. PAYE real-time reporting is arranged on request." },
-      ] },
-      p("Support hours", SUPPORT),
-      p("What it costs", "Pricing in your currency on request. Tell us your team size and what you need, and we send a quotation in GBP."),
-      sources([
-        ["VAT rates: standard 20%, reduced 5%, zero 0%", "https://www.gov.uk/vat-rates (GOV.UK)"],
-        ["Making Tax Digital for VAT: digital records and returns filed through software", "https://www.gov.uk/government/publications/vat-notice-70022-making-tax-digital-for-vat/vat-notice-70022-making-tax-digital-for-vat (HMRC, VAT Notice 700/22)"],
-        ["PAYE: Full Payment Submission on or before payday", "https://www.gov.uk/running-payroll/reporting-to-hmrc (GOV.UK)"],
-      ]),
-    ],
-  },
-  faqs: [
-    { q: "Does it suit a small manufacturer in the UK?", a: "Yes. Material, hours and outside work are added to each job or batch, and the invoice sits beside the cost. See the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)." },
-    { q: "Does Svasamm handle UK VAT?", a: "Yes. The standard, reduced and zero rates are set up on your invoices and bills during onboarding." },
-    { q: "Is it ready for Making Tax Digital?", a: "Your VAT records are kept digitally in the books from the first invoice. Filing your VAT return through Making Tax Digital is arranged with a local partner on request." },
-    { q: "Does payroll work with PAYE real-time reporting?", a: "The Full Payment Submission HMRC expects on or before payday is arranged with a local partner on request." },
-    { q: "Can we work in GBP?", a: "Yes. GBP is your base currency, and other currencies can be used for trade." },
-    { q: "What are your support hours for the UK?", a: "We agree support hours with you at onboarding, in your time zone." },
-    { q: "How much does it cost?", a: "Pricing in your currency on request. Tell us your team size and we send a quotation in GBP." },
-  ],
-  cta: { title: "Get quote", body: "Tell us what your UK business does and how many people work in it. We reply with a quotation in GBP.", primary: "Get quote", secondary: "Book a demo" },
-});
+// Each country's first page. Text, figures and sources: lib/countries/ (svasamm#164).
+const AE = build("ae", AE_HOME), SA = build("sa", SA_HOME), SG = build("sg", SG_HOME), UK = build("uk", UK_HOME);
 
 // ---------------------------------------------------------------- Industry hubs (2 Dec 2026, D8 and D9)
 // Manufacturing hub (with Steel & metals and Engineering workshops & fabrication as sections) and the
@@ -1124,7 +751,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   badge: "Manufacturing ERP · for any country",
   tagline: "Manufacturing ERP software for factories, foundries and workshops",
   blurb: "One system for what a factory buys, what sits in its stores, who worked which shift and what each job or batch cost, with the books kept as you work.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "The money and the people behind every job and batch",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase of raw material and consumables", body: "The shop floor raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1164,15 +791,15 @@ const MANUFACTURING = build("manufacturing-erp-software", {
         ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
         ["Fixed assets", "Your plant and machinery in a register with its depreciation, and spares issued to a machine.", "Ready from day one"],
         ["Attendance and shifts", "Punches from a machine or a phone at a place you set up, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
-        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country during onboarding"],
-        ["Your jobs, orders or batches as cost centres", "A cost centre for each job, order or batch, and the purchases and issues charged to it.", "Set up for your plant during onboarding"],
+        ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country"],
+        ["Your jobs, orders or batches as cost centres", "A cost centre for each job, order or batch, and the purchases and issues charged to it.", "Set up for your plant"],
       ] },
       p("Steel and metals: rolling, fabrication and foundries", "A rolling mill, a foundry and a fabricator spend most of their money on a few things: scrap, billets or plate, alloys, electrodes, gas, refractories and tools. Svasamm One runs that purchase and store. Raw material and consumables come in against a purchase order, sit in the store at moving-average cost, and are issued to the cost centre of the heat, the order or the job. Spares are issued to the machine that used them, and each machine is in the fixed assets register. Shifts and overtime come from the punches, and payroll reads the same attendance. The books follow all of it. It does not draw, detail or design steel, and it does not run the furnace or the rolling line. Where you want those, keep the tool made for them beside Svasamm One. The [steel industry page](/steel-industry-erp-software) follows each of the three step by step."),
       p("Engineering workshops and fabrication", "A workshop works to the customer's order: a job comes in, material is bought or drawn from stock, the work is done over several shifts, and the job is invoiced. In Svasamm One each job can be a cost centre, so the material bought for it and issued to it is on one line of the report. The store holds consumables and tools by place. Attendance is by shift, so overtime for a rush job is worked out from the punches, and the same days go to payroll. The invoice carries your country's tax on every line, and the books show the profit of the month."),
-      p("Production planning software, and where Svasamm stops", "Svasamm One keeps your work centres, the steps each product goes through, and a recipe of what goes in and what should come out. From your monthly targets it can propose batches that fit the shifts you have, and a person accepts each one. A batch then carries its material, power and labour, so you see what it cost. Your recipes and steps are set up for your plant during onboarding. It does not read machines, and it does not draw parts: a factory that needs machine data capture or CAD keeps the tool made for that."),
+      p("Production planning software, and where Svasamm stops", "Svasamm One keeps your work centres, the steps each product goes through, and a recipe of what goes in and what should come out. From your monthly targets it can propose batches that fit the shifts you have, and a person accepts each one. A batch then carries its material, power and labour, so you see what it cost. Your recipes and steps are set up for your plant. It does not read machines, and it does not draw parts: a factory that needs machine data capture or CAD keeps the tool made for that."),
       p("Specific pages", "Under this page are the more specific ones. [Food manufacturing software and FMCG](/food-manufacturing-software) covers grain and rice mills, flour, packaged food and the batch stages. In India, read the [ERP for manufacturing page](/pages/erp-for-manufacturing.html) and the page on [payroll and attendance for factories and workshops](/pages/hrms-for-manufacturing.html). For attendance and payroll on their own, see [HRMS software](/hrms-software)."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a factory, we set up your stores, your materials and suppliers, your shifts and your staff and labour, your jobs or batches as cost centres, and your opening stock and balances."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a factory, we set up your stores, your materials and suppliers, your shifts and your staff and labour, your jobs or batches as cost centres, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each purchase and invoice line, with the rates for your materials and goods.", "Rates and what is taxable are set by each country."],
         ["E-invoicing route", "How your invoices reach the system your country uses, if it has one, and the date you must be ready by. Agreed with you before go-live.", "Some countries require e-invoices, some are phasing them in."],
@@ -1198,14 +825,14 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   faqs: [
     { q: "What is manufacturing ERP software?", a: "It is one system for a factory's purchase, stores, shifts, payroll and books, so each cost is entered once against the job or batch it belongs to." },
     { q: "Does it cost each job or batch?", a: "Yes, when each job, order or batch has a cost centre. Purchases and issues from stores are charged to it as they happen, and the books report by cost centre." },
-    { q: "Does it plan production or draw parts?", a: "It proposes batches from your monthly targets, sized to the shifts you have, and a person accepts each one. Your recipes and steps are set up for your plant during onboarding. It does not draw parts and it does not read machines, so CAD and machine data capture stay with the tools made for them." },
+    { q: "Does it plan production or draw parts?", a: "It proposes batches from your monthly targets, sized to the shifts you have, and a person accepts each one. Your recipes and steps are set up for your plant. It does not draw parts and it does not read machines, so CAD and machine data capture stay with the tools made for them." },
     { q: "Can it suit a steel unit or a foundry?", a: "Yes, for what they buy and store, how they pay their shifts and how they keep the books. Raw material and consumables are issued to a cost centre, and each machine is in the fixed assets register. It does not run the furnace or the rolling line." },
     { q: "Can it track overtime and contract labour?", a: "Yes. Punches from a machine or a phone are judged against the shift, overtime follows from them, and contract labour has a record without a login." },
-    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. E-invoicing and statutory filing are arranged with a local partner on request. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country. E-invoicing and statutory filing are planned with you. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian factories get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India page on ERP for manufacturing](/pages/erp-for-manufacturing.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // The steel industry page (Mithun, 31 Dec 2026, svasamm#156: "Steel and metal ... shall load the page"). Slug and search words:
@@ -1218,7 +845,7 @@ const STEEL = build("steel-industry-erp-software", {
   badge: "Steel and metals · for any country",
   tagline: "ERP for steel: rolling mills, foundries and fabricators",
   blurb: "Follow the steel from the lorry that brings it to the lorry that takes it away. What went in, what became scrap, what came out good, and what each heat or job cost.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "Every department of a steel business",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase of scrap, billets and plate", body: "An order for every load, received by weight against it. The supplier's bill is matched to the order and the goods before it is paid, and each supplier is rated from what it delivered." },
@@ -1226,7 +853,7 @@ const STEEL = build("steel-industry-erp-software", {
     { icon: "ph-warehouse", title: "Stores for steel, electrodes and spares", body: "Raw steel, alloys, electrodes, gas, rolls and refractories by place, at what they cost. Spares are issued to the machine that used them." },
     { icon: "ph-flow-arrow", title: "Heats, batches and yield", body: "Each heat or rolling batch carries its material, power and labour. Good output and scrap are weighed against what went in, and scrap goes back to stock at a value." },
     { icon: "ph-package", title: "Dispatch and goods sent for job work", body: "Steel sent out for machining or galvanising stays on one list until it comes back. A load that leaves takes its stock and its invoice with it." },
-    { icon: "ph-clock", title: "Shifts, overtime and contract labour", body: "Workers punch from a machine or a phone. Overtime follows the punches and payroll reads the same days, with your country's rules set up during onboarding." },
+    { icon: "ph-clock", title: "Shifts, overtime and contract labour", body: "Workers punch from a machine or a phone. Overtime follows the punches and payroll reads the same days, with your country's rules set up." },
     { icon: "ph-book-open", title: "The books underneath", body: "Every receipt, issue, batch, bill and salary posts to the books as it happens, with the cost of each heat, order or job." },
     { icon: "ph-receipt", title: "Sales and customers' credit", body: "Set how much each customer may owe. A sale that would cross it is stopped until somebody you name lets it through." },
   ],
@@ -1273,7 +900,7 @@ const STEEL = build("steel-industry-erp-software", {
       ] },
       p("Scrap is stock, not waste", "Crop ends, runners, rejected castings and offcuts all have a price. When they are not weighed, two things happen: the cost of good steel looks lower than it is, and scrap leaves the yard without a bill. In Svasamm One scrap comes back into the store at the value you give it, reduces the cost of the batch it came from, and leaves only by an issue or an invoice."),
       p("What Svasamm One does not do for a steel plant", "It does not draw, detail or nest steel, and it does not read or control a furnace, a spectrometer or a rolling line. Results are entered by a person. If you need steel design, detailing or cutting-layout software, keep the tool made for it, and let Svasamm One carry the purchase, the stores, the cost, the people and the books beside it."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a steel business, we set up your grades, sizes and scrap, your stores and yard, the steps your steel goes through, your outside processors, your shifts and labour, and your opening stock and balances."),
+      p("How we start in your country", ONBOARDING_NOTE + " For a steel business, we set up your grades, sizes and scrap, your stores and yard, the steps your steel goes through, your outside processors, your shifts and labour, and your opening stock and balances."),
       p("In India", "Indian steel units get the same system with GST on every invoice and purchase line as standard, job-work challans for goods sent outside, and PF, ESI, professional tax and TDS in payroll. Read the pages on [ERP for manufacturing businesses](/pages/erp-for-manufacturing.html) and [payroll and attendance for factories](/pages/hrms-for-manufacturing.html)."),
       { type: "list", h: "What to ask in any steel ERP demo", items: [
         "Receive a load that weighs less than the supplier's bill. Which weight is paid?",
@@ -1288,15 +915,15 @@ const STEEL = build("steel-industry-erp-software", {
   },
   faqs: [
     { q: "What is ERP for the steel industry?", a: "It is one system for a steel business's purchase, stores, heats or jobs, scrap, dispatch, people and books. Steel is weighed into each batch and out of it, so the owner sees the yield and the cost of what was made." },
-    { q: "Does it suit a rolling mill, a foundry and a fabrication shop?", a: "Yes. A rolling mill works by batch, a foundry by heat and a fabricator by job, and Svasamm One keeps the material, power, labour and scrap for each. Your own steps are set up during onboarding." },
+    { q: "Does it suit a rolling mill, a foundry and a fabrication shop?", a: "Yes. A rolling mill works by batch, a foundry by heat and a fabricator by job, and Svasamm One keeps the material, power, labour and scrap for each. Your own steps are set up." },
     { q: "How is rolling yield worked out?", a: "Divide the weight of good bars by the weight of billets charged and multiply by 100. For example, 19,100 kg of good bars from 20,000 kg of billets is a yield of 95.5%." },
     { q: "How does it treat scrap and returns?", a: "As stock with a value. Crop ends, runners, rejects and offcuts are weighed back into the store, and their value lowers the cost of the batch they came from." },
     { q: "Can it follow material sent out for machining or galvanising?", a: "Yes. What went out for job work and what came back is on one list, with what is still outside and with whom." },
     { q: "Does it do steel design, detailing or furnace control?", a: "No. It does not draw or detail steel, plan cutting layouts, or read a furnace, a spectrometer or a rolling line. Test results are entered by a person." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian steel units get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India page on ERP for manufacturing](/pages/erp-for-manufacturing.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. Pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. Pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Show us one heat, one batch or one job", body: "Tell us what you make and what you weigh today. We walk it through Svasamm One with you, and reply with a quotation in your currency.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Show us one heat, one batch or one job", body: "Tell us what you make and what you weigh today. We walk it through Svasamm One with you, and reply with a quotation in your currency.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // Rice mills outside India (Mithun, 31 Dec 2026, svasamm#158: "Yes, in this release"). Millingo without the Indian government's
@@ -1310,7 +937,7 @@ const RICE = build("rice-mill-software", {
   badge: "Millingo · for private mills in any country",
   tagline: "Rice mill software for private mills, in any country",
   blurb: "You buy paddy, you mill it, you sell rice. Millingo follows every load from the weighbridge to the customer, and tells you what each batch gave and what it earned.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "Every department of your mill",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase from farmers and traders", body: "Each load is weighed full and empty, and one slip can be used only once. The supplier is paid for the good weight, by the rate you agreed." },
@@ -1319,7 +946,7 @@ const RICE = build("rice-mill-software", {
     { icon: "ph-warehouse", title: "Stock of paddy, rice and by-products", body: "Every warehouse by variety, in weight and in bags. A physical count finds the difference, and somebody has to explain it." },
     { icon: "ph-package", title: "Bags, packing and dispatch", body: "Empty bags are stock too. Rice is packed by size and brand, and a lorry leaves with its delivery note and its invoice." },
     { icon: "ph-receipt", title: "Sales and customers' credit", body: "Orders, deliveries and invoices, with a limit for each customer. A sale that would cross it waits until somebody you name lets it through." },
-    { icon: "ph-clock", title: "Workers and shifts", body: "Attendance, shifts and overtime for the mill's people. Payroll reads the same days, with your country's rules set up during onboarding." },
+    { icon: "ph-clock", title: "Workers and shifts", body: "Attendance, shifts and overtime for the mill's people. Payroll reads the same days, with your country's rules set up." },
     { icon: "ph-book-open", title: "The books and the profit", body: "Every purchase, batch and sale posts to the books as it happens. You see the cost and the profit of a batch, not only of the year." },
   ],
   builtFor: ["Private mills that buy paddy and sell rice", "Raw, steamed and parboiled rice mills", "Mills with their own rice brand", "Rice exporters with a mill", "Owners who run the mill from another city"],
@@ -1353,7 +980,7 @@ const RICE = build("rice-mill-software", {
       p("Raw rice and parboiled rice", "A raw rice mill cleans, husks, polishes, sorts and packs. A parboiled mill first soaks, steams and dries the paddy, which adds a day or more, water, steam and fuel. In Millingo you set up your own steps and your own expected yields, so the two are never judged by one figure."),
       p("No government rice needed", "Millingo began in India, where many mills also mill paddy for the government. A private mill does not need that part, and it stays out of your way. What is left is the mill's own work: purchase, quality, batches, stock, sales, people and the books."),
       p("What Millingo does not do", "It does not run or read your machines, and it does not read the weighbridge by itself: a person enters the weight and the test results. It opens in a browser, in English, and needs the internet. If your tax office wants invoices from a system on its own list, keep that system for invoices and let Millingo run the mill beside it, until we have agreed with you how your country's rules will be met."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a rice mill, we also set up your varieties, your deduction table, your steps and expected yields, your warehouses and bags, and your opening stock and balances."),
+      p("How we start in your country", ONBOARDING_NOTE + " For a rice mill, we also set up your varieties, your deduction table, your steps and expected yields, your warehouses and bags, and your opening stock and balances."),
       p("In India", "Indian mills get GST, the government rice (CMR) cycle and state rules as well. Read the [India page on Millingo](/pages/millingo.html)."),
       { type: "list", h: "What to ask in any rice mill software demo", items: [
         "Enter a wet load. Does the money go down, and can the supplier see why?",
@@ -1373,9 +1000,9 @@ const RICE = build("rice-mill-software", {
     { q: "How is rice mill yield worked out?", a: "Divide the weight of rice by the weight of paddy and multiply by 100. For example, 6,500 kg of rice from 10,000 kg of paddy is a yield of 65%." },
     { q: "Does it connect to my weighbridge or machines?", a: "Not by itself. A person enters the weight from the display and the test results, and one weighing can be used on one entry only." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian mills get GST and government rice (CMR) too. Read the [India page on Millingo](/pages/millingo.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Your currency, tax and payroll rules are set up with you during onboarding. Pricing in your currency on request, with a quotation after you tell us your country and the size of your mill." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Your currency, tax and payroll rules are set up with you. Pricing in your currency on request, with a quotation after you tell us your country and the size of your mill." },
   ],
-  cta: { title: "Show us one batch from your mill", body: "Tell us the paddy that went in and the rice that came out. We walk it through Millingo with you, and reply with a quotation in your currency.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Show us one batch from your mill", body: "Tell us the paddy that went in and the rice that came out. We walk it through Millingo with you, and reply with a quotation in your currency.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 const RETAIL = build("retail-erp-software", {
@@ -1386,7 +1013,7 @@ const RETAIL = build("retail-erp-software", {
   badge: "Retail ERP · for any country",
   tagline: "Retail ERP software for shops and chains, behind the counter",
   blurb: "One system for what a retailer buys, what sits in each shop and the warehouse, who worked which shift and the books, beside the billing counter you already use.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "Everything behind the billing counter",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every shop", body: "A shop raises an indent, the head office turns it into a purchase order, and the warehouse or shop receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1423,14 +1050,14 @@ const RETAIL = build("retail-erp-software", {
         ["Stores", "Stock by warehouse at moving-average cost, so each shop and the warehouse has its own stock. Transfers between places, stock counts and reorder levels.", "Ready from day one"],
         ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
         ["Attendance and shifts", "Punches from a phone at a place you set up, such as a shop, or from a machine, judged against the shift. Overtime is worked out from the punches.", "Ready from day one"],
-        ["Payroll", "Salaries for every shop's staff, with payslips, set up for your country.", "Set up for your country during onboarding"],
-        ["Your shops as cost centres", "A cost centre for each shop, so purchases and costs can be seen by shop.", "Set up for your chain during onboarding"],
+        ["Payroll", "Salaries for every shop's staff, with payslips, set up for your country.", "Set up for your country"],
+        ["Your shops as cost centres", "A cost centre for each shop, so purchases and costs can be seen by shop.", "Set up for your chain"],
       ] },
       p("Retail inventory software: what we hold and what we do not", "Retail inventory software means two different things. One is the stock at the till, which falls as each item is scanned. That belongs to your billing counter, and Svasamm One does not replace it. The other is the stock a chain buys, holds in its warehouse and moves to shops. That is what Svasamm One does: purchase, receipt, transfer and count, by place, at moving-average cost, with reorder levels so a material asks to be bought before it runs out."),
       p("Shops, a warehouse and stock transfers", "Each shop and the warehouse is a place in Svasamm One. Goods are received at the warehouse and moved to a shop by a transfer, so each place shows what it holds. A stock count is taken for one place on one day: the sheet lists what the books say is there, the counter writes what is on the shelf, and any difference is posted to the books."),
       p("Staff, shifts and payroll across shops", "A retail team works in shifts, on weekends and over festivals. Each person has a record in Svasamm One, with or without a phone login. Attendance is judged against the place and the shift, overtime follows from the punches, and payroll reads the same attendance, so the days you pay are the days that were worked. For HR on its own, see the [HRMS software page](/hrms-software)."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a retailer, we set up your shops and warehouse as places, your suppliers and the goods you buy, your staff and shifts, and your opening stock and balances."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a retailer, we set up your shops and warehouse as places, your suppliers and the goods you buy, your staff and shifts, and your opening stock and balances."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each purchase line, with the rates for your goods.", "Rates and what is taxable are set by each country."],
         ["Payroll rules", "Contributions, deductions and payslip for your staff, with your accountant.", "Social contributions and pay tax differ everywhere."],
@@ -1458,11 +1085,11 @@ const RETAIL = build("retail-erp-software", {
     { q: "Is it retail inventory software?", a: "For the stock a chain buys, holds and moves, yes: purchase, receipt, transfers and counts by place. Stock at the till, falling as each item is scanned, stays with your billing counter." },
     { q: "Can it keep a separate stock for each shop?", a: "Yes. Each shop and the warehouse is its own place with its own stock at moving-average cost, in one set of books. Stock moves between places by a transfer." },
     { q: "Can it handle staff shifts in many shops?", a: "Yes. Staff punch from a phone at a place you set up, or from a machine, and overtime follows from the punches. Payroll reads the same attendance." },
-    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian retailers get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the page on [HR and payroll for multi-location retail](/pages/hrms-for-retail.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get retail ERP pricing in your currency", body: "Tell us how many shops you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Distribution & trading hub (2 Dec 2026, D9, D11)
@@ -1481,7 +1108,7 @@ const DISTRIBUTION = build("distribution-management-software", {
   badge: "Distribution · for any country",
   tagline: "Distribution management software for distributors, wholesalers and the brands behind them",
   blurb: "One system for what a distributor buys, what sits in each godown, what each customer owes and the books, and for a brand, what it has sold to each distributor.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "Buying, stock, invoices and what customers owe, in one system",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase from suppliers", body: "An indent becomes a purchase order, and the godown receives against it. The supplier's bill is matched to the order and the receipt before it is paid. Each supplier is rated from what it delivered." },
@@ -1499,7 +1126,7 @@ const DISTRIBUTION = build("distribution-management-software", {
     columns: [
       {
         heading: "Distribution and trading", icon: "ph-truck", links: [
-          { title: "CRM software for leads and deals", href: "/crm-software" },
+          { title: "CRM software for leads, calls and quotations", href: "/crm-software" },
           { title: "DMS: distributor management for OEMs", href: "/pages/dms.html" },
           { title: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
           { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
@@ -1520,17 +1147,17 @@ const DISTRIBUTION = build("distribution-management-software", {
         ["Stores", "Stock by godown at moving-average cost. Transfers between godowns, stock counts and reorder levels. Batches and serial numbers where your goods need them.", "Ready from day one"],
         ["Invoices and receivables", "Invoices with discounts recorded on them, credit and debit notes for returns, credit limits that refuse a sale, receipts matched to invoices and an ageing report.", "Ready from day one"],
         ["Accounts", "Ledger with receivables and payables, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
-        ["Tax", "Your country's tax on every invoice and purchase line, with the right rates for your goods.", "Set up for your country during onboarding"],
-        ["People and payroll", "Attendance, shifts and payroll for godown staff and the sales team, with payslips.", "Set up for your country during onboarding"],
+        ["Tax", "Your country's tax on every invoice and purchase line, with the right rates for your goods.", "Set up for your country"],
+        ["People and payroll", "Attendance, shifts and payroll for godown staff and the sales team, with payslips.", "Set up for your country"],
       ] },
-      p("Stock across godowns", "Each godown holds its own stock, and a transfer moves it out of one and into another in a single entry. Stock is valued at moving-average cost, worked out by the books, so the closing figure agrees with them. A count is entered against the register and the difference is posted to the books, not typed over. Reorder levels are set for each item, so what is running low is on a list before it is out. Batches and serial numbers are set up during onboarding where the goods need them, such as expiry-dated goods or serial-numbered appliances."),
+      p("Stock across godowns", "Each godown holds its own stock, and a transfer moves it out of one and into another in a single entry. Stock is valued at moving-average cost, worked out by the books, so the closing figure agrees with them. A count is entered against the register and the difference is posted to the books, not typed over. Reorder levels are set for each item, so what is running low is on a list before it is out. Batches and serial numbers are set up where the goods need them, such as expiry-dated goods or serial-numbered appliances."),
       p("Credit limits that stop a sale, and receivables by age", "Each customer has a credit limit. When an invoice would take them past it, Svasamm One refuses the sale and says why. Collections get the same discipline. A customer's receipts are matched to the invoices they pay, and the ageing report shows what is 30, 60 and 90 days old. The person chasing money starts from the oldest bill, not from whoever shouts loudest."),
       p("Invoices with tax on every line", "An invoice carries your country's tax on every line and posts to the ledger as it is issued. Discounts are recorded on the invoice, so the rate a customer got is visible later and the same customer does not get three rates in a month. Credit and debit notes correct a sale or a rate and stay tied to the original invoice. Nothing is retyped into a second package, so the stock register, the books and the tax return cannot drift apart."),
       p("Wholesale distribution software: buying well", "A distributor's buying decides its margin. The fast mover must not run out while the slow one fills the godown. Reorder levels show what is low. Purchase orders show what is already on the way. Supplier rating shows who delivers on time and in full, so the next order goes to the right supplier. The three-way match stops a bill from being paid for goods that did not arrive."),
       p("A brand and its distributors", "A brand that sells through distributors treats each one as a customer. In Svasamm One each distributor has its own account, its own credit limit, its own invoices and its own ageing, so the brand sees what it has sold to each one and what each one owes. Stock at the brand's own depots is kept by godown, and a transfer moves it between them. Svasamm One does not show a distributor's own sales to its customers. If you are an equipment maker who needs that view, with each distributor in its own workspace, read the [DMS page](/pages/dms.html)."),
-      p("Sales teams, leads and follow-up", "Distribution is also a relationship business. Leads, deals and follow-ups are covered on the [CRM software page](/crm-software). Svasamm One does not provide van sales, a field-sales app or route planning. Where your sales team uses one, it sits beside Svasamm One, and the invoice, the stock and the receivable are kept here."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a distributor, we set up your godowns, your item list and the goods that need batches or serial numbers, your customers with their opening balances and credit limits, your suppliers, your discount practice and your chart of accounts. We start from your current sales and stock sheets."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("Sales teams, leads and follow-up", "Distribution is also a relationship business. Leads, calls and follow-ups are covered on the [CRM software page](/crm-software). Svasamm One does not provide van sales, a field-sales app or route planning. Where your sales team uses one, it sits beside Svasamm One, and the invoice, the stock and the receivable are kept here."),
+      p("How we start in your country", ONBOARDING_NOTE + " For a distributor, we set up your godowns, your item list and the goods that need batches or serial numbers, your customers with their opening balances and credit limits, your suppliers, your discount practice and your chart of accounts. We start from your current sales and stock sheets."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books, purchases and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each invoice and purchase line, with the rates for your goods.", "Rates and what is taxable are set by each country."],
         ["Your godowns and items", "Each godown as a place, your items, units and the goods that need batches or serials.", "Every distributor is laid out in its own way."],
@@ -1554,16 +1181,16 @@ const DISTRIBUTION = build("distribution-management-software", {
   faqs: [
     { q: "What is distribution management software?", a: "It is one system for a distributor's buying, stock, invoices and receivables, so each purchase, stock movement and sale is entered once and the books follow." },
     { q: "Is it wholesale distribution software?", a: "Yes. A wholesaler or distributor gets purchase, stock by godown, invoices with tax on every line, credit limits and receivables by age, with the books underneath." },
-    { q: "Can it manage several warehouses?", a: "Yes. Each godown holds its own stock at moving-average cost, and a transfer between godowns is one entry. Batches and serial numbers, where your goods need them, are set up during onboarding." },
+    { q: "Can it manage several warehouses?", a: "Yes. Each godown holds its own stock at moving-average cost, and a transfer between godowns is one entry. Batches and serial numbers, where your goods need them, are set up." },
     { q: "Does it track customer credit limits and what customers owe?", a: "Yes. A sale to a customer past their credit limit is refused, receipts are matched to invoices, and the ageing report shows what is overdue customer by customer." },
     { q: "Can a brand see how its distributors are doing?", a: "A brand sees its own sales to each distributor, what each one owes and the stock at its own depots. A distributor's own sales to its customers are not shown by Svasamm One. For that, read the [DMS page](/pages/dms.html), which is distributor management for equipment makers." },
     { q: "Does it have van sales or a field-sales app?", a: "No. Svasamm One does not provide van sales, a field-sales app or route planning. It keeps the invoice, the stock and the receivable behind whatever your sales team uses." },
     { q: "Can it take orders and quotations before the invoice?", a: "The invoice is where a sale starts in Svasamm One. The stock, the tax and the receivable follow from it. Svasamm One does not have a separate sales-order screen today." },
-    { q: "Will it follow my country's tax rules?", a: "Your currency and tax are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax rules?", a: "Your currency and tax are set up for your country. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian distributors get GST on every invoice line as standard, with the HSN code, the e-way bill number and GSTR-1 and GSTR-3B prepared from the books. Read the [India ERP page](/pages/erp.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get distribution software pricing in your currency", body: "Tell us how many godowns you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Healthcare hub (2 Dec 2026, D9, D11)
@@ -1579,7 +1206,7 @@ const HEALTHCARE = build("healthcare-erp-software", {
   badge: "Healthcare ERP · for any country",
   tagline: "Healthcare ERP software for hospitals and clinics",
   blurb: "One system for what a hospital or clinic buys, what sits in its stores, who works which shift and the books. For patients, beds and appointments, you want Lucoze.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "The back office of a hospital or clinic",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every department", body: "A ward or department raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1623,11 +1250,11 @@ const HEALTHCARE = build("healthcare-erp-software", {
     { q: "Is Svasamm One a hospital ERP?", a: "For the back office, yes: purchase, stores by place, shifts and rosters, payroll, equipment and the books. For patients, beds and appointments, use Lucoze on [lucoze.com](https://lucoze.com)." },
     { q: "Where do I find software for patients, appointments and billing?", a: "On [lucoze.com](https://lucoze.com). Lucoze is Svasamm's software for hospitals and clinics." },
     { q: "Can it run payroll for hospital staff?", a: "Yes. Staff punch against their shift, a night shift counts on the day it started, and payroll reads the same attendance. See [HR and payroll for hospitals and clinics](/pages/hrms-for-hospitals-clinics.html)." },
-    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax and labour rules?", a: "Your currency, tax and payroll rules are set up for your country. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian hospitals and clinics get GST on every purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Lucoze is on [lucoze.com](https://lucoze.com)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get healthcare ERP pricing in your currency", body: "Tell us how many sites you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get healthcare ERP pricing in your currency", body: "Tell us how many sites you run and how many people work in them. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
 
 // ---------------------------------------------------------------- Professional services hub (2 Dec 2026, D9, D11)
@@ -1643,7 +1270,7 @@ const CONSULTING = build("consulting-erp-software", {
   badge: "Professional services ERP · for any country",
   tagline: "ERP software for consulting and professional services firms",
   blurb: "One system for what a professional services firm bills, who owes it money, what each team and client costs and what the staff are paid, with timesheets and projects beside it.",
-  ctaPrimary: "Get quote",
+  ctaPrimary: "Talk to us",
   featuresTitle: "Billing, receivables and cost by team, in one system",
   features: [
     { icon: "ph-receipt", title: "Invoices with tax on every line", body: "An invoice carries your country's tax on every line once it is set up for you, and posts to the books as it is issued. Credit notes correct it." },
@@ -1664,7 +1291,7 @@ const CONSULTING = build("consulting-erp-software", {
           { title: "Project management and timesheet software", href: "/project-management-software" },
           { title: "T4Suite: practice management for CA and compliance firms", href: "https://t4suite.com" },
           { title: "HRMS software: HR, attendance and payroll", href: "/hrms-software" },
-          { title: "CRM software for leads and deals", href: "/crm-software" },
+          { title: "CRM software for leads, calls and quotations", href: "/crm-software" },
         ],
       },
       ...OTHER_PAGES.columns,
@@ -1679,15 +1306,15 @@ const CONSULTING = build("consulting-erp-software", {
         ["Invoicing and receivables", "Invoices with credit notes, receipts matched to invoices and an ageing report by client.", "Ready from day one"],
         ["Accounts", "Ledger, cost centres and budgets, trial balance, profit and loss, and a month lock once a period is closed.", "Ready from day one"],
         ["People", "Attendance, shifts, leave and a supervisor's decision on each request.", "Ready from day one"],
-        ["Payroll", "Salaries with payslips, whose cost feeds the cost centres.", "Set up for your country during onboarding"],
-        ["Tax", "Your country's tax on every invoice line.", "Set up for your country during onboarding"],
-        ["Project billing", "Milestone, retainer or hourly billing, the way you agree it with clients.", "Set up for your firm during onboarding"],
+        ["Payroll", "Salaries with payslips, whose cost feeds the cost centres.", "Set up for your country"],
+        ["Tax", "Your country's tax on every invoice line.", "Set up for your country"],
+        ["Project billing", "Milestone, retainer or hourly billing, the way you agree it with clients.", "Set up for your firm"],
       ] },
-      p("Timesheets, PSA software and project accounting", "Timesheets record the hours. Project accounting says what a project earned and cost. In Svasamm, hours are kept on the [project management page](/project-management-software), and the cost of people comes from payroll through cost centres in the books. Cost centres give each team, branch or client group its own income and cost. How you split a project is set up for your firm during onboarding."),
+      p("Timesheets, PSA software and project accounting", "Timesheets record the hours. Project accounting says what a project earned and cost. In Svasamm, hours are kept on the [project management page](/project-management-software), and the cost of people comes from payroll through cost centres in the books. Cost centres give each team, branch or client group its own income and cost. How you split a project is set up for your firm."),
       p("Agencies and consultancies", "An agency or consultancy has a few clients on retainers and many on projects. Each client can be a cost centre, so the invoices raised, the freelancers' bills paid and the salaries charged show as one picture per client. Receivables are chased from the oldest bill. Staff attendance, leave and payroll run in the same system. Svasamm One does not provide creative proofing, ad-platform reporting or a campaign calendar."),
       p("CA and compliance firms", "A chartered accountancy or compliance practice has its own needs: clients and filings, due dates, documents and a client portal. That is [T4Suite](https://t4suite.com), Svasamm's practice management software for CA and compliance firms."),
-      p("How onboarding works for your country", ONBOARDING_NOTE + " For a firm, we set up your clients with their opening balances, your invoice series, your teams as cost centres, your staff and leave policy, and your chart of accounts."),
-      { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
+      p("How we start in your country", ONBOARDING_NOTE + " For a firm, we set up your clients with their opening balances, your invoice series, your teams as cost centres, your staff and leave policy, and your chart of accounts."),
+      { type: "table", h: "What is set up for your country", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
         ["Currency", "Your books and invoices in your currency.", "Each country trades in its own."],
         ["Tax", "VAT, GST or sales tax on each invoice line.", "Rates and what is taxable are set by each country."],
         ["Teams and clients", "Teams, branches and client groups as cost centres.", "Every firm is organised in its own way."],
@@ -1709,16 +1336,19 @@ const CONSULTING = build("consulting-erp-software", {
   faqs: [
     { q: "What is consulting ERP software?", a: "It is one system for a professional services firm's invoices, receivables, payroll and books, so the cost of each team and client can be seen." },
     { q: "Is it timesheet software or PSA software?", a: "The books, receivables, payroll and cost centres are in Svasamm One. Timesheets, jobs and billing from completed work are on the [project management page](/project-management-software). Svasamm does not provide remote monitoring for IT service providers." },
-    { q: "Can it track project profitability?", a: "Cost centres give each team, branch or client group its own income and cost, and payroll feeds the real salary cost into them. How you split a project is set up for your firm during onboarding." },
-    { q: "Does it support milestone and retainer billing?", a: "The invoice, tax and receivable that follow a milestone or a retainer are built in. How your milestones and retainers are scheduled is set up for your firm during onboarding." },
+    { q: "Can it track project profitability?", a: "Cost centres give each team, branch or client group its own income and cost, and payroll feeds the real salary cost into them. How you split a project is set up for your firm." },
+    { q: "Does it support milestone and retainer billing?", a: "The invoice, tax and receivable that follow a milestone or a retainer are built in. How your milestones and retainers are scheduled is set up for your firm." },
     { q: "Is there software for CA and compliance firms?", a: "Yes. That is [T4Suite](https://t4suite.com), practice management for CA and compliance firms." },
     { q: "Is there a page for construction and contracting firms?", a: "Yes. Read [construction ERP software for contractors](/construction-erp-software)." },
-    { q: "Will it follow my country's tax rules?", a: "Your currency, tax and payroll rules are set up for your country during onboarding. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
+    { q: "Will it follow my country's tax rules?", a: "Your currency, tax and payroll rules are set up for your country. See examples for [the UAE](/ae), [Saudi Arabia](/sa), [Singapore](/sg) and [the UK](/uk)." },
     { q: "Do you serve businesses in India?", a: "Yes. Indian firms get GST on every invoice, clients' TDS recorded against the receipt, and payroll with PF, ESI, professional tax and TDS. Read the [India ERP page](/pages/erp.html)." },
-    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll. How much it costs: pricing in your currency on request, with a quotation after you tell us your country and team size." },
   ],
-  cta: { title: "Get consulting ERP pricing in your currency", body: "Tell us how many people work in your firm and how you bill. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
+  cta: { title: "Get consulting ERP pricing in your currency", body: "Tell us how many people work in your firm and how you bill. We reply with a quotation and the date we can start.", primary: "Talk to us", secondary: "Book a demo" },
 });
+
+// ---------------------------------------------------------------- Plant automation (svasamm#166): text in lib/automation-pages.ts
+const AUTOMATION = Object.fromEntries((Object.keys(AUTOMATION_PAGES) as AutomationSlug[]).map((s) => [s, build(s, AUTOMATION_PAGES[s])])) as Record<AutomationSlug, Product>;
 
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
@@ -1736,6 +1366,7 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "steel-industry-erp-software": STEEL,
   "rice-mill-software": RICE,
   "healthcare-erp-software": HEALTHCARE,
+  ...AUTOMATION,
   ae: AE,
   sa: SA,
   sg: SG,

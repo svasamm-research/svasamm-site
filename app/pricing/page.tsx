@@ -188,7 +188,7 @@ export default function Pricing() {
               </ul>
 
               <h2>Do you serve businesses outside India?</h2>
-              <p>Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax) and payroll rules are set up for your country during onboarding, and e-invoicing is arranged with a local partner on request. Pricing is in your currency on request: <Link href="/pages/contact.html">contact us</Link> with your country and team size. See <Link href="/erp-software">ERP software for any country</Link>, or Svasamm in <Link href="/ae">the UAE</Link>, <Link href="/sa">Saudi Arabia</Link>, <Link href="/sg">Singapore</Link> and <Link href="/uk">the UK</Link>.</p>
+              <p>Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax) and payroll rules are set up for your country, and e-invoicing is planned with you before you start. Pricing is in your currency on request: <Link href="/pages/contact.html">contact us</Link> with your country and team size. See <Link href="/erp-software">ERP software for any country</Link>, or Svasamm in <Link href="/ae">the UAE</Link>, <Link href="/sa">Saudi Arabia</Link>, <Link href="/sg">Singapore</Link> and <Link href="/uk">the UK</Link>.</p>
 
               <h2>Billing, tax and invoices</h2>
               <p>{BUSINESS.legalName} sells software subscriptions to businesses and professional firms. Subscriptions are billed in advance, monthly or yearly. All prices exclude 18% GST. A GST tax invoice is issued for every charge.</p>

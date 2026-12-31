@@ -5,7 +5,7 @@ import {
   Wheat, HeartPulse, Truck, Layers, Users, Handshake, Headset, Megaphone, GraduationCap, CalendarCheck, Package,
   // the menus' business, country and industry rows
   Soup, SquareKanban, Earth, Globe, MapPin, Building2, Map, Briefcase, HardHat, Store, Scale, Factory, Warehouse,
-  Play,
+  Play, Cable,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,7 +19,7 @@ const MAP = {
   "ph-graduation-cap": GraduationCap, "ph-calendar-check": CalendarCheck, "ph-package": Package,
   "ph-bowl-food": Soup, "ph-kanban": SquareKanban, "ph-globe-hemisphere-east": Earth, "ph-globe-hemisphere-west": Globe,
   "ph-map-pin": MapPin, "ph-buildings": Building2, "ph-map-trifold": Map, "ph-briefcase": Briefcase, "ph-hard-hat": HardHat,
-  "ph-storefront": Store, "ph-scales": Scale, "ph-factory": Factory, "ph-warehouse": Warehouse,
+  "ph-storefront": Store, "ph-scales": Scale, "ph-factory": Factory, "ph-plugs-connected": Cable, "ph-warehouse": Warehouse,
 } satisfies Record<string, LucideIcon>;
 
 // A product's icon must be one THIS map draws. The mega-menu and the product filter render

@@ -11,8 +11,8 @@ export const SITE = {
   // Native <select>s render a pixel up or down between identical runs (seen 8 Oct 2026 on
   // the contact form, 401 px); masked so the tight 100-px allowance stays honest.
   mask: ["select"] as string[],
-  // The hero drawing's chimney smokes inside its own SVG file, where a test cannot stop it (svasamm.spec.ts checks the drawing).
-  hide: [".pp-plant img"] as string[],
+  // The factory drawings smoke, burn and spark inside their own SVG files, where a test cannot stop them (svasamm.spec.ts checks the drawings).
+  hide: [`img[src*="/art/plant-"]`] as string[],
   // The home hero's product stage moves on when its progress line finishes (HeroStage.tsx).
   // With the line still, the stage stays on its first product, so the picture is repeatable.
   css: ".hs-fill{animation:none!important} .fx,.pl{--still:1} .en-lorry,.ml-day>div,.ml-plan-sheet svg{animation:none!important}",

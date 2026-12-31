@@ -24,7 +24,7 @@ const MILLINGO = toRoute("Millingo.dc.html");
 const TOUR = "/pages/millingo-paddy-in-rice-out.html";
 // The other products: one small row (Mithun, 26 Dec 2026). ERP, CRM, DMS and Service Desk are back in it, because the
 // new home page had dropped its links to them and Google follows the home page first (svasamm#159).
-const ALSO = [["erp", "Purchase, stock and accounts"], ["hrms", "Attendance and payroll"], ["crm", "Leads and deals"], ["dms", "Distributors"], ["service-desk", "Customer tickets"], ["t4suite", "CA firms"], ["lucoze", "Clinics and hospitals"]].map(
+const ALSO = [["erp", "Purchase, stock and accounts"], ["hrms", "Attendance and payroll"], ["crm", "Leads and calls"], ["dms", "Distributors"], ["service-desk", "For machine makers"], ["t4suite", "CA firms"], ["lucoze", "Clinics and hospitals"]].map(
   ([id, what]) => ({ p: HOME_PRODUCTS.find((h) => h.id === id)!, what }),
 );
 

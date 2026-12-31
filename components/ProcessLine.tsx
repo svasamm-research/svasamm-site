@@ -52,7 +52,7 @@ export default function ProcessLine({ title, ids, level = 2 }: { title: string; 
       <div className="sv-wrap">
         <div className="pl-head">
           <H>{title}</H>
-          <div className="pl-tabs" role="tablist" aria-label="Kinds of work">
+          <div className="pl-tabs" hidden={ids.length < 2} role="tablist" aria-label="Kinds of work">
             {ids.map((id, i) => (
               <button key={id} id={`pl-t-${id}`} type="button" role="tab" aria-selected={i === n} aria-controls={`pl-${id}`} tabIndex={i === n ? 0 : -1} data-evt="Process Click" data-evt-loc={id}
                 onClick={() => { hold(); setN(i); setAt(0); }}

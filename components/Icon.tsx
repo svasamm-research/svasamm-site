@@ -8,6 +8,8 @@ import {
   CalendarCheck, BarChart3, Filter, Megaphone, GraduationCap, ShieldCheck, MessageCircle, Ticket, TriangleAlert,
   Soup, SquareKanban, Earth, Globe, Briefcase, HardHat, Store,
   Timer, BookMarked, Monitor, CircleUser, Cable, Server, SlidersHorizontal, Flag, Barcode,
+  CookingPot, LogOut, Coins, Recycle, Hammer, Anchor, Ruler,
+  FlaskConical, Bell, ListChecks, Search,
   Play, Bean, Droplets, CircleDollarSign, Calculator, Workflow, PiggyBank, RefreshCw, Wrench, Calendar, DoorOpen, Fuel, ArrowLeftRight, Notebook, Contact,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +30,8 @@ const MAP: Record<string, LucideIcon> = {
   "ph-chart-bar": BarChart3, "ph-funnel": Filter, "ph-megaphone": Megaphone, "ph-graduation-cap": GraduationCap,
   "ph-shield-check": ShieldCheck, "ph-chat-circle-dots": MessageCircle, "ph-ticket": Ticket, "ph-warning": TriangleAlert,
   "ph-timer": Timer, "ph-book-bookmark": BookMarked, "ph-desktop": Monitor, "ph-user-circle": CircleUser,
+  "ph-cooking-pot": CookingPot, "ph-sign-out": LogOut, "ph-coins": Coins, "ph-recycle": Recycle, "ph-hammer": Hammer, "ph-anchor": Anchor, "ph-ruler": Ruler,
+  "ph-flask": FlaskConical, "ph-bell": Bell, "ph-list-checks": ListChecks, "ph-magnifying-glass": Search,
   "ph-plugs-connected": Cable, "ph-hard-drives": Server, "ph-sliders-horizontal": SlidersHorizontal, "ph-flag": Flag,
   "ph-bowl-food": Soup, "ph-kanban": SquareKanban, "ph-globe-hemisphere-east": Earth, "ph-globe-hemisphere-west": Globe,
   "ph-briefcase": Briefcase, "ph-hard-hat": HardHat, "ph-storefront": Store, "ph-bean": Bean, "ph-drops": Droplets,

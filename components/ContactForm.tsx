@@ -13,6 +13,7 @@ declare global {
 import { useEffect, useRef, useState } from "react";
 import PhoneField, { validPhone, fullNumber, ALL } from "./PhoneField";
 import { guessCountry } from "@/lib/timezone-country";
+import { chosenCountry } from "@/lib/country";
 import { Icon } from "./IconClient";
 import { BUSINESS } from "@/lib/site";
 import { track, leadOrigin, lastSolution } from "@/lib/track";
@@ -25,7 +26,8 @@ const PRODUCT_OPTIONS = [
   "ERP System",
   "Svasamm People — HR & Payroll",
   "CRM Platform",
-  "Service Desk",
+  "After-sales service",
+  "Plant automation",
   "Svasamm Digital for Healthcare",
   "Svasamm Digital for Schools",
 ];
@@ -39,7 +41,8 @@ const SOLUTION_BY_ID: Record<string, string> = {
   erp: "ERP System",
   hrms: "Svasamm People — HR & Payroll",
   crm: "CRM Platform",
-  "service-desk": "Service Desk",
+  "service-desk": "After-sales service",
+  automation: "Plant automation",
   "digital-healthcare": "Svasamm Digital for Healthcare",
   "digital-schools": "Svasamm Digital for Schools",
 };
@@ -62,6 +65,9 @@ const errStyle = {
 };
 
 // Contact form island. Client-side validation, then POST to the SES-backed endpoint.
+// What they chose in the header, else the time zone. "XX" (another country) names none.
+const visitorCountry = () => { const c = chosenCountry(); return c && c !== "XX" ? c : guessCountry(); };
+
 export default function ContactForm() {
   // The phone's country (PhoneField). The server HTML says India; once mounted, the browser's time zone
   // may move it (2 Dec 2026), unless the person has already picked one. India stays when the zone is unknown.
@@ -90,7 +96,7 @@ export default function ContactForm() {
   const leftSent = useRef(false);
 
   useEffect(() => {
-    const g = guessCountry();
+    const g = visitorCountry();
     if (g && ALL.some((x) => x.c === g)) setCc((prev) => (ccPicked ? prev : g));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
@@ -182,7 +188,7 @@ export default function ContactForm() {
   }
 
   function reset() {
-    setCc(guessCountry() ?? "IN");
+    setCc(visitorCountry() ?? "IN");
     setF({
       name: "",
       email: "",

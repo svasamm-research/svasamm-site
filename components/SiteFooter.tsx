@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import Ending from "./Ending";
-import { PRODUCTS, ONE, INDUSTRIES, BUSINESS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES } from "@/lib/site";
+import FooterCols from "./FooterCols";
+import { PRODUCTS, ONE, BUSINESS } from "@/lib/site";
 
 // Built for clients, not Svasamm One products: still one click from every page.
 const ALSO = PRODUCTS.filter((p) => !ONE[p.id]);
@@ -34,37 +35,7 @@ export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" |
             </div>
           </div>
 
-          {[
-            { h: "Industries", links: INDUSTRIES.map((i) => ({ name: i.name, href: i.href, external: i.external })) },
-            { h: "Svasamm One", links: NAV_ONE_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!) },
-            { h: "Business software", links: NAV_BUSINESS },
-            { h: "Countries", links: NAV_COUNTRIES },
-            {
-              h: "Company",
-              links: [
-                { name: "About", href: "/pages/about.html" },
-                { name: "Our team", href: "/team" },
-                { name: "Jobs", href: "/jobs" },
-                { name: "Contact", href: "/pages/contact.html" },
-                { name: "All solutions", href: "/pages/services.html" },
-                { name: "Guides", href: "/resources" },
-                { name: "Pricing", href: "/pricing" },
-              ],
-            },
-          ].map((col) => (
-            <div key={col.h}>
-              <div className="ft-h">{col.h}</div>
-              <div className="flex flex-col" style={{ gap: 12 }}>
-                {col.links.map((l: { name: string; href: string; external?: boolean }) =>
-                  l.external ? (
-                    <a key={l.name} href={l.href} target="_blank" rel="noopener" className="svf-link">{l.name}</a>
-                  ) : (
-                    <Link key={l.name} href={l.href} className="svf-link">{l.name}</Link>
-                  )
-                )}
-              </div>
-            </div>
-          ))}
+          <FooterCols />
         </div>
 
         <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "34px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>

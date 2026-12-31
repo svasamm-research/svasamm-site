@@ -17,13 +17,14 @@ import { PLANT } from "@/lib/processes";
 import Lands from "./Lands";
 import { GLOBAL_PAIRS, type GlobalSlug } from "@/lib/global-pages";
 import GuidePicks from "./GuidePicks";
+import AutomationBlock, { HAS_AUTOMATION } from "./AutomationBlock";
+import Crumbs from "./Crumbs";
 import GuideBar from "./GuideBar";
 import { HERO_ART } from "@/lib/hero-art";
 import { guideBarFor } from "@/lib/guide-bar";
 import { BUSINESS } from "@/lib/site";
 
 const CONTACT = toRoute("Contact.dc.html");
-const SOLUTIONS = toRoute("Solutions.dc.html");
 // Product-page contact CTAs carry the product id so the contact form pre-selects "Which solution?".
 const CONTACT_FOR = (id: string) =>
   `${CONTACT}?solution=${encodeURIComponent(id)}`;
@@ -55,25 +56,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         style={{ borderBottom: "1px solid var(--sv-line)" }}
       >
         <div className="sv-wrap" style={{ padding: "22px 24px 0" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              fontSize: 14.5,
-              color: "var(--sv-ink-3)",
-            }}
-          >
-            <Link href="/" style={{ color: "var(--sv-ink-3)" }}>
-              Home
-            </Link>
-            <Icon name="ph-caret-right" size={11} />
-            <Link href={SOLUTIONS} style={{ color: "var(--sv-ink-3)" }}>
-              Solutions
-            </Link>
-            <Icon name="ph-caret-right" size={11} />
-            <span style={{ color: "var(--sv-ink-2)" }}>{d.name}</span>
-          </div>
+          <Crumbs name={d.name} />
         </div>
         <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px", ...(art ? {} : { gridTemplateColumns: "1fr" }) }}>
           <div>
@@ -240,6 +223,8 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
           </div>
         </div>
       </section>
+
+      {HAS_AUTOMATION.has(d.id) && <AutomationBlock />}
 
       {/* Tiers (optional) */}
       {d.tiers && d.tiers.length > 0 && (

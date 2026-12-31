@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
 import { send } from "@/lib/bar-events";
 import { useCountry } from "@/lib/country";
+import { folderOf } from "@/lib/country-nav";
 
 // For a visitor outside India, on every page (Mithun, 31 Dec 2026, svasamm#158: "ensure we grab those leads"). The country
 // comes from lib/country.ts: what they chose in the header, else the browser's time zone, else Cloudflare's two letters. It takes the place
@@ -54,16 +55,17 @@ export default function AbroadBar() {
   useEffect(() => { if (shown) send("Guide Bar Shown", where); }, [shown, where]);
   if (!shown) return null;
   // On a rice mill page the answer is the page for private mills abroad; elsewhere it is their country's, where we have one.
+  const inside = folderOf(path); // already reading their country's pages: the question is what they make, not where they are
   const mill = /mill|paddy|cmr|gunny/.test(path), page = mill ? "/rice-mill-software" : PAGE[place.code];
   return (
     <div className="gbar" data-abroad-bar role="region" aria-label={`For a business in ${place.name}`}>
       <div className="gbar-in">
         <p className="gbar-text">
-          <strong>Is your business in {place.name}?</strong> We set up your currency, tax and payroll rules with you. Tell us what you make.
+          <strong>{inside ? "What do you make?" : `Is your business in ${place.name}?`}</strong> {inside ? `Tell us, and we say how it would run on Svasamm One in ${place.name}.` : "We set up your currency, tax and payroll rules with you. Tell us what you make."}
         </p>
         <div className="gbar-acts">
           <a className="sv-btn sv-btn-primary gbar-btn" href={wa} target="_blank" rel="noopener" data-evt="WhatsApp Click" data-evt-loc={where}>WhatsApp us</a>
-          {page && path !== page
+          {page && !inside && path !== page
             ? <Link className="sv-btn sv-btn-secondary gbar-btn" href={page}>{mill ? "Mills outside India" : "See your country"}</Link>
             : <Link className="sv-btn sv-btn-secondary gbar-btn" href="/pages/contact.html">Book a walkthrough</Link>}
         </div>

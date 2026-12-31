@@ -330,9 +330,10 @@ export default function SolutionsPage() {
               <tbody>
                 <tr><td>A rice mill with custom milling</td><td>Millingo</td><td>Svasamm People for payroll and attendance; the books</td></tr>
                 <tr><td>A CA or compliance firm</td><td>T4Suite</td><td>Svasamm People for the firm&apos;s own staff</td></tr>
-                <tr><td>A factory or plant</td><td>ERP for purchase, stores and the books</td><td>Svasamm People for shifts, overtime and contract labour</td></tr>
+                <tr><td>A factory or plant</td><td>ERP for purchase, stores and the books</td><td>Svasamm People for shifts, overtime and contract labour; plant automation for the gate, meters and machines</td></tr>
+                <tr><td>A machine maker</td><td>ERP for purchase, stores and the books</td><td>After-sales service for complaints, warranty and spare parts</td></tr>
                 <tr><td>A trading or distribution business</td><td>ERP for stock, billing and receivables</td><td>A dealer system, if you sell through dealers</td></tr>
-                <tr><td>A services or project firm</td><td>ERP for invoicing, receivables and cost by team</td><td>CRM for the sales pipeline; a service desk for support</td></tr>
+                <tr><td>A services or project firm</td><td>ERP for invoicing, receivables and cost by team</td><td>CRM for leads, calls and quotations</td></tr>
                 <tr><td>A hospital or clinic</td><td>Lucoze for the hospital; Svasamm People for staff</td><td>The books for the hospital&apos;s accounts</td></tr>
                 <tr><td>A retail chain</td><td>Svasamm People for stores and payroll</td><td>ERP for stock and billing</td></tr>
               </tbody>

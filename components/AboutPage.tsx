@@ -54,7 +54,7 @@ export default function AboutPage() {
             <li><a href={T4SUITE}>T4Suite</a> for CA and compliance firms: clients, jobs, deadlines, time and billing.</li>
             <li><Link href={PEOPLE}>Svasamm People</Link> for payroll and attendance: punches, shifts, leave, PF, ESI, professional tax and TDS.</li>
             <li><Link href={ERP}>ERP</Link> for traders, manufacturers and services firms: the books, GST, stock and purchase.</li>
-            <li>CRM, a document management and dealer system, and a service desk for teams that need them on the same platform.</li>
+            <li>CRM, a dealer system and after-sales service, and plant automation beside SAP or any other ERP.</li>
           </ul>
           <p>
             Every product is built for the Indian rules it will meet: GST, TDS, PF, ESI and professional tax, and the procurement and custom-milling cycles of the states we work in. Where a rule differs by state or season, it is set for your state during onboarding, never fixed in the software.

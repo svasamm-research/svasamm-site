@@ -25,6 +25,7 @@ import { MILL_PAGE_BY_SLUG } from "../../lib/mill-pages";
 import { MILLINGO_FEATURES } from "../../lib/millingo-features";
 import { WHATSAPP_FROM } from "../../lib/millingo-plans";
 import { RELEASE_CHANGED, RELEASE_DAY } from "../../lib/release-changed";
+import { AUTOMATION_NAV, FOLDERS } from "../../lib/country-nav";
 
 const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
@@ -104,12 +105,11 @@ test.describe("every page", () => {
       });
       const all = [...blocks, ...answers, meta].join("\n");
       for (const re of banned) if (re.test(text)) bad.push(`${u} ${re}`);
-      // 4 Dec 2026 (Mithun): a statutory integration abroad is "arranged with a local partner on request",
-      // never set up by us: svasamm-platform has none of them. A sentence naming one and saying we set it up
-      // or prepare it must also say "on request". Checked in the page and its meta description.
+      // A statutory integration abroad is "planned with you" (Mithun, 31 Dec 2026; "local partner on request" before that):
+      // svasamm-platform has none of them ready. A sentence naming one and saying we set it up must also say so.
       for (const sentence of all.split(/(?<=[.?!])\s+|\n|(?<=\?)(?=\S)/).filter((x) => !x.trim().endsWith("?")))
         if (/\b(WPS|Wage Protection|ZATCA|GOSI|CPF|InvoiceNow|PAYE|Full Payment Submission|Making Tax Digital|e-invoicing)\b/i.test(sentence) &&
-            /\b(set up|prepared|onboarding|ready to pay|ready for)\b/i.test(sentence) && !/on request/i.test(sentence))
+            /\b(set up|prepared|onboarding|ready to pay|ready for)\b/i.test(sentence) && !/on request|plan(ned)? (it )?with you|with you before/i.test(sentence))
           bad.push(`${u} statutory: ${sentence.slice(0, 120)}`);
     }
     expect(bad).toEqual([]);
@@ -233,7 +233,7 @@ test("guide bar: halfway up, hides at the closing card, stays closed", async ({ 
 const BAR_PAGES: [string, string, string][] = [
   ["/pages/millingo.html", "Ask us how Millingo handles it.", "millingo"],
   ["/pages/hrms.html", "Ask us how Svasamm People handles it.", "hrms"],
-  ["/pages/service-desk.html", "Ask us how Svasamm Helpdesk handles it.", "service-desk"],
+  ["/pages/service-desk.html", "Ask us how Svasamm After-sales Service handles it.", "service-desk"],
   ["/erp-software", "Ask us how Svasamm ERP handles it.", "erp"],
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
@@ -243,7 +243,6 @@ const BAR_PAGES: [string, string, string][] = [
   ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
   ["/healthcare-erp-software", "Ask us how Svasamm runs a healthcare business.", "erp"],
   ["/consulting-erp-software", "Ask us how Svasamm runs a professional services business.", "erp"],
-  ["/uk", "Ask us how Svasamm works in the United Kingdom.", "erp"],
 ];
 for (const [path, words, solution] of BAR_PAGES) {
   test(`guide bar on ${path}: its words and the pre-selected solution`, async ({ page }) => {
@@ -650,8 +649,9 @@ for (const g of INDUSTRY) {
     expect(ld).toContain('"FAQPage"');
     expect(ld).toContain('"Service"');
     await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
-    if (g.path === "/rice-mill-software") await page.getByRole("button", { name: /^Your country/ }).click();
-    else await page.getByRole("button", { name: /Industries/ }).first().hover();
+    // The private mills' page is in the menu of a visitor abroad only; India's menu has Millingo.
+    if (g.path === "/rice-mill-software") return;
+    await page.getByRole("button", { name: /Industries/ }).first().hover();
     await expect(page.locator(`header a[href="${g.path}"]`).first()).toBeVisible();
   });
 }
@@ -718,28 +718,26 @@ test("the retail hub says it is not a point of sale", async ({ page }) => {
   expect(text).toMatch(/does not provide a point-of-sale/);
 });
 
-// Country pages (2 Dec 2026): each carries its own hreflang only, cites official sources and
-// offers pricing in the visitor's currency, with no price figure.
+// Country pages: hreflang joins only real equivalents (Mithun, 31 Dec 2026, svasamm#164); official sources; no price figure.
 const COUNTRIES = [
-  { path: "/ae", lang: "en-AE", source: "tax.gov.ae" },
+  { path: "/ae", lang: "en-AE", source: "mof.gov.ae" },
   { path: "/sa", lang: "en-SA", source: "zatca.gov.sa" },
   { path: "/sg", lang: "en-SG", source: "iras.gov.sg" },
   { path: "/uk", lang: "en-GB", source: "gov.uk" },
 ];
 for (const c of COUNTRIES) {
-  test(`country page ${c.path}: own hreflang only, official sources, no price`, async ({ page }) => {
+  test(`country page ${c.path}: joined to its equivalents, official sources, no price`, async ({ page }) => {
     await page.goto(c.path);
     const alts = page.locator('link[rel="alternate"][hreflang]');
-    await expect(alts).toHaveCount(1);
-    expect(await alts.first().getAttribute("hreflang")).toBe(c.lang);
-    expect(await alts.first().getAttribute("href")).toBe(`https://svasamm.com${c.path}`);
+    const langs = await alts.evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")));
+    expect(langs.sort()).toEqual(["en", "en-AE", "en-GB", "en-IN", "en-SA", "en-SG", "x-default"]);
+    expect(await page.locator(`link[hreflang="${c.lang}"]`).getAttribute("href")).toBe(`https://svasamm.com${c.path}`);
+    expect(await page.locator('link[hreflang="x-default"]').getAttribute("href")).toBe("https://svasamm.com/erp-software");
     const text = await page.locator("main").innerText();
-    expect(text).toContain(c.source);
+    expect(await page.locator(`main a[href*="${c.source}"]`).count(), "official pages are linked").toBeGreaterThan(0);
     expect(text).not.toMatch(/\bINR\b|\bnot built\b/i);
-    expect(text).toMatch(/Pricing in your currency on request/);
-    for (const g of [...GLOBAL.map((x) => x.path), "/project-management-software"]) {
-      await expect(page.locator(`main a[href="${g}"]`).first()).toBeAttached();
-    }
+    expect(text).toMatch(/Pricing in (AED|SAR|SGD|GBP) on request/);
+    for (const slug of ["hr-payroll-software", "manufacturing-erp-software", "food-erp-software"]) await expect(page.locator(`main a[href="${c.path}/${slug}"]`).first()).toBeAttached();
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(ld.join(" ")).toContain('"FAQPage"');
   });
@@ -1121,7 +1119,8 @@ test("a department has one name, one colour and one building on every page", asy
 
 test("every industry and country page opens on its own drawing and shows its processes, with every word in the HTML", async ({ page, request }) => {
   const seen = new Map<string, string>();
-  for (const [slug, p] of Object.entries(PLANT)) {
+  for (const [id, p] of Object.entries(PLANT)) {
+    const slug = id.replace(/^(ae|sa|sg|uk)-/, "$1/"); // a country page's drawing is ae-hr-payroll-software
     const html = await (await request.get(`/${slug}`)).text();
     const src = html.match(/<figure class="pp-plant"><img src="([^"]+)"/)![1];
     expect(seen.get(src), `${slug} shows the drawing of ${seen.get(src)}`).toBeUndefined();
@@ -1333,5 +1332,86 @@ test("CRM and helpdesk pages show their drawing and no app screen", async ({ pag
     await page.goto(path);
     await expect(page.locator('main img[src^="/screens/"]')).toHaveCount(0);
     await expect(page.locator('main img[src^="/art/"]').first()).toBeAttached();
+  }
+});
+
+// Inside a country (Mithun, 31 Dec 2026, svasamm#163, #164): four selling pages and four guides each, and the visitor stays there.
+const LAW_HOSTS = /(\.gov\.(uk|sa|ae|sg)|^www\.gov\.uk|(^|\.)u\.ae|centralbank\.ae)$/;
+for (const f of FOLDERS)
+  test(`country folder ${f.base}: every page is listed once, true to that country, with no onboarding, partner or price`, async ({ page, request }) => {
+    const pages = [...f.sell, ...f.guides].map((l) => l.href);
+    expect(f.sell).toHaveLength(4);
+    expect(f.guides).toHaveLength(4);
+    const built = readdirSync(`out${f.base}`).filter((x) => x.endsWith(".html")).map((x) => `${f.base}/${x.slice(0, -5)}`);
+    expect([f.base, ...built].sort()).toEqual([...pages].sort());
+    const map = await (await request.get("/sitemap.xml")).text();
+    for (const href of pages) {
+      expect(map, href).toContain(`<loc>https://svasamm.com${href}</loc>`);
+      await page.goto(href);
+      const text = await page.locator("main").innerText();
+      expect(text, href).not.toMatch(/(during|our) onboarding|local partner|get (a )?quote|\bINR\b|₹|HMRC[- ](approved|recognised)|ZATCA[- ](approved|certified)/i);
+      expect(await page.locator("header").innerText(), href).not.toMatch(/get quote/i);
+      if (f.guides.some((g) => g.href === href)) {
+        const alts = await page.locator('link[rel="alternate"][hreflang]').count();
+        expect(alts, `${href} has no equivalent elsewhere`).toBeLessThanOrEqual(1);
+        const hosts = await page.locator('main a[href^="https://"]').evaluateAll((els) => els.map((e) => new URL((e as HTMLAnchorElement).href).hostname));
+        expect(hosts.filter((h) => LAW_HOSTS.test(h)).length, `${href} cites official pages`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+test("a chosen country keeps the logo, the menus, the footer and the form until it is switched", async ({ browser }) => {
+  const page = await (await browser.newContext({ timezoneId: "Asia/Kolkata", viewport: { width: 1366, height: 800 } })).newPage();
+  await page.goto("/ae");
+  await expect(page.locator(".cp-btn")).toContainText("UAE");
+  // "UAE" is in the page's HTML; the choice is saved a moment later, when the page has started.
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("sv-country-visit"))).toBe("AE");
+  await page.goto("/crm-software"); // a worldwide page: the menus stay in the UAE
+  await expect(page.locator('header a[aria-label*="Svasamm"], header a[href="/ae"]').first()).toHaveAttribute("href", "/ae");
+  await expect(page.locator('footer a[href="/ae/e-invoicing"]')).toBeAttached();
+  await expect(page.locator('footer a[href="/pages/erp.html"], footer a[href="/pricing"]:visible').first()).toBeAttached();
+  await page.locator(".cp-btn").click();
+  await expect(page.locator("#svh-country-menu")).not.toContainText(/rice/i);
+  await page.locator("#svh-country-menu").getByRole("link", { name: "India", exact: true }).click();
+  await page.waitForURL((u) => u.pathname === "/");
+  await expect(page.locator('footer a[href="/ae/e-invoicing"]')).toHaveCount(0);
+});
+
+test("inside a country the strip asks what they make, not where they are", async ({ browser }) => {
+  const page = await (await browser.newContext({ timezoneId: "Asia/Dubai" })).newPage();
+  await page.goto("/ae/manufacturing-erp-software");
+  const bar = page.locator("[data-abroad-bar]");
+  await expect.poll(async () => { await page.mouse.wheel(0, 700); return bar.count(); }).toBe(1);
+  await expect(bar).toContainText("What do you make?");
+  await expect(bar).not.toContainText("Is your business in");
+});
+
+// Plant automation (svasamm#166): machines are read, never controlled; a project of its own, not a part of the app.
+test("plant automation: read, never controlled, and offered from the factory pages", async ({ page }) => {
+  for (const { href } of AUTOMATION_NAV) {
+    await page.goto(href);
+    const text = await page.locator("main").innerText();
+    // The gate page opens a barrier; everything else about a plant is only read.
+    if (!href.includes("truck-gate")) expect(text, href).toMatch(/never controlled/i);
+    expect(text, href).toMatch(/SAP/);
+    expect(text, href).not.toMatch(/included in (every|the) plan|built in to Svasamm One/i);
+  }
+  for (const path of ["/steel-industry-erp-software", "/food-manufacturing-software", "/manufacturing-erp-software", "/pages/millingo.html"]) {
+    await page.goto(path);
+    for (const { href } of AUTOMATION_NAV) await expect(page.locator(`[data-section="automation"] a[href="${href}"]`), path).toBeAttached();
+  }
+});
+
+// svasamm#167: the CRM page says what the CRM does; after-sales service is set up for each client and says so.
+test("CRM and after-sales pages claim only what is true", async ({ page }) => {
+  for (const path of ["/pages/crm.html", "/crm-software"]) {
+    await page.goto(path);
+    expect(await page.locator("main").innerText(), path).not.toMatch(/custom stages|your own stages|pipeline you define|GPS|offline/i);
+  }
+  for (const path of ["/pages/service-desk.html", "/helpdesk-software"]) {
+    await page.goto(path);
+    const text = await page.locator("main").innerText();
+    expect(text, path).toMatch(/set it up for each client/);
+    expect(text, path).not.toMatch(/SLA|customer portal/);
   }
 });

@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./IconClient";
 import CountryPicker from "./CountryPicker";
-import { chooseCountry, LANDS } from "@/lib/country";
+import { chooseCountry, LANDS, useFolder } from "@/lib/country";
+import { ABROAD_INDUSTRY, AUTOMATION_NAV, toFolder, type Folder } from "@/lib/country-nav";
 import ProductMark, { hasMark } from "./ProductMark";
 import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES, INDUSTRY_GROUPS, type NavProduct } from "@/lib/site";
 
@@ -124,6 +125,35 @@ function ArtLink({ href, src, name }: { href: string; src: string; name: string 
   );
 }
 
+// The Products menu inside a country: its own four pages, its guides' neighbours and the worldwide software.
+const SELL_ICONS = ["ph-stack", "ph-users-three", "ph-factory", "ph-bowl-food"] as const;
+function CountryProducts({ f }: { f: Folder }) {
+  return (
+    <>
+      <div style={{ padding: 12 }}>
+        <div className="svh-h">For {f.name}</div>
+        {f.sell.map((l) => <ArtLink key={l.href} href={l.href} src={`/art/covers/${l.art}.svg`} name={l.name} />)}
+      </div>
+      <div style={{ padding: 12 }}>
+        <div className="svh-h">More software</div>
+        {NAV_BUSINESS.filter((l) => toFolder(l.href, f) === l.href).map((l) => <ArtLink key={l.href} href={l.href} src={`/art/covers/${l.art}.svg`} name={l.name} />)}
+      </div>
+      <AutomationCard />
+    </>
+  );
+}
+function AutomationCard() {
+  return (
+    <div className="svh-see">
+      <div className="svh-h">Plant automation</div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
+      <img src="/art/plant-plant-automation.svg" alt="" width={712} height={650} loading="lazy" />
+      <p>Keep your ERP. Automate the plant around it.</p>
+      <Link href="/plant-automation" className="sv-btn sv-btn-primary">See what we connect</Link>
+    </div>
+  );
+}
+
 // A desktop menu: the trigger, a hover bridge, and the white panel. Open on hover or click.
 function NavMenu({
   label,
@@ -185,6 +215,11 @@ const rowIcon = { color: "var(--sv-ink-3)", flex: "none" } as const;
 export default function SiteHeader({ active = "" }: { active?: string }) {
   const [res, setRes] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const folder = useFolder(); // inside a country, every menu stays there (lib/country-nav.ts)
+  const groups = folder
+    ? [{ heading: `Guides for ${folder.name}`, art: "tax", links: folder.guides.map((g) => ({ title: g.name, href: g.href })) },
+       { heading: "Plant automation", art: "connect", links: AUTOMATION_NAV.map((a) => ({ title: a.name, href: a.href })) }]
+    : RESOURCE_GROUPS;
 
   const prodActive = active === "solutions" || active === "products";
   const navColor = (on: boolean) => (on ? "var(--sv-ink)" : "var(--sv-ink-2)");
@@ -198,7 +233,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
         style={{ gap: 26, height: 68 }}
       >
         <Link
-          href="/"
+          href={folder?.base ?? "/"}
           className="flex items-center"
           style={{ gap: 10, color: "var(--sv-ink)" }}
         >
@@ -229,6 +264,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           style={{ gap: 26, marginLeft: 10 }}
         >
           <NavMenu label="Products" id="svh-products-menu" on={prodActive} width="min(900px, calc(100vw - 220px))" columns="1fr 1fr 1fr">
+            {folder ? <CountryProducts f={folder} /> : <>
             <div style={{ padding: 12 }}>
               <div className="svh-h" style={{ marginBottom: 10 }}>
                 Svasamm One
@@ -257,12 +293,13 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               <Link href={one[0].tour!} className="sv-btn sv-btn-primary" data-evt="Tour Click" data-evt-loc="menu"><Icon name="ph-play" size={14} /> Take the tour</Link>
               <Link href="/pages/services.html" className="svh-more">All solutions <Icon name="ph-arrow-right" size={15} /></Link>
             </div>
+            </>}
           </NavMenu>
           <NavMenu label="Industries" id="svh-industries-menu" on={false} width="min(860px, calc(100vw - 340px))" columns="1fr 1fr 1fr">
             {(Object.keys(INDUSTRY_GROUPS) as (keyof typeof INDUSTRY_GROUPS)[]).map((g) => (
               <div key={g} style={{ padding: 12 }}>
                 <div className="svh-h">{INDUSTRY_GROUPS[g]}</div>
-                {industries.filter((i) => i.group === g).map((i) => <ArtLink key={i.name} href={i.href} src={`/art/one/${i.art}.svg`} name={i.name} />)}
+                {(folder ? ABROAD_INDUSTRY : industries).filter((i) => i.group === g).map((i) => <ArtLink key={i.name} href={folder ? toFolder(i.href, folder) : i.href} src={`/art/one/${i.art}.svg`} name={i.name} />)}
               </div>
             ))}
           </NavMenu>
@@ -320,7 +357,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                   gap: 8,
                 }}
               >
-                {RESOURCE_GROUPS.map((g) => (
+                {groups.map((g) => (
                   <div key={g.heading} style={{ padding: 12 }}>
                     <div className="svh-h svh-art"><img src={`/art/covers/${g.art}.svg`} alt="" width={58} height={48} loading="lazy" />{g.heading}</div>
                     {g.links.map((l) => <Link key={l.href} href={l.href} className="svh-guide">{l.title}</Link>)}
@@ -394,7 +431,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             padding: "16px 24px 24px",
           }}
         >
-          <div className="svh-h">Svasamm One</div>
+          {!folder && <><div className="svh-h">Svasamm One</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
             {one.map((p) => (
               <Fragment key={p.id}>
@@ -419,9 +456,9 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               {p.tour && <TourLink p={p} left={46} />}
               </Fragment>
             ))}
-          </div>
+          </div></>}
           {[
-            { h: "Business software", links: NAV_BUSINESS },
+            { h: folder ? `For ${folder.name}` : "Business software", links: folder ? folder.sell.map((s, n) => ({ ...s, icon: SELL_ICONS[n] })) : NAV_BUSINESS },
             { h: "Your country", links: NAV_COUNTRIES },
           ].map((g) => (
             <div key={g.h}>
@@ -438,7 +475,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           ))}
           <div className="svh-h" style={{ marginTop: 14 }}>Industries</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
-            {industries.map((i) =>
+            {industries.map((l) => (folder ? { ...l, href: toFolder(l.href, folder) } : l)).map((i) =>
               i.external ? (
                 <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
                   <Icon name={i.icon} size={19} style={{ ...rowIcon, width: 24 }} />
@@ -469,7 +506,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           <Link href="/resources" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
             All guides
           </Link>
-          {RESOURCE_GROUPS.map((g) => (
+          {groups.map((g) => (
             <div key={g.heading}>
               <div
                 className="svh-h"

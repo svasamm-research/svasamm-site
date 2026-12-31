@@ -1,17 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LANDS, chooseCountry, landFor, useCountry } from "@/lib/country";
+import { LANDS, chooseCountry, landFor, useCountry, useFolder } from "@/lib/country";
 import { Icon } from "./IconClient";
 
 /** The country, beside "Talk to us" (Mithun, 31 Dec 2026, svasamm#162). It suggests; it never moves anybody by itself. */
 export default function CountryPicker() {
-  const path = usePathname(), guess = useCountry();
+  const guess = useCountry(), folder = useFolder();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const now = LANDS.find((l) => l.href === path && l.code !== "IN" && l.code !== "XX") ?? landFor(guess);
+  const now = folder ? landFor(folder.code) : landFor(guess);
   useEffect(() => {
     if (!open) return;
     const out = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false); };
@@ -32,7 +31,6 @@ export default function CountryPicker() {
               {l.name}{l.code === now.code && <Icon name="ph-check" size={17} />}
             </Link>
           ))}
-          <Link href="/rice-mill-software" className="svh-guide cp-item cp-mills" onClick={() => setOpen(false)}>Rice mills outside India <Icon name="ph-arrow-right" size={16} /></Link>
         </div>
       )}
     </div>

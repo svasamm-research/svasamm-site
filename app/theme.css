@@ -327,6 +327,7 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 .pl { background: var(--g); color: #0b1b2b; padding: 84px 0 92px; border-bottom: 3px solid #0b1b2b; transition: background-color .5s; }
 .pl-head h2, .pl-head h3 { font-size: clamp(36px, 5.2vw, 70px); line-height: .98; letter-spacing: -.04em; margin: 0; max-width: 17ch; font-weight: 800; }
 .pl-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 34px; }
+.pl-tabs[hidden] { display: block; height: 0; margin: 0 0 24px; overflow: hidden; visibility: hidden; } /* one kind of work: nothing to choose */
 .pl-tabs button { font: 800 21px/1.1 var(--sv-font); padding: 14px 22px; background: #fff; color: #0b1b2b; border: 3px solid #0b1b2b; border-radius: 12px; box-shadow: 4px 4px 0 #0b1b2b; cursor: pointer; transition: transform .12s, box-shadow .12s; }
 .pl-tabs button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #0b1b2b; }
 .pl-tabs button[aria-selected="true"] { background: #0b1b2b; color: #fff; }
@@ -568,4 +569,12 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 @media (max-width: 860px) { .gp-row { grid-template-columns: 1fr; gap: 16px; } .gp-card { flex-direction: row; align-items: stretch; } .gp-art { width: 118px; height: auto; flex: none; border-bottom: 0; border-right: 3px solid #0b1b2b; } .gp-art img { height: auto; width: 100px; } .gp-title { font-size: 18.5px; padding: 18px 16px; align-self: center; } }
 .gp-more { margin-top: 26px; } .gp-more summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 18px; font-weight: 700; color: #0d449e; list-style: none; padding: 6px 0; } .gp-more summary::-webkit-details-marker { display: none; } .gp-more[open] summary svg { transform: rotate(180deg); }
 .gp-more ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 3; column-gap: 32px; } .gp-more li { break-inside: avoid; padding: 7px 0; font-size: 17px; line-height: 1.4; } .gp-more a { color: #0b1b2b; text-decoration: underline; text-underline-offset: 3px; } @media (max-width: 860px) { .gp-more ul { columns: 1; } }
-.cp-mills { margin-top: 8px; border-top: 2px solid #0b1b2b; border-radius: 0; padding-top: 12px; color: #0d449e; font-weight: 700; }
+
+/* Plant automation on the factory pages (components/AutomationBlock.tsx) */
+.au { background: #ffd87a; border-block: 3px solid #0b1b2b; padding: 72px 0; }
+.au-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; } .au img { width: 100%; height: auto; display: block; }
+.au h2 { margin: 0 0 16px; } .au p { font-size: 18px; line-height: 1.6; margin: 0 0 22px; max-width: 54ch; color: #0b1b2b; }
+.au ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.au li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; background: #fff; border: 2px solid #0b1b2b; border-radius: 12px; font-weight: 600; font-size: 17px; color: #0b1b2b; }
+.au li a:hover { background: #dbe8ff; }
+@media (max-width: 860px) { .au { padding: 52px 0; } .au-in { grid-template-columns: 1fr; gap: 24px; } .au img { max-width: 380px; margin: 0 auto; } }

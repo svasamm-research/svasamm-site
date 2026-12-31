@@ -5,6 +5,7 @@
 // A page left out next time falls back to its own date, so first move this day into that page's `changed`.
 export const RELEASE_DAY = "2026-12-31"; // v0.23.0 with v0.22.0 inside. ⛔ Set to the production day when uat → main is raised.
 export const RELEASE_CHANGED = new Set([
+  "/plant-automation", "/truck-gate-weighbridge-automation", "/factory-energy-monitoring", "/machine-monitoring",
   "/pages/rice-mill-setup-cost.html",
   "/pages/dal-mill-business.html",
   "/pages/oil-mill-business.html",

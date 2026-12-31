@@ -116,15 +116,15 @@ export const PRODUCTS: NavProduct[] = [
   {
     id: "crm",
     name: "CRM Platform",
-    desc: "Sales & pipeline",
+    desc: "Leads, calls, quotations",
     category: "platform",
     href: "/pages/crm.html",
     icon: "ph-handshake",
   },
   {
     id: "service-desk",
-    name: "Service Desk",
-    desc: "Ticketing and SLA timers",
+    name: "After-sales service",
+    desc: "For machine makers",
     category: "platform",
     href: "/pages/service-desk.html",
     icon: "ph-headset",
@@ -289,9 +289,10 @@ export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string; art:
   { name: "ERP software", icon: "ph-stack", href: "/erp-software", art: "stock" },
   { name: "HRMS software", icon: "ph-users-three", href: "/hrms-software", art: "team" },
   { name: "CRM software", icon: "ph-handshake", href: "/crm-software", art: "shop" },
-  { name: "Helpdesk software", icon: "ph-headset", href: "/helpdesk-software", art: "desk" },
+  { name: "After-sales service", icon: "ph-headset", href: "/helpdesk-software", art: "desk" },
   { name: "Projects & timesheets", icon: "ph-kanban", href: "/project-management-software", art: "payday" },
   { name: "Food manufacturing", icon: "ph-bowl-food", href: "/food-manufacturing-software", art: "packing" },
+  { name: "Plant automation", icon: "ph-plugs-connected", href: "/plant-automation", art: "connect" },
 ];
 export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] = [
   { name: "India", icon: "ph-map-pin", href: "/pages/services.html" },
@@ -299,7 +300,6 @@ export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] 
   { name: "Saudi Arabia", icon: "ph-globe-hemisphere-east", href: "/sa" },
   { name: "Singapore", icon: "ph-map-trifold", href: "/sg" },
   { name: "United Kingdom", icon: "ph-globe-hemisphere-west", href: "/uk" },
-  { name: "Rice mills, any country", icon: "ph-grains", href: "/rice-mill-software" },
 ];
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).

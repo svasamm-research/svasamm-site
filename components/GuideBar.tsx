@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
 import { send } from "@/lib/bar-events";
 import { guessCountry } from "@/lib/timezone-country";
+import { chosenCountry } from "@/lib/country";
 
 // The guide bar (Mithun, 13 Nov 2026): the guides brought ~80 visits in 28 days and no demo
 // request, and the product's closing card sits at the foot where most readers never arrive.
@@ -40,7 +41,7 @@ export default function GuideBar({ product, label, contact, question, waText }: 
 
   useEffect(() => {
     // Outside India the visitor gets components/AbroadBar.tsx instead: one bar, never two.
-    setClosed(closedRecently() || (guessCountry() ?? "IN") !== "IN");
+    setClosed(closedRecently() || (chosenCountry() ?? guessCountry() ?? "IN") !== "IN");
     const text = encodeURIComponent(waText ?? `Hi Svasamm, I was reading your guide and would like to know how ${label} can help my business.`);
     const mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     setWa(mobile ? `https://wa.me/${NUMBER}?text=${text}` : `https://web.whatsapp.com/send?phone=${NUMBER}&text=${text}`);
