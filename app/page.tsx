@@ -92,7 +92,7 @@ export default function Home() {
           <OnePaper title={<>One thing happens.<br />The rest follows.</>} />
         </section>
 
-        <section className="ml-sec hm-big" style={{ paddingBlock: 96 }}>
+        <section id="next" data-section="bad days" className="ml-sec hm-big" style={{ paddingBlock: 96 }}>
           <div className="sv-wrap">
             <h2 style={{ marginBottom: 38 }}>It works for the bad days too.</h2>
             <MoreStories />

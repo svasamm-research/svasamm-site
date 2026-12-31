@@ -45,7 +45,11 @@ export default function Factory() {
       last = now;
       if (getComputedStyle(root).getPropertyValue("--still")) { clock.current = REST; belt.style.strokeDashoffset = "0"; draw(REST); return; }
       if (seen) {
-        clock.current = (clock.current + gone / STEP) % ROAD.length;
+        // One round, back to Production, and it rests: a scene that never stops takes the eye from the page
+        // (Mithun, 31 Dec 2026, svasamm#160). Play gives another round.
+        const next = clock.current + gone / STEP, home = clock.current < REST && next >= REST;
+        clock.current = home ? REST : next % ROAD.length;
+        if (home) { belt.style.strokeDashoffset = "0"; draw(REST); setPaused(true); return; }
         belt.style.strokeDashoffset = String(-now / 40);
         draw(clock.current);
       }
@@ -56,7 +60,7 @@ export default function Factory() {
   }, [paused]);
 
   return (
-    <div className="fx" ref={box}>
+    <div className={`fx${paused ? " rest" : ""}`} ref={box}>
       <div className="fx-cam">
         <svg ref={svg} viewBox="0 0 1440 540" role="img" aria-label="A factory. One order goes from Sales to Purchase, Quality, Stores, Production, Dispatch and Accounts, and each department sees it." dangerouslySetInnerHTML={drawing} />
         {ROAD.map((r, i) => {
@@ -69,7 +73,7 @@ export default function Factory() {
           );
         })}
       </div>
-      <button type="button" className="fx-stop" onClick={() => setPaused((p) => !p)}>{paused ? "Play" : "Pause"}</button>
+      <button type="button" className="fx-stop" data-evt="Animation Control" data-evt-loc={`factory: ${paused ? "play" : "pause"}`} onClick={() => setPaused((p) => !p)}>{paused ? "Play" : "Pause"}</button>
     </div>
   );
 }

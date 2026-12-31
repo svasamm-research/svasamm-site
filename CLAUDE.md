@@ -225,12 +225,19 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   its stories and three industries are `lib/home-stories.ts`; Millingo is one block with `HeroStage`. Page drawings are `public/art/*.svg`:
   after changing `lib/iso.ts` run `node scripts/iso-art.mjs` (Node 24, by hand) and commit them. The India map is on the Millingo page (`MillStates.tsx`).
   Every card in `ROAD` and `STORIES` is something the platform does: read its code before changing one. No recipes inside recipes, machine data or CAD.
-- **Departments, screens and motion (Mithun, 31 Dec 2026, svasamm#154).** ⛔ A department has ONE name, colour and building
-  everywhere: `lib/departments.ts` (colours in `lib/iso.ts`); `deptOf(title)` puts its sign on a feature card. The home street =
-  `components/Street.tsx`, stories in `lib/home-stories.ts`. ⛔ Each industry and country page has a screen of its OWN with that
-  trade's goods, never a mill's: `scripts/industry-screens.mjs` (design boards + made-up rows; six currencies, a phone cut each).
-  `MillLine` (a mill's machines while you scroll), `ScreenWalk` + `lib/screen-walks.ts` (the laptop), `Ending` (the lorry),
-  `lib/covers.ts` (a drawing for every guide), `lib/machines.ts`. ⛔ Look at other sites for ideas; copy no drawing, words, font or code.
+- **Departments, drawings and motion (Mithun, 31 Dec 2026, svasamm#154 to #160).** ⛔ A department has ONE name, colour and building
+  everywhere: `lib/departments.ts`; `deptOf(title)` puts its sign on a feature card. The home story = `components/OnePaper.tsx`
+  (`PAPER`, `lib/one-paper.ts`). ⛔ Industry and country pages show their own PROCESSES, `lib/processes.ts` in `ProcessLine`: figures add
+  up (a test checks), a step says only what the platform records. Every product page opens on a drawing (`lib/hero-art.ts`), its screens
+  come lower; no stock photographs. Machines: `lib/plant.ts`, `lib/machines.ts`; after a change run `node --no-warnings scripts/iso-art.mjs`.
+  `MillLine`, `ScreenWalk`, `Ending`, `lib/covers.ts` as before. ⛔ Ideas from other sites, never their drawing, words, font or code.
+- ⛔ **Balance (Mithun, 31 Dec 2026).** One thing moves at a time, plays once and rests; a long scene has "Skip this". Nothing loops for ever (a test checks).
+- **Counting (svasamm#160).** `components/Tracker.tsx`; names in web-dev `docs/plausible-goals.md`; Monday's `tools/seo_experience.py` reads them.
+  A new `<section>` is counted by its `data-section`, id or heading. Never send a typed word.
+- **Outside India (svasamm#158).** `components/AbroadBar.tsx` (time zone, never an address lookup) takes the guide bar's place; `Lands` is the band.
+- **Resources** (menu and page) are for factories and mills: `HUB_CARDS`. The clinic and school marketing guides keep their addresses, noindex.
+- ⛔ **`yarn test:seo`** compares the build with `tests/seo-baseline.json`: a lost title, heading, question, answer, link, structured data or text
+  fails the pull request. Meant? `yarn test:seo:update`, read the baseline's diff, commit it with the change.
 - **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page (since 31 Dec for all factories, above) keeps
   no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
   pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their
@@ -296,15 +303,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   ~15-icon subset that the **client islands** import — keeps the other ~45 server-only
   Phosphor icons out of the client bundle (cut first-load JS ~34KB gzip). Add island-used
   icons to BOTH; server-only icons to `Icon.tsx` only.
-- **Hero image pipeline**: `scripts/optimize-hero-images.py` is the single source of truth
-  for source-photo → page-slug mapping. It downscales the design originals to ~1100px WebP
-  q78 (the heavy ones to a KB ceiling, TARGET_KB; the originals are gone, so it also shrinks files in place) into `public/hero/<slug>.webp` and regenerates `lib/heroes.ts` **from the `.webp` files on
-  disk** (so processing one new image never drops the others — safe for single-image runs). Image
-  prompts + the add-a-hero workflow: **`docs/hero-image-prompts.md`**. Static export sets
-  `images.unoptimized`, so **next/image does no resizing/conversion** — whatever is in
-  `public/` is what ships. Re-run after adding a photo (idempotent; skips up-to-date files):
-  `python3 scripts/optimize-hero-images.py [SRC_DIR]`. Heroes use `priority` (they're the
-  LCP); 48 photos ≈ 2.2MB (from 116MB of originals).
+- **Hero photographs are gone (31 Dec 2026)**: drawings only, see "Departments, drawings and motion".
 - **Favicon**: the real icons (`favicon.ico`, `favicon-32/16.png`, `apple-touch-icon.png`)
   live in `public/`. Do NOT add `app/favicon.ico` — Next's file-based metadata auto-detects it
   and emits a `<link rel="icon">` that OUTRANKS the `public/` set (this is how the create-next-app

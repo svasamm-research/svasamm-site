@@ -27,6 +27,7 @@ export default function OnePaper({ title }: { title: React.ReactNode }) {
     el.querySelectorAll<HTMLElement>("[data-at]").forEach((r, n) => { r.classList.toggle("wait", n > at); r.classList.toggle("now", n === at); });
   }, []);
   useSteps(root, draw, 1);
+  // How far people follow the load: each stop once, counted by components/Tracker.tsx from data-count.
   return (
     <div className="op" ref={root} style={{ "--g": DEPT.purchase.color } as React.CSSProperties}>
       <div className="sv-wrap op-head"><h2>{title}</h2></div>
@@ -37,6 +38,7 @@ export default function OnePaper({ title }: { title: React.ReactNode }) {
             <g data-cam="" dangerouslySetInnerHTML={street} />
             <g data-pile="" dangerouslySetInnerHTML={load} />
           </svg>
+          <a className="op-skip" href="#next" data-evt="Story Skip" data-evt-loc="one paper">Skip this ↓</a>
           <div className="ml-slip op-slip">
             <strong>One lorry, one paper</strong>
             <dl>{PAPER.map((s, i) => <div key={s.d} data-at={i} style={{ "--c": DEPT[s.d].color } as React.CSSProperties}><dt>{s.row[0]}<small>{DEPT[s.d].name}</small></dt><dd>{s.row[1]}</dd></div>)}</dl>
@@ -44,7 +46,7 @@ export default function OnePaper({ title }: { title: React.ReactNode }) {
         </div>
         <ol className="ml-line-steps">
           {PAPER.map((s, i) => (
-            <li key={s.d} data-step={i} data-dept={s.d} style={{ "--c": DEPT[s.d].color } as React.CSSProperties}>
+            <li key={s.d} data-step={i} data-dept={s.d} data-count={`one paper: ${i + 1} ${DEPT[s.d].name}`} style={{ "--c": DEPT[s.d].color } as React.CSSProperties}>
               <div><b className="op-tag">{DEPT[s.d].name}</b><h3>{s.h}</h3><p>{s.p}</p></div>
             </li>
           ))}

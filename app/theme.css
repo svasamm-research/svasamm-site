@@ -382,7 +382,7 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 .op-line { background: none; }
 .op-stage > svg { left: 24%; width: 58%; top: 7%; height: 98%; }
 .op-kg { position: absolute; left: 3vw; bottom: -1vw; font: 800 19.5vw/.8 var(--sv-display); letter-spacing: -.07em; white-space: nowrap; color: rgba(255, 255, 255, .5); font-variant-numeric: tabular-nums; }
-.op .ml-line-steps li { min-height: 150vh; min-height: 150svh; } /* slow enough to read each stop (Mithun, 31 Dec 2026) */
+.op .ml-line-steps li { min-height: 125vh; min-height: 125svh; } /* slow enough to read each stop (Mithun, 31 Dec 2026) */
 .op-stage [data-m] { filter: none; }
 .op-name { font: 800 30px var(--sv-display); fill: #0b1b2b; }
 .op-tag { display: inline-block; background: var(--c); border: 2px solid #0b1b2b; border-radius: 8px; padding: 4px 11px; margin-bottom: 12px; font-size: 16.5px; }
@@ -547,3 +547,10 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 .pp-look { padding: 84px 0; background: #dbe8ff; border-block: 3px solid #0b1b2b; } .pp-look h2 { margin: 0 0 28px; }
 .pp-look figure { margin: 0 auto; max-width: 1060px; } .pp-look figcaption { margin-top: 16px; font-size: 16.5px; color: #2b3b52; text-align: center; }
 @media (max-width: 860px) { .pp-look { padding: 60px 0; } }
+
+/* Balance (Mithun, 31 Dec 2026, svasamm#160): one thing moves at a time, and it comes to rest. Only the machine being spoken
+   of works; a scene that has played, or is paused, is still. */
+.ml-line-stage [data-m]:not(.on) :is(.mc-spin, .mc-drop, .mc-fire, .mc-belt, .mc-hand, .fx-puff), .rest :is(.mc-spin, .mc-drop, .mc-fire, .mc-belt, .mc-hand, .fx-puff) { animation-play-state: paused; }
+.op-skip { position: absolute; left: 50%; bottom: 20px; z-index: 3; transform: translateX(-50%); padding: 9px 18px; background: #fff; color: #0b1b2b; border: 2px solid #0b1b2b; border-radius: 10px; font-weight: 600; font-size: 16px; }
+.op-skip:hover { background: #ffc21a; }
+@media (max-width: 860px) { .op-skip { bottom: auto; top: 72px; font-size: 14.5px; padding: 6px 12px; } }

@@ -37,7 +37,8 @@ export default function ProcessLine({ title, ids, level = 2 }: { title: string; 
     // The approved pictures switch --still on after the page has loaded, so it is asked again here.
     if (getComputedStyle(root.current!).getPropertyValue("--still")) { setRun(false); setAt(0); return; }
     const id = setTimeout(() => {
-      setAt((at + 1) % steps.length);
+      // Once through and it rests on the first step (Mithun, 31 Dec 2026, svasamm#160); Play gives another round.
+      if (at + 1 === steps.length) { setAt(0); setRun(false); mine.current = true; } else setAt(at + 1);
     }, REST);
     return () => clearTimeout(id);
   }, [run, at, steps.length]);
@@ -47,7 +48,7 @@ export default function ProcessLine({ title, ids, level = 2 }: { title: string; 
   const pick = (i: number) => { hold(); setAt(i); };
 
   return (
-    <div className="pl" ref={root} data-process={ids[n]} style={{ "--g": PROCESSES[ids[n]].g } as React.CSSProperties}>
+    <div className={`pl${run ? "" : " rest"}`} ref={root} data-process={ids[n]} style={{ "--g": PROCESSES[ids[n]].g } as React.CSSProperties}>
       <div className="sv-wrap">
         <div className="pl-head">
           <H>{title}</H>
@@ -71,7 +72,7 @@ export default function ProcessLine({ title, ids, level = 2 }: { title: string; 
                 <strong>{PROCESSES[ids[n]].lot}</strong>
                 <dl>{steps.map((s, i) => s.s && <div key={i} className={i > at ? "wait" : i === at ? "now" : ""}><dt>{s.s[0]}</dt><dd>{s.s[1]}</dd></div>)}</dl>
               </div>
-              <button type="button" className="fx-stop pl-stop" onClick={() => { if (run) hold(); else { mine.current = false; setRun(true); } }}>{run ? "Pause" : "Play"}</button>
+              <button type="button" className="fx-stop pl-stop" data-evt="Animation Control" data-evt-loc={`${ids[n]}: ${run ? "pause" : "play"}`} onClick={() => { if (run) hold(); else { mine.current = false; setRun(true); } }}>{run ? "Pause" : "Play"}</button>
             </div>
             <div className="pl-depts" aria-hidden="true">
               {ORDER.map((d) => (
@@ -88,7 +89,7 @@ export default function ProcessLine({ title, ids, level = 2 }: { title: string; 
                 const on = i === n && j === at;
                 return (
                   <li key={s.h} className={on ? "on" : ""} style={{ "--c": DEPT[s.d].color } as React.CSSProperties}>
-                    <S><button type="button" aria-expanded={on} onClick={() => pick(j)}><i>{j + 1}</i>{s.h}</button></S>
+                    <S><button type="button" aria-expanded={on} data-evt="Process Step" data-evt-loc={`${id}: ${j + 1}`} onClick={() => pick(j)}><i>{j + 1}</i>{s.h}</button></S>
                     <div><div>
                       <p>{s.p}</p>
                       <p className="pl-rec"><b>{DEPT[s.d].name}</b> {s.r}{s.to?.length ? <span> {s.to.map((d) => DEPT[d].name).join(" and ")} {s.to.length > 1 ? "see" : "sees"} it too.</span> : null}</p>

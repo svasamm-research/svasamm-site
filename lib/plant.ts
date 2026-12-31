@@ -81,9 +81,10 @@ export function plant(k: ReturnType<typeof kit>) {
 export type Machine = keyof ReturnType<typeof plant>;
 
 /** Four machines of one trade standing together, for the top of its page: a file, so a drawing is not page weight. */
+// Each part moves for about nine seconds and rests: the words and the button beside it must win (Mithun, 31 Dec 2026).
 export function plantSvg(four: Machine[], kitOf: typeof kit): string {
   const k = kitOf(0, 0), d = plant(k), at: [number, number][] = [[0, 0], [2.7, 0], [0, 2.7], [2.7, 2.7]], T = 1.22;
   const belts = k.box(-0.3, -0.24, -0.14, 3.3, 0.48, 0.12, "#8fb6fb") + k.box(-0.24, -0.3, -0.14, 0.48, 3.3, 0.12, "#8fb6fb") + k.box(-0.3, 2.46, -0.14, 3.3, 0.48, 0.12, "#8fb6fb") + k.box(2.46, -0.3, -0.14, 0.48, 3.3, 0.12, "#8fb6fb");
-  const css = ".mc-spin{animation:s 3.2s linear infinite}@keyframes s{to{transform:rotate(360deg)}}.mc-drop{animation:d 1.5s linear infinite}@keyframes d{0%{transform:none;opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(30px);opacity:0}}.mc-fire{animation:f .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes f{to{transform:scale(1.08,1.2)}}.fx-puff{animation:p 3s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes p{from{transform:scale(.5);opacity:.9}to{transform:translate(26px,-66px) scale(1.6);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}";
+  const css = ".mc-spin{animation:s 3.2s linear 3}@keyframes s{to{transform:rotate(360deg)}}.mc-drop{animation:d 1.5s linear 6}@keyframes d{0%{transform:none;opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(30px);opacity:0}}.mc-fire{animation:f .5s ease-in-out 18 alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes f{to{transform:scale(1.08,1.2)}}.fx-puff{animation:p 3s linear 3;transform-box:fill-box;transform-origin:center}@keyframes p{from{transform:scale(.5);opacity:.9}to{transform:translate(26px,-66px) scale(1.6);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-356 -262 712 650"><style>${css}</style>${belts}${four.map((m, i) => k.box(at[i][0] - T, at[i][1] - T, -0.16, 2 * T, 2 * T, 0.16, "#ffffff") + d[m](...at[i])).join("")}</svg>`;
 }

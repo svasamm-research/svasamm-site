@@ -1205,3 +1205,42 @@ test("a visitor in India never sees the bar for other countries", async ({ brows
   await page.waitForTimeout(600);
   await expect(page.locator("[data-abroad-bar]")).toHaveCount(0);
 });
+
+// Balance (Mithun, 31 Dec 2026, svasamm#160): nothing on a page moves for ever.
+test("every scene plays once and comes to rest, and the long one can be skipped", async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const f of readdirSync("public/art").filter((x) => x.startsWith("plant-"))) expect(readFileSync(`public/art/${f}`, "utf8"), f).not.toContain("infinite");
+  await page.goto("/");
+  await expect(page.locator(".fx > .fx-stop")).toHaveText("Pause");
+  await expect(page.locator(".fx > .fx-stop")).toHaveText("Play", { timeout: 25_000 });
+  await expect(page.locator(".fx-card.on")).toContainText("Batch made");
+  await page.locator(".op-skip").evaluate((e) => (e as HTMLElement).click());
+  await expect.poll(() => page.locator("#next").evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 140)).toBe(true);
+});
+
+test("what people do on the new design is counted: sections, depth, story, dead and angry clicks, real people", async ({ page }) => {
+  const ev = await recordEvents(page);
+  const of = (n: string) => ev.filter((e) => e.name === n);
+  await page.goto("/");
+  await page.locator('[data-section="hero"] h1').hover();
+  await expect.poll(() => of("Section Seen").map((e) => e.props.section)).toContain("hero");
+  await expect.poll(() => of("Section Read").map((e) => e.props.section), { timeout: 8000 }).toContain("hero");
+  expect(of("Real Visitor")).toHaveLength(0); // not before five seconds
+  await page.waitForTimeout(1500);
+  await page.mouse.move(300, 300);
+  await expect.poll(() => of("Real Visitor").length).toBe(1);
+  expect(Object.keys(of("Real Visitor")[0].props)).toEqual(expect.arrayContaining(["country", "screen"]));
+  for (let i = 0; i < PAPER.length; i++) { await page.locator(".op [data-step]").nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(150); }
+  await expect.poll(() => of("Story Step").map((e) => e.props.location)).toEqual(PAPER.map((s, i) => `one paper: ${i + 1} ${DEPT[s.d].name}`));
+  await page.locator(".ms > div").first().click();
+  await expect.poll(() => of("Dead Click").length).toBe(1);
+  expect(of("Dead Click")[0].props.section).toBe("bad days");
+  await page.locator(".ms > div").nth(1).click({ clickCount: 3, delay: 20 });
+  await expect.poll(() => of("Rage Click").length).toBe(1);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect.poll(() => of("Scroll Depth").map((e) => e.props.depth)).toEqual(["25%", "50%", "75%", "90%"]);
+  await page.goto("/pages/contact.html");
+  await page.locator("#cf-name").fill("Secret Name");
+  await page.locator("#cf-name").click();
+  expect(JSON.stringify(ev)).not.toContain("Secret Name"); // never a typed word
+});
