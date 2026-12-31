@@ -64,7 +64,7 @@ export default function SolutionsPage() {
               display: "flex",
               alignItems: "center",
               gap: 7,
-              fontSize: 13.5,
+              fontSize: 15.5,
               color: "var(--sv-ink-3)",
             }}
           >
@@ -85,7 +85,7 @@ export default function SolutionsPage() {
           <p
             className="sv-muted"
             style={{
-              fontSize: 18,
+              fontSize: 19.5,
               lineHeight: 1.62,
               margin: 0,
               maxWidth: "56ch",
@@ -116,7 +116,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -147,7 +147,7 @@ export default function SolutionsPage() {
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14.5,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 18px",
@@ -160,7 +160,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -189,7 +189,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -214,11 +214,11 @@ export default function SolutionsPage() {
                   )}
                   <span className="sv-tag sv-tag-outline">Platform</span>
                 </div>
-                {!ONE[p.id] && <h2 style={{ fontSize: 19, margin: "0 0 8px" }}>{p.name}</h2>}
+                {!ONE[p.id] && <h2 style={{ fontSize: 20.5, margin: "0 0 8px" }}>{p.name}</h2>}
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 16px",
@@ -231,7 +231,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -260,7 +260,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -289,7 +289,7 @@ export default function SolutionsPage() {
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14.5,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 18px",
@@ -302,7 +302,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -317,9 +317,9 @@ export default function SolutionsPage() {
 
       {/* CTA — navy deep field */}
       <section style={{ padding: "8px 0 40px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 980 }}>
-          <h2 style={{ fontSize: 28, margin: "0 0 12px" }}>Start from what you run</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 18px", maxWidth: 760 }}>
+        <div className="sv-wrap" >
+          <h2 style={{ margin: "0 0 14px" }}>Start from what you run</h2>
+          <p style={{ fontSize: 17.5, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 18px", maxWidth: 760 }}>
             All of our products share one platform, so you can begin with the one that hurts most and add the others later without moving your data.
           </p>
           <div style={{ overflowX: "auto" }}>
@@ -338,7 +338,7 @@ export default function SolutionsPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--sv-ink-3)", margin: "16px 0 0", maxWidth: 760 }}>
+          <p style={{ fontSize: 16.5, lineHeight: 1.7, color: "var(--sv-ink-3)", margin: "16px 0 0", maxWidth: 760 }}>
             Anything particular to your business, such as your stages, shifts, rates or approvals, is set up for you during onboarding. Not sure where to start? <Link href={CONTACT}>Tell us what you run</Link> and we will say honestly whether we fit.
           </p>
         </div>

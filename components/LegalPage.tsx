@@ -12,7 +12,7 @@ export default function LegalPage({ title, updated, children }: { title: string;
         <section className="pp-hero-wash">
           <div className="sv-wrap" style={{ paddingBlock: "52px 44px" }}>
             <h1 style={{ fontSize: "clamp(36px, 4.4vw, 60px)", margin: "0 0 12px" }}>{title}</h1>
-            <p style={{ fontSize: 16, margin: 0 }}>Last updated {updated}</p>
+            <p style={{ fontSize: 17.5, margin: 0 }}>Last updated {updated}</p>
           </div>
         </section>
         <div className="lg-wrap" style={{ paddingBlock: "28px 72px" }}>

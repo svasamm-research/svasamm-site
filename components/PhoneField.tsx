@@ -78,7 +78,7 @@ export default function PhoneField({
         />
       </div>
       {error && (
-        <span id={`${id}-err`} role="alert" style={{ fontSize: 12.5, color: "#b42318", marginTop: 5, display: "block" }}>
+        <span id={`${id}-err`} role="alert" style={{ fontSize: 15, color: "#b42318", marginTop: 5, display: "block" }}>
           {error}
         </span>
       )}

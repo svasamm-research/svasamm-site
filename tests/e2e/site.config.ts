@@ -5,13 +5,15 @@ export const SITE = {
   built: "out",
   sitemaps: ["out/sitemap.xml"],
   // The approved-screenshot pages: home, the money page, the most-searched product
-  // page, a legal page Play and Cashfree read, and the form.
-  keyPages: ["/", "/pricing", "/pages/millingo.html", "/refund-policy", "/pages/contact.html"],
+  // page, a legal page Play and Cashfree read, the form, and one industry page with its processes.
+  keyPages: ["/", "/pricing", "/pages/millingo.html", "/refund-policy", "/pages/contact.html", "/steel-industry-erp-software"],
   forms: [{ path: "/pages/contact.html", form: "form", fields: ["cf-name", "cf-email", "cf-phone", "cf-company", "cf-product"] }],
   // Native <select>s render a pixel up or down between identical runs (seen 8 Oct 2026 on
   // the contact form, 401 px); masked so the tight 100-px allowance stays honest.
   mask: ["select"] as string[],
+  // The hero drawing's chimney smokes inside its own SVG file, where a test cannot stop it (svasamm.spec.ts checks the drawing).
+  hide: [".pp-plant img"] as string[],
   // The home hero's product stage moves on when its progress line finishes (HeroStage.tsx).
   // With the line still, the stage stays on its first product, so the picture is repeatable.
-  css: ".hs-fill{animation:none!important} .fx,.st-map{--still:1} .st-box{display:none!important} .st-d.in{transform:none!important;box-shadow:none!important} .st-d.in,.st-d.in *{transition:none!important;opacity:1!important} .en-lorry,.ml-day>div,.ml-plan-sheet svg{animation:none!important}",
+  css: ".hs-fill{animation:none!important} .fx,.pl{--still:1} .en-lorry,.ml-day>div,.ml-plan-sheet svg{animation:none!important}",
 };

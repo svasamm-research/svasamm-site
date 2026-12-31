@@ -37,23 +37,23 @@ export default function JobsBoard({ jobs, departments }: { jobs: Job[]; departme
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {shown.map((j) => (
-          <article key={j.id} id={j.id} className="sv-card" style={{ padding: 28, scrollMarginTop: 90 }}>
+          <article key={j.id} id={j.id} className="sv-card jb" style={{ scrollMarginTop: 90 }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginBottom: 8 }}>
               <span className="sv-tag sv-tag-brand">{j.department}</span>
-              <span style={{ fontFamily: "var(--sv-mono)", fontSize: 12, color: "var(--sv-ink-3)" }}>{j.type}</span>
+              <span style={{ fontSize: 14.5, color: "var(--sv-ink-3)" }}>{j.type}</span>
             </div>
-            <h2 style={{ fontSize: 24, margin: "0 0 10px" }}>{j.title}</h2>
-            <p className="sv-muted" style={{ fontSize: 16, lineHeight: 1.6, margin: "0 0 16px", maxWidth: "62ch" }}>{j.summary}</p>
+            <h2 style={{ fontSize: 34, lineHeight: 1.05, margin: "0 0 10px" }}>{j.title}</h2>
+            <p className="sv-muted" style={{ fontSize: 17.5, lineHeight: 1.6, margin: "0 0 16px", maxWidth: "62ch" }}>{j.summary}</p>
             <details style={{ marginBottom: 18 }}>
-              <summary style={{ cursor: "pointer", fontWeight: 500, color: "var(--sv-brand)", fontSize: 15 }}>What you would do</summary>
+              <summary style={{ cursor: "pointer", fontWeight: 500, color: "var(--sv-brand)", fontSize: 16.5 }}>What you would do</summary>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24, marginTop: 14 }}>
                 <div>
                   <div className="sv-eyebrow" style={{ marginBottom: 8 }}>The work</div>
-                  <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 15 }}>{j.duties.map((d) => <li key={d}>{d}</li>)}</ul>
+                  <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 16.5 }}>{j.duties.map((d) => <li key={d}>{d}</li>)}</ul>
                 </div>
                 <div>
                   <div className="sv-eyebrow" style={{ marginBottom: 8 }}>We are looking for</div>
-                  <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 15 }}>{j.lookingFor.map((d) => <li key={d}>{d}</li>)}</ul>
+                  <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 16.5 }}>{j.lookingFor.map((d) => <li key={d}>{d}</li>)}</ul>
                 </div>
               </div>
             </details>
@@ -118,7 +118,7 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
       <input id={`ap-${id}`} type={type} className="sv-input" value={f[id]} onChange={set(id)}
         aria-required="true"
         aria-invalid={tried && !!problems[id as keyof typeof problems]} aria-describedby={`ap-${id}-err`} />
-      {tried && problems[id as keyof typeof problems] && <span id={`ap-${id}-err`} role="alert" style={{ color: "#b42318", fontSize: 13 }}>{problems[id as keyof typeof problems]}</span>}
+      {tried && problems[id as keyof typeof problems] && <span id={`ap-${id}-err`} role="alert" style={{ color: "#b42318", fontSize: 15 }}>{problems[id as keyof typeof problems]}</span>}
     </div>
   );
 
@@ -130,10 +130,10 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
           <h2 id="ap-title" style={{ fontSize: 22, margin: 0 }}>Apply: {job.title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" style={{ border: 0, background: "none", fontSize: 22, cursor: "pointer", color: "var(--sv-ink-3)" }}>×</button>
         </div>
-        <p className="sv-muted" style={{ fontSize: 14, margin: "0 0 20px" }}>{job.department} · {job.type}</p>
+        <p className="sv-muted" style={{ fontSize: 16, margin: "0 0 20px" }}>{job.department} · {job.type}</p>
         {state === "sent" ? (
           <div role="status">
-            <p style={{ fontSize: 16, lineHeight: 1.6 }}>Thank you, {f.name.split(" ")[0]}. Your application has reached us — we read every one and reply by email.</p>
+            <p style={{ fontSize: 17.5, lineHeight: 1.6 }}>Thank you, {f.name.split(" ")[0]}. Your application has reached us — we read every one and reply by email.</p>
             <button type="button" className="sv-btn sv-btn-secondary" onClick={onClose}>Close</button>
           </div>
         ) : (
@@ -147,19 +147,19 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
               onNumber={(v) => setF({ ...f, phone: v })} error={tried && problems.phone} />
             <div className="sv-field">
               <label htmlFor="ap-file">Résumé — one PDF, under 3.5 MB<span className="sv-req" aria-hidden="true"> *</span></label>
-              <span id="ap-file-hint" style={{ fontSize: 13, color: "var(--sv-ink-3)", lineHeight: 1.5 }}>
+              <span id="ap-file-hint" style={{ fontSize: 15, color: "var(--sv-ink-3)", lineHeight: 1.5 }}>
                 Have it in Word? Choose File → Save As (or Export) → PDF, then upload that file.
               </span>
               <input id="ap-file" type="file" accept=".pdf,application/pdf" className="sv-input" onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                 aria-invalid={tried && !!problems.file} aria-describedby="ap-file-hint" />
-              {tried && problems.file && <span role="alert" style={{ color: "#b42318", fontSize: 13 }}>{problems.file}</span>}
+              {tried && problems.file && <span role="alert" style={{ color: "#b42318", fontSize: 15 }}>{problems.file}</span>}
             </div>
             <div className="sv-field">
               <label htmlFor="ap-note">Anything you would like us to know (optional)</label>
               <textarea id="ap-note" className="sv-input" rows={4} value={f.note} onChange={set("note")} />
             </div>
             {state === "error" && (
-              <p role="alert" style={{ color: "#b42318", fontSize: 14, margin: 0 }}>
+              <p role="alert" style={{ color: "#b42318", fontSize: 16, margin: 0 }}>
                 {serverError || "It did not send."} You can also email your résumé to work@svasamm.com.
               </p>
             )}

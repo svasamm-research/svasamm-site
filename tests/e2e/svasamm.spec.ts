@@ -11,10 +11,12 @@ import { HOME_MODULES } from "../../lib/home-modules";
 import { ROAD } from "../../lib/iso";
 import { WALKS } from "../../lib/screen-walks";
 import { coverOf } from "../../lib/covers";
-import { ALL_CARDS } from "../../lib/resources";
-import { STORIES, TRADES } from "../../lib/home-stories";
+import { ALL_CARDS, HUB_CARDS } from "../../lib/resources";
+import { HERO_ART } from "../../lib/hero-art";
+import { PAPER, STORIES, TRADES } from "../../lib/home-stories";
 import { DEPT } from "../../lib/departments";
 import { GLOBAL_PAIRS } from "../../lib/global-pages";
+import { PLANT, PROCESSES, type ProcessId } from "../../lib/processes";
 import { MILLS } from "../../lib/mills";
 import { MILLINGO_NEXT } from "../../lib/millingo-next";
 import { CMR_STATES } from "../../lib/cmr-states";
@@ -221,6 +223,7 @@ const BAR_PAGES: [string, string, string][] = [
   ["/erp-software", "Ask us how Svasamm ERP handles it.", "erp"],
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
+  ["/steel-industry-erp-software", "Ask us how Svasamm runs a steel business.", "erp"],
   ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
   ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
   ["/healthcare-erp-software", "Ask us how Svasamm runs a healthcare business.", "erp"],
@@ -600,6 +603,7 @@ const INDUSTRY: { path: string; india?: string }[] = [
   { path: "/construction-erp-software" },
   { path: "/transport-management-software" },
   { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
+  { path: "/steel-industry-erp-software" },
   { path: "/retail-erp-software" },
   { path: "/distribution-management-software" },
   { path: "/healthcare-erp-software" },
@@ -736,8 +740,8 @@ test("every product screen's URL carries its file's content hash", async ({ page
   const hash = (f: string) => createHash("sha256").update(readFileSync(`public/screens/${f}.webp`)).digest("hex").slice(0, 8);
   await page.goto("/");
   await expect(page.locator(`img[src="/screens/mod-production.webp?v=${hash("mod-production")}"]`).first()).toBeAttached();
-  await page.goto("/ae");
-  await expect(page.locator(`img[src="/screens/ind-uae-ageing.webp?v=${hash("ind-uae-ageing")}"]`).first()).toBeAttached();
+  await page.goto("/pages/erp.html");
+  await expect(page.locator(`img[src="/screens/ind-factory-ageing-inr.webp?v=${hash("ind-factory-ageing-inr")}"]`).first()).toBeAttached();
   const res = await page.request.get(`/screens/mod-production.webp?v=${hash("mod-production")}`);
   expect(res.status()).toBe(200);
 });
@@ -871,7 +875,7 @@ for (const [w, h, phone] of [[1366, 768, false], [390, 844, true]] as const)
     await page.goto("/pages/millingo.html");
     const imgs = page.locator('[data-section="screens"] img');
     await expect(imgs).toHaveCount(WALKS.millingo.steps.length);
-    for (const img of [page.locator('[data-section="hero"] img[src*="millingo-gate"]'), ...(await imgs.all())]) {
+    for (const img of await imgs.all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
       expect(/-phone\.webp/.test(await img.evaluate((i: HTMLImageElement) => i.currentSrc))).toBe(phone);
@@ -910,7 +914,6 @@ test("home: the factory names seven departments, moves, pauses, and stands still
     const card = (await page.locator(".fx-card.on").boundingBox())!;
     expect(card.y, `${width}px`).toBeGreaterThan(buttons.y + buttons.height);
   }
-  await expect(page.locator(".st-ev button")).toHaveCount(STORIES.length);
   for (const t of TRADES) await expect(page.locator(`main a[href="${t.href}"]`)).toHaveCount(1);
 });
 
@@ -1032,8 +1035,8 @@ test("each mill page follows its own lot: the slip fills in as you scroll and ad
   expect(drawings.size).toBe(4);
 });
 
-test("the laptop shows the screen each step speaks of, on Millingo, the ERP, People and manufacturing", async ({ page }) => {
-  for (const [id, path] of [["millingo", "/pages/millingo.html"], ["erp", "/pages/erp.html"], ["hrms", "/pages/hrms.html"], ["manufacturing-erp-software", "/manufacturing-erp-software"]]) {
+test("the laptop shows the screen each step speaks of, on Millingo, the ERP and People", async ({ page }) => {
+  for (const [id, path] of [["millingo", "/pages/millingo.html"], ["erp", "/pages/erp.html"], ["hrms", "/pages/hrms.html"]]) {
     await page.goto(path);
     for (const [i, st] of WALKS[id].steps.entries()) {
       await page.locator(`.sw [data-step="${i}"]`).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -1055,7 +1058,7 @@ test("every guide has a drawing, and every page but contact ends on the lorry, o
   const files = readdirSync("public/art/covers");
   for (const c of ALL_CARDS) expect(files, c.slug).toContain(`${coverOf(c.slug)}.svg`);
   await page.goto("/resources");
-  await expect(page.locator(".cv")).toHaveCount(ALL_CARDS.length + 2);
+  await expect(page.locator(".cv")).toHaveCount(HUB_CARDS.length + 2);
   for (const path of ["/", "/pricing", "/resources", "/team", "/terms", "/pages/about.html", "/pages/services.html", "/pages/millingo.html", "/pages/dal-mill-software.html", "/pages/gst-for-rice-mills.html", "/uk"]) {
     await page.goto(path);
     await expect(page.locator(".en-lorry"), path).toHaveCount(1);
@@ -1066,21 +1069,23 @@ test("every guide has a drawing, and every page but contact ends on the lorry, o
 });
 
 // Mithun, 31 Dec 2026 (svasamm#154): "departments are clearly identified on the home page as well as across pages".
-test("the street: every department has its place, and a picked story lights up its own departments in order", async ({ page }) => {
+test("one paper: scrolling takes the load from department to department, and the paper fills itself in", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 860 });
   await page.goto("/");
-  await page.locator("#stories").scrollIntoViewIfNeeded();
-  await expect(page.locator(".st-d")).toHaveCount(Object.keys(DEPT).length);
-  for (const [i, s] of STORIES.entries()) {
-    expect(new Set(s.steps.map(([d]) => d)).size, s.when).toBe(s.steps.length);
-    if (i === 4) {
-      await page.locator(".st-ev button").nth(i).click();
-      for (const [d, what] of s.steps) await expect(page.locator(`[data-dept="${d}"].on`)).toContainText(what, { timeout: 8000 });
-      await expect(page.locator(".st-d.on")).toHaveCount(s.steps.length);
-    }
+  await expect(page.locator(".op [data-step]")).toHaveCount(PAPER.length); // every word is there before any scrolling
+  for (const [i, s] of PAPER.entries()) {
+    await page.locator(".op [data-step]").nth(i).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator("[data-kg]")).toHaveText(s.kg.toLocaleString("en-US"));
+    await expect(page.locator(".op [data-m].on")).toHaveAttribute("data-m", String(i));
+    await expect(page.locator(".op-slip [data-at]:not(.wait)")).toHaveCount(i + 1);
   }
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(page.locator(".st-d.on")).toHaveCount(STORIES[0].steps.length); // stands still, story told
+});
+
+test("the other stories: each department comes once in a story, under its own name", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".ms > div")).toHaveCount(STORIES.length);
+  for (const s of STORIES) expect(new Set(s.steps.map(([d]) => d)).size, s.when).toBe(s.steps.length);
+  for (const [d, what] of STORIES[4].steps) await expect(page.locator(`.ms > div:nth-child(5) [data-dept="${d}"]`)).toHaveText(`${DEPT[d].name} ${what}`);
 });
 
 test("a department has one name, one colour and one building on every page", async ({ page }) => {
@@ -1096,13 +1101,107 @@ test("a department has one name, one colour and one building on every page", asy
   }
 });
 
-test("every industry and country page opens on a screen of its own, and none shows a mill's stores", async ({ page }) => {
+test("every industry and country page opens on its own drawing and shows its processes, with every word in the HTML", async ({ page, request }) => {
   const seen = new Map<string, string>();
-  for (const slug of Object.keys(GLOBAL_PAIRS)) {
-    await page.goto(`/${slug}`);
-    const src = (await page.locator("main figure img").first().getAttribute("src"))!.replace(/(-(aed|sar|sgd|gbp|inr))?\.webp.*/, "");
-    expect(seen.get(src), `${slug} shows the screen of ${seen.get(src)}`).toBeUndefined();
+  for (const [slug, p] of Object.entries(PLANT)) {
+    const html = await (await request.get(`/${slug}`)).text();
+    const src = html.match(/<figure class="pp-plant"><img src="([^"]+)"/)![1];
+    expect(seen.get(src), `${slug} shows the drawing of ${seen.get(src)}`).toBeUndefined();
     seen.set(src, slug);
-    expect(src, slug).not.toMatch(/materials-|millingo-/);
+    for (const id of p.ids) for (const s of PROCESSES[id].steps) expect(html, `${slug} ${id}`).toContain(s.h.replace(/'/g, "&#x27;"));
   }
+  for (const slug of Object.keys(GLOBAL_PAIRS)) if (!PLANT[slug]) await page.goto(`/${slug}`).then(() => expect(page.locator("main figure img").first()).toBeVisible());
+});
+
+test("a process: a step opens, its departments light up, the paper fills in, and a choice stops the motion", async ({ page }) => {
+  await page.goto("/steel-industry-erp-software");
+  const pl = page.locator(".pl");
+  await pl.scrollIntoViewIfNeeded();
+  await pl.getByRole("tab", { name: "Foundry" }).click();
+  await expect(pl.getByRole("button", { name: "Play" })).toBeVisible();
+  await pl.getByRole("button", { name: /Moulds are broken open/ }).click();
+  await expect(pl.getByText("Returns go back to stock at a value.")).toBeVisible();
+  await expect(pl.locator(".pl-depts .own")).toHaveText("Stores");
+  await expect(pl.locator(".pl-depts .see")).toHaveText("Accounts");
+  await expect(pl.locator(".pl-slip .now")).toHaveText(/Returns\s*300 kg/);
+  await page.keyboard.press("Tab");
+  await pl.getByRole("tab", { name: "Foundry" }).press("ArrowRight");
+  await expect(pl.getByRole("tab", { name: "Fabrication shop" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("the figures on every process paper add up", () => {
+  const n = (id: ProcessId, l: string) => Number(PROCESSES[id].steps.find((s) => s.s?.[0] === l)!.s![1].replace(/[^0-9.]/g, ""));
+  expect(n("rolling", "Billets received") - n("rolling", "Lost as scale") - n("rolling", "Crop ends and scrap")).toBe(n("rolling", "Good bars"));
+  expect(n("foundry", "Charge") - n("foundry", "Melting loss")).toBe(n("foundry", "Poured"));
+  expect(n("foundry", "Poured") - n("foundry", "Returns") - n("foundry", "Rejected")).toBe(n("foundry", "Good castings"));
+  expect(n("fabrication", "Steel received") - n("fabrication", "Offcuts")).toBe(n("fabrication", "Finished work"));
+  expect(n("bakery", "Dough") - n("bakery", "Baked off") - n("bakery", "Broken")).toBe(n("bakery", "Packed"));
+  expect(n("grain", "Paddy") - n("grain", "Rice and brokens") - n("grain", "Bran and husk")).toBe(n("grain", "Dust and drying"));
+  expect(PAPER[0].kg - 20).toBe(PAPER[1].kg);
+  expect(PAPER[4].kg).toBe(PAPER[2].kg);
+});
+
+test("the answers to the questions are in the HTML, for a reader that runs no script", async ({ request }) => {
+  for (const path of ["/steel-industry-erp-software", "/pages/millingo.html", "/pages/flour-mill-business.html"]) {
+    const html = await (await request.get(path)).text();
+    expect((html.match(/role="region" aria-labelledby/g) ?? []).length, path).toBeGreaterThan(4);
+  }
+});
+
+test("every product page opens on its own drawing, and no page shows a stock photograph", async ({ request }) => {
+  const seen = new Set<string>();
+  for (const id of Object.keys(HERO_ART)) {
+    const res = [await request.get(`/pages/${id}.html`), await request.get(`/${id}`)].find((r) => r.ok())!;
+    const html = await res.text();
+    const src = html.match(/<figure class="pp-plant"><img src="([^"]+)" alt="([^"]+)"/)!;
+    expect(src[1]).toBe(`/art/plant-${id}.svg`);
+    expect(src[2]).toMatch(/^Drawing of /);
+    expect((await request.get(src[1])).status()).toBe(200);
+    seen.add(HERO_ART[id].hero.join());
+    expect(html, id).not.toContain('src="/hero/');
+  }
+  expect(seen.size).toBe(Object.keys(HERO_ART).length);
+});
+
+test("resources and its menu are for people who make things: no clinic or school marketing", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/resources");
+  await expect(page.locator('main a[data-evt="Resource Click"]')).toHaveCount(HUB_CARDS.length);
+  await expect(page.locator("main")).not.toContainText(/digital marketing|clinic seo|business profile for|school admissions/i);
+  await page.locator("header").first().getByRole("button", { name: "Resources", exact: true }).hover();
+  const menu = page.locator("#svh-resources-menu");
+  await expect(menu.locator("a")).toHaveCount(16);
+  await expect(menu).not.toContainText(/clinic|school/i);
+  const b = (await menu.boundingBox())!;
+  expect(b.x).toBeGreaterThanOrEqual(0);
+  expect(b.x + b.width).toBeLessThanOrEqual(1366);
+});
+
+// Visitors outside India (svasamm#158): the browser's time zone names the country; India sees the guide bar as before.
+for (const [zone, name, link] of [["Asia/Singapore", "Singapore", "/sg"], ["Asia/Dubai", "the United Arab Emirates", "/ae"], ["Asia/Kathmandu", "Nepal", "/pages/contact.html"]] as const)
+  test(`a visitor in ${name} is asked about their own country, once`, async ({ browser }) => {
+    const page = await (await browser.newContext({ timezoneId: zone, viewport: { width: 390, height: 844 } })).newPage();
+    const events = await recordEvents(page);
+    await page.goto("/pages/millingo.html");
+    const bar = page.locator("[data-abroad-bar]");
+    await expect(bar).toHaveCount(0);
+    await expect.poll(async () => { await page.mouse.wheel(0, 700); return bar.count(); }).toBe(1);
+    await expect(bar).toContainText(`Is your business in ${name}?`);
+    await expect(bar.locator(`a[href="${link}"]`)).toBeVisible();
+    expect(decodeURIComponent((await bar.locator('[data-evt="WhatsApp Click"]').getAttribute("href"))!)).toContain(`I run a business in ${name}`);
+    await expect(page.locator("[data-guide-bar]")).toBeHidden();
+    await expect.poll(() => events.filter((e) => e.name === "Guide Bar Shown").map((e) => e.props.location)).toEqual([`abroad: ${name}`]);
+    await bar.getByRole("button", { name: "Close" }).click();
+    await page.reload();
+    await page.mouse.wheel(0, 2000);
+    await page.waitForTimeout(400);
+    await expect(bar).toHaveCount(0);
+  });
+
+test("a visitor in India never sees the bar for other countries", async ({ browser }) => {
+  const page = await (await browser.newContext({ timezoneId: "Asia/Kolkata" })).newPage();
+  await page.goto("/");
+  await page.mouse.wheel(0, 3000);
+  await page.waitForTimeout(600);
+  await expect(page.locator("[data-abroad-bar]")).toHaveCount(0);
 });

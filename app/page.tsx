@@ -10,8 +10,11 @@ import { Icon } from "@/components/Icon";
 import { HOME_PRODUCTS, WHYS, HOME_JSONLD } from "@/lib/home";
 import { toRoute } from "@/lib/routes";
 import { HOME_FIRST, HOME_MODULES } from "@/lib/home-modules";
-import Street from "@/components/Street";
+import Lands from "@/components/Lands";
+import OnePaper from "@/components/OnePaper";
+import MoreStories from "@/components/MoreStories";
 import { TRADES } from "@/lib/home-stories";
+import { INDUSTRIES } from "@/lib/site";
 import { MILLS } from "@/lib/mills";
 import { MILLINGO_NEXT, NEXT_LINE } from "@/lib/millingo-next";
 import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
@@ -19,8 +22,9 @@ import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
 const CONTACT = toRoute("Contact.dc.html");
 const MILLINGO = toRoute("Millingo.dc.html");
 const TOUR = "/pages/millingo-paddy-in-rice-out.html";
-// The products that are not for factories: one small row (Mithun, 26 Dec 2026). The rest stay in the menu and the footer.
-const ALSO = [["hrms", "Attendance and payroll"], ["t4suite", "CA firms"], ["lucoze", "Clinics and hospitals"]].map(
+// The other products: one small row (Mithun, 26 Dec 2026). ERP, CRM, DMS and Service Desk are back in it, because the
+// new home page had dropped its links to them and Google follows the home page first (svasamm#159).
+const ALSO = [["erp", "Purchase, stock and accounts"], ["hrms", "Attendance and payroll"], ["crm", "Leads and deals"], ["dms", "Distributors"], ["service-desk", "Customer tickets"], ["t4suite", "CA firms"], ["lucoze", "Clinics and hospitals"]].map(
   ([id, what]) => ({ p: HOME_PRODUCTS.find((h) => h.id === id)!, what }),
 );
 
@@ -84,10 +88,14 @@ export default function Home() {
           <Factory />
         </section>
 
-        <section id="stories" className="ml-sec ml-alt hm-big" style={{ paddingBlock: 72, scrollMarginTop: 60 }}>
+        <section id="stories" className="hm-big" aria-label="One lorry, followed through every department">
+          <OnePaper title={<>One thing happens.<br />The rest follows.</>} />
+        </section>
+
+        <section className="ml-sec hm-big" style={{ paddingBlock: 96 }}>
           <div className="sv-wrap">
-            <h2 style={{ marginBottom: 32 }}>One thing happens.<br />The rest follows.</h2>
-            <Street />
+            <h2 style={{ marginBottom: 38 }}>It works for the bad days too.</h2>
+            <MoreStories />
           </div>
         </section>
 
@@ -107,6 +115,9 @@ export default function Home() {
               ))}
             </div>
             <p className="hm-cmr" id="cmr-states">{CMR_COVER} {CMR_HOW}</p>
+            <p className="hm-cmr">
+              Read the guide for your state: <Link href="/pages/rice-mill-software-west-bengal.html">West Bengal</Link>, <Link href="/pages/rice-mill-software-uttar-pradesh.html">Uttar Pradesh</Link>, <Link href="/pages/rice-mill-software-odisha.html">Odisha</Link>, <Link href="/pages/rice-mill-software-bihar.html">Bihar</Link> and <Link href="/pages/punjab-custom-milling-policy-2026-27.html">Punjab</Link>.
+            </p>
           </div>
         </section>
 
@@ -119,9 +130,15 @@ export default function Home() {
                   <h3>{t.name}</h3>
                   <p>{t.body}</p>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
-                  <img src={`/art/${t.art}.svg`} alt="" width={300} height={292} loading="lazy" />
+                  <img src={`/art/plant-${t.art}.svg`} alt="" width={712} height={650} loading="lazy" />
                 </Link>
               ))}
+            </div>
+            <div className="hm-more">
+              {INDUSTRIES.filter((x) => x.nav !== false && !TRADES.some((t) => t.href === x.href)).map((x) => (
+                <Link key={x.href} href={x.href} data-evt="Industry Click" data-evt-loc={x.name}><Icon name={x.icon} size={21} />{x.name}</Link>
+              ))}
+              <Link href="/pages/erp-for-manufacturing.html" data-evt="Industry Click" data-evt-loc="India factories"><Icon name="ph-factory" size={21} />Factories in India</Link>
             </div>
           </div>
         </section>
@@ -139,6 +156,10 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="ml-sec hm-big" style={{ paddingBlock: "0 96px" }}>
+          <div className="sv-wrap"><Lands /></div>
         </section>
 
         <section className="ml-sec ml-alt" id="connected">
@@ -170,7 +191,7 @@ export default function Home() {
               ))}
             </div>
             <p style={{ margin: "26px 0 0", fontSize: 17 }}>
-              <Link href="/pages/customized-software-for-your-industry.html" style={{ fontWeight: 600, textDecoration: "underline" }}>Customized for your industry, not customizable: what that means</Link>
+              <Link href="/pages/customized-software-for-your-industry.html" style={{ fontWeight: 600, textDecoration: "underline" }}>Customized for your industry, not customizable: what that means</Link>. <Link href="/pages/services.html" style={{ fontWeight: 600, textDecoration: "underline" }}>See all our solutions</Link>
             </p>
             <div className="ml-g" style={{ "--n": 3, marginTop: 44 } as React.CSSProperties}>
               {ALSO.map(({ p, what }) => (

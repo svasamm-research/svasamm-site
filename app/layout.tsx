@@ -5,6 +5,7 @@ import "./theme.css";
 import { SITE_URL } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import AbroadBar from "@/components/AbroadBar";
 import Tracker from "@/components/Tracker";
 
 // Svasamm design system typography (IBM Plex). Exposed as CSS vars that both
@@ -59,6 +60,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <WhatsAppButton />
+        <AbroadBar />
         <Tracker />
       </body>
     </html>

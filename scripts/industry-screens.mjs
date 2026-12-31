@@ -1,3 +1,5 @@
+// ⛔ Since svasamm#156 (31 Dec 2026) the industry and country pages show drawn processes, not screens: only the factory-*,
+// food-receipts and clients-ageing pictures are on a page. The others below are kept as recipes; run with names, never bare.
 // The screens on the industry, country and ERP pages, each with that trade's own goods (Mithun, 31 Dec 2026: "every
 // industrial page gives us the same screenshots": the construction page showed gunny bags and paddy).
 // It opens a design board of Svasamm One (svasamm-design: materials, finance, production; built by each folder's build.py),

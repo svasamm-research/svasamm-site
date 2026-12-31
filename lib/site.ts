@@ -197,18 +197,8 @@ export const SCREENS = {
   factoryReorder: I("factory-reorder", "Svasamm One ERP · what a factory is running low on"),
   factoryAgeing: I("factory-ageing", "Svasamm One ERP · who owes a factory, by age", MONEY),
   factoryCount: I("factory-count", "Svasamm One ERP · stock counts, store by store"),
-  factoryBatches: I("factory-batches", "Svasamm One ERP · batches planned and running in a steel furniture factory"),
   foodReceipts: I("food-receipts", "Svasamm One ERP · ingredients received and checked at a food maker", MONEY),
-  constructionIssues: I("construction-issues", "Svasamm One ERP · cement, steel and tiles issued to each site", MONEY),
-  retailTransfers: I("retail-transfers", "Svasamm One ERP · stock moving from the warehouse to each shop"),
-  distributionStock: I("distribution-stock", "Svasamm One ERP · a distributor's stock, godown by godown", MONEY),
-  hospitalReorder: I("hospital-reorder", "Svasamm One ERP · what a hospital's store is running low on"),
-  consultingBudgets: I("consulting-budgets", "Svasamm One ERP · each team's budget against what it spent", MONEY),
   clientsAgeing: I("clients-ageing", "Svasamm One ERP · which client owes, and for how long", MONEY),
-  uaeAgeing: I("uae-ageing", "Svasamm One ERP · who owes a trading firm, in dirhams"),
-  saudiOrders: I("saudi-orders", "Svasamm One ERP · a contractor's purchase orders, in riyals"),
-  singaporeReceipts: I("singapore-receipts", "Svasamm One ERP · an electronics maker's goods received, in Singapore dollars"),
-  ukStock: I("uk-stock", "Svasamm One ERP · a food wholesaler's stock, in pounds"),
   // 2 Dec 2026: rendered from the product canvases (Svasamm One CRM and Helpdesk, Mileos, Materials, People, Finance).
   // The ones with money carry six renders; the demo amounts in the other five are scaled at round rates, not market rates.
   crmPipeline: S("crm-pipeline", "Svasamm One CRM · the pipeline", ["aed", "sar", "sgd", "gbp", "inr"]),
@@ -279,10 +269,10 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
 // `nav: false` keeps an industry out of the header menu (it stays in the footer).
 // A new industry page is ONE line here: header menu and footer both read this list.
 export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
-  // The nine hubs (D8, D11): the header menu shows these and nothing else. Steel & metals is a section of the Manufacturing hub.
+  // The nine hubs (D8, D11): the header menu shows these and nothing else.
   { name: "Manufacturing", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
   { name: "FMCG & food processing", icon: "ph-bowl-food", to: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
-  { name: "Steel & metals", icon: "ph-stack", to: "Steel and metals, in the Manufacturing hub", href: "/manufacturing-erp-software#steel-and-metals-rolling-fabrication-and-foundries" },
+  { name: "Steel & metals", icon: "ph-stack", to: "ERP for the steel industry", href: "/steel-industry-erp-software" },
   { name: "Distribution & trading", icon: "ph-package", to: "Distribution management software", href: "/distribution-management-software" },
   { name: "Construction & infrastructure", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
   { name: "Logistics & transport", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
@@ -318,62 +308,29 @@ export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] 
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).
 // Keep to a few high-value entry points per topic; the full set lives on each product page.
-export const RESOURCE_GROUPS: {
-  heading: string;
-  links: { title: string; href: string }[];
-}[] = [
-  {
-    heading: "Rice-mill guides",
-    links: [
-      {
-        title: "Custom Milled Rice (CMR): the complete process",
-        href: "/pages/custom-milled-rice-cmr-process.html",
-      },
-      {
-        title: "Rice-mill yield & milling recovery",
-        href: "/pages/rice-mill-yield-recovery.html",
-      },
-      {
-        title: "Best rice-mill software: a buyer's guide",
-        href: "/pages/best-rice-mill-software.html",
-      },
-      { title: "GST for rice mills", href: "/pages/gst-for-rice-mills.html" },
-    ],
-  },
-  {
-    heading: "Healthcare marketing",
-    links: [
-      {
-        title: "Clinic SEO in West Bengal",
-        href: "/pages/clinic-seo-west-bengal.html",
-      },
-      {
-        title: "Digital marketing for nursing homes",
-        href: "/pages/digital-marketing-for-nursing-homes.html",
-      },
-      {
-        title: "Google Business Profile for clinics",
-        href: "/pages/google-business-profile-for-clinics.html",
-      },
-    ],
-  },
-  {
-    heading: "School marketing",
-    links: [
-      {
-        title: "School admissions digital marketing",
-        href: "/pages/school-admissions-digital-marketing.html",
-      },
-      {
-        title: "School SEO in West Bengal",
-        href: "/pages/school-seo-west-bengal.html",
-      },
-      {
-        title: "Google Business Profile for schools",
-        href: "/pages/google-business-profile-for-schools.html",
-      },
-    ],
-  },
+export const RESOURCE_GROUPS: { heading: string; art: string; links: { title: string; href: string }[] }[] = [
+  // For people who make things (Mithun, 31 Dec 2026): the clinic and school marketing guides left the menu and /resources.
+  { heading: "Rice mills", art: "paddy", links: [
+    { title: "CMR: the complete process", href: "/pages/custom-milled-rice-cmr-process.html" },
+    { title: "Yield and milling recovery", href: "/pages/rice-mill-yield-recovery.html" },
+    { title: "Best rice mill software", href: "/pages/best-rice-mill-software.html" },
+    { title: "What a rice mill costs to set up", href: "/pages/rice-mill-setup-cost.html" },
+    { title: "GST for rice mills", href: "/pages/gst-for-rice-mills.html" },
+  ] },
+  { heading: "Stores and purchase", art: "stock", links: [
+    { title: "Physical verification of stock", href: "/pages/physical-stock-verification.html" },
+    { title: "Three-way matching: order, goods, bill", href: "/pages/three-way-match-po-grn-bill.html" },
+    { title: "Reorder level: the formula", href: "/pages/reorder-level-formula.html" },
+    { title: "Vendor rating, with a format", href: "/pages/vendor-rating-method.html" },
+    { title: "Weighbridge software", href: "/pages/weighbridge-software.html" },
+  ] },
+  { heading: "Factories and people", art: "factory", links: [
+    { title: "ERP for manufacturing", href: "/pages/erp-for-manufacturing.html" },
+    { title: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
+    { title: "Flour mill business", href: "/pages/flour-mill-business.html" },
+    { title: "HR and payroll for factories", href: "/pages/hrms-for-manufacturing.html" },
+    { title: "Payroll and the law in India", href: "/pages/payroll-statutory-compliance-india.html" },
+  ] },
 ];
 
 /** Absolute canonical URL for a /pages path. */

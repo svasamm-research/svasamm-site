@@ -25,7 +25,7 @@ export type GlobalSlug =
   | "project-management-software" | "food-manufacturing-software"
   | "construction-erp-software" | "transport-management-software"
   | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
-  | "healthcare-erp-software"
+  | "healthcare-erp-software" | "steel-industry-erp-software"
   | "consulting-erp-software"
   | "ae" | "sa" | "sg" | "uk";
 
@@ -42,6 +42,7 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "transport-management-software": { solution: "erp" },
   "manufacturing-erp-software": { india: "/pages/erp-for-manufacturing.html", solution: "erp" },
+  "steel-industry-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "healthcare-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "consulting-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "distribution-management-software": { solution: "erp" }, // the old India page folded in and 301s here: x-default and en only
@@ -90,6 +91,7 @@ const OTHER_PAGES = {
         { title: "Construction ERP software for contractors", href: "/construction-erp-software" },
         { title: "Transport management software for truck operators", href: "/transport-management-software" },
         { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
+        { title: "Steel ERP for rolling mills, foundries and fabricators", href: "/steel-industry-erp-software" },
         { title: "Retail ERP software for shops and chains", href: "/retail-erp-software" },
         { title: "Distribution management software for distributors and wholesalers", href: "/distribution-management-software" },
         { title: "Consulting ERP software for professional services firms", href: "/consulting-erp-software" },
@@ -591,7 +593,6 @@ const FOOD = build("food-manufacturing-software", {
   tagline: "Food manufacturing software, from the weighbridge to the books",
   blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.foodReceipts,
   featuresTitle: "The whole plant on one system",
   features: [
     { icon: "ph-truck", title: "Intake at the gate", body: "A lorry is weighed in loaded and out empty at your weighbridge. A sample is taken at the gate and checked at the bench before the load is accepted." },
@@ -697,7 +698,6 @@ const CONSTRUCTION = build("construction-erp-software", {
   tagline: "Construction ERP software for contractors, from the site store to the books",
   blurb: "One system for what a contractor buys, what sits in each site store, who worked on site and what each project cost, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.constructionIssues,
   featuresTitle: "The money and the people behind every site",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for each site", body: "A site raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -786,7 +786,6 @@ const TRANSPORT = build("transport-management-software", {
   tagline: "A transport management system for operators who run their own trucks",
   blurb: "One system for each trip, each truck and each driver's account, with diesel, upkeep, pay and the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.mileosTrip,
   featuresTitle: "From the truck leaving to the trip settled",
   features: [
     { icon: "ph-truck", title: "Trips from base to base", body: "A trip is opened with the cash handed to the driver and the starting odometer, loads are booked onto it, and it is settled when the truck is back." },
@@ -882,20 +881,19 @@ const sources = (rows: [string, string][]): Block => ({
 });
 
 const AE = build("ae", {
-  title: "ERP and HR Software for the UAE | Svasamm",
+  title: "ERP Software for the UAE: Factories and Trading | Svasamm",
   description: "ERP, HR and payroll software for UAE businesses: VAT at 5% set up during onboarding, e-invoicing and WPS payroll on request. Pricing in AED on request.",
   ld: ["Business software for the UAE", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Arab Emirates, set up for VAT during onboarding, with e-invoicing and WPS on request.", "UAE"],
   name: "Svasamm for the UAE",
   badge: "United Arab Emirates",
-  tagline: "ERP, HR and payroll software for businesses in the UAE",
-  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for UAE VAT, with e-invoicing and the Wage Protection System arranged on request. Pricing in AED on request.",
+  tagline: "ERP software for UAE factories, food makers and traders",
+  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for UAE VAT, with e-invoicing and the Wage Protection System arranged on request. Pricing in AED on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.uaeAgeing,
   featuresTitle: "Set up for the UAE during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "AED and VAT at 5%", body: "Your books, invoices and reports in dirhams, with VAT at the standard 5% on every line and your VAT return figures from the books." },
     { icon: "ph-scales", title: "Corporate Tax", body: "Corporate Tax is 0% on taxable income up to AED 375,000 and 9% above it. Your chart of accounts is set up so the taxable profit can be read from the books." },
-    { icon: "ph-file-text", title: "E-invoicing from 2027", body: "Businesses with revenue of AED 50 million or more go live on 1 January 2027, and the rest on 1 July 2027. We plan with you how your invoices reach your accredited service provider." },
+    { icon: "ph-file-text", title: "E-invoicing from 2027", body: "Businesses with revenue of AED 50 million or more go live on 1 January 2027, and the rest on 1 July 2027. Below AED 50 million, you must appoint your accredited service provider by 31 March 2027. We plan with you how your invoices reach your accredited service provider." },
     { icon: "ph-money", title: "Payroll and WPS", body: "Private-sector wages are paid through the Wage Protection System. Paying salaries through WPS via your bank or exchange house is arranged with a local partner on request." },
     { icon: "ph-calendar", title: "Your working week", body: "The federal government works Monday to Friday, with Saturday and Sunday off. Your own week, shifts and holidays are set up in attendance and payroll." },
     { icon: "ph-headset", title: "Support", body: SUPPORT },
@@ -906,6 +904,11 @@ const AE = build("ae", {
     title: "Running your business software in the UAE",
     sections: [
       p("Who we serve in the UAE", "Small and mid-sized businesses that buy, stock, make or sell, and service firms that bill for their time: traders and distributors in the free zones and on the mainland, manufacturers and food makers, agencies and consultancies. If you run more than about ten people and your books, stores and payroll live in separate tools, Svasamm One brings them into one."),
+      p("For a factory or a workshop in the UAE", "Fabrication shops, food plants, plastics and block makers share one worry: material is bought in one place, used in another, and nobody can say what a job really cost. In Svasamm One the material is received against its order, checked, issued to the job or batch, and joined there by the labour and the outside work. When the goods leave, the stock, the invoice with VAT and the customer's dues move together. The three businesses drawn above are worked step by step on the pages for [steel and fabrication](/steel-industry-erp-software), [food manufacturing](/food-manufacturing-software) and [distribution](/distribution-management-software)."),
+      { type: "table", h: "UAE e-invoicing: the dates for your business", cols: ["Your yearly revenue", "Appoint an accredited service provider by", "Send e-invoices from"], rows: [
+        ["AED 50 million or more", "Already due: ask us if you have not", "1 January 2027"],
+        ["Below AED 50 million", "31 March 2027", "1 July 2027"],
+      ] },
       { type: "list", h: "What we set up for you during onboarding", items: [
         { b: "Currency.", t: "AED as your base currency, with other currencies for import and export." },
         { b: "VAT.", t: "VAT at the 5% standard rate on your invoices and bills, and the figures your return needs." },
@@ -927,6 +930,8 @@ const AE = build("ae", {
   faqs: [
     { q: "Does Svasamm handle UAE VAT?", a: "Yes. VAT at the 5% standard rate is set up on your invoices and bills during onboarding, and the figures for your VAT return come from the books." },
     { q: "Is it ready for UAE e-invoicing?", a: "Sending invoices to the UAE e-invoicing system is arranged with a local partner on request, through your accredited service provider, before your go-live date: 1 January 2027 for revenue of AED 50 million or more, 1 July 2027 for the rest." },
+    { q: "When must a UAE business below AED 50 million be ready for e-invoicing?", a: "It must appoint an accredited service provider by 31 March 2027 and send e-invoices from 1 July 2027, as the Ministry of Finance has published." },
+    { q: "Does it suit a factory in the UAE?", a: "Yes. Material is received, checked and issued to a job or batch, and the labour and outside work are added to it, so you see what each one cost. See the pages for [steel and fabrication](/steel-industry-erp-software) and [food manufacturing](/food-manufacturing-software)." },
     { q: "Can payroll pay salaries through WPS?", a: "Paying salaries through the Wage Protection System, via your bank or exchange house, is arranged with a local partner on request." },
     { q: "Can we work in AED?", a: "Yes. AED is your base currency, and other currencies can be used for imports and exports." },
     { q: "What are your support hours for the UAE?", a: "We agree support hours with you at onboarding, in your time zone." },
@@ -941,10 +946,9 @@ const SA = build("sa", {
   ld: ["Business software for Saudi Arabia", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Saudi Arabia, set up for VAT during onboarding, with ZATCA e-invoicing and GOSI on request.", "Saudi Arabia"],
   name: "Svasamm for Saudi Arabia",
   badge: "Saudi Arabia",
-  tagline: "ERP, HR and payroll software for businesses in Saudi Arabia",
-  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT at 15%, with ZATCA e-invoicing and GOSI arranged on request. Pricing in SAR on request.",
+  tagline: "ERP software for Saudi factories, contractors and traders",
+  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for VAT at 15%, with ZATCA e-invoicing and GOSI arranged on request. Pricing in SAR on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.saudiOrders,
   featuresTitle: "Set up for Saudi Arabia during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "SAR and VAT at 15%", body: "Your books, invoices and reports in riyals, with VAT at 15% on taxable goods and services, the rate since 1 July 2020." },
@@ -960,6 +964,7 @@ const SA = build("sa", {
     title: "Running your business software in Saudi Arabia",
     sections: [
       p("Who we serve in Saudi Arabia", "Small and mid-sized businesses that must invoice through a compliant e-invoicing solution and want their books, stores and payroll in the same place: traders and distributors, manufacturers and food makers, contracting and service firms."),
+      p("For a factory or a contractor in Saudi Arabia", "A plastics or packaging plant wants to know what each batch cost, with its scrap and its power in it. A contractor wants the same for each project, with labour at the site and material that moves between sites. Svasamm One charges material, labour and outside bills to the batch or the project as they happen, so the answer is there while the work is still open. Read more on the pages for [manufacturing](/manufacturing-erp-software) and [construction](/construction-erp-software)."),
       { type: "list", h: "What we set up for you during onboarding", items: [
         { b: "Currency.", t: "SAR as your base currency, with other currencies for imports." },
         { b: "VAT.", t: "VAT at 15% on your invoices and bills, and the figures for your return from the books." },
@@ -979,6 +984,7 @@ const SA = build("sa", {
     ],
   },
   faqs: [
+    { q: "Does it suit a factory or a contractor in Saudi Arabia?", a: "Yes. Material, labour and outside bills are charged to each batch or project as they happen, so you see its cost while it is still open. See the pages for [manufacturing](/manufacturing-erp-software) and [construction](/construction-erp-software)." },
     { q: "Does Svasamm handle Saudi VAT?", a: "Yes. VAT at 15% is set up on your invoices and bills during onboarding, and the figures for your return come from the books." },
     { q: "Does it meet ZATCA e-invoicing?", a: "Invoices are issued from the system. ZATCA e-invoicing for your phase and wave is arranged with a local partner on request. Tell us your integration date." },
     { q: "Does payroll include GOSI?", a: "GOSI contributions are arranged with a local partner on request." },
@@ -995,10 +1001,9 @@ const SG = build("sg", {
   ld: ["Business software for Singapore", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in Singapore, set up for GST during onboarding, with InvoiceNow and CPF on request.", "Singapore"],
   name: "Svasamm for Singapore",
   badge: "Singapore",
-  tagline: "ERP, HR and payroll software for businesses in Singapore",
-  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for GST at 9%, with InvoiceNow and CPF arranged on request. Pricing in SGD on request.",
+  tagline: "ERP software for Singapore makers, food firms and service companies",
+  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for GST at 9%, with InvoiceNow and CPF arranged on request. Pricing in SGD on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.singaporeReceipts,
   featuresTitle: "Set up for Singapore during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "SGD and GST at 9%", body: "Your books and invoices in Singapore dollars, with GST at 9% on standard-rated supplies, the rate since 1 January 2024." },
@@ -1014,6 +1019,7 @@ const SG = build("sg", {
     title: "Running your business software in Singapore",
     sections: [
       p("Who we serve in Singapore", "Small and mid-sized businesses whose books, stock and payroll have outgrown separate tools: traders and distributors, food makers and manufacturers, and service firms that bill for their time."),
+      p("For a maker in Singapore", "Space and people are the two dearest things in a Singapore workshop. That makes two records worth keeping well: what is on the shelf, by place, and what each batch or job took in hours. Svasamm One issues parts and ingredients against the batch, marks what will run short before the line starts, and adds the hours from the attendance your payroll already uses. Read more on the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)."),
       { type: "list", h: "What we set up for you during onboarding", items: [
         { b: "Currency.", t: "SGD as your base currency, with other currencies for trade." },
         { b: "GST.", t: "GST at 9% on standard-rated supplies, and the figures for your return from the books." },
@@ -1032,6 +1038,7 @@ const SG = build("sg", {
     ],
   },
   faqs: [
+    { q: "Does it suit a small factory or a food maker in Singapore?", a: "Yes. Parts and ingredients are issued against each batch, short items are marked before the work starts, and hours come from attendance. See the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)." },
     { q: "Does Svasamm handle Singapore GST?", a: "Yes. GST at 9% is set up on standard-rated supplies during onboarding, and the figures for your return come from the books." },
     { q: "Does it work with InvoiceNow?", a: "Sending your invoices to the InvoiceNow network is arranged with a local partner on request, for the phase that applies to your business." },
     { q: "Does payroll calculate CPF?", a: "CPF by age band for Citizens and Permanent Residents is arranged with a local partner on request." },
@@ -1048,10 +1055,9 @@ const UK = build("uk", {
   ld: ["Business software for the United Kingdom", "Enterprise Resource Planning Software", "ERP, HR and payroll software for businesses in the United Kingdom, set up for VAT during onboarding, with Making Tax Digital and PAYE on request.", "United Kingdom"],
   name: "Svasamm for the UK",
   badge: "United Kingdom",
-  tagline: "ERP, HR and payroll software for businesses in the UK",
-  blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT, with Making Tax Digital and PAYE arranged on request. Pricing in GBP on request.",
+  tagline: "ERP software for UK workshops, food makers and contractors",
+  blurb: "Purchase, stores, production, sales, accounts, HR and payroll on one system, set up during onboarding for VAT, with Making Tax Digital and PAYE arranged on request. Pricing in GBP on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.ukStock,
   featuresTitle: "Set up for the UK during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "GBP and VAT", body: "Your books and invoices in pounds, with VAT at the standard 20%, the reduced 5% and the zero rate where each applies." },
@@ -1067,6 +1073,7 @@ const UK = build("uk", {
     title: "Running your business software in the UK",
     sections: [
       p("Who we serve in the UK", "Small and mid-sized businesses that buy, stock, make or sell, and want their books, stores and payroll in one system: manufacturers and food makers, wholesalers and distributors, and service firms."),
+      p("For a workshop or a food maker in the UK", "Most small UK manufacturers run on a good accounts package and a wall of spreadsheets. The accounts are right, and nobody knows whether last month's big job made money. Svasamm One keeps the job or batch and the books in one place: bar, flour or board is issued to the job, hours and outside work join it, and the invoice sits beside the cost. Read more on the pages for [manufacturing](/manufacturing-erp-software), [food manufacturing](/food-manufacturing-software) and [construction](/construction-erp-software)."),
       { type: "list", h: "What we set up for you during onboarding", items: [
         { b: "Currency.", t: "GBP as your base currency, with other currencies for import and export." },
         { b: "VAT.", t: "The standard 20%, reduced 5% and zero rates on your invoices and bills." },
@@ -1083,6 +1090,7 @@ const UK = build("uk", {
     ],
   },
   faqs: [
+    { q: "Does it suit a small manufacturer in the UK?", a: "Yes. Material, hours and outside work are added to each job or batch, and the invoice sits beside the cost. See the pages for [manufacturing](/manufacturing-erp-software) and [food manufacturing](/food-manufacturing-software)." },
     { q: "Does Svasamm handle UK VAT?", a: "Yes. The standard, reduced and zero rates are set up on your invoices and bills during onboarding." },
     { q: "Is it ready for Making Tax Digital?", a: "Your VAT records are kept digitally in the books from the first invoice. Filing your VAT return through Making Tax Digital is arranged with a local partner on request." },
     { q: "Does payroll work with PAYE real-time reporting?", a: "The Full Payment Submission HMRC expects on or before payday is arranged with a local partner on request." },
@@ -1117,7 +1125,6 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   tagline: "Manufacturing ERP software for factories, foundries and workshops",
   blurb: "One system for what a factory buys, what sits in its stores, who worked which shift and what each job or batch cost, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.factoryBatches,
   featuresTitle: "The money and the people behind every job and batch",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase of raw material and consumables", body: "The shop floor raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1137,6 +1144,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
         heading: "Specific pages", icon: "ph-factory", links: [
           { title: "ERP for manufacturing businesses (India)", href: "/pages/erp-for-manufacturing.html" },
           { title: "Payroll and attendance for factories and workshops", href: "/pages/hrms-for-manufacturing.html" },
+          { title: "Steel: rolling mills, foundries and fabrication shops", href: "/steel-industry-erp-software" },
           { title: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
           { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
           { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
@@ -1159,9 +1167,9 @@ const MANUFACTURING = build("manufacturing-erp-software", {
         ["Payroll", "Salaries for your staff and pay for contract labour, with payslips, set up for your country.", "Set up for your country during onboarding"],
         ["Your jobs, orders or batches as cost centres", "A cost centre for each job, order or batch, and the purchases and issues charged to it.", "Set up for your plant during onboarding"],
       ] },
-      p("Steel and metals: rolling, fabrication and foundries", "A rolling mill, a foundry and a fabricator spend most of their money on a few things: scrap, billets or plate, alloys, electrodes, gas, refractories and tools. Svasamm One runs that purchase and store. Raw material and consumables come in against a purchase order, sit in the store at moving-average cost, and are issued to the cost centre of the heat, the order or the job. Spares are issued to the machine that used them, and each machine is in the fixed assets register. Shifts and overtime come from the punches, and payroll reads the same attendance. The books follow all of it. It does not draw, detail or design steel, and it does not run the furnace or the rolling line. Where you want those, keep the tool made for them beside Svasamm One."),
+      p("Steel and metals: rolling, fabrication and foundries", "A rolling mill, a foundry and a fabricator spend most of their money on a few things: scrap, billets or plate, alloys, electrodes, gas, refractories and tools. Svasamm One runs that purchase and store. Raw material and consumables come in against a purchase order, sit in the store at moving-average cost, and are issued to the cost centre of the heat, the order or the job. Spares are issued to the machine that used them, and each machine is in the fixed assets register. Shifts and overtime come from the punches, and payroll reads the same attendance. The books follow all of it. It does not draw, detail or design steel, and it does not run the furnace or the rolling line. Where you want those, keep the tool made for them beside Svasamm One. The [steel industry page](/steel-industry-erp-software) follows each of the three step by step."),
       p("Engineering workshops and fabrication", "A workshop works to the customer's order: a job comes in, material is bought or drawn from stock, the work is done over several shifts, and the job is invoiced. In Svasamm One each job can be a cost centre, so the material bought for it and issued to it is on one line of the report. The store holds consumables and tools by place. Attendance is by shift, so overtime for a rush job is worked out from the punches, and the same days go to payroll. The invoice carries your country's tax on every line, and the books show the profit of the month."),
-      p("Production planning, and where Svasamm stops", "Svasamm One keeps your work centres, the steps each product goes through, and a recipe of what goes in and what should come out. From your monthly targets it can propose batches that fit the shifts you have, and a person accepts each one. A batch then carries its material, power and labour, so you see what it cost. Your recipes and steps are set up for your plant during onboarding. It does not read machines, and it does not draw parts: a factory that needs machine data capture or CAD keeps the tool made for that."),
+      p("Production planning software, and where Svasamm stops", "Svasamm One keeps your work centres, the steps each product goes through, and a recipe of what goes in and what should come out. From your monthly targets it can propose batches that fit the shifts you have, and a person accepts each one. A batch then carries its material, power and labour, so you see what it cost. Your recipes and steps are set up for your plant during onboarding. It does not read machines, and it does not draw parts: a factory that needs machine data capture or CAD keeps the tool made for that."),
       p("Specific pages", "Under this page are the more specific ones. [Food manufacturing software and FMCG](/food-manufacturing-software) covers grain and rice mills, flour, packaged food and the batch stages. In India, read the [ERP for manufacturing page](/pages/erp-for-manufacturing.html) and the page on [payroll and attendance for factories and workshops](/pages/hrms-for-manufacturing.html). For attendance and payroll on their own, see [HRMS software](/hrms-software)."),
       p("How onboarding works for your country", ONBOARDING_NOTE + " For a factory, we set up your stores, your materials and suppliers, your shifts and your staff and labour, your jobs or batches as cost centres, and your opening stock and balances."),
       { type: "table", h: "What is set up for your country during onboarding", cols: ["Setting", "What we set up with you", "Why it differs by country"], rows: [
@@ -1200,6 +1208,97 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   cta: { title: "Get manufacturing ERP pricing in your currency", body: "Tell us what you make, how many stores you run and how many people work the shifts. We reply with a quotation and the date we can start.", primary: "Get quote", secondary: "Book a demo" },
 });
 
+// The steel industry page (Mithun, 31 Dec 2026, svasamm#156: "Steel and metal ... shall load the page"). Slug and search words:
+// docs/overseas/hub-keywords.md §3. ⛔ No CAD, detailing, furnace control or heat chemistry claim: the page says so plainly.
+const STEEL = build("steel-industry-erp-software", {
+  title: "ERP for the Steel Industry: Mill, Foundry, Fabrication",
+  description: "ERP for the steel industry: follow billets, heats and jobs through a rolling mill, a foundry or a fabrication shop, with scrap, yield and cost in the books.",
+  ld: ["ERP for the steel industry", "Manufacturing ERP Software", "One system for rolling mills, foundries and fabrication shops: steel and scrap in the store, heats and jobs with their cost, job work, dispatch, shifts, payroll and the books.", "Steel industry ERP software"],
+  name: "Steel industry ERP software",
+  badge: "Steel and metals · for any country",
+  tagline: "ERP for steel: rolling mills, foundries and fabricators",
+  blurb: "Follow the steel from the lorry that brings it to the lorry that takes it away. What went in, what became scrap, what came out good, and what each heat or job cost.",
+  ctaPrimary: "Get quote",
+  featuresTitle: "Every department of a steel business",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase of scrap, billets and plate", body: "An order for every load, received by weight against it. The supplier's bill is matched to the order and the goods before it is paid, and each supplier is rated from what it delivered." },
+    { icon: "ph-shield-check", title: "Quality at the gate and on the floor", body: "Material is checked when it arrives, and only the accepted quantity comes into stock. Checks on a heat or a batch are kept with it." },
+    { icon: "ph-warehouse", title: "Stores for steel, electrodes and spares", body: "Raw steel, alloys, electrodes, gas, rolls and refractories by place, at what they cost. Spares are issued to the machine that used them." },
+    { icon: "ph-flow-arrow", title: "Heats, batches and yield", body: "Each heat or rolling batch carries its material, power and labour. Good output and scrap are weighed against what went in, and scrap goes back to stock at a value." },
+    { icon: "ph-package", title: "Dispatch and goods sent for job work", body: "Steel sent out for machining or galvanising stays on one list until it comes back. A load that leaves takes its stock and its invoice with it." },
+    { icon: "ph-clock", title: "Shifts, overtime and contract labour", body: "Workers punch from a machine or a phone. Overtime follows the punches and payroll reads the same days, with your country's rules set up during onboarding." },
+    { icon: "ph-book-open", title: "The books underneath", body: "Every receipt, issue, batch, bill and salary posts to the books as it happens, with the cost of each heat, order or job." },
+    { icon: "ph-receipt", title: "Sales and customers' credit", body: "Set how much each customer may owe. A sale that would cross it is stopped until somebody you name lets it through." },
+  ],
+  builtFor: ["Rolling mills making bars, angles and flats", "Iron, steel and alloy foundries", "Structural and sheet-metal fabricators", "Forging, wire and tube units", "Steel traders with a yard"],
+  resources: {
+    title: "Guides and more pages",
+    intro: "Svasamm's guides to purchase, stock and factory attendance, and the other Svasamm pages for businesses in any country.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      {
+        heading: "For a steel business", icon: "ph-stack", links: [
+          { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
+          { title: "Payroll and attendance for factories and workshops", href: "/pages/hrms-for-manufacturing.html" },
+          { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
+          { title: "Physical verification of stock: process and report format", href: "/pages/physical-stock-verification.html" },
+          { title: "Vendor rating: methods, formula and format", href: "/pages/vendor-rating-method.html" },
+        ],
+      },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing ERP for a steel business",
+    sections: [
+      p("What ERP has to do in the steel industry", "Steel is sold by weight, and weight is lost at every step. A little burns off as scale, a little is cropped, a little is rejected. The margin on a tonne is thin, so the owner's question is always the same: of the steel I paid for, how much did I sell, and what did it cost me to get there? ERP for the steel industry answers it by weighing what goes into each heat, batch or job, weighing what comes out, and putting the material, the power, the people and the outside work beside it."),
+      { type: "table", h: "Rolling mill, foundry and fabrication shop: what differs", cols: ["", "Rolling mill", "Foundry", "Fabrication shop"], rows: [
+        ["Buys", "Billets, blooms or ingots", "Scrap, pig iron, alloys, sand", "Plate, beams, pipe and sheet"],
+        ["Works by", "The rolling batch, by size", "The heat", "The customer's job"],
+        ["Loses weight to", "Scale, crop ends, jammed bars", "Melting loss, runners and risers, rejects", "Offcuts, drilling and trimming"],
+        ["Spends most on, after steel", "Fuel, power and rolls", "Power, alloys and linings", "Labour, electrodes, gas and paint"],
+        ["Sends outside", "Straightening, testing", "Machining, heat treatment", "Galvanising, machining, blasting"],
+        ["Must know every day", "Yield, by size", "Good castings from each heat", "Cost so far against the job's price"],
+      ] },
+      p("How a rolling mill runs, and what to record", "Billets come in by weight and are read against the mill certificate. The furnace soaks them, and a skin of scale burns off. The stands roll them down pair by pair, the ends are cropped and a jammed bar becomes scrap. The bars cool, are cut, tested, bundled and stacked by size. Record the billets and fuel issued, the good bars, the crop ends and the scrap for every batch. The scale is what is left over: when it grows, look at the furnace first."),
+      p("How a foundry runs, and what to record", "The charge is made up from scrap, pig iron, returns and alloys, to a recipe. The furnace melts it, a sample is tested, and alloy is added until the grade is right. The metal is poured into sand moulds, the castings cool, and the runners and risers are cut off to be melted again. Record the charge, the metal poured, the returns, the rejects and the good castings of every heat. Returns are not waste. They are stock with a value, and a heat that gives too many of them is a design or a pouring problem you can now see."),
+      p("How a fabrication shop runs, and what to record", "The job begins with a drawing and a list of steel. Plate and sections are bought for the job or drawn from stock, cut, bent, drilled, fitted, welded, blasted and painted, then sent to site in the order the site needs them. Record the steel issued to the job, the usable offcuts that came back, the electrodes, gas and paint, the hours, and the bill for whatever was done outside. Most jobs that lose money lose it in the last three."),
+      { type: "table", h: "The figures a steel owner watches, and how to work them out", cols: ["Figure", "How to work it out", "What a change tells you"], rows: [
+        ["Rolling yield", "Good bars ÷ billets charged × 100", "A fall means more scale, more cropping or more jammed bars."],
+        ["Melting loss", "(Charge − metal melted) ÷ charge × 100", "A rise points to dirty or rusted scrap, or a heat held too long."],
+        ["Casting yield", "Good castings ÷ metal poured × 100", "A fall means more rejects, or runners and risers that are too heavy."],
+        ["Power for each tonne", "Units of power used ÷ tonnes made", "Rises with half-filled furnaces and waiting time."],
+        ["Offcut share", "Steel cut away ÷ steel issued × 100", "Shows whether parts are laid out well on the plate."],
+        ["Cost of the job", "Steel + consumables + labour + outside work", "Beside the job's price, while the job is still open."],
+      ] },
+      p("Scrap is stock, not waste", "Crop ends, runners, rejected castings and offcuts all have a price. When they are not weighed, two things happen: the cost of good steel looks lower than it is, and scrap leaves the yard without a bill. In Svasamm One scrap comes back into the store at the value you give it, reduces the cost of the batch it came from, and leaves only by an issue or an invoice."),
+      p("What Svasamm One does not do for a steel plant", "It does not draw, detail or nest steel, and it does not read or control a furnace, a spectrometer or a rolling line. Results are entered by a person. If you need steel design, detailing or cutting-layout software, keep the tool made for it, and let Svasamm One carry the purchase, the stores, the cost, the people and the books beside it."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a steel business, we set up your grades, sizes and scrap, your stores and yard, the steps your steel goes through, your outside processors, your shifts and labour, and your opening stock and balances."),
+      p("In India", "Indian steel units get the same system with GST on every invoice and purchase line as standard, job-work challans for goods sent outside, and PF, ESI, professional tax and TDS in payroll. Read the pages on [ERP for manufacturing businesses](/pages/erp-for-manufacturing.html) and [payroll and attendance for factories](/pages/hrms-for-manufacturing.html)."),
+      { type: "list", h: "What to ask in any steel ERP demo", items: [
+        "Receive a load that weighs less than the supplier's bill. Which weight is paid?",
+        "Run one heat or one rolling batch. Do the good output, the scrap and the loss add up to what was charged?",
+        "Send ten castings out for machining and take eight back. Where are the other two?",
+        "Issue electrodes to a job. Is the job's cost higher a minute later?",
+        "Sell to a customer who is past the credit limit. What happens?",
+        "Ask plainly what the software does not do, and which of your own tools stay.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is ERP for the steel industry?", a: "It is one system for a steel business's purchase, stores, heats or jobs, scrap, dispatch, people and books. Steel is weighed into each batch and out of it, so the owner sees the yield and the cost of what was made." },
+    { q: "Does it suit a rolling mill, a foundry and a fabrication shop?", a: "Yes. A rolling mill works by batch, a foundry by heat and a fabricator by job, and Svasamm One keeps the material, power, labour and scrap for each. Your own steps are set up during onboarding." },
+    { q: "How is rolling yield worked out?", a: "Divide the weight of good bars by the weight of billets charged and multiply by 100. For example, 19,100 kg of good bars from 20,000 kg of billets is a yield of 95.5%." },
+    { q: "How does it treat scrap and returns?", a: "As stock with a value. Crop ends, runners, rejects and offcuts are weighed back into the store, and their value lowers the cost of the batch they came from." },
+    { q: "Can it follow material sent out for machining or galvanising?", a: "Yes. What went out for job work and what came back is on one list, with what is still outside and with whom." },
+    { q: "Does it do steel design, detailing or furnace control?", a: "No. It does not draw or detail steel, plan cutting layouts, or read a furnace, a spectrometer or a rolling line. Test results are entered by a person." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian steel units get GST on every invoice and purchase line as standard, and PF, ESI, professional tax and TDS in payroll. Read the [India page on ERP for manufacturing](/pages/erp-for-manufacturing.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Svasamm One is one app for any country, set up for your currency, tax and payroll during onboarding. Pricing in your currency on request, with a quotation after you tell us your country and team size." },
+  ],
+  cta: { title: "Show us one heat, one batch or one job", body: "Tell us what you make and what you weigh today. We walk it through Svasamm One with you, and reply with a quotation in your currency.", primary: "Get quote", secondary: "Book a demo" },
+});
+
 const RETAIL = build("retail-erp-software", {
   title: "Retail ERP Software for Shops and Chains | Svasamm",
   description: "Retail ERP software for shops and chains with a billing counter: purchase and stores across shops and a warehouse, transfers, counts, payroll and the books.",
@@ -1209,7 +1308,6 @@ const RETAIL = build("retail-erp-software", {
   tagline: "Retail ERP software for shops and chains, behind the counter",
   blurb: "One system for what a retailer buys, what sits in each shop and the warehouse, who worked which shift and the books, beside the billing counter you already use.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.retailTransfers,
   featuresTitle: "Everything behind the billing counter",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every shop", body: "A shop raises an indent, the head office turns it into a purchase order, and the warehouse or shop receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1305,7 +1403,6 @@ const DISTRIBUTION = build("distribution-management-software", {
   tagline: "Distribution management software for distributors, wholesalers and the brands behind them",
   blurb: "One system for what a distributor buys, what sits in each godown, what each customer owes and the books, and for a brand, what it has sold to each distributor.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.distributionStock,
   featuresTitle: "Buying, stock, invoices and what customers owe, in one system",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase from suppliers", body: "An indent becomes a purchase order, and the godown receives against it. The supplier's bill is matched to the order and the receipt before it is paid. Each supplier is rated from what it delivered." },
@@ -1404,7 +1501,6 @@ const HEALTHCARE = build("healthcare-erp-software", {
   tagline: "Healthcare ERP software for hospitals and clinics",
   blurb: "One system for what a hospital or clinic buys, what sits in its stores, who works which shift and the books. For patients, beds and appointments, you want Lucoze.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.hospitalReorder,
   featuresTitle: "The back office of a hospital or clinic",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every department", body: "A ward or department raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1469,7 +1565,6 @@ const CONSULTING = build("consulting-erp-software", {
   tagline: "ERP software for consulting and professional services firms",
   blurb: "One system for what a professional services firm bills, who owes it money, what each team and client costs and what the staff are paid, with timesheets and projects beside it.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.consultingBudgets,
   featuresTitle: "Billing, receivables and cost by team, in one system",
   features: [
     { icon: "ph-receipt", title: "Invoices with tax on every line", body: "An invoice carries your country's tax on every line once it is set up for you, and posts to the books as it is issued. Credit notes correct it." },
@@ -1559,6 +1654,7 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "retail-erp-software": RETAIL,
   "distribution-management-software": DISTRIBUTION,
   "consulting-erp-software": CONSULTING,
+  "steel-industry-erp-software": STEEL,
   "healthcare-erp-software": HEALTHCARE,
   ae: AE,
   sa: SA,

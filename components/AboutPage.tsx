@@ -22,7 +22,7 @@ export default function AboutPage() {
     <>
       <section className="pp-hero-wash">
         <div className="sv-wrap" style={{ padding: "22px 24px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--sv-mono)", fontSize: 12, color: "var(--sv-ink-3)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, color: "var(--sv-ink-3)" }}>
             <Link href="/" style={{ color: "var(--sv-ink-3)" }}>Home</Link>
             <Icon name="ph-caret-right" size={11} />
             <span style={{ color: "var(--sv-ink-2)" }}>About</span>
@@ -30,42 +30,42 @@ export default function AboutPage() {
         </div>
         <div className="sv-wrap sv-top" style={{ padding: "44px 24px 56px" }}><div>
           <h1 style={{ margin: "0 0 18px", maxWidth: "16ch" }}>Factory software, built where the work happens</h1>
-          <p style={{ fontFamily: "var(--sv-mono)", fontSize: 13, color: "var(--sv-ink-3)", margin: 0 }}>Svasamm Research Pvt Ltd · Founded 2024 · Konnagar, West Bengal</p>
+          <p style={{ fontSize: 15, color: "var(--sv-ink-3)", margin: 0 }}>Svasamm Research Pvt Ltd · Founded 2024 · Konnagar, West Bengal</p>
           </div><Spot id="production" />
         </div>
       </section>
 
       <section style={{ padding: "48px 0 8px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <p style={{ fontSize: 18, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 16px" }}>Svasamm Research Pvt Ltd is a software company based in Nabagram, Konnagar, in Hooghly, West Bengal. We build Svasamm One, one system for the whole factory: purchase, stores, quality, production, sales, accounts and people, joined so that one entry reaches every department. Millingo is our brand for rice, flour, dal, oil and poha mills. We serve businesses in India and abroad, with each client&apos;s currency, tax and payroll set up during onboarding.</p>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 14px" }}>Founded in April 2024 by Mithun K. Singh, Svasamm grew out of close work with businesses whose real processes never fit off-the-shelf software — rice mills running government custom-milling cycles, hospitals and clinics, and manufacturers selling through distributor networks. That is why our flagship products are vertical: <Link href={toRoute("Millingo.dc.html")} className="pp-link" style={{ color: "var(--sv-brand)" }}>Millingo</Link> for rice mills, <a href="https://lucoze.com" target="_blank" rel="noopener" className="pp-link" style={{ color: "var(--sv-brand)" }}>Lucoze</a> for healthcare, and a <Link href={toRoute("DMS.dc.html")} className="pp-link" style={{ color: "var(--sv-brand)" }}>distributor management system</Link> for OEM channels — alongside the platform modules every operation needs: Svasamm People for HR and payroll, ERP, CRM and service desk.</p>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 8px" }}>Being rooted in West Bengal means we understand state-specific procurement and compliance first-hand — from e-Paddy and CMR obligations across the eastern belt to Indian GST — and we deploy pan-India and for global teams, on our infrastructure or yours.</p>
+        <div className="sv-wrap ab" style={{ maxWidth: 980 }}>
+          <p className="gd-lead">Svasamm Research Pvt Ltd is a software company based in Nabagram, Konnagar, in Hooghly, West Bengal. We build Svasamm One, one system for the whole factory: purchase, stores, quality, production, sales, accounts and people, joined so that one entry reaches every department. Millingo is our brand for rice, flour, dal, oil and poha mills. We serve businesses in India and abroad, with each client&apos;s currency, tax and payroll set up during onboarding.</p>
+          <p>Founded in April 2024 by Mithun K. Singh, Svasamm grew out of close work with businesses whose real processes never fit off-the-shelf software — rice mills running government custom-milling cycles, hospitals and clinics, and manufacturers selling through distributor networks. That is why our flagship products are vertical: <Link href={toRoute("Millingo.dc.html")} className="pp-link" style={{ color: "var(--sv-brand)" }}>Millingo</Link> for rice mills, <a href="https://lucoze.com" target="_blank" rel="noopener" className="pp-link" style={{ color: "var(--sv-brand)" }}>Lucoze</a> for healthcare, and a <Link href={toRoute("DMS.dc.html")} className="pp-link" style={{ color: "var(--sv-brand)" }}>distributor management system</Link> for OEM channels — alongside the platform modules every operation needs: Svasamm People for HR and payroll, ERP, CRM and service desk.</p>
+          <p>Being rooted in West Bengal means we understand state-specific procurement and compliance first-hand — from e-Paddy and CMR obligations across the eastern belt to Indian GST — and we deploy pan-India and for global teams, on our infrastructure or yours.</p>
         </div>
       </section>
 
-      <section style={{ padding: "24px 0 8px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <h2 style={{ fontSize: 36, margin: "0 0 14px" }}>One platform, a product for each kind of work</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 14px" }}>
+      <section style={{ padding: "44px 0 8px" }}>
+        <div className="sv-wrap ab" style={{ maxWidth: 980 }}>
+          <h2 style={{ margin: "0 0 14px" }}>One platform, a product for each kind of work</h2>
+          <p>
             Our products share one platform, Svasamm One: one login, one set of records for people, parties and documents, and one set of books underneath. A rice mill, a CA firm and a hospital each get a product made for how they work, and none of them has to keep a second package beside it.
           </p>
-          <ul style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 14px", paddingLeft: 22 }}>
+          <ul className="ab-list">
             <li><Link href={MILLINGO}>Millingo</Link> for rice mills: paddy and custom milling, yield and recovery, by-products and government obligations such as CMR.</li>
             <li><a href={T4SUITE}>T4Suite</a> for CA and compliance firms: clients, jobs, deadlines, time and billing.</li>
             <li><Link href={PEOPLE}>Svasamm People</Link> for payroll and attendance: punches, shifts, leave, PF, ESI, professional tax and TDS.</li>
             <li><Link href={ERP}>ERP</Link> for traders, manufacturers and services firms: the books, GST, stock and purchase.</li>
             <li>CRM, a document management and dealer system, and a service desk for teams that need them on the same platform.</li>
           </ul>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 8px" }}>
+          <p>
             Every product is built for the Indian rules it will meet: GST, TDS, PF, ESI and professional tax, and the procurement and custom-milling cycles of the states we work in. Where a rule differs by state or season, it is set for your state during onboarding, never fixed in the software.
           </p>
         </div>
       </section>
 
-      <section style={{ padding: "24px 0 8px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <h2 style={{ fontSize: 36, margin: "0 0 14px" }}>We walk your floor before we set anything up</h2>
-          <ol style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 14px", paddingLeft: 22 }}>
+      <section style={{ padding: "44px 0 8px" }}>
+        <div className="sv-wrap ab" style={{ maxWidth: 980 }}>
+          <h2 style={{ margin: "0 0 14px" }}>We walk your floor before we set anything up</h2>
+          <ol className="ab-steps">
             <li><strong>Walk it.</strong> We spend time at your gate, stores, office or counter, and write down how work and money actually move.</li>
             <li><strong>Load your masters.</strong> Items, parties, staff and opening balances, cleaned and imported from your spreadsheets or your current books.</li>
             <li><strong>Run a month in parallel.</strong> You see the same month in both systems before you switch.</li>
@@ -75,26 +75,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section style={{ padding: "24px 0 8px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <h2 style={{ fontSize: 36, margin: "0 0 14px" }}>We say plainly what the software does</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 8px" }}>
+      <section style={{ padding: "44px 0 8px" }}>
+        <div className="sv-wrap ab" style={{ maxWidth: 980 }}>
+          <h2 style={{ margin: "0 0 14px" }}>We say plainly what the software does</h2>
+          <p>
             We are a small company and we do not publish figures we cannot back, such as client counts or promised savings. A feature is described as working only when it works. Our pricing for T4Suite is on the <Link href="/pricing">pricing page</Link>; for other products we quote after we have seen what you run. Our <Link href="/privacy">privacy policy</Link>, <Link href="/terms">terms</Link> and <Link href="/refund-policy">refund policy</Link> say what happens to your data and your money in plain words.
           </p>
         </div>
       </section>
 
       <section style={{ padding: "24px 0 24px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 820 }}>
-          <h2 style={{ fontSize: 36, margin: "0 0 20px" }}>How we build</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 18 }}>
+        <div className="sv-wrap ab" style={{ maxWidth: 980 }}>
+          <h2 style={{ margin: "0 0 20px" }}>How we build</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 18 }} className="tint">
             {VALUES.map((v) => (
               <div key={v.title} className="sv-card" style={{ padding: 24 }}>
                 <span className="sv-chip">
                   <Icon name={v.icon} size={22} />
                 </span>
-                <h3 style={{ fontSize: 17, margin: "16px 0 7px" }}>{v.title}</h3>
-                <p className="sv-muted" style={{ fontSize: 14, lineHeight: 1.55, margin: 0 }}>{v.body}</p>
+                <h3 style={{ fontSize: 18.5, margin: "16px 0 7px" }}>{v.title}</h3>
+                <p className="sv-muted" style={{ fontSize: 16, lineHeight: 1.55, margin: 0 }}>{v.body}</p>
               </div>
             ))}
           </div>

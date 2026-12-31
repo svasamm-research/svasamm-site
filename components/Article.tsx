@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
+import ProcessLine from "./ProcessLine";
+import { GUIDE_PLANT } from "@/lib/processes";
+import GuideToc from "./GuideToc";
 import FaqAccordion from "./FaqAccordion";
 import { toRoute } from "@/lib/routes";
 import Cover from "./Cover";
-import { HERO_SLUGS } from "@/lib/heroes";
-import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
 import { MILLINGO_TOUR, BUSINESS, ONE, GUIDE_SCREEN } from "@/lib/site";
 import { FOOD_GUIDE_SLUGS } from "@/lib/food-articles";
@@ -39,120 +40,50 @@ function ListRow({ it }: { it: ListItem }) {
   const b = typeof it === "string" ? "" : (it.b ?? "");
   const t = typeof it === "string" ? it : (it.t ?? "");
   return (
-    <li
-      style={{
-        display: "flex",
-        gap: 11,
-        fontSize: 16,
-        lineHeight: 1.65,
-        color: "var(--sv-ink-2)",
-      }}
-    >
-      <Icon
-        name="ph-check"
-        size={16}
-        style={{ color: "var(--sv-teal)", flex: "none", marginTop: 4 }}
-      />
-      <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
-        {b && (
-          <span style={{ fontWeight: 600, color: "var(--sv-ink)" }}>{b} </span>
-        )}
-        {rich(t)}
-      </span>
+    <li>
+      <Icon name="ph-check" size={18} />
+      <span>{b && <b>{b} </b>}{rich(t)}</span>
     </li>
   );
 }
 
+// One block of a guide. The look is .gd-* in app/theme.css.
 export function BlockView({ b }: { b: Block }) {
-  const heading = b.h ? (
-    <h2 id={anchor(b.h)} style={{ fontSize: 27, margin: "40px 0 14px", scrollMarginTop: 90 }}>{b.h}</h2>
-  ) : null;
-  let body: React.ReactNode = null;
-  if (b.type === "p") {
-    body = (
-      <p
-        style={{
-          fontSize: 16.5,
-          lineHeight: 1.72,
-          color: "var(--sv-ink-2)",
-          margin: "0 0 16px",
-        }}
-      >
-        {rich(b.text)}
-      </p>
-    );
-  } else if (b.type === "note") {
-    body = (
-      <div
-        style={{
-          borderLeft: "3px solid var(--sv-brand)",
-          background: "var(--sv-brand-50)",
-          padding: "16px 20px",
-          borderRadius: "0 var(--sv-r) var(--sv-r) 0",
-          margin: "0 0 18px",
-          fontSize: 15.5,
-          lineHeight: 1.65,
-          color: "var(--sv-ink)",
-        }}
-      >
-        {rich(b.text)}
-      </div>
-    );
-  } else if (b.type === "list") {
-    body = (
-      <ul
-        style={{
-          margin: "0 0 18px",
-          padding: 0,
-          listStyle: "none",
-          display: "flex",
-          flexDirection: "column",
-          gap: 11,
-        }}
-      >
-        {b.items.map((it, i) => (
-          <ListRow key={i} it={it} />
-        ))}
-      </ul>
-    );
-  } else if (b.type === "table") {
-    body = (
-      <div
-        className="sv-card"
-        style={{ overflowX: "auto", margin: "0 0 20px", padding: "6px 8px" }}
-      >
-        <table className="sv-table">
-          <thead>
-            <tr>
-              {b.cols.map((c, i) => (
-                <th key={i}>{c}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {b.rows.map((r, i) => (
-              <tr key={i}>
-                {r.map((c, j) =>
-                  j === 0 ? (
-                    <th key={j} scope="row">{rich(c)}</th>
-                  ) : (
-                    <td key={j} style={{ fontSize: 14.5, color: "var(--sv-ink-2)", lineHeight: 1.55 }}>
-                      {rich(c)}
-                    </td>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  }
   return (
     <>
-      {heading}
-      {body}
+      {b.h && <h2 id={anchor(b.h)} className="gd-h">{b.h}</h2>}
+      {b.type === "p" && <p>{rich(b.text)}</p>}
+      {b.type === "note" && <div className="gd-note">{rich(b.text)}</div>}
+      {b.type === "list" && <ul className="gd-list">{b.items.map((it, i) => <ListRow key={i} it={it} />)}</ul>}
+      {b.type === "table" && (
+        <div className="sv-card gd-table">
+          <table className="sv-table">
+            <thead><tr>{b.cols.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+            <tbody>
+              {b.rows.map((r, i) => (
+                <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{rich(c)}</th> : <td key={j}>{rich(c)}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
+  );
+}
+
+/** A guide's text with its contents beside it: the same reading page on a guide, a product and an industry. */
+export function Reading({ sections, title, lead, children, after }: { sections: Block[]; title: string; lead?: React.ReactNode; children?: React.ReactNode; after?: (b: Block) => React.ReactNode }) {
+  const items = sections.map((b) => b.h).filter((h): h is string => !!h).map((h) => ({ id: anchor(h), h }));
+  const toc = items.length >= 3;
+  return (
+    <div className={`sv-wrap gd${toc ? "" : " gd-one"}`}>
+      {toc && <GuideToc items={items} title={title} />}
+      <div className="gd-body">
+        {lead}
+        {sections.map((b, i) => <Fragment key={i}><BlockView b={b} />{after?.(b)}</Fragment>)}
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -175,7 +106,6 @@ function crumbsFrom(jsonLd: object[]): Crumb[] {
 // flat FAQ accordion. Server-rendered except the FAQ island. SEO/JSON-LD live on the route.
 export default function ArticleView({ article: a }: { article: Article }) {
   const crumbs = crumbsFrom(a.jsonLd);
-  const hasHero = HERO_SLUGS.has(a.slug);
   const one = ONE[a.parentProduct];
   const moment = PRODUCT_MOMENTS[a.slug];
   // A Millingo guide asks for the demo first and says what the product page shows (WS-18).
@@ -184,7 +114,6 @@ export default function ArticleView({ article: a }: { article: Article }) {
   // A guide whose parent is not a Svasamm One tile (the purchase guides sit under the ERP) still
   // shows the screen GUIDE_SCREEN names for it.
   const screen = GUIDE_SCREEN[a.slug] ?? (one && (one.page ?? one.card));
-  const contents = a.sections.map((b) => (b as { h?: string }).h).filter((h): h is string => !!h);
   const next = relatedCards(a);
   return (
     <div>
@@ -199,7 +128,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
               display: "flex",
               alignItems: "center",
               gap: 7,
-              fontSize: 13.5,
+              fontSize: 15.5,
               color: "var(--sv-ink-3)",
               flexWrap: "wrap",
             }}
@@ -231,21 +160,20 @@ export default function ArticleView({ article: a }: { article: Article }) {
           </div>
         </div>
         <div
-          className={hasHero ? "sv-wrap pp-hero" : "sv-wrap sv-top"}
+          className={"sv-wrap sv-top"}
           style={{ padding: "44px 24px 60px" }}
         >
           {/* No photo: the copy takes the reading width. 40ch with a 20ch title squeezed a
               long title into four lines on the left half of an empty hero (8 Oct 2026). */}
-          <div style={hasHero ? undefined : { maxWidth: 820 }}>
-            <h1 style={{ fontSize: "clamp(32px, 4.2vw, 56px)", maxWidth: hasHero ? "20ch" : "32ch", margin: "0 0 16px" }}>
+          <div style={{ maxWidth: 860 }}>
+            <h1 style={{ fontSize: "clamp(34px, 4.6vw, 62px)", maxWidth: "24ch", margin: "0 0 16px" }}>
               {a.title}
             </h1>
             <p
               style={{
-                fontSize: 14.5,
+                fontSize: 16,
                 color: "var(--sv-ink-3)",
                 margin: 0,
-                fontFamily: "var(--sv-mono)",
               }}
             >
               {/* The author's name leads to the team page: a guide on money and law says who wrote it. */}
@@ -262,101 +190,39 @@ export default function ArticleView({ article: a }: { article: Article }) {
                   <Icon name="ph-phone" size={16} /> Call us
                 </a>
                 <Link href={MILLINGO_TOUR} data-evt="Tour Click" data-evt-loc={a.slug}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 4px", fontSize: 15, fontWeight: 600, color: "var(--sv-brand)" }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 4px", fontSize: 16.5, fontWeight: 600, color: "var(--sv-brand)" }}>
                   <Icon name="ph-play" size={15} /> Take the guided tour
                 </Link>
               </div>
             )}
           </div>
-          {!hasHero && <Cover slug={a.slug} className="cv-top" />}
-          {hasHero && (
-            <figure
-              className="sv-card"
-              style={{
-                padding: 10,
-                boxShadow: "var(--sv-sh-3)",
-                overflow: "hidden",
-              }}
-            >
-              <img
-                src={`/hero/${a.slug}.webp`}
-                alt={heroAlt(a.slug)}
-                loading="eager"
-                style={{
-                  width: "100%",
-                  aspectRatio: "16 / 10",
-                  objectFit: "cover",
-                  borderRadius: "var(--sv-r)",
-                }}
-              />
-              <figcaption
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "12px 8px 4px",
-                  fontFamily: "var(--sv-mono)",
-                  fontSize: 12,
-                  color: "var(--sv-ink-3)",
-                }}
-              >
-                <span
-                  style={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: "50%",
-                    background: "var(--sv-teal)",
-                    flex: "none",
-                  }}
-                />
-                {a.eyebrow}
-              </figcaption>
-            </figure>
-          )}
+          <Cover slug={a.slug} className="cv-top" alt={`Drawing for the guide “${a.title}”`} />
         </div>
       </section>
 
+      {GUIDE_PLANT[a.slug] && <section data-section="process" aria-label={GUIDE_PLANT[a.slug].h}><ProcessLine title={GUIDE_PLANT[a.slug].h} ids={GUIDE_PLANT[a.slug].ids} /></section>}
+
       {/* Body — data-read: components/Tracker.tsx measures reading depth against it */}
       <section data-read data-solution={a.parentProduct} style={{ padding: "56px 0 40px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 800 }}>
-          <p
-            style={{
-              fontSize: 19,
-              lineHeight: 1.68,
-              color: "var(--sv-ink)",
-              margin: "0 0 10px",
-            }}
-          >
-            {a.intro}
-          </p>
-          {contents.length >= 3 && (
-            <nav aria-label="In this post" className="sv-card" style={{ padding: "18px 22px", margin: "26px 0 6px" }}>
-              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>In this post</div>
-              <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6, fontSize: 15, lineHeight: 1.45 }}>
-                {contents.map((h) => (
-                  <li key={h}><a href={`#${anchor(h)}`} style={{ color: "var(--sv-ink-2)" }}>{h}</a></li>
-                ))}
-              </ol>
-            </nav>
-          )}
-          {a.sections.map((b, i) => (
-            <Fragment key={i}>
-              <BlockView b={b} />
-              {moment && b.h === moment.after && (
+        <Reading
+          title="In this post"
+          sections={a.sections}
+          lead={<p className="gd-lead">{a.intro}</p>}
+          after={(b) => moment && b.h === moment.after && (
                 /* The product moment (lib/product-moments.ts): the closing card's look, smaller,
                    where the reader meets the problem. */
                 <aside
                   className="sv-card"
                   data-product-moment
-                  style={{ padding: "18px 22px", margin: "6px 0 26px", ...(one && { borderLeft: `4px solid ${one.fill}` }) }}
+                  style={{ padding: "22px 26px", margin: "14px 0 34px", background: "#fff0c4" }}
                 >
                   {one && (
                     <div style={{ marginBottom: 8 }}>
                       <ProductLogo id={a.parentProduct} size={15} />
                     </div>
                   )}
-                  <p style={{ fontSize: 15.5, lineHeight: 1.6, color: "var(--sv-ink)", margin: "0 0 12px" }}>{moment.text}</p>
-                  <div style={{ display: "flex", gap: "8px 18px", flexWrap: "wrap", alignItems: "center", fontSize: 15 }}>
+                  <p style={{ fontSize: 17, lineHeight: 1.6, color: "var(--sv-ink)", margin: "0 0 12px" }}>{moment.text}</p>
+                  <div style={{ display: "flex", gap: "8px 18px", flexWrap: "wrap", alignItems: "center", fontSize: 16.5 }}>
                     {demo ? (
                       <>
                         <Link href={`${CONTACT}?solution=${a.parentProduct}`} style={{ fontWeight: 600, color: "var(--sv-brand)", display: "inline-flex", alignItems: "center", gap: 5 }}>
@@ -379,18 +245,17 @@ export default function ArticleView({ article: a }: { article: Article }) {
                   </div>
                 </aside>
               )}
-            </Fragment>
-          ))}
-
+        >
           {/* CTA card. A guide about a Svasamm One product ends on that product: its
               logo, its colour and its real screen — the reader has just read the problem. */}
           <div
             className="sv-card"
             data-guide-cta
             style={{
-              padding: 30,
-              margin: "40px 0 8px",
-              ...(one && { borderTop: `4px solid ${one.fill}` }),
+              padding: 34,
+              margin: "56px 0 8px",
+              background: "#dbe8ff",
+              boxShadow: "var(--sv-hard)",
             }}
           >
             {one && (
@@ -398,10 +263,10 @@ export default function ArticleView({ article: a }: { article: Article }) {
                 <ProductLogo id={a.parentProduct} size={18} />
               </div>
             )}
-            <h3 style={{ fontSize: 21, margin: "0 0 10px" }}>{a.cta.title}</h3>
+            <h3 style={{ fontSize: 32, lineHeight: 1.05, margin: "0 0 12px" }}>{a.cta.title}</h3>
             <p
               style={{
-                fontSize: 15.5,
+                fontSize: 17,
                 lineHeight: 1.65,
                 color: "var(--sv-ink-2)",
                 margin: "0 0 22px",
@@ -445,35 +310,35 @@ export default function ArticleView({ article: a }: { article: Article }) {
               />
             )}
           </div>
-        </div>
+        </Reading>
       </section>
 
       {/* FAQ + Related */}
       <section style={{ padding: "8px 0 72px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 800 }}>
-          <h2 style={{ fontSize: 28, margin: "0 0 22px" }}>
+        <div className="sv-wrap">
+          <h2 style={{ margin: "0 0 26px" }}>
             Frequently asked questions
           </h2>
           <div style={{ marginBottom: 48 }}>
             <FaqAccordion faqs={a.faqs} />
           </div>
           {next.length > 0 && (
-            <div style={{ borderTop: "1px solid var(--sv-line)", paddingTop: 28 }}>
-              <h2 style={{ margin: "0 0 22px", fontSize: 34 }}>Read next</h2>
+            <div style={{ paddingTop: 20 }}>
+              <h2 style={{ margin: "0 0 26px" }}>Read next</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
                 {next.map((c) => (
                   <Link key={c.slug} href={c.href} className="sv-card sv-card-i" data-evt="Related Click" data-evt-loc={c.slug}
                     style={{ display: "flex", flexDirection: "column", color: "var(--sv-ink)", overflow: "hidden" }}>
                     <Cover slug={c.slug} />
                     <span style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
-                    <span className="sv-eyebrow" style={{ margin: 0, fontSize: 11 }}>{c.categoryLabel}</span>
-                    <span style={{ fontWeight: 600, fontSize: 16, lineHeight: 1.35, flex: 1 }}>{c.title}</span>
-                    <span style={{ fontFamily: "var(--sv-mono)", fontSize: 12, color: "var(--sv-ink-3)" }}>{c.minutes} min read</span>
+                    <span style={{ fontSize: 15, fontWeight: 600, color: "var(--sv-ink-2)" }}>{c.categoryLabel}</span>
+                    <span style={{ fontFamily: "var(--sv-display)", fontWeight: 700, fontSize: 21, lineHeight: 1.18, flex: 1 }}>{c.title}</span>
+                    <span style={{ fontSize: 14.5, color: "var(--sv-ink-3)" }}>{c.minutes} min read</span>
                     </span>
                   </Link>
                 ))}
               </div>
-              <Link href="/resources" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 18, fontWeight: 500, fontSize: 14.5 }}>
+              <Link href="/resources" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 18, fontWeight: 500, fontSize: 16 }}>
                 All guides <Icon name="ph-arrow-right" size={14} />
               </Link>
             </div>

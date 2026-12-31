@@ -8,7 +8,7 @@ import {
   CalendarCheck, BarChart3, Filter, Megaphone, GraduationCap, ShieldCheck, MessageCircle, Ticket, TriangleAlert,
   Soup, SquareKanban, Earth, Globe, Briefcase, HardHat, Store,
   Timer, BookMarked, Monitor, CircleUser, Cable, Server, SlidersHorizontal, Flag, Barcode,
-  Play, Bean, Droplets,
+  Play, Bean, Droplets, CircleDollarSign, Calculator, Workflow, PiggyBank, RefreshCw, Wrench, Calendar, DoorOpen, Fuel, ArrowLeftRight, Notebook, Contact,
   type LucideIcon,
 } from "lucide-react";
 
@@ -31,6 +31,8 @@ const MAP: Record<string, LucideIcon> = {
   "ph-plugs-connected": Cable, "ph-hard-drives": Server, "ph-sliders-horizontal": SlidersHorizontal, "ph-flag": Flag,
   "ph-bowl-food": Soup, "ph-kanban": SquareKanban, "ph-globe-hemisphere-east": Earth, "ph-globe-hemisphere-west": Globe,
   "ph-briefcase": Briefcase, "ph-hard-hat": HardHat, "ph-storefront": Store, "ph-bean": Bean, "ph-drops": Droplets,
+  "ph-currency-circle-dollar": CircleDollarSign, "ph-calculator": Calculator, "ph-flow-arrow": Workflow, "ph-piggy-bank": PiggyBank, "ph-arrows-clockwise": RefreshCw,
+  "ph-wrench": Wrench, "ph-calendar": Calendar, "ph-door-open": DoorOpen, "ph-gas-pump": Fuel, "ph-arrows-left-right": ArrowLeftRight, "ph-notebook": Notebook, "ph-address-book": Contact,
 };
 
 type IconArgs = {
@@ -46,7 +48,8 @@ type IconArgs = {
 
 export function Icon({ name, size, weight: _weight, color, style, className, ...rest }: IconArgs) {
   const Cmp = MAP[name];
-  if (!Cmp) return null;
+  // Twelve names were missing until 31 Dec 2026 and drew an empty square on live pages: now the build stops.
+  if (!Cmp) throw new Error(`components/Icon.tsx has no icon "${name}"`);
   // Phosphor sized via `size` OR CSS font-size (1em SVGs). Lucide needs an explicit px size.
   const px = size ?? (typeof style?.fontSize === "number" ? style.fontSize : undefined);
   return <Cmp size={px} color={color} strokeWidth={1.75} style={style} className={className} {...rest} />;

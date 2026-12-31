@@ -24,7 +24,7 @@ export default function Jobs() {
           <div className="sv-wrap sv-top" style={{ padding: "64px 24px 48px" }}>
             <div>
             <h1 style={{ margin: "0 0 14px" }}>Work on software Indian businesses run on</h1>
-            <p className="sv-muted" style={{ fontSize: 18, lineHeight: 1.6, margin: 0, maxWidth: "56ch" }}>{WORK.intro}</p>
+            <p className="sv-muted" style={{ fontSize: 19.5, lineHeight: 1.6, margin: 0, maxWidth: "56ch" }}>{WORK.intro}</p>
             </div>
             <Spot id="people" />
           </div>
@@ -32,7 +32,7 @@ export default function Jobs() {
         <section style={{ padding: "40px 0 88px" }}>
           <div className="sv-wrap" style={{ maxWidth: 960 }}>
             <JobsBoard jobs={JOBS} departments={DEPARTMENTS} />
-            <p className="sv-muted" style={{ fontSize: 14.5, marginTop: 32 }}>
+            <p className="sv-muted" style={{ fontSize: 16, marginTop: 32 }}>
               No role that fits? Send your résumé to <strong>work@svasamm.com</strong> and tell us what you would like to do.
             </p>
           </div>

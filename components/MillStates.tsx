@@ -28,7 +28,7 @@ export default function MillStates() {
                             <h2 style={{ margin: "0 0 16px", maxWidth: "18ch" }}>
                 Rooted in West Bengal. Serving India.
               </h2>
-              <p style={{ fontSize: 16.5, lineHeight: 1.6, color: "var(--sv-text)", margin: "0 0 24px" }}>
+              <p style={{ fontSize: 18, lineHeight: 1.6, color: "var(--sv-text)", margin: "0 0 24px" }}>
                 Our office is in Hooghly, West Bengal. Rice-mill rules change at every
                 state line — procurement, gunny, CMR delivery — so we work through them
                 state by state, starting with the eastern belt.
@@ -43,10 +43,10 @@ export default function MillStates() {
                       />
                       <span style={{ minWidth: 0, flex: 1 }}>
                         <span style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                          <strong style={{ fontWeight: 600, fontSize: 15.5 }}>{r.name}</strong>
+                          <strong style={{ fontWeight: 600, fontSize: 17 }}>{r.name}</strong>
                           {r.status && <span className="sv-tag sv-tag-outline">{r.status}</span>}
                         </span>
-                        <span style={{ display: "block", fontSize: 14, color: "var(--sv-ink-2)", lineHeight: 1.5 }}>
+                        <span style={{ display: "block", fontSize: 16, color: "var(--sv-ink-2)", lineHeight: 1.5 }}>
                           {r.note}
                         </span>
                       </span>
@@ -71,8 +71,8 @@ export default function MillStates() {
                   <Icon name="ph-map-pin" size={18} />
                 </span>
                 <div>
-                  <div style={{ fontSize: 15, fontWeight: 600 }}>{BUSINESS.addressShort[0]}</div>
-                  <div style={{ fontSize: 13.5, color: "var(--sv-ink-3)" }}>{BUSINESS.addressShort[1]}</div>
+                  <div style={{ fontSize: 16.5, fontWeight: 600 }}>{BUSINESS.addressShort[0]}</div>
+                  <div style={{ fontSize: 15.5, color: "var(--sv-ink-3)" }}>{BUSINESS.addressShort[1]}</div>
                 </div>
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function MillStates() {
                     x={r.label[0]}
                     y={r.label[1]}
                     textAnchor={r.map === "wb" ? "start" : "middle"}
-                    style={{ fontFamily: "var(--sv-font)", fontSize: 12.5, fontWeight: 600, paintOrder: "stroke", stroke: "#fff", strokeWidth: 3.5 }}
+                    style={{ fontFamily: "var(--sv-font)", fontSize: 15, fontWeight: 600, paintOrder: "stroke", stroke: "#fff", strokeWidth: 3.5 }}
                     fill="var(--sv-ink)"
                   >
                     {r.name}
@@ -107,7 +107,7 @@ export default function MillStates() {
                 <circle cx={422} cy={350} r={11} fill="var(--sv-brand)" opacity={0.18} />
                 <circle cx={422} cy={350} r={5.5} fill="#fff" stroke="var(--sv-navy)" strokeWidth={3} />
               </svg>
-              <figcaption style={{ marginTop: 10, textAlign: "center", fontFamily: "var(--sv-mono)", fontSize: 11, color: "var(--sv-ink-3)" }}>
+              <figcaption style={{ marginTop: 10, textAlign: "center", fontSize: 14, color: "var(--sv-ink-3)" }}>
                 Map: mapsvg.com, CC BY 4.0
               </figcaption>
             </figure>

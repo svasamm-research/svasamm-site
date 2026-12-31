@@ -41,13 +41,4 @@ export const WALKS: Record<string, Walk> = {
       { stop: "Payroll", dept: "people", h: "The salary comes out of it", p: "Gross, deductions and net for every person. Someone who cannot be paid yet is marked, with the reason.", screen: SCREENS.peoplePayrollRun, zoom: [20, 13, 77, 16, 1.25] },
     ],
   },
-  "manufacturing-erp-software": {
-    title: "Follow one material through the factory",
-    note: "Svasamm One's screens, with a sample factory's figures.",
-    steps: [
-      { stop: "Stock", dept: "stores", h: "Every store, on one page", p: "What lies in each warehouse, item by item, and the total you own.", screen: SCREENS.factoryStock, zoom: [1, 16.5, 98, 29, 1.001] },
-      { stop: "Shift", dept: "people", h: "The people who will use it", p: "Who works which shift, and from what date.", screen: SCREENS.peopleShifts, zoom: [42, 18, 52, 78, 1.3] },
-      { stop: "Money", dept: "accounts", h: "Who owes you, and for how long", p: "Every customer's dues by age, so you call the oldest one first.", screen: SCREENS.factoryAgeing, zoom: [1, 9.5, 98, 33, 1.001] },
-    ],
-  },
 };

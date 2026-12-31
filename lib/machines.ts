@@ -94,11 +94,11 @@ export function kit(ox: number, oy: number) {
     desk: () => (x: number, y: number) => box(x - 0.8, y - 0.35, 0, 1.6, 0.8, 0.5, JUTE) + box(x - 0.3, y - 0.15, 0.5, 0.75, 0.1, 0.55, INK) + win(x - 0.24, y - 0.05, 0.57, 0.63, 0.42, B) + k.man(x - 0.55, y - 0.5, G) + k.man(x + 0.5, y + 0.95, R) + (() => { const [a, b] = P(x + 0.35, y + 0.1, 1.55); return `<path d="M${n(a - 26)} ${n(b - 20)}h56q7 0 7 7v20q0 7-7 7h-34l-14 11v-11h-8q-7 0-7-7v-20q0-7 7-7z" fill="${Y}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${n(a - 18)} ${n(b - 6)}h40M${n(a - 18)} ${n(b + 4)}h26" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`; })(),
   };
   function dotClock(x: number, y: number) { const [a, b] = P(x, y + 0.3, 1.05); return `<circle cx="${n(a)}" cy="${n(b)}" r="13" fill="${W}" stroke="${INK}" stroke-width="2.3"/><path d="M${n(a)} ${n(b)}v-8M${n(a)} ${n(b)}h6" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>`; }
-  return { ...k, m, bag, heap, line, tin };
+  return { ...k, m, bag, heap, line, tin, cyl, wheel, drum, drops, steam, fire, hopper, legs, scale };
 }
 
 const WHEAT = "#e8b04a", TUR = "#c98a3c", DAL = "#ffd24a", SEED = "#5b4030", PADDY = "#d9b44a", WHITE = "#fffdf5";
-type Draw = (x: number, y: number) => string;
+export type Draw = (x: number, y: number) => string;
 /** Each mill's line: the lorry, then its four machines, in the order of `steps` in lib/mill-pages.ts. */
 export function lineOf(id: MillId, k: ReturnType<typeof kit>): Draw[] {
   const m = k.m;
@@ -114,8 +114,11 @@ export const GAP = 3.1;
 export const spotOf = (i: number) => iso(0, 0).P(i * GAP, 0);
 
 /** A mill's whole line on one belt, drawn round 0,0: components/MillLine.tsx moves the camera along it. */
-export function millLine(id: MillId): string {
-  const k = kit(0, 0), all = lineOf(id, k), end = (all.length - 1) * GAP;
+export const millLine = (id: MillId): string => beltLine((k) => lineOf(id, k));
+
+/** Any line of drawings on one belt: a mill's machines, or a process of lib/processes.ts. */
+export function beltLine(draw: (k: ReturnType<typeof kit>) => Draw[]): string {
+  const k = kit(0, 0), all = draw(k), end = (all.length - 1) * GAP;
   const belt = k.box(-0.2, -0.32, -0.16, end + 0.4, 0.64, 0.14, "#dbe8ff") + k.line([[-0.2, 0, 0], [end + 0.2, 0, 0]], INK, 2.5, 'stroke-dasharray="10 14" class="mc-belt"');
   const T = 1.22, tile = (x: number) => k.box(x - T, -T, -0.16, 2 * T, 2 * T, 0.16, "#ffffff");
   return belt + all.map((d, i) => `<g data-m="${i}">${tile(i * GAP)}${d(i * GAP, 0)}</g>`).join("");

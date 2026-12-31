@@ -60,7 +60,8 @@ export default function Tracker() {
       if (!half && read >= 0.5) { half = true; send("Blog Read 50%", { location: "" }); }
       if (!done && read >= 0.95) { done = true; send("Blog Read Complete", { location: "" }); }
     };
-    if (body) addEventListener("scroll", onScroll, { passive: true });
+    // Once now too: a reader who scrolled before the page woke up was not counted (31 Dec 2026).
+    if (body) { addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
 
     // How far down a product page a visitor got: each section once, when it reaches the middle of the
     // screen (a ratio would never fire for a section taller than a phone screen).

@@ -33,13 +33,13 @@ export default function NotFound() {
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
           <img src="/art/purchase.svg" alt="" width={300} height={292} style={{ margin: "0 auto 8px", width: 220, height: "auto" }} />
           <h1 style={{ margin: "0 0 16px", color: "var(--sv-ink)" }}>This page isn&apos;t here</h1>
-          <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--sv-ink-2)", margin: "0 0 30px" }}>It may have moved, or the link has a typo. One of these is probably what you were after.</p>
+          <p style={{ fontSize: 17.5, lineHeight: 1.6, color: "var(--sv-ink-2)", margin: "0 0 30px" }}>It may have moved, or the link has a typo. One of these is probably what you were after.</p>
           <ul role="list" style={{ listStyle: "none", padding: 0, margin: "0 0 28px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, textAlign: "left" }}>
             {DOORS.map((d) => (
               <li key={d.href}>
                 <Link href={d.href} className="sv-card" style={{ display: "flex", flexDirection: "column", gap: 4, height: "100%", padding: "16px 18px", textDecoration: "none", ...(d.fill && { borderTop: `3px solid ${d.fill}` }) }}>
-                  <strong style={{ color: "var(--sv-ink)", fontSize: 16 }}>{d.title} →</strong>
-                  <span style={{ color: "var(--sv-ink-2)", fontSize: 14 }}>{d.body}</span>
+                  <strong style={{ color: "var(--sv-ink)", fontSize: 17.5 }}>{d.title} →</strong>
+                  <span style={{ color: "var(--sv-ink-2)", fontSize: 16 }}>{d.body}</span>
                 </Link>
               </li>
             ))}
