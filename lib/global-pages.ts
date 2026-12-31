@@ -25,7 +25,7 @@ export type GlobalSlug =
   | "project-management-software" | "food-manufacturing-software"
   | "construction-erp-software" | "transport-management-software"
   | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
-  | "healthcare-erp-software" | "steel-industry-erp-software"
+  | "healthcare-erp-software" | "steel-industry-erp-software" | "rice-mill-software"
   | "consulting-erp-software"
   | "ae" | "sa" | "sg" | "uk";
 
@@ -42,6 +42,7 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "construction-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "transport-management-software": { solution: "erp" },
   "manufacturing-erp-software": { india: "/pages/erp-for-manufacturing.html", solution: "erp" },
+  "rice-mill-software": { india: "/pages/millingo.html", solution: "millingo" }, // private mills abroad; India keeps Millingo's page (Mithun, 31 Dec 2026)
   "steel-industry-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "healthcare-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
   "consulting-erp-software": { solution: "erp" }, // no India page of its own: x-default and en only
@@ -77,7 +78,7 @@ const ONBOARDING_NOTE =
 
 const OTHER_PAGES = {
   title: "Svasamm worldwide",
-  intro: "The same Svasamm One system, as ten pages for businesses in any country.",
+  intro: "The same Svasamm One system, for businesses in any country.",
   grid: "1fr 1fr",
   columns: [
     {
@@ -92,6 +93,7 @@ const OTHER_PAGES = {
         { title: "Transport management software for truck operators", href: "/transport-management-software" },
         { title: "Manufacturing ERP software for factories and workshops", href: "/manufacturing-erp-software" },
         { title: "Steel ERP for rolling mills, foundries and fabricators", href: "/steel-industry-erp-software" },
+        { title: "Rice mill software for private mills", href: "/rice-mill-software" },
         { title: "Retail ERP software for shops and chains", href: "/retail-erp-software" },
         { title: "Distribution management software for distributors and wholesalers", href: "/distribution-management-software" },
         { title: "Consulting ERP software for professional services firms", href: "/consulting-erp-software" },
@@ -1299,6 +1301,85 @@ const STEEL = build("steel-industry-erp-software", {
   cta: { title: "Show us one heat, one batch or one job", body: "Tell us what you make and what you weigh today. We walk it through Svasamm One with you, and reply with a quotation in your currency.", primary: "Get quote", secondary: "Book a demo" },
 });
 
+// Rice mills outside India (Mithun, 31 Dec 2026, svasamm#158: "Yes, in this release"). Millingo without the Indian government's
+// rice: what a private mill does every day. It pairs with /pages/millingo.html (en-IN), so the two never compete. Claims are
+// Millingo's own (lib/millingo-features.ts) less GST, CMR and TDS. Husk share: FAO, fao.org/3/t0567e/T0567E07.htm (16 to 28%, about 20%).
+const RICE = build("rice-mill-software", {
+  title: "Rice Mill Software for Private Mills | Millingo",
+  description: "Rice mill software for private mills in any country: weigh the paddy, check moisture, follow each batch, and see yield, by-products, stock, sales and profit.",
+  ld: ["Millingo, rice mill software", "Rice Mill Software", "Software for private rice mills: paddy weighing and quality deductions, batches and yield, by-products, bags, stock, sales, attendance and the books.", "Rice mill software"],
+  name: "Rice mill software",
+  badge: "Millingo · for private mills in any country",
+  tagline: "Rice mill software for private mills, in any country",
+  blurb: "You buy paddy, you mill it, you sell rice. Millingo follows every load from the weighbridge to the customer, and tells you what each batch gave and what it earned.",
+  ctaPrimary: "Get quote",
+  featuresTitle: "Every department of your mill",
+  features: [
+    { icon: "ph-shopping-cart", title: "Purchase from farmers and traders", body: "Each load is weighed full and empty, and one slip can be used only once. The supplier is paid for the good weight, by the rate you agreed." },
+    { icon: "ph-shield-check", title: "Quality before money", body: "Moisture, dust and damage are read from a sample. The deduction comes from your own table, so the gate and the supplier see the same sum." },
+    { icon: "ph-flow-arrow", title: "Batches and yield", body: "Raw or parboiled, each batch is followed step by step. Rice, brokens, bran and husk are weighed against the paddy that went in and the yield you expected." },
+    { icon: "ph-warehouse", title: "Stock of paddy, rice and by-products", body: "Every warehouse by variety, in weight and in bags. A physical count finds the difference, and somebody has to explain it." },
+    { icon: "ph-package", title: "Bags, packing and dispatch", body: "Empty bags are stock too. Rice is packed by size and brand, and a lorry leaves with its delivery note and its invoice." },
+    { icon: "ph-receipt", title: "Sales and customers' credit", body: "Orders, deliveries and invoices, with a limit for each customer. A sale that would cross it waits until somebody you name lets it through." },
+    { icon: "ph-clock", title: "Workers and shifts", body: "Attendance, shifts and overtime for the mill's people. Payroll reads the same days, with your country's rules set up during onboarding." },
+    { icon: "ph-book-open", title: "The books and the profit", body: "Every purchase, batch and sale posts to the books as it happens. You see the cost and the profit of a batch, not only of the year." },
+  ],
+  builtFor: ["Private mills that buy paddy and sell rice", "Raw, steamed and parboiled rice mills", "Mills with their own rice brand", "Rice exporters with a mill", "Owners who run the mill from another city"],
+  resources: {
+    title: "Guides for rice mill owners",
+    intro: "Written for Indian mills, but paddy behaves the same way everywhere. Prices and taxes in them are India's.",
+    grid: "1fr 1fr 1fr",
+    columns: [
+      { heading: "For a rice mill", icon: "ph-stack", links: [
+        { title: "Rice mill yield and milling recovery: how to calculate it", href: "/pages/rice-mill-yield-recovery.html" },
+        { title: "Rice mill machines: the full list, and what each does", href: "/pages/rice-mill-machines.html" },
+        { title: "By-product accounting: bran, husk and broken rice", href: "/pages/rice-mill-byproduct-accounting.html" },
+        { title: "Weighbridge software: the slip and what to ask", href: "/pages/weighbridge-software.html" },
+        { title: "Take the tour: one load of paddy through Millingo", href: "/pages/millingo-paddy-in-rice-out.html" },
+      ] },
+      ...OTHER_PAGES.columns,
+    ],
+  },
+  guide: {
+    title: "Choosing software for a private rice mill",
+    sections: [
+      p("What rice mill software has to do", "A rice mill buys one thing and sells four or five. Paddy comes in by weight, with water and dust in it. Rice, broken rice, bran and husk go out, each at its own price. The profit is the small difference between them. Rice mill software keeps those weights together, from the lorry at the gate to the bag on the customer's lorry, so the owner knows what each batch gave and what it earned."),
+      { type: "table", h: "Where a private mill loses money, and what shows it", cols: ["Where", "What happens", "What shows it"], rows: [
+        ["At the gate", "Wet paddy is paid for as dry paddy", "The moisture reading and the deduction, on the same slip as the weight"],
+        ["In the dryer", "Weight goes away as water and nobody writes it down", "Weight before drying and after it, for each batch"],
+        ["In the mill", "Too many brokens, or bran left with husk", "The yield of each batch, beside the yield you expected"],
+        ["In the store", "Bags are moved, borrowed or miscounted", "A count by warehouse and variety, with the difference explained"],
+        ["With customers", "Rice goes out again before the last bill is paid", "Dues by age, and a limit that stops the next sale"],
+      ] },
+      p("How to work out your yield", "Divide the weight of rice by the weight of paddy, and multiply by 100. For example, 6,500 kg of rice from 10,000 kg of paddy is a yield of 65%. Do the same for brokens, bran and husk, then add them all up. What is missing is water, dust or a mistake. Husk alone is about 20% of paddy, and the FAO gives a range of 16% to 28%, so compare your mill with its own past and with the same variety, not with a neighbour."),
+      p("Raw rice and parboiled rice", "A raw rice mill cleans, husks, polishes, sorts and packs. A parboiled mill first soaks, steams and dries the paddy, which adds a day or more, water, steam and fuel. In Millingo you set up your own steps and your own expected yields, so the two are never judged by one figure."),
+      p("No government rice needed", "Millingo began in India, where many mills also mill paddy for the government. A private mill does not need that part, and it stays out of your way. What is left is the mill's own work: purchase, quality, batches, stock, sales, people and the books."),
+      p("What Millingo does not do", "It does not run or read your machines, and it does not read the weighbridge by itself: a person enters the weight and the test results. It opens in a browser, in English, and needs the internet. If your tax office wants invoices from a system on its own list, keep that system for invoices and let Millingo run the mill beside it, until we have agreed with you how your country's rules will be met."),
+      p("How onboarding works for your country", ONBOARDING_NOTE + " For a rice mill, we also set up your varieties, your deduction table, your steps and expected yields, your warehouses and bags, and your opening stock and balances."),
+      p("In India", "Indian mills get GST, the government rice (CMR) cycle and state rules as well. Read the [India page on Millingo](/pages/millingo.html)."),
+      { type: "list", h: "What to ask in any rice mill software demo", items: [
+        "Enter a wet load. Does the money go down, and can the supplier see why?",
+        "Close one batch. Do rice, brokens, bran, husk and loss add up to the paddy?",
+        "Ask for the profit of one batch, not of the month.",
+        "Count one warehouse. What happens to the difference?",
+        "Sell to a customer who has not paid. What happens?",
+        "Ask plainly what the software does not do in your country today.",
+      ] },
+      p("What it costs", PRICING),
+    ],
+  },
+  faqs: [
+    { q: "What is rice mill software?", a: "It is one system for a rice mill's purchase, quality checks, batches, by-products, stock, sales, people and books. It shows how much rice each batch of paddy gave and what the batch earned." },
+    { q: "Can a private mill use Millingo without government rice?", a: "Yes. The government part is for Indian mills that need it. A private mill uses purchase, quality, batches, stock, sales, people and the books." },
+    { q: "Does it work for parboiled rice?", a: "Yes. Soaking, steaming and drying can be steps of a batch, with your own expected yield, beside raw rice batches." },
+    { q: "How is rice mill yield worked out?", a: "Divide the weight of rice by the weight of paddy and multiply by 100. For example, 6,500 kg of rice from 10,000 kg of paddy is a yield of 65%." },
+    { q: "Does it connect to my weighbridge or machines?", a: "Not by itself. A person enters the weight from the display and the test results, and one weighing can be used on one entry only." },
+    { q: "Do you serve businesses in India?", a: "Yes. Indian mills get GST and government rice (CMR) too. Read the [India page on Millingo](/pages/millingo.html)." },
+    { q: "Do you serve businesses outside India?", a: "Yes. Your currency, tax and payroll rules are set up with you during onboarding. Pricing in your currency on request, with a quotation after you tell us your country and the size of your mill." },
+  ],
+  cta: { title: "Show us one batch from your mill", body: "Tell us the paddy that went in and the rice that came out. We walk it through Millingo with you, and reply with a quotation in your currency.", primary: "Get quote", secondary: "Book a demo" },
+});
+
 const RETAIL = build("retail-erp-software", {
   title: "Retail ERP Software for Shops and Chains | Svasamm",
   description: "Retail ERP software for shops and chains with a billing counter: purchase and stores across shops and a warehouse, transfers, counts, payroll and the books.",
@@ -1655,6 +1736,7 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "distribution-management-software": DISTRIBUTION,
   "consulting-erp-software": CONSULTING,
   "steel-industry-erp-software": STEEL,
+  "rice-mill-software": RICE,
   "healthcare-erp-software": HEALTHCARE,
   ae: AE,
   sa: SA,

@@ -53,7 +53,8 @@ export default function AbroadBar() {
   }, [shown]);
   useEffect(() => { if (shown) send("Guide Bar Shown", where); }, [shown, where]);
   if (!shown) return null;
-  const page = PAGE[place.code];
+  // On a rice mill page the answer is the page for private mills abroad; elsewhere it is their country's, where we have one.
+  const mill = /mill|paddy|cmr|gunny/.test(path), page = mill ? "/rice-mill-software" : PAGE[place.code];
   return (
     <div className="gbar" data-abroad-bar role="region" aria-label={`For a business in ${place.name}`}>
       <div className="gbar-in">
@@ -63,7 +64,7 @@ export default function AbroadBar() {
         <div className="gbar-acts">
           <a className="sv-btn sv-btn-primary gbar-btn" href={wa} target="_blank" rel="noopener" data-evt="WhatsApp Click" data-evt-loc={where}>WhatsApp us</a>
           {page && path !== page
-            ? <Link className="sv-btn sv-btn-secondary gbar-btn" href={page}>See your country</Link>
+            ? <Link className="sv-btn sv-btn-secondary gbar-btn" href={page}>{mill ? "Mills outside India" : "See your country"}</Link>
             : <Link className="sv-btn sv-btn-secondary gbar-btn" href="/pages/contact.html">Book a walkthrough</Link>}
         </div>
         <button type="button" className="gbar-x" aria-label="Close"

@@ -82,6 +82,7 @@
    "/pages/service-desk.html",
    "/pages/services.html",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -119,7 +120,7 @@
    "WebSite.name",
    "WebSite.url"
   ],
-  "words": 1045
+  "words": 1060
  },
  "/ae": {
   "alts": [
@@ -192,6 +193,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -238,7 +240,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1955
+  "words": 1961
  },
  "/construction-erp-software": {
   "alts": [
@@ -321,6 +323,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -365,7 +368,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2541
+  "words": 2560
  },
  "/consulting-erp-software": {
   "alts": [
@@ -440,6 +443,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -485,7 +489,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2070
+  "words": 2089
  },
  "/crm-software": {
   "alts": [
@@ -550,6 +554,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -594,7 +599,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1646
+  "words": 1665
  },
  "/delete-account": {
   "alts": [],
@@ -697,6 +702,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -743,7 +749,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2792
+  "words": 2811
  },
  "/erp-software": {
   "alts": [
@@ -812,6 +818,7 @@
    "/pages/vendor-rating-method.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -856,7 +863,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1935
+  "words": 1954
  },
  "/food-manufacturing-software": {
   "alts": [
@@ -943,6 +950,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -987,7 +995,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2578
+  "words": 2597
  },
  "/healthcare-erp-software": {
   "alts": [
@@ -1063,6 +1071,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -1106,7 +1115,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1644
+  "words": 1663
  },
  "/helpdesk-software": {
   "alts": [
@@ -1172,6 +1181,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -1216,7 +1226,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1681
+  "words": 1700
  },
  "/hrms-software": {
   "alts": [
@@ -1279,6 +1289,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -1323,7 +1334,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1681
+  "words": 1700
  },
  "/jobs": {
   "alts": [],
@@ -1463,6 +1474,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -1507,7 +1519,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 3089
+  "words": 3108
  },
  "/pages/about.html": {
   "alts": [],
@@ -1949,6 +1961,7 @@
    "/",
    "/ae",
    "/erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/uk"
@@ -1974,7 +1987,7 @@
    "PostalAddress.postalCode",
    "PostalAddress.streetAddress"
   ],
-  "words": 792
+  "words": 805
  },
  "/pages/crm-for-b2b-sales.html": {
   "alts": [
@@ -5128,7 +5141,11 @@
    "Government rice (CMR), in every state that buys paddy",
    "Free CMR season review for your mill"
   ],
-  "lang": {},
+  "lang": {
+   "en": "https://svasamm.com/rice-mill-software",
+   "en-IN": "https://svasamm.com/pages/millingo.html",
+   "x-default": "https://svasamm.com/rice-mill-software"
+  },
   "links": [
    "/",
    "/pages/best-rice-mill-software.html",
@@ -5155,11 +5172,13 @@
    "/pages/rice-mill-yield-recovery.html",
    "/pages/services.html",
    "/pages/up-paddy-procurement-cmr-2026-27.html",
-   "/pages/weighbridge-software.html"
+   "/pages/weighbridge-software.html",
+   "/rice-mill-software"
   ],
   "qs": {
    "Can I bring my parties and opening balances across from Excel or Tally?": "Yes. Farmers, arhtiyas, traders, customers, varieties, warehouses and lorries import from an Excel or CSV sheet, and the opening trial balance imports from an Excel or CSV export, including one taken from Tally.",
    "Can Millingo track milling recovery and by-products?": "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for.",
+   "Can a mill outside India use Millingo?": "Yes. A private mill uses purchase, quality, batches, stock, sales and the books, without the government rice part. Currency and tax are set up during onboarding. Read about rice mill software for private mills.",
    "Can each person at the mill see only their own part?": "Yes. Millingo comes with nine ready roles: owner, mill manager, gate and weighbridge, quality, production floor, store and gunny, sales and dispatch, CMR and levy, and accounts. Each one sees or edits only its own area.",
    "Does Millingo handle government CMR / levy procurement?": "Yes, in all 20 states where the government buys paddy. Millingo covers the CMR cycle: release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1.",
    "Does Millingo have a phone app, WhatsApp, e-invoice and Tally?": "Yes, all four are part of every plan. The phone app and WhatsApp start with version 0.18.0, Tally with 0.19.0 and e-invoice with 0.20.0. Tell us which one you need first, and we will show you where it stands in the walkthrough.",
@@ -5227,7 +5246,7 @@
    "UnitPriceSpecification.unitText",
    "UnitPriceSpecification.valueAddedTaxIncluded"
   ],
-  "words": 2379
+  "words": 2420
  },
  "/pages/oem-distributor-management.html": {
   "alts": [
@@ -7815,6 +7834,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -7859,7 +7879,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1476
+  "words": 1495
  },
  "/refund-policy": {
   "alts": [],
@@ -8118,6 +8138,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8162,7 +8183,138 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2278
+  "words": 2297
+ },
+ "/rice-mill-software": {
+  "alts": [
+   "Drawing of a rice mill: a weighbridge, a parboiling tank, a rubber-roll husker and bagged rice"
+  ],
+  "canon": "https://svasamm.com/rice-mill-software",
+  "desc": "Rice mill software for private mills in any country: weigh the paddy, check moisture, follow each batch, and see yield, by-products, stock, sales and profit.",
+  "h1": [
+   "Rice mill software for private mills, in any country"
+  ],
+  "heads": [
+   "Rice mill software for private mills, in any country",
+   "From the paddy lorry to the sold bag",
+   "1 Weighed at the gate",
+   "2 Checked at the bench",
+   "3 Soaked, steamed and dried",
+   "4 Husked and polished",
+   "5 Bagged and stacked",
+   "6 Sold",
+   "1 Stock is running low",
+   "2 Goods arrive",
+   "3 The bill is checked",
+   "4 Put away",
+   "5 Moved between warehouses",
+   "1 A dealer calls",
+   "2 Is the credit good?",
+   "3 Picked",
+   "4 Delivered",
+   "5 Paid",
+   "Every department of your mill",
+   "Purchase from farmers and traders",
+   "Quality before money",
+   "Batches and yield",
+   "Stock of paddy, rice and by-products",
+   "Bags, packing and dispatch",
+   "Sales and customers' credit",
+   "Workers and shifts",
+   "The books and the profit",
+   "Choosing software for a private rice mill",
+   "What rice mill software has to do",
+   "Where a private mill loses money, and what shows it",
+   "How to work out your yield",
+   "Raw rice and parboiled rice",
+   "No government rice needed",
+   "What Millingo does not do",
+   "How onboarding works for your country",
+   "In India",
+   "What to ask in any rice mill software demo",
+   "What it costs",
+   "Where is your business?",
+   "Built for",
+   "Guides for rice mill owners",
+   "For a rice mill",
+   "Software",
+   "Countries",
+   "Frequently asked questions",
+   "Show us one batch from your mill"
+  ],
+  "lang": {
+   "en": "https://svasamm.com/rice-mill-software",
+   "en-IN": "https://svasamm.com/pages/millingo.html",
+   "x-default": "https://svasamm.com/rice-mill-software"
+  },
+  "links": [
+   "/",
+   "/ae",
+   "/construction-erp-software",
+   "/consulting-erp-software",
+   "/crm-software",
+   "/distribution-management-software",
+   "/erp-software",
+   "/food-manufacturing-software",
+   "/healthcare-erp-software",
+   "/helpdesk-software",
+   "/hrms-software",
+   "/manufacturing-erp-software",
+   "/pages/contact.html",
+   "/pages/millingo-paddy-in-rice-out.html",
+   "/pages/millingo.html",
+   "/pages/rice-mill-byproduct-accounting.html",
+   "/pages/rice-mill-machines.html",
+   "/pages/rice-mill-yield-recovery.html",
+   "/pages/services.html",
+   "/pages/weighbridge-software.html",
+   "/project-management-software",
+   "/retail-erp-software",
+   "/rice-mill-software",
+   "/sa",
+   "/sg",
+   "/steel-industry-erp-software",
+   "/transport-management-software",
+   "/uk"
+  ],
+  "qs": {
+   "Can a private mill use Millingo without government rice?": "Yes. The government part is for Indian mills that need it. A private mill uses purchase, quality, batches, stock, sales, people and the books.",
+   "Do you serve businesses in India?": "Yes. Indian mills get GST and government rice (CMR) too. Read the India page on Millingo.",
+   "Do you serve businesses outside India?": "Yes. Your currency, tax and payroll rules are set up with you during onboarding. Pricing in your currency on request, with a quotation after you tell us your country and the size of your mill.",
+   "Does it connect to my weighbridge or machines?": "Not by itself. A person enters the weight from the display and the test results, and one weighing can be used on one entry only.",
+   "Does it work for parboiled rice?": "Yes. Soaking, steaming and drying can be steps of a batch, with your own expected yield, beside raw rice batches.",
+   "How is rice mill yield worked out?": "Divide the weight of rice by the weight of paddy and multiply by 100. For example, 6,500 kg of rice from 10,000 kg of paddy is a yield of 65%.",
+   "What is rice mill software?": "It is one system for a rice mill's purchase, quality checks, batches, by-products, stock, sales, people and books. It shows how much rice each batch of paddy gave and what the batch earned."
+  },
+  "robots": "index, follow",
+  "rows": 6,
+  "title": "Rice Mill Software for Private Mills | Millingo",
+  "types": [
+   "Answer",
+   "Answer.text",
+   "BreadcrumbList",
+   "BreadcrumbList.itemListElement",
+   "FAQPage",
+   "FAQPage.mainEntity",
+   "ListItem",
+   "ListItem.item",
+   "ListItem.name",
+   "ListItem.position",
+   "Organization",
+   "Organization.name",
+   "Organization.url",
+   "Question",
+   "Question.acceptedAnswer",
+   "Question.name",
+   "Service",
+   "Service.areaServed",
+   "Service.description",
+   "Service.name",
+   "Service.provider",
+   "Service.serviceType",
+   "Service.url"
+  ],
+  "words": 2177
  },
  "/sa": {
   "alts": [
@@ -8235,6 +8387,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8280,7 +8433,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1656
+  "words": 1662
  },
  "/sg": {
   "alts": [
@@ -8352,6 +8505,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8397,7 +8551,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1561
+  "words": 1567
  },
  "/shipping-policy": {
   "alts": [],
@@ -8505,6 +8659,7 @@
    "/pages/vendor-rating-method.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8549,7 +8704,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2884
+  "words": 2903
  },
  "/team": {
   "alts": [],
@@ -8705,6 +8860,7 @@
    "/pages/three-way-match-po-grn-bill.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8749,7 +8905,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 2331
+  "words": 2350
  },
  "/uk": {
   "alts": [
@@ -8820,6 +8976,7 @@
    "/pages/services.html",
    "/project-management-software",
    "/retail-erp-software",
+   "/rice-mill-software",
    "/sa",
    "/sg",
    "/steel-industry-erp-software",
@@ -8865,6 +9022,6 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1548
+  "words": 1554
  }
 }

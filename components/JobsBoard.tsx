@@ -123,7 +123,7 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
   );
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="ap-title" onClick={(e) => e.target === e.currentTarget && onClose()}
+    <div data-private role="dialog" aria-modal="true" aria-labelledby="ap-title" onClick={(e) => e.target === e.currentTarget && onClose()}
       style={{ position: "fixed", inset: 0, zIndex: 60, background: "rgba(11,27,43,.45)", display: "grid", placeItems: "center", padding: 16 }}>
       <div className="sv-card" style={{ width: "min(560px, 100%)", maxHeight: "90vh", overflowY: "auto", padding: 28, background: "var(--sv-surface)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 6 }}>

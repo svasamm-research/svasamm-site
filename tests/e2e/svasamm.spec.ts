@@ -2,7 +2,7 @@
 // shared site.spec.ts (same file in all three site repos) does not know about. Runs against
 // the BUILT site like the rest of the suite.
 import { test, expect, type Page } from "@playwright/test";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
@@ -52,6 +52,19 @@ test.describe("every page", () => {
       if (text.includes("**") || /\]\(\//.test(text)) bad.push(u);
     }
     expect(bad).toEqual([]);
+  });
+
+  // 31 Dec 2026: a new page asked for a drawing nobody had generated, and every test passed.
+  test("every picture a page asks for is in the build", async ({ request }) => {
+    const missing = new Set<string>();
+    for (const u of urls) {
+      const html = await (await request.get(u)).text();
+      for (const m of html.matchAll(/<img[^>]*?\ssrc="(\/[^"]+)"/g)) {
+        const f = decodeURIComponent(m[1].split("?")[0]);
+        if (!existsSync(`out${f}`)) missing.add(`${u} ${f}`);
+      }
+    }
+    expect([...missing]).toEqual([]);
   });
 
   // Claims that were on the site and are not true of the code (checked 12 and 15 Oct, 17 Nov 2026), and
@@ -224,6 +237,7 @@ const BAR_PAGES: [string, string, string][] = [
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
   ["/steel-industry-erp-software", "Ask us how Svasamm runs a steel business.", "erp"],
+  ["/rice-mill-software", "Ask us how Svasamm runs a rice mill business.", "millingo"],
   ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
   ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
   ["/healthcare-erp-software", "Ask us how Svasamm runs a healthcare business.", "erp"],
@@ -604,6 +618,7 @@ const INDUSTRY: { path: string; india?: string }[] = [
   { path: "/transport-management-software" },
   { path: "/manufacturing-erp-software", india: "/pages/erp-for-manufacturing.html" }, // paired with its India twin
   { path: "/steel-industry-erp-software" },
+  { path: "/rice-mill-software", india: "/pages/millingo.html" }, // private mills abroad
   { path: "/retail-erp-software" },
   { path: "/distribution-management-software" },
   { path: "/healthcare-erp-software" },
@@ -634,7 +649,7 @@ for (const g of INDUSTRY) {
     expect(ld).toContain('"FAQPage"');
     expect(ld).toContain('"Service"');
     await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
-    await page.getByRole("button", { name: /Industries/ }).first().hover();
+    await page.getByRole("button", { name: g.path === "/rice-mill-software" ? "Products" : /Industries/ }).first().hover();
     await expect(page.locator(`header a[href="${g.path}"]`).first()).toBeVisible();
   });
 }
@@ -1178,11 +1193,11 @@ test("resources and its menu are for people who make things: no clinic or school
 });
 
 // Visitors outside India (svasamm#158): the browser's time zone names the country; India sees the guide bar as before.
-for (const [zone, name, link] of [["Asia/Singapore", "Singapore", "/sg"], ["Asia/Dubai", "the United Arab Emirates", "/ae"], ["Asia/Kathmandu", "Nepal", "/pages/contact.html"]] as const)
+for (const [zone, name, link] of [["Asia/Singapore", "Singapore", "/sg"], ["Asia/Dubai", "the United Arab Emirates", "/ae"], ["Asia/Kathmandu", "Nepal", "/rice-mill-software"]] as const)
   test(`a visitor in ${name} is asked about their own country, once`, async ({ browser }) => {
     const page = await (await browser.newContext({ timezoneId: zone, viewport: { width: 390, height: 844 } })).newPage();
     const events = await recordEvents(page);
-    await page.goto("/pages/millingo.html");
+    await page.goto(name === "Nepal" ? "/pages/millingo.html" : "/");
     const bar = page.locator("[data-abroad-bar]");
     await expect(bar).toHaveCount(0);
     await expect.poll(async () => { await page.mouse.wheel(0, 700); return bar.count(); }).toBe(1);
@@ -1243,4 +1258,19 @@ test("what people do on the new design is counted: sections, depth, story, dead 
   await page.locator("#cf-name").fill("Secret Name");
   await page.locator("#cf-name").click();
   expect(JSON.stringify(ev)).not.toContain("Secret Name"); // never a typed word
+});
+
+// Found by the security review, 31 Dec 2026: the thank-you card says the visitor's name, and a click on it was counted by its words.
+test("the thank-you card's name never reaches the counting", async ({ page }) => {
+  const ev = await recordEvents(page);
+  await page.route(/execute-api|contact/i, (r) => (r.request().method() === "POST" ? r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }) : r.continue()));
+  await page.goto("/pages/contact.html");
+  await page.locator("#cf-name").fill("Zebulon Quux");
+  await page.locator("#cf-phone").fill("9830012345");
+  await page.getByRole("button", { name: /Request a walkthrough/ }).click();
+  const thanks = page.getByRole("heading", { name: /Thanks, Zebulon/ });
+  await expect(thanks).toBeVisible();
+  await thanks.click({ clickCount: 3, delay: 20 });
+  await expect.poll(() => ev.filter((e) => e.name === "Rage Click").length).toBe(1);
+  expect(JSON.stringify(ev)).not.toMatch(/Zebulon|Quux|98300/);
 });

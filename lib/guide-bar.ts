@@ -23,6 +23,7 @@ const INDUSTRY: Record<string, string> = {
   "transport-management-software": "transport",
   "manufacturing-erp-software": "manufacturing",
   "steel-industry-erp-software": "steel",
+  "rice-mill-software": "rice mill",
   "retail-erp-software": "retail",
   "distribution-management-software": "distribution",
   "consulting-erp-software": "professional services",

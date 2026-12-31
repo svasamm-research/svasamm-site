@@ -119,6 +119,7 @@ export const PRODUCTS: Product[] = [
       { q: "Can I bring my parties and opening balances across from Excel or Tally?", a: "Yes. Farmers, arhtiyas, traders, customers, varieties, warehouses and lorries import from an Excel or CSV sheet, and the opening trial balance imports from an Excel or CSV export, including one taken from Tally." },
       NEXT_FAQ,
       { q: "Which states does Millingo cover for CMR?", a: `${CMR_COVER} ${CMR_HOW}` },
+      { q: "Can a mill outside India use Millingo?", a: "Yes. A private mill uses purchase, quality, batches, stock, sales and the books, without the government rice part. Currency and tax are set up during onboarding. Read about [rice mill software for private mills](/rice-mill-software)." },
       { q: "Is Millingo on the cloud?", a: "Yes. It runs in the cloud and opens in a browser on the mill's computers, so there is no server to keep at the mill. It needs an internet connection." },
     ],
     cta: { title: "Free CMR season review for your mill", body: "Send one season’s paddy received and rice delivered — we’ll show you where your out-turn and deliveries stand against the state’s figures, and how Millingo keeps that current. Free, no obligation.", primary: "Ask for the free review" },

@@ -198,7 +198,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="sv-card ct-paper">
+    <div className="sv-card ct-paper" data-private>
       {sent ? (
         <div style={{ textAlign: "center", padding: "40px 12px" }}>
           <span

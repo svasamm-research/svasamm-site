@@ -22,6 +22,7 @@ export const RELEASE_CHANGED = new Set([
   "/",
   "/manufacturing-erp-software",
   "/steel-industry-erp-software",
+  "/rice-mill-software",
   "/pages/about.html",
   "/pages/services.html",
   "/resources",

@@ -304,6 +304,7 @@ export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] 
   { name: "Saudi Arabia", icon: "ph-globe-hemisphere-east", href: "/sa" },
   { name: "Singapore", icon: "ph-map-trifold", href: "/sg" },
   { name: "United Kingdom", icon: "ph-globe-hemisphere-west", href: "/uk" },
+  { name: "Rice mills, any country", icon: "ph-grains", href: "/rice-mill-software" },
 ];
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).

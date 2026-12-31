@@ -30,6 +30,8 @@ let hits: Hit[] = [];
 
 /** The words on a thing, short: a button's own, or a card's heading. Never what somebody typed. */
 const wordsOf = (el: Element) => {
+  // The forms and their thank-you cards ("Thanks, <name>") carry what a person typed: they are called "form", nothing more.
+  if (el.closest("[data-private]") || el.querySelector("[data-private]")) return "form";
   if (el.matches("input, select, textarea")) return el.id || el.tagName.toLowerCase();
   const h = el.querySelector("h2, h3, strong, img[alt]");
   return ((h instanceof HTMLImageElement ? h.alt : h?.textContent) || el.getAttribute("aria-label") || el.textContent || el.getAttribute("alt") || el.tagName).trim().slice(0, 60);
@@ -41,7 +43,7 @@ function nameOf(el: Element | null | undefined): string {
   if (el.matches("header")) return "menu";
   if (el.matches("footer")) return "footer";
   if (el.matches(".gbar")) return "bar";
-  return ((el as HTMLElement).dataset.section || el.id || el.querySelector("h1, h2, h3")?.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 50);
+  return ((el as HTMLElement).dataset.section || el.id || [...el.querySelectorAll("h1, h2, h3")].find((h) => !h.closest("[data-private]"))?.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 50);
 }
 
 // Most visits from Singapore and the US are machines: zero seconds, no source (30 days to 31 Dec 2026). A person is somebody
