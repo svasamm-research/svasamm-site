@@ -7,6 +7,7 @@ const RULES: [RegExp, string][] = [
   [/professional-tax|payroll/, "payday"], [/gst|compliance|price|three-way/, "tax"], [/accounting|byproduct/, "money"],
   [/moisture|broken-rice|vendor-rating|best-rice/, "lab"], [/yield|machines/, "cleaner"], [/frk|food-industry|jaggery/, "packing"],
   [/cmr|punjab|procurement/, "cmr"], [/rice-mill|millingo/, "paddy"], [/stock|reorder/, "stock"],
+  [/desk-for-internal/, "stock"], [/desk-for-msps/, "money"], [/desk-for-customer/, "factory"], // spare parts, contracts, the first call (svasamm#167)
   [/api|hosting|configured|customized/, "connect"], [/service-desk|itsm/, "desk"], [/hrms/, "team"], [/crm|sales/, "shop"], [/dms|distributor/, "dealer"],
 ];
 const GROUND = ["#ffc21a", "#ff9a80", "#6fe3c2", "#bcd4ff"];

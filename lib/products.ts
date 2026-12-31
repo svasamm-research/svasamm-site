@@ -379,9 +379,13 @@ export const PRODUCTS: Product[] = [
     featuresTitle: SERVICE_IN.featuresTitle, features: SERVICE_IN.features, builtFor: SERVICE_IN.builtFor,
     resources: {
       title: "Pages that go with it",
-      intro: "The parts of Svasamm One that after-sales service stands on.",
-      grid: "1fr 1fr",
+      intro: "How to run service well, and the parts of Svasamm One it stands on.",
+      grid: "1.2fr 1fr 1fr",
       columns: [
+        { heading: "Guides", icon: "ph-file-text", links: [
+          { title: "The after-sales service process, in seven steps", href: "Guide-ITSM.dc.html" }, { title: "The first ten minutes of a complaint", href: "SD-CustomerSupport.dc.html" },
+          { title: "Spare parts: what to stock, charge and count", href: "SD-InternalIT.dc.html" }, { title: "Yearly maintenance contracts (AMC)", href: "SD-MSP.dc.html" },
+        ] },
         { heading: "For a machine maker", icon: "ph-wrench", links: [{ title: "ERP for manufacturing businesses", href: "/pages/erp-for-manufacturing.html" }, { title: "Read your customers' machines from a distance", href: "/machine-monitoring" }] },
         { heading: "Before the sale", icon: "ph-handshake", links: [{ title: "CRM: from the first call to the order", href: "/pages/crm.html" }] },
       ],

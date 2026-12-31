@@ -2822,19 +2822,19 @@
    "Drawing for the guide “CRM for B2B Sales Teams”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-b2b-sales.html",
-  "desc": "CRM for B2B sales: contacts and companies for deals with several people, a long-cycle pipeline with your own stages, follow-ups and activity history.",
+  "desc": "What a CRM must hold when a sale takes six months and four people decide it: who is who, what was said, the next date, and every version of the price.",
   "h1": [
    "CRM for B2B Sales Teams"
   ],
   "heads": [
    "CRM for B2B Sales Teams",
-   "What B2B sales teams need",
-   "One record, whole relationship",
-   "What B2B teams get",
-   "A worked example: a six-month industrial deal",
-   "Stages for a long B2B deal",
-   "What makes B2B pipelines honest",
-   "Give every B2B deal one record",
+   "A six-month sale, step by step",
+   "Who decides, and what each one asks",
+   "One lead, all its people",
+   "The price that changed three times",
+   "Rules that keep a long sale alive",
+   "What our CRM does not do",
+   "Bring one long sale",
    "Frequently asked questions",
    "Read next"
   ],
@@ -2853,21 +2853,27 @@
    "/team"
   ],
   "qs": {
-   "Can it track follow-ups on a long deal?": "Yes. Every deal carries a dated next step, and the person who owns it is reminded.",
-   "Can the CRM handle multi-stakeholder B2B deals?": "Yes. Contacts are linked to their company, so every person on a deal and everything said to each is on one timeline.",
-   "Can the deal carry its value?": "Yes. Each deal carries a value, a stage and an owner, and the pipeline's total is the sum of its deals.",
-   "Can we set our own deal stages?": "Yes. The firm names its stages and their order, in its own words, during onboarding."
+   "Can it hold more than one price for the same customer?": "Yes. A changed quotation is a new version, and the earlier one stays.",
+   "Can one customer have several contacts?": "Yes. Each person is a contact on the same lead, with a name and a number, so the plant head and the purchase head are in one place.",
+   "Can we set our own deal stages?": "No. The stages are the same for everyone, so a number means the same thing in every report.",
+   "What happens when a salesperson leaves?": "The sales head gives the lead to another person. The calls, notes, contacts and quotations stay with it."
   },
   "robots": "index, follow",
-  "rows": 6,
-  "title": "CRM for B2B Sales Teams | Svasamm",
+  "rows": 5,
+  "title": "CRM for B2B Sales Teams: Long Deals, Many People | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -2877,47 +2883,46 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 640
+  "words": 758
  },
  "/pages/crm-for-distribution.html": {
   "alts": [
    "Drawing for the guide “CRM for Distribution Businesses”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-distribution.html",
-  "desc": "CRM for distribution: companies and contacts, deals in a pipeline, follow-ups and reminders, and a history of every visit and call.",
+  "desc": "What a CRM does for a distributor, and what it does not: finding new dealers and contractors by phone, against taking repeat orders on the road.",
   "h1": [
    "CRM for Distribution Businesses"
   ],
   "heads": [
    "CRM for Distribution Businesses",
-   "What distribution businesses need",
-   "Sales on one account view",
-   "What distributors get",
-   "A worked example: a distributor's salesperson on Monday",
-   "What a distribution CRM should hold for each account",
-   "Questions to ask any CRM vendor",
-   "Sell and serve from one account view",
+   "Two jobs that look alike",
+   "The first job: new dealers and contractors",
+   "The second job: orders from the road",
+   "From a lead to a customer who pays",
+   "What to ask any seller of CRM for distributors",
+   "How many calls make one dealer?",
+   "Tell us which of the two jobs hurts",
    "Frequently asked questions",
    "Read next"
   ],
   "lang": {},
   "links": [
    "/",
+   "/distribution-management-software",
    "/pages/contact.html",
    "/pages/crm-for-b2b-sales.html",
    "/pages/crm.html",
    "/pages/dal-mill-business.html",
+   "/pages/millingo.html",
    "/pages/oil-mill-business.html",
    "/pages/physical-stock-verification.html",
    "/pages/reorder-level-formula.html",
@@ -2926,21 +2931,27 @@
    "/team"
   ],
   "qs": {
-   "Can a manager see deals that are stuck?": "Yes. Deals are listed by stage with their next step, so the ones with no follow-up, or an overdue one, stand out.",
-   "Can each rep keep a list of follow-ups?": "Yes. Every lead and deal has an owner, and each rep opens the list of follow-ups that are due.",
-   "Can reps log visits and set follow-ups?": "Yes. Each visit or call is logged against the customer, with the next step and its date.",
-   "Can sales see everything about a customer?": "Yes. Contacts, deals, follow-ups and every call and visit sit on the same company record."
+   "Can a manager see every caller's follow-ups?": "Yes. A caller sees their own leads, and the sales head sees all of them and the daily report.",
+   "Can it show what a customer owes?": "No. Dues are in the accounts. The CRM holds the enquiry, the calls and the quotation.",
+   "Can salespeople log shop visits in the CRM?": "They can write a note on a lead. Planned visits, dues and orders on the phone are not in the CRM. For rice and other mills they are part of Millingo.",
+   "Can we load our list of shops from Excel?": "Yes. Each row is checked, and a number you already hold is not added a second time."
   },
   "robots": "index, follow",
-  "rows": 5,
-  "title": "CRM for Distribution Businesses | Svasamm",
+  "rows": 6,
+  "title": "CRM for Distribution: New Dealers and Follow-ups | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -2950,37 +2961,34 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 635
+  "words": 757
  },
  "/pages/crm-for-services-firms.html": {
   "alts": [
    "Drawing for the guide “CRM for Services Firms”"
   ],
   "canon": "https://svasamm.com/pages/crm-for-services-firms.html",
-  "desc": "CRM for services firms: an enquiry pipeline with clear stages, follow-ups and reminders, lead source and a client history across engagements.",
+  "desc": "How a consulting, engineering or contract services firm keeps enquiries, proposals and follow-ups in one place, and what a small CRM should leave out.",
   "h1": [
    "CRM for Services Firms"
   ],
   "heads": [
    "CRM for Services Firms",
-   "What services firms need",
-   "From enquiry to lasting client",
-   "What services firms get",
-   "A worked example: a consulting firm's enquiry to retainer",
-   "What a services firm should track",
-   "Habits that keep a services pipeline healthy",
-   "Keep client relationships in one place",
+   "The proposal nobody followed up",
+   "What to record, from the first call to the signed letter",
+   "Proposals with versions",
+   "Where good clients come from",
+   "Four habits for a firm of five to fifty",
+   "After the client says yes",
+   "Bring your last ten proposals",
    "Frequently asked questions",
    "Read next"
   ],
@@ -2995,25 +3003,32 @@
    "/pages/physical-stock-verification.html",
    "/pages/reorder-level-formula.html",
    "/pages/sales-pipeline-guide.html",
+   "/project-management-software",
    "/resources",
    "/team"
   ],
   "qs": {
-   "Can each person see their own follow-ups?": "Yes. Each lead and deal has an owner, and each person opens the list of follow-ups that are due.",
-   "Can it track deals for proposals and retainers?": "Yes. Each proposal or retainer is a deal with a value, a stage and an owner, beside the client's full history.",
-   "Does it help with repeat and referral business?": "Yes. The source of each lead is recorded, so referrals and repeat clients are seen on the client's record.",
-   "Where does a won deal go?": "A won deal is marked won, with its history, so delivery can pick up the client's record."
+   "Can it record who sent a client?": "Yes. Write it in the first note on the lead, so it stays with the client's history.",
+   "Can we send a proposal from it?": "You can make a quotation with lines, discount, terms and a last date, and send it as a PDF. A long written proposal is still a document of your own.",
+   "Does it track the project after we win?": "No. The CRM ends when the lead is won. Projects, hours and billing are separate.",
+   "Is a CRM worth it for a firm of ten people?": "Yes, if more than one person talks to new clients. If one partner takes every call and remembers it, a diary is enough."
   },
   "robots": "index, follow",
-  "rows": 5,
-  "title": "CRM for Services Firms | Svasamm",
+  "rows": 6,
+  "title": "CRM for Services Firms: Enquiry to Proposal | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -3023,18 +3038,15 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 649
+  "words": 711
  },
  "/pages/crm.html": {
   "alts": [
@@ -5562,27 +5574,22 @@
  },
  "/pages/itsm-fundamentals-guide.html": {
   "alts": [
-   "Drawing for the guide “ITSM Fundamentals: Tickets, SLAs & Escalation”"
+   "Drawing for the guide “The After-Sales Service Process, From Complaint to Close”"
   ],
   "canon": "https://svasamm.com/pages/itsm-fundamentals-guide.html",
-  "desc": "The building blocks of a service desk: tickets and queues, incident vs problem, SLAs that mean something, automatic escalation, and self-service.",
+  "desc": "The after-sales service process for a machine maker in seven steps: what to ask on the first call, who decides on warranty, and which figures to watch.",
   "h1": [
-   "ITSM Fundamentals: Tickets, SLAs & Escalation"
+   "The After-Sales Service Process, From Complaint to Close"
   ],
   "heads": [
-   "ITSM Fundamentals: Tickets, SLAs & Escalation",
-   "The building blocks",
-   "SLAs that mean something",
-   "Escalation & self-service",
-   "Why a service desk drifts",
-   "Priority is impact and urgency, not who shouts",
-   "Set the clock per priority",
-   "Incident, request, problem, change",
-   "An escalation ladder you can read aloud",
-   "Knowledge that deflects tickets",
-   "Measure the desk, not the agents",
-   "A rollout that holds, step by step",
-   "Stand up a service desk that holds its SLAs",
+   "The After-Sales Service Process, From Complaint to Close",
+   "The seven steps",
+   "Where the days go",
+   "Ask for the serial number first",
+   "One complaint, one number, one owner",
+   "Five figures to look at every month",
+   "Start with a sheet, and know when it fails",
+   "Walk one complaint with us",
    "Frequently asked questions",
    "Read next"
   ],
@@ -5594,22 +5601,21 @@
    "/pages/oil-mill-business.html",
    "/pages/physical-stock-verification.html",
    "/pages/reorder-level-formula.html",
+   "/pages/service-desk-for-customer-support.html",
    "/pages/service-desk-for-internal-it.html",
-   "/pages/service-desk-for-msps.html",
    "/pages/service-desk.html",
    "/resources",
    "/team"
   ],
   "qs": {
-   "How do SLAs and escalation work together?": "SLAs set response/resolution targets by priority; escalation automatically notifies the right people as a ticket approaches or breaches its SLA, so slips are caught early.",
-   "How many priority levels should a service desk have?": "Four is enough for most desks. More levels invite argument over which one a ticket belongs to, and fewer lose the difference between an outage and an annoyance.",
-   "Should the SLA clock ever pause?": "Only for stated reasons, such as waiting for the user's reply. Write the reasons down; a clock that pauses for anything makes the report meaningless.",
-   "What do we do first if the desk is a shared mailbox?": "Move the mailbox into one queue, give every ticket an owner and one of four priorities, and show the clock. Everything else builds on those three.",
-   "What is the difference between an incident and a problem in ITSM?": "An incident is a single disruption to fix now; a problem is the underlying root cause behind one or more incidents. Good practice resolves the incident, then tackles the problem."
+   "How is the first-visit repair rate worked out?": "Repairs finished in one visit, divided by all repairs, times one hundred. If 34 of 50 were finished in one visit, it is 68%.",
+   "Is this guide about IT helpdesks?": "No. It is for makers and dealers of machines. Our software is for them too.",
+   "What are the steps of after-sales service?": "The call, the warranty check, a try by phone, the parts, the visit, the repair and the close. Each needs one line written down.",
+   "What should we ask on the first call?": "The serial number, what the machine does or does not do, since when, and whether production has stopped. Ask for a photo of the plate and of the fault."
   },
   "robots": "index, follow",
-  "rows": 4,
-  "title": "ITSM Fundamentals: Tickets, SLAs & Escalation | Svasamm",
+  "rows": 8,
+  "title": "After-Sales Service Process for Machine Makers | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
@@ -5631,6 +5637,7 @@
    "ListItem.position",
    "Organization",
    "Organization.name",
+   "Organization.url",
    "Person",
    "Person.jobTitle",
    "Person.name",
@@ -5639,7 +5646,7 @@
    "Question.acceptedAnswer",
    "Question.name"
   ],
-  "words": 1211
+  "words": 839
  },
  "/pages/jaggery-plant.html": {
   "alts": [
@@ -7811,26 +7818,26 @@
    "Question.acceptedAnswer",
    "Question.name"
   ],
-  "words": 1185
+  "words": 1194
  },
  "/pages/service-desk-for-customer-support.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Customer Support Teams”"
+   "Drawing for the guide “Handling a Machine Customer's Complaint: The First Ten Minutes”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-customer-support.html",
-  "desc": "Service desk for customer support: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
+  "desc": "What to ask when a customer calls about a stopped machine, how to rank complaints by what has stopped, and what to promise. With a call sheet to copy.",
   "h1": [
-   "Service Desk for Customer Support Teams"
+   "Handling a Machine Customer's Complaint: The First Ten Minutes"
   ],
   "heads": [
-   "Service Desk for Customer Support Teams",
-   "What customer support teams need",
-   "Every request, one queue",
-   "What support teams get",
-   "A worked example: a line-down call at a customer",
-   "Priorities a customer support team can start with",
-   "What support managers review every week",
-   "Unify support and hold your SLAs",
+   "Handling a Machine Customer's Complaint: The First Ten Minutes",
+   "A call sheet you can copy",
+   "Rank by what has stopped, not by who shouts",
+   "Four levels are enough",
+   "Promise the next call, not the repair",
+   "Solve by phone when it is safe",
+   "Tell the customer how it ended",
+   "Show us your last five calls",
    "Frequently asked questions",
    "Read next"
   ],
@@ -7849,21 +7856,27 @@
    "/team"
   ],
   "qs": {
-   "Can a ticket record the machine and its warranty?": "A note on the ticket records the machine and whether it is under warranty, and the history keeps it with the request.",
-   "Can customers follow their own tickets?": "Yes. Customers sign in to the portal to raise a ticket, follow its progress and see their earlier requests.",
-   "Can customers raise tickets by email or a portal?": "Email intake and a customer portal are set up during onboarding, to your support process.",
-   "Can it bring email and portal requests into one queue?": "Yes. Requests by email or through the portal become tickets in one queue, each with an owner and an SLA timer."
+   "Can customers send complaints on WhatsApp?": "Yes, to the number you use now. Your team puts it on the list with a serial number and an owner. Linking the number itself is planned with you.",
+   "Is there a portal where customers follow their complaint?": "Not as a ready feature. Most machine customers want a call. If yours need a page, we plan it with you.",
+   "What should we tell a customer while they wait?": "When you will call next, and who. Then call at that time, even if there is no news.",
+   "Which complaint should be handled first?": "The one where production has stopped, whoever the customer is. Then machines that run below normal, then faults that can wait, then questions."
   },
   "robots": "index, follow",
-  "rows": 5,
-  "title": "Service Desk for Customer Support Teams | Svasamm",
+  "rows": 12,
+  "title": "How to Handle a Machine Complaint: The First Call | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -7873,37 +7886,34 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 620
+  "words": 785
  },
  "/pages/service-desk-for-internal-it.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Internal IT Teams”"
+   "Drawing for the guide “Spare Parts for Service: What to Stock, What to Charge, What Goes Missing”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-internal-it.html",
-  "desc": "Service desk for internal IT: a self-service portal, tickets by email, assignment, SLA timers and full ticket history.",
+  "desc": "Which spare parts a machine maker should keep for service, how to count the parts in the engineer's van, and a worked example of what free parts cost.",
   "h1": [
-   "Service Desk for Internal IT Teams"
+   "Spare Parts for Service: What to Stock, What to Charge, What Goes Missing"
   ],
   "heads": [
-   "Service Desk for Internal IT Teams",
-   "What internal IT teams need",
-   "Support the whole business, tracked",
-   "What internal IT gets",
-   "A worked example: a new joiner's first day",
-   "Kinds of tickets internal IT handles",
-   "What internal IT should measure",
-   "Give internal IT one system",
+   "Spare Parts for Service: What to Stock, What to Charge, What Goes Missing",
+   "The van is a store",
+   "Which parts to keep, and where",
+   "Free, charged, or argued about",
+   "What free parts cost: a worked example",
+   "Three rules that stop most of the loss",
+   "How much to keep",
+   "Bring last year's parts list",
    "Frequently asked questions",
    "Read next"
   ],
@@ -7916,27 +7926,33 @@
    "/pages/oil-mill-business.html",
    "/pages/physical-stock-verification.html",
    "/pages/reorder-level-formula.html",
-   "/pages/service-desk-for-msps.html",
    "/pages/service-desk.html",
+   "/pages/three-way-match-po-grn-bill.html",
    "/resources",
    "/team"
   ],
   "qs": {
-   "Can a ticket name the laptop or device it is about?": "Yes. The ticket's notes carry the device, and the history keeps it with the request.",
-   "Can employees raise their own tickets?": "Yes. Employees raise and follow their own tickets in the portal, set up during onboarding.",
-   "Can it keep the history of a request?": "Yes. Every reply, note, assignment and status change is recorded in order on the ticket.",
-   "Does it include an employee self-service portal?": "Yes. Employees raise and track their requests through a portal."
+   "Can Svasamm One bill a charged part?": "Yes. A part issued to a complaint is free or charged, and a charged one goes to an invoice. This is set up with you, on the stock and invoices that already run.",
+   "How do we know whether a part is free?": "From the date the machine was supplied and the parts your warranty covers. Both should be on the machine's record before anybody travels.",
+   "Should each engineer's van be a separate store?": "Yes. Parts are moved to it, and issued from it to a complaint. Then a count shows what is missing, and whose van it was.",
+   "Why ask for the old part back?": "It proves the part was changed, and it shows why it failed. Ten failed seals on a table teach a designer more than a report."
   },
   "robots": "index, follow",
   "rows": 5,
-  "title": "Service Desk for Internal IT Teams | Svasamm",
+  "title": "Spare Parts Management for Machine Service Teams | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -7946,37 +7962,34 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 572
+  "words": 825
  },
  "/pages/service-desk-for-msps.html": {
   "alts": [
-   "Drawing for the guide “Service Desk for Managed Service Providers”"
+   "Drawing for the guide “Yearly Maintenance Contracts (AMC) for Machine Makers”"
   ],
   "canon": "https://svasamm.com/pages/service-desk-for-msps.html",
-  "desc": "Service desk for MSPs: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
+  "desc": "How to price and run yearly maintenance contracts (AMC) for machines you sold: what to include, a worked price, the visit plan and renewals that are not missed.",
   "h1": [
-   "Service Desk for Managed Service Providers"
+   "Yearly Maintenance Contracts (AMC) for Machine Makers"
   ],
   "heads": [
-   "Service Desk for Managed Service Providers",
-   "What MSPs need",
-   "Many clients, one desk",
-   "What MSPs get",
-   "A worked example: one desk, twelve client companies",
-   "Service levels that differ by client",
-   "What an MSP reports to each client every month",
-   "Run every client from one service desk",
+   "Yearly Maintenance Contracts (AMC) for Machine Makers",
+   "Two kinds of contract",
+   "Pricing one contract: a worked example",
+   "Look at the machine before you sign",
+   "What the contract should say, in plain words",
+   "The visit nobody made",
+   "Renew sixty days before, with the record in hand",
+   "Bring three of your contracts",
    "Frequently asked questions",
    "Read next"
   ],
@@ -7995,21 +8008,27 @@
    "/team"
   ],
   "qs": {
-   "Can SLA targets differ by priority?": "Yes. You set a first-reply time and a resolution time for each priority, and each ticket shows its running timer.",
-   "Can clients follow their own tickets?": "Yes. Clients sign in to the portal to raise a ticket, follow its progress and see their earlier requests.",
-   "Can one desk serve many clients?": "Yes. Your team works one queue, each ticket names its client, and clients sign in to the portal to follow their requests.",
-   "Can service levels be set per priority?": "Yes. First-reply and resolution times are set for each priority during onboarding."
+   "Can Svasamm One remind us of visits and renewals?": "The contract, its visits and its last date can be kept with the machine. It is set up for each client, with your dates and rules.",
+   "How do I price an AMC?": "Add the cost of the planned visits, the breakdown calls you expect and the parts included. Then add your margin. Use last year's calls for that model, not a percentage of the machine's price.",
+   "Should parts be included?": "Include the ones that wear out on every machine. Leave out the main motor, the gearbox and damage by misuse, and say so clearly.",
+   "What is an AMC?": "An annual maintenance contract. For a yearly price the maker or dealer visits the machine on planned dates and attends to breakdowns, with or without parts."
   },
   "robots": "index, follow",
-  "rows": 4,
-  "title": "Service Desk for Managed Service Providers | Svasamm",
+  "rows": 5,
+  "title": "AMC for Machine Makers: Price, Visits, Renewals | Svasamm",
   "types": [
    "Answer",
    "Answer.text",
+   "Article",
+   "Article.author",
+   "Article.dateModified",
+   "Article.datePublished",
+   "Article.description",
+   "Article.headline",
+   "Article.mainEntityOfPage",
+   "Article.publisher",
    "BreadcrumbList",
    "BreadcrumbList.itemListElement",
-   "BusinessAudience",
-   "BusinessAudience.name",
    "FAQPage",
    "FAQPage.mainEntity",
    "ListItem",
@@ -8019,18 +8038,15 @@
    "Organization",
    "Organization.name",
    "Organization.url",
+   "Person",
+   "Person.jobTitle",
+   "Person.name",
+   "Person.worksFor",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name",
-   "Service",
-   "Service.areaServed",
-   "Service.audience",
-   "Service.description",
-   "Service.name",
-   "Service.provider",
-   "Service.serviceType"
+   "Question.name"
   ],
-  "words": 562
+  "words": 807
  },
  "/pages/service-desk.html": {
   "alts": [
@@ -8076,6 +8092,10 @@
    "/pages/contact.html",
    "/pages/crm.html",
    "/pages/erp-for-manufacturing.html",
+   "/pages/itsm-fundamentals-guide.html",
+   "/pages/service-desk-for-customer-support.html",
+   "/pages/service-desk-for-internal-it.html",
+   "/pages/service-desk-for-msps.html",
    "/pages/services.html",
    "/resources",
    "/sa",
@@ -8119,7 +8139,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 985
+  "words": 1016
  },
  "/pages/services.html": {
   "alts": [],
@@ -8579,7 +8599,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1649
+  "words": 1654
  },
  "/pricing": {
   "alts": [],
@@ -8895,7 +8915,6 @@
    "Why CMR Out-Turn Drops Below 67%: Moisture, Drying & Defending the Shortfall",
    "Building a Sales Pipeline That Actually Closes",
    "ERP Implementation for Indian Businesses: A Practical Guide",
-   "ITSM Fundamentals: Tickets, SLAs & Escalation",
    "Payroll & Statutory Compliance in India: A Practical Guide",
    "Svasamm DMS vs Bizom: For OEM Channels",
    "Svasamm DMS vs FieldAssist: For OEM Channels",
@@ -8913,6 +8932,7 @@
    "ERP for Manufacturing Businesses",
    "ERP for the Food Industry: Mills and Food Plants in India",
    "Flour, Dal, Oil and Poha Mill Software",
+   "Handling a Machine Customer's Complaint: The First Ten Minutes",
    "HR & Payroll for Hospitals & Clinics",
    "HR & Payroll for Multi-Location Retail",
    "Payroll and Attendance Software for Factories in India",
@@ -8920,9 +8940,9 @@
    "Rice Mill Software in Odisha — Built for OSCSC & CMR",
    "Rice Mill Software in Uttar Pradesh — Built for CMR & Procurement",
    "Rice Mill Software in West Bengal — Built for e-Paddy & CMR",
-   "Service Desk for Customer Support Teams",
-   "Service Desk for Internal IT Teams",
-   "Service Desk for Managed Service Providers",
+   "Spare Parts for Service: What to Stock, What to Charge, What Goes Missing",
+   "The After-Sales Service Process, From Complaint to Close",
+   "Yearly Maintenance Contracts (AMC) for Machine Makers",
    "Best Rice Mill Software in India: How to Choose (2026)",
    "CMR Rice Full Form: Custom Milled Rice, and the Complete Process for Millers",
    "GST for Rice Mills: Paddy, Rice, Bran & Milling",
@@ -9005,7 +9025,7 @@
   "rows": 0,
   "title": "Factory, Rice Mill, Stock and Payroll Guides | Svasamm",
   "types": [],
-  "words": 3417
+  "words": 3446
  },
  "/retail-erp-software": {
   "alts": [
@@ -11213,7 +11233,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 1281
+  "words": 1286
  },
  "/uk": {
   "alts": [

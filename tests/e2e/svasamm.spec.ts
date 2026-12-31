@@ -1414,4 +1414,11 @@ test("CRM and after-sales pages claim only what is true", async ({ page }) => {
     expect(text, path).toMatch(/set it up for each client/);
     expect(text, path).not.toMatch(/SLA|customer portal/);
   }
+  // The seven guides that used to promise tickets, timers and custom stages (Mithun, 31 Dec 2026: "Correct all seven").
+  for (const slug of ["crm-for-b2b-sales", "crm-for-services-firms", "crm-for-distribution", "itsm-fundamentals-guide", "service-desk-for-internal-it", "service-desk-for-msps", "service-desk-for-customer-support"]) {
+    await page.goto(`/pages/${slug}.html`);
+    const text = await page.locator("main").innerText();
+    expect(text, slug).not.toMatch(/\bSLA|ticket|knowledge.base|during onboarding|weighted value/i);
+    if (!slug.startsWith("crm")) expect(text, slug).toMatch(/set up for each client/);
+  }
 });

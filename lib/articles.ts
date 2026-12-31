@@ -5330,7 +5330,7 @@ export const ARTICLES: Article[] = [
     ],
     cta: {
       title: "Run a pipeline that tells the truth",
-      body: "Bring your current stages and a sample of deals, and we'll model your pipeline with you.",
+      body: "Bring a sample of your open deals, and we show you which ones are waiting for a call today.",
       productHref: "CRM.dc.html",
       productLabel: "Explore CRM",
     },
