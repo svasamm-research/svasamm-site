@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import FaqAccordion from "./FaqAccordion";
 import { toRoute } from "@/lib/routes";
+import Spot from "./Spot";
+import type { SpotName } from "@/lib/iso";
 import { HERO_SLUGS } from "@/lib/heroes";
 import { heroAlt } from "@/lib/hero-alts";
 import type { Article, Block, ListItem } from "@/lib/types";
@@ -167,6 +169,9 @@ function crumbsFrom(jsonLd: object[]): Crumb[] {
   }));
 }
 
+// A guide with no photo shows the building its readers work in.
+const SPOT_OF: Record<string, SpotName> = { millingo: "production", erp: "stores", hrms: "people", crm: "sales", dms: "dispatch", "service-desk": "quality" };
+
 // Reusable long-form article body. Ports Article.dc.html onto the --sv-* design system:
 // brand-50 wash hero with a framed photo (when the slug has one, else copy-only), .sv-card
 // prose surfaces + note callouts, .sv-table spec tables, a light .sv-card CTA, and the shared
@@ -229,16 +234,13 @@ export default function ArticleView({ article: a }: { article: Article }) {
           </div>
         </div>
         <div
-          className={hasHero ? "sv-wrap pp-hero" : "sv-wrap"}
+          className={hasHero ? "sv-wrap pp-hero" : "sv-wrap sv-top"}
           style={{ padding: "44px 24px 60px" }}
         >
           {/* No photo: the copy takes the reading width. 40ch with a 20ch title squeezed a
               long title into four lines on the left half of an empty hero (8 Oct 2026). */}
           <div style={hasHero ? undefined : { maxWidth: 820 }}>
-            <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
-              {a.eyebrow}
-            </span>
-            <h1 style={{ fontSize: "clamp(30px, 7.5vw, 42px)", maxWidth: hasHero ? "20ch" : "32ch", margin: "0 0 16px" }}>
+            <h1 style={{ fontSize: "clamp(32px, 4.2vw, 56px)", maxWidth: hasHero ? "20ch" : "32ch", margin: "0 0 16px" }}>
               {a.title}
             </h1>
             <p
@@ -269,6 +271,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
               </div>
             )}
           </div>
+          {!hasHero && <Spot id={SPOT_OF[a.parentProduct ?? ""] ?? "accounts"} />}
           {hasHero && (
             <figure
               className="sv-card"
@@ -459,7 +462,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
           </div>
           {next.length > 0 && (
             <div style={{ borderTop: "1px solid var(--sv-line)", paddingTop: 28 }}>
-              <div className="sv-eyebrow">Read next</div>
+              <h2 style={{ margin: "0 0 22px", fontSize: 34 }}>Read next</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
                 {next.map((c) => (
                   <Link key={c.slug} href={c.href} className="sv-card sv-card-i" data-evt="Related Click" data-evt-loc={c.slug}

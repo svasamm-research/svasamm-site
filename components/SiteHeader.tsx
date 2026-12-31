@@ -137,7 +137,7 @@ function NavMenu({
           setOpen((v) => !v);
         }}
         className="inline-flex items-center border-0 bg-transparent cursor-pointer"
-        style={{ gap: 5, fontWeight: 500, fontSize: 15, padding: "10px 0", color: on || open ? "var(--sv-ink)" : "var(--sv-ink-2)" }}
+        style={{ gap: 5, fontWeight: 600, fontSize: 16, padding: "10px 0", color: on || open ? "var(--sv-ink)" : "var(--sv-ink-2)" }}
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls={id}
@@ -179,12 +179,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
 
   return (
     <header
-      className="sticky top-0 z-50"
-      style={{
-        background: "rgba(255,255,255,.88)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--sv-line)",
-      }}
+      className="sv-blue sticky top-0 z-50"
     >
       <div
         className="sv-wrap flex items-center"
@@ -200,14 +195,15 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             alt="Svasamm"
             width={32}
             height={32}
-            style={{ borderRadius: 7 }}
+            style={{ borderRadius: 9, border: "2px solid #fff" }}
             priority
           />
           <span
             style={{
-              fontWeight: 600,
-              fontSize: 20,
-              letterSpacing: "-.02em",
+              fontFamily: "var(--sv-display)",
+              fontWeight: 800,
+              fontSize: 23,
+              letterSpacing: "-.03em",
               color: "var(--sv-ink)",
             }}
           >
@@ -303,8 +299,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               className="inline-flex items-center border-0 bg-transparent cursor-pointer"
               style={{
                 gap: 5,
-                fontWeight: 500,
-                fontSize: 15,
+                fontWeight: 600,
+                fontSize: 16,
                 padding: "10px 0",
                 color: navColor(res),
               }}
@@ -428,7 +424,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
       {/* mobile menu */}
       {mobile && (
         <div
-          className="mob:hidden"
+          className="mob:hidden sv-light"
           id="svh-mobile-menu"
           style={{
             borderTop: "1px solid var(--sv-line)",

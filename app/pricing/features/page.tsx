@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Spot from "@/components/Spot";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { MILLINGO_FEATURES } from "@/lib/millingo-features";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: "/pricing/features" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: TITLE, description: DESC, url: "/pricing/features", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: TITLE, description: DESC, url: "/pricing/features", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 const CRUMB_LD = {
@@ -32,13 +33,16 @@ export default function Features() {
       <SiteHeader />
       <main id="main" className="flex-1 ml" data-solution="millingo">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
-          <div className="sv-wrap" style={{ paddingTop: 40, paddingBottom: 44 }}>
+          <div className="sv-wrap sv-top" style={{ paddingTop: 40, paddingBottom: 44 }}>
+            <div>
             <p className="ml-crumb"><Link href="/">Home</Link> › <Link href="/pricing">Pricing</Link> › Features</p>
             <h1 style={{ margin: "0 0 12px" }}>Every Millingo feature, plan by plan</h1>
             <p className="ml-lead" style={{ marginBottom: 22 }}>You pay for the size of the mill, not for a feature.</p>
             <nav aria-label="Departments" className="ml-row" style={{ gap: 8 }}>
               {MILLINGO_FEATURES.map((d) => <a key={d.id} href={`#${d.id}`} className="ml-jump">{d.name}</a>)}
             </nav>
+            </div>
+            <Spot id="production" />
           </div>
         </section>
         <section className="ml-sec" style={{ paddingTop: 44 }}>

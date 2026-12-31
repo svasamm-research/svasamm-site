@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How subscriptions to software sold by Svasamm Research Pvt Ltd, including T4Suite, are billed, cancelled and refunded.",
   alternates: { canonical: "/refund-policy" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Refund and Cancellation Policy | Svasamm", url: "/refund-policy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Refund and Cancellation Policy | Svasamm", url: "/refund-policy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 // Text as written in HANDOFF-pricing-and-billing-policies.md (T4Suite session, 1 Oct 2026).

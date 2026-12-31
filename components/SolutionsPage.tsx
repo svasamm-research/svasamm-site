@@ -1,3 +1,4 @@
+import Spot from "./Spot";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { HOME_PRODUCTS, type HomeProduct } from "@/lib/home";
@@ -74,12 +75,9 @@ export default function SolutionsPage() {
           </div>
         </div>
         <div
-          className="sv-wrap"
-          style={{ padding: "44px 24px 60px", maxWidth: 820 }}
-        >
-          <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
-            All solutions
-          </span>
+          className="sv-wrap sv-top"
+          style={{ padding: "44px 24px 60px" }}
+        ><div>
           <h1 style={{ margin: "0 0 18px", maxWidth: "18ch" }}>
             Every Svasamm product, in one place
           </h1>
@@ -97,13 +95,14 @@ export default function SolutionsPage() {
             and Svasamm Digital services get your facility found online. Open any
             of them for the full detail.
           </p>
+          </div><Spot id="sales" />
         </div>
       </section>
 
       {/* Vertical products */}
       <section style={{ padding: "64px 0 36px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Vertical products</div>
+          <h2 style={{ margin: "0 0 26px" }}>Made for one kind of work</h2>
           <div
             className="sv-two"
             style={{
@@ -176,7 +175,7 @@ export default function SolutionsPage() {
       {/* Platform modules */}
       <section style={{ padding: "28px 0 36px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Platform modules</div>
+          <h2 style={{ margin: "0 0 26px" }}>For every business</h2>
           <div
             className="sv-two"
             style={{
@@ -247,7 +246,7 @@ export default function SolutionsPage() {
       {/* Services (our IA — Svasamm Digital) */}
       <section style={{ padding: "28px 0 64px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Services</div>
+          <h2 style={{ margin: "0 0 26px" }}>Services</h2>
           <div
             className="sv-two"
             style={{
@@ -318,7 +317,6 @@ export default function SolutionsPage() {
       {/* CTA — navy deep field */}
       <section style={{ padding: "8px 0 40px" }}>
         <div className="sv-wrap" style={{ maxWidth: 980 }}>
-          <div className="sv-eyebrow">Which one fits</div>
           <h2 style={{ fontSize: 28, margin: "0 0 12px" }}>Start from what you run</h2>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 18px", maxWidth: 760 }}>
             All of our products share one platform, so you can begin with the one that hurts most and add the others later without moving your data.

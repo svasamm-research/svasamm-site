@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Millingo rice mill software from ₹2,499 a month per mill, by the rice you make in a day, with every feature and unlimited users. T4Suite from ₹99 a user. Plus GST.",
   alternates: { canonical: "/pricing" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 // Millingo first, as plan cards (Mithun, 26 Dec 2026); its figures are lib/millingo-plans.ts, its features the page

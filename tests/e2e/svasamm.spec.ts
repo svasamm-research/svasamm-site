@@ -8,6 +8,8 @@ import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
 import { HOME_MODULES } from "../../lib/home-modules";
+import { ROAD } from "../../lib/iso";
+import { STORIES, TRADES } from "../../lib/home-stories";
 import { MILLS } from "../../lib/mills";
 import { MILLINGO_NEXT } from "../../lib/millingo-next";
 import { CMR_STATES } from "../../lib/cmr-states";
@@ -396,7 +398,7 @@ test("Svasamm Digital pages (healthcare and schools) are live, noindex, and not 
 // "Svasamm One" in the titles (Mithun, 10 Nov 2026) — only where the page is about it.
 test("the home and Solutions titles carry Svasamm One", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/^Svasamm One — /);
+  await expect(page).toHaveTitle(/^Svasamm One: One System for the Whole Factory/);
   await page.goto("/pages/services.html");
   await expect(page).toHaveTitle(/Svasamm One/);
 });
@@ -880,15 +882,50 @@ test("a page this release changed carries the release's day in the sitemap", asy
   }
 });
 
-// The home page speaks to agro processing mills (Mithun, 26 Dec 2026, svasamm#141): the mill's modules in the hero, a card
-// for each mill, no price and no "Coming" label.
-test("home: fifteen modules in the hero, a card for each mill, no price and no Coming", async ({ page }) => {
+// One system for the whole factory (Mithun, 31 Dec 2026, svasamm#153): the moving factory, what crosses departments,
+// Millingo with its modules and a door for each mill, the other trades; no price and no "Coming" label.
+test("home: the factory names seven departments, moves, pauses, and stands still when asked", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("One entry. Every department knows.");
+  expect((await page.locator(".fx-lb").allTextContents()).sort()).toEqual(ROAD.map((r) => r.name).sort());
+  const parcel = () => page.locator("[data-parcel]").innerHTML();
+  const first = await parcel();
+  await expect.poll(parcel).not.toBe(first);
+  await page.getByRole("button", { name: "Pause" }).click();
+  const held = await parcel();
+  await page.waitForTimeout(500);
+  expect(await parcel()).toBe(held);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator(".fx-card.on")).toContainText("Batch made");
+  // No department's card hides behind the buttons, at any desk width.
+  for (const width of [900, 1024, 1366, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const buttons = (await page.locator(".hm-top .ml-row").boundingBox())!;
+    const card = (await page.locator(".fx-card.on").boundingBox())!;
+    expect(card.y, `${width}px`).toBeGreaterThan(buttons.y + buttons.height);
+  }
+  await expect(page.locator(".hm-st")).toHaveCount(STORIES.length);
+  for (const t of TRADES) await expect(page.locator(`main a[href="${t.href}"]`)).toHaveCount(1);
+});
+
+test("no page puts a small label above a section's heading, and every page has one site header", async ({ page }) => {
+  for (const path of ["/", "/pages/millingo.html", "/pages/about.html", "/pages/services.html", "/team", "/resources", "/manufacturing-erp-software"]) {
+    await page.goto(path);
+    await expect(page.locator("main .sv-eyebrow:not(.sv-card *) + h1, main .sv-eyebrow:not(.sv-card *) + h2"), path).toHaveCount(0);
+    await expect(page.locator("header"), path).toHaveCount(1);
+    await expect(page.locator("main .pp-hero-wash"), path).toHaveCount(1);
+  }
+});
+
+test("home: fifteen Millingo modules, a door for each mill, no price and no Coming", async ({ page }) => {
   const bad: string[] = [];
   page.on("response", (r) => { if (r.url().includes("/screens/") && r.status() !== 200) bad.push(r.url()); });
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("Run your whole mill from the gate to the accounts.");
   const tabs = page.getByRole("tab");
   await expect(tabs).toHaveCount(HOME_MODULES.length);
+  await expect(page.locator(".hs-desk img")).toHaveCount(1); // off screen: one
+  await page.locator(".hs-desk").scrollIntoViewIfNeeded();
   await expect(page.locator(".hs-desk img")).toHaveCount(2); // the one shown and the next, never all fifteen
   for (const m of HOME_MODULES) {
     await page.getByRole("tab", { name: m.name, exact: true }).click();
@@ -896,7 +933,7 @@ test("home: fifteen modules in the hero, a card for each mill, no price and no C
     await expect.poll(() => page.locator(".hs-desk img.hs-on").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), m.id).toBe(true);
   }
   expect(bad).toEqual([]);
-  for (const m of MILLS) await expect(page.locator(`#products a[href="${m.href}"]`)).toHaveCount(1);
+  for (const m of MILLS) await expect(page.locator(`#products a[href="${m.href}"]`).first()).toBeVisible();
   await expect(page.locator("main")).not.toContainText(/₹|coming soon|\bComing\b/i);
   const top = page.viewportSize()!;
   await page.setViewportSize({ width: 390, height: 844 });
@@ -944,6 +981,12 @@ test("no page says Odisha's CMR rules are built in", async () => {
 });
 
 // CMR is covered in all 20 paddy-buying states, by name, and each place says how another state's figures get in (26 Dec 2026).
+test("the state map and its CMR cover are on the Millingo page", async ({ page }) => {
+  await page.goto("/pages/millingo.html");
+  await expect(page.locator("main svg path[d]").first()).toBeAttached();
+  for (const st of CMR_STATES) await expect(page.locator("main")).toContainText(typeof st === "string" ? st : (st as { name: string }).name);
+});
+
 test("CMR: every state is named wherever the cover is told, with how it is set up", async ({ page }) => {
   expect(CMR_STATES).toHaveLength(20);
   for (const path of ["/", "/pages/millingo.html", "/pricing", "/pricing/features", "/pages/india-compliance.html", "/llms.txt"]) {

@@ -39,8 +39,7 @@ export default function JourneyView({ j, fill }: { j: Journey; fill: string }) {
     <>
       <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
         <div className="sv-wrap" style={{ padding: "56px 24px 44px", maxWidth: 900 }}>
-          <div style={{ marginBottom: 18 }}><ProductLogo id={j.product} size={20} /></div>
-          <div className="sv-eyebrow">{j.eyebrow}</div>
+          <div className="sv-light" style={{ display: "inline-block", marginBottom: 20, padding: "9px 14px", background: "#fff", border: "2px solid #0b1b2b", borderRadius: 10 }}><ProductLogo id={j.product} size={20} /></div>
           <h1 style={{ margin: "0 0 14px" }}>{j.title}</h1>
           <p className="sv-muted" style={{ fontSize: 18, lineHeight: 1.6, margin: 0, maxWidth: "52ch" }}>{j.intro}</p>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import "./theme.css";
 import { SITE_URL } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -21,14 +22,17 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Headings (app/theme.css).
+const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"], weight: ["700", "800"], display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Svasamm — Vertical ERPs & business platforms",
+    default: "Svasamm One: one system for the whole factory",
     template: "%s | Svasamm",
   },
   description:
-    "Svasamm Research builds vertical ERPs and business platforms — Millingo rice-mill ERP, T4Suite for CA firms, Lucoze healthcare HIMS, a DMS for OEMs, plus Svasamm People (HR & payroll), ERP, CRM and Service Desk modules.",
+    "Svasamm One connects purchase, stores, quality, production, sales, accounts and people in one system for manufacturers. Millingo is its brand for rice, flour, dal, oil and poha mills.",
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Svasamm",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
@@ -49,7 +53,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable} antialiased`}>
+    <html lang="en" className={`${display.variable} ${plex.variable} ${plexMono.variable} antialiased`}>
       <body className="min-h-screen bg-bg text-text flex flex-col">
         <a className="sv-skip" href="#main">Skip to content</a>
         {children}

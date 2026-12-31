@@ -119,19 +119,10 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         <div className="sv-wrap pp-hero" style={{ padding: "52px 24px 72px", ...(img ? {} : { gridTemplateColumns: "1fr" }) }}>
           <div>
             {one && (
-              <div style={{ marginBottom: 18 }}>
+              <div className="sv-light" style={{ display: "inline-block", marginBottom: 20, padding: "9px 14px", background: "#fff", border: "2px solid #0b1b2b", borderRadius: 10 }}>
                 <ProductLogo id={d.id} size={20} />
               </div>
             )}
-            <span
-              className="sv-tag sv-tag-brand"
-              style={{
-                marginBottom: 22,
-                ...(one && { color: one.ink, background: one.wash, borderColor: one.fill }),
-              }}
-            >
-              {d.badge}
-            </span>
             <h1 style={{ maxWidth: d.buyer ? "20ch" : "15ch", margin: "0 0 18px" }}>
               {d.tagline}
             </h1>
@@ -185,7 +176,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                   color: "var(--sv-ink)", fontSize: 15, lineHeight: 1.4,
                 }}
               >
-                <span style={{ flex: "none", width: 34, height: 34, borderRadius: "50%", background: "var(--sv-brand)", color: "#fff", display: "grid", placeItems: "center" }}>
+                <span style={{ flex: "none", width: 34, height: 34, borderRadius: "50%", background: "var(--sv-brand)", color: "var(--sv-on-brand, #fff)", display: "grid", placeItems: "center" }}>
                   <Icon name="ph-play" size={16} />
                 </span>
                 <span>
@@ -298,7 +289,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       {d.buyer?.screens && (
         <section data-section="screens" id="pp-screens" style={{ padding: "88px 0 0" }}>
           <div className="sv-wrap">
-            <div className="sv-eyebrow">Inside {d.name}</div>
             <h2 style={{ margin: "0 0 8px" }}>{d.buyer.screens.title}</h2>
             <p className="sv-muted" style={{ fontSize: 15, margin: "0 0 32px" }}>{d.buyer.screens.note}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 24 }}>
@@ -325,7 +315,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       {/* Capabilities */}
       <section data-section="capabilities" id="pp-features" style={{ padding: "88px 0" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Capabilities</div>
           <h2 style={{ margin: "0 0 32px" }}>{d.featuresTitle}</h2>
           <div
             style={{
@@ -380,7 +369,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         >
           <div className="sv-wrap">
             <div style={{ marginBottom: 38 }}>
-              <div className="sv-eyebrow">{d.tiers[0].price ? "Plans and price" : "Tiers"}</div>
               <h2 style={{ margin: 0 }}>{d.tiersTitle}</h2>
             </div>
             <div
@@ -486,7 +474,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
       {d.guide && (
         <section data-section="detail" style={{ padding: "56px 0 0" }}>
           <div className="sv-wrap" style={{ maxWidth: 760 }}>
-            <div className="sv-eyebrow">{d.guide.title}</div>
+            <h2 style={{ margin: "0 0 8px" }}>{d.guide.title}</h2>
             {d.guide.sections.map((b, i) => (
               <BlockView key={i} b={b} />
             ))}
@@ -524,7 +512,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
         <section data-section="guides" style={{ padding: "16px 0 0" }}>
           <div className="sv-wrap">
             <div className="sv-card" style={{ padding: 36 }}>
-              <div className="sv-eyebrow">Resources</div>
               <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>
                 {d.resources.title}
               </h2>

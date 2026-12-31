@@ -1,17 +1,18 @@
 # Svasamm One — by Svasamm Research Pvt Ltd
 
-> Svasamm One is one app for Indian businesses: Millingo for rice mills, T4Suite for CA firms,
-> Lucoze for hospitals and clinics, Svasamm People for HR and payroll, and an ERP (finance,
-> purchase and stores) underneath. Each product carries its industry's workflow, words and
-> compliance. Built in India by Svasamm Research, founded April 2024 in Konnagar, Hooghly, West Bengal.
+> Svasamm One is one system for the whole factory: purchase, stores, quality, production, sales,
+> accounts and people are connected, so one entry reaches every department. Millingo is its brand for
+> agro processing (rice, flour, dal, oil and poha mills). It also serves food and drinks makers, steel
+> and metals, and general factories. On the same platform: T4Suite for CA firms, Lucoze for hospitals
+> and clinics, and Svasamm People for HR and payroll. Built in India by Svasamm Research, founded April 2024 in Konnagar, Hooghly, West Bengal.
 > Contact: query@svasamm.com (sales: sales@svasamm.com) · +91 90077 93575.
 
 ## Key facts
 - Millingo: rice mill software and ERP, cloud only, English only, opens in a browser; government rice (CMR) covered in all 20 states where the government buys paddy: Andhra Pradesh, Assam, Bihar, Chhattisgarh, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Odisha, Punjab, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand and West Bengal. West Bengal's and Uttar Pradesh's figures come filled in; another state's are entered at onboarding from its own order.
-- In every Millingo plan, each starting with its version: phone app (0.17.0), WhatsApp for orders, bills and invoices (0.18.0), e-invoice raised from the invoice itself (0.18.0), vouchers and ledgers to Tally as a file (0.19.0).
+- In every Millingo plan, each starting with its version: phone app (0.18.0), WhatsApp for orders, bills and invoices (0.18.0), e-invoice raised from the invoice itself (0.20.0), vouchers and ledgers to Tally as a file (0.19.0).
 - Pricing: Millingo by mill capacity, per mill a month plus GST: ₹2,499 for up to 16 tonnes of rice a day, ₹5,999 for up to 40, ₹11,999 for up to 80, larger mills priced after a discussion and a visit, yearly at 10 months' price, every feature in every plan, plus one-time configuration quoted after a visit; T4Suite from ₹99 per user a month plus GST (https://svasamm.com/pricing).
 - Company: Svasamm Research Pvt Ltd, founded April 2024, Konnagar, Hooghly, West Bengal.
-- Last updated: 25 December 2026.
+- Last updated: 31 December 2026.
 
 ## Products
 - Millingo — rice mill software and ERP, cloud only, English only: paddy procurement and the gate, weighbridge, quality, milling yield and by-products, CMR delivery to FCI/state agencies, the mill's stores: https://svasamm.com/pages/millingo.html

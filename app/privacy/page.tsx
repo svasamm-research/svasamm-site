@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "How Svasamm Research Pvt Ltd collects, uses, keeps and protects information across svasamm.com, its software subscriptions and the Svasamm One app.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Privacy Policy | Svasamm", url: "/privacy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Privacy Policy | Svasamm", url: "/privacy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 // Must agree with the Refund and cancellation policy (data kept 30 days after a

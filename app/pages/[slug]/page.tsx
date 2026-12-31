@@ -13,6 +13,7 @@ import { ARTICLE_BY_SLUG } from "@/lib/article-registry";
 import { CORE_BY_SLUG } from "@/lib/pages";
 import { JOURNEY_BY_SLUG } from "@/lib/journeys";
 import { MILL_PAGE_BY_SLUG } from "@/lib/mill-pages";
+import MillStates from "@/components/MillStates";
 import MillPage from "@/components/MillPage";
 import { ONE } from "@/lib/site";
 import JourneyView from "@/components/JourneyView";
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: seo.ogTitle ?? seo.metaTitle,
       description: seo.ogDescription ?? seo.metaDescription,
       url: seo.canonical,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }],
     },
   };
 }
@@ -81,6 +82,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SiteHeader active={active} />
       <main id="main" className="flex-1">
         {product && <ProductPage product={product} pin="inr" />}
+        {product?.id === "millingo" && <MillStates />}
         {mill && <MillPage m={mill} />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}

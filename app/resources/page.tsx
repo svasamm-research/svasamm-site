@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Spot from "@/components/Spot";
 import ResourcesGrid from "@/components/ResourcesGrid";
 import { ALL_CARDS, CATEGORIES } from "@/lib/resources";
 
@@ -26,13 +27,15 @@ export default function Resources() {
       <SiteHeader active="resources" />
       <main id="main" className="flex-1">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
-          <div className="sv-wrap" style={{ padding: "64px 24px 48px" }}>
-            <div className="sv-eyebrow">Resources</div>
+          <div className="sv-wrap sv-top" style={{ padding: "64px 24px 48px" }}>
+            <div>
             <h1 style={{ margin: "0 0 14px", maxWidth: "20ch" }}>Guides written for the people who run the work</h1>
             <p className="sv-muted" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: "52ch", margin: 0 }}>
               Custom milled rice and each state&apos;s procurement, payroll and statutory filing, and how our
               software is built — every figure dated and sourced.
             </p>
+            </div>
+            <Spot id="stores" />
           </div>
         </section>
         <section style={{ padding: "40px 0 88px" }}>

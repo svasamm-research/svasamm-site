@@ -25,7 +25,6 @@ export default function MillPage({ m }: { m: Data }) {
         <div className="sv-wrap pp-hero hs-hero">
           <div>
             <p className="ml-crumb"><Link href="/">Home</Link> › <Link href="/pages/flour-dal-oil-mill-software.html">Mills</Link> › {m.name}</p>
-            <span className="ml-kick" style={{ color: m.ink, background: m.wash }}>For {m.name.toLowerCase()}s</span>
             <h1 style={{ margin: "0 0 18px", maxWidth: "15ch" }}>{m.h1[0]} <span className="ml-hl">{m.h1[1]}</span></h1>
             <p style={{ fontSize: 19, lineHeight: 1.55, color: "var(--sv-text)", margin: "0 0 26px", maxWidth: "42ch" }}>{m.intro}</p>
             <div className="ml-row">

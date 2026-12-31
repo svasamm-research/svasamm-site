@@ -5,28 +5,21 @@ import { PRODUCTS, ONE, INDUSTRIES, BUSINESS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COU
 // Built for clients, not Svasamm One products: still one click from every page.
 const ALSO = PRODUCTS.filter((p) => !ONE[p.id]);
 
-const head: React.CSSProperties = {
-  fontFamily: "var(--sv-mono)",
-  fontSize: 11,
-  fontWeight: 500,
-  letterSpacing: ".09em",
-  textTransform: "uppercase",
-  color: "rgba(255,255,255,.66)",
-  marginBottom: 18,
-};
-
-export default function SiteFooter() {
+export default function SiteFooter({ road = true }: { road?: boolean }) {
   return (
-    <footer style={{ background: "var(--sv-navy)", color: "#fff", padding: "64px 0 32px" }}>
+    <>
+    {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
+    {road && <div className="sv-road"><img src="/art/factory.svg" alt="" width={1440} height={410} loading="lazy" /></div>}
+    <footer style={{ background: "#0b1b2b", color: "#fff", padding: "64px 0 32px" }}>
       <div className="sv-wrap">
         <div className="grid grid-cols-2 mob:[grid-template-columns:1.5fr_repeat(5,1fr)]" style={{ gap: 36 }}>
           <div>
             <div className="flex items-center" style={{ gap: 10, marginBottom: 18 }}>
               <Image src="/assets/logo-svasamm.svg" alt="Svasamm" width={32} height={32} style={{ borderRadius: 7 }} />
-              <span style={{ fontWeight: 600, fontSize: 20, letterSpacing: "-.02em", color: "#fff" }}>Svasamm</span>
+              <span style={{ fontFamily: "var(--sv-display)", fontWeight: 800, fontSize: 24, letterSpacing: "-.03em", color: "#fff" }}>Svasamm</span>
             </div>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: "rgba(255,255,255,.82)", margin: "0 0 18px", maxWidth: "32ch" }}>
-              {BUSINESS.legalName} builds vertical ERPs and business platforms for rice mills, hospitals, distributor networks and more.
+              {BUSINESS.legalName} makes Svasamm One, one system for the whole factory, and Millingo for agro processing mills.
             </p>
             <p style={{ fontFamily: "var(--sv-mono)", fontSize: 12.5, color: "rgba(255,255,255,.66)", margin: 0, lineHeight: 1.6 }}>
               {BUSINESS.addressShort[0]}
@@ -58,7 +51,7 @@ export default function SiteFooter() {
             },
           ].map((col) => (
             <div key={col.h}>
-              <div style={head}>{col.h}</div>
+              <div className="ft-h">{col.h}</div>
               <div className="flex flex-col" style={{ gap: 12 }}>
                 {col.links.map((l: { name: string; href: string; external?: boolean }) =>
                   l.external ? (
@@ -98,5 +91,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

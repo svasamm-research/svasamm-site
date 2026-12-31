@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "The terms governing your use of svasamm.com and subscriptions to software sold by Svasamm Research Pvt Ltd, including T4Suite.",
   alternates: { canonical: "/terms" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Terms of Service | Svasamm", url: "/terms", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Terms of Service | Svasamm", url: "/terms", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 export default function Terms() {

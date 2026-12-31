@@ -8,13 +8,7 @@ import { BUSINESS } from "@/lib/site";
 // client island (owns its own sv-card wrapper).
 export default function ContactPage() {
   return (
-    <section
-      style={{
-        borderBottom: "1px solid var(--sv-line)",
-        background:
-          "radial-gradient(56% 74% at 8% 0%, var(--sv-brand-50), transparent 60%), linear-gradient(180deg, #fbfcfe 0%, var(--sv-bg) 76%)",
-      }}
-    >
+    <section className="pp-hero-wash">
       <div className="sv-wrap" style={{ padding: "22px 24px 0" }}>
         <div
           style={{
@@ -42,10 +36,7 @@ export default function ContactPage() {
         }}
       >
         <div>
-          <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
-            Get started
-          </span>
-          <h1 style={{ margin: "0 0 18px", fontSize: "clamp(30px, 7.5vw, 46px)", maxWidth: "17ch" }}>
+          <h1 style={{ margin: "0 0 18px", fontSize: "clamp(32px, 4.4vw, 60px)", maxWidth: "17ch" }}>
             Tell us what you run. We&apos;ll show you the fit.
           </h1>
           <p

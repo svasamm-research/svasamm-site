@@ -3,7 +3,7 @@
 // Replace BOTH for each release, from web-dev: python3 tools/seo_release.py OLD_OUT NEW_OUT --date <day>
 // (it compares the live build with this one and fails while a changed page's date is older than the day).
 // A page left out next time falls back to its own date, so first move this day into that page's `changed`.
-export const RELEASE_DAY = "2026-12-28"; // v0.22.0, everything since v0.17.0 in one release
+export const RELEASE_DAY = "2026-12-31"; // v0.23.0 with v0.22.0 inside. ⛔ Set to the production day when uat → main is raised.
 export const RELEASE_CHANGED = new Set([
   "/pages/rice-mill-setup-cost.html",
   "/pages/dal-mill-business.html",
@@ -20,6 +20,9 @@ export const RELEASE_CHANGED = new Set([
   "/pages/millingo.html",
   "/pages/flour-mill-business.html",
   "/",
+  "/manufacturing-erp-software",
+  "/pages/about.html",
+  "/pages/services.html",
   "/resources",
   "/pages/poha-mill-business.html",
   "/pages/rice-mill-software-price.html",

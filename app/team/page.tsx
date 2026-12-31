@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Spot from "@/components/Spot";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { BUSINESS } from "@/lib/site";
@@ -33,10 +34,12 @@ export default function Team() {
       <SiteHeader active="about" />
       <main id="main" className="flex-1">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
-          <div className="sv-wrap" style={{ padding: "64px 24px 48px", maxWidth: 900 }}>
-            <div className="sv-eyebrow">Our team</div>
-            <h1 style={{ margin: "0 0 14px" }}>The people behind Svasamm</h1>
+          <div className="sv-wrap sv-top" style={{ padding: "64px 24px 48px" }}>
+            <div>
+                        <h1 style={{ margin: "0 0 14px" }}>The people behind Svasamm</h1>
             <p className="sv-muted" style={{ fontSize: 18, lineHeight: 1.6, margin: 0, maxWidth: "56ch" }}>{WORK.intro}</p>
+            </div>
+            <Spot id="people" />
           </div>
         </section>
 
@@ -59,7 +62,7 @@ export default function Team() {
 
         <section style={{ padding: "56px 0 24px" }}>
           <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">How we work</div>
+            <h2 style={{ margin: "0 0 26px" }}>How we work</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, marginTop: 10 }}>
               {WORK.points.map((p) => (
                 <div key={p.title} className="sv-card" style={{ padding: 22 }}>
@@ -73,7 +76,7 @@ export default function Team() {
 
         <section style={{ padding: "40px 0 16px" }}>
           <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">A day at Svasamm</div>
+            <h2 style={{ margin: "0 0 26px" }}>A day at Svasamm</h2>
             <ol className="tm-day">
               {DAY.map((d) => (
                 <li key={d.when}>
@@ -88,7 +91,7 @@ export default function Team() {
 
         <section style={{ padding: "40px 0 88px" }}>
           <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">The team</div>
+            <h2 style={{ margin: "0 0 26px" }}>The team</h2>
             <div className="tm-grid">
               {TEAM.map((t) => (
                 <div key={t.name} className="tm-card" tabIndex={0} aria-label={`${t.name}, ${t.role}. ${t.words}`}>

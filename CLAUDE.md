@@ -219,8 +219,14 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - Do NOT state unverified metrics (no "300% ROI / 50+ clients / ISO 27001"); no "Videozjet".
 
 ## Key files
-- **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page speaks to agro processing mills in
-  general: no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
+- **The factory theme and the home page (Mithun, 31 Dec 2026, v0.23.0, svasamm#153). Newest: it beats every older design note here.**
+  `app/theme.css` is the theme of EVERY page (blue first screen, yellow action, ink outlines, Bricolage Grotesque headings, no small label above a section).
+  Home = `components/Factory.tsx` (moves; Pause; stands still for reduced motion and approved pictures through `--still`), drawn by `lib/iso.ts`;
+  its stories and three industries are `lib/home-stories.ts`; Millingo is one block with `HeroStage`. Page drawings are `public/art/*.svg`:
+  after changing `lib/iso.ts` run `node scripts/iso-art.mjs` (Node 24, by hand) and commit them. The India map is on the Millingo page (`MillStates.tsx`).
+  Every card in `ROAD` and `STORIES` is something the platform does: read its code before changing one. No recipes inside recipes, machine data or CAD.
+- **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page (since 31 Dec for all factories, above) keeps
+  no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
   pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their
   pages: `lib/mills.ts`; flour, dal, oil and poha copy: `lib/mill-pages.ts` (figures are the owner guides': change both).
   `/pricing` = Millingo's plan cards first (`lib/millingo-plans.ts`), `/pricing/features` = `lib/millingo-features.ts`,
