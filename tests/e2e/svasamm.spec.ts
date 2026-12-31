@@ -13,6 +13,8 @@ import { WALKS } from "../../lib/screen-walks";
 import { coverOf } from "../../lib/covers";
 import { ALL_CARDS } from "../../lib/resources";
 import { STORIES, TRADES } from "../../lib/home-stories";
+import { DEPT } from "../../lib/departments";
+import { GLOBAL_PAIRS } from "../../lib/global-pages";
 import { MILLS } from "../../lib/mills";
 import { MILLINGO_NEXT } from "../../lib/millingo-next";
 import { CMR_STATES } from "../../lib/cmr-states";
@@ -735,7 +737,7 @@ test("every product screen's URL carries its file's content hash", async ({ page
   await page.goto("/");
   await expect(page.locator(`img[src="/screens/mod-production.webp?v=${hash("mod-production")}"]`).first()).toBeAttached();
   await page.goto("/ae");
-  await expect(page.locator(`img[src="/screens/finance-ageing-aed.webp?v=${hash("finance-ageing-aed")}"]`).first()).toBeAttached();
+  await expect(page.locator(`img[src="/screens/ind-uae-ageing.webp?v=${hash("ind-uae-ageing")}"]`).first()).toBeAttached();
   const res = await page.request.get(`/screens/mod-production.webp?v=${hash("mod-production")}`);
   expect(res.status()).toBe(200);
 });
@@ -908,7 +910,7 @@ test("home: the factory names seven departments, moves, pauses, and stands still
     const card = (await page.locator(".fx-card.on").boundingBox())!;
     expect(card.y, `${width}px`).toBeGreaterThan(buttons.y + buttons.height);
   }
-  await expect(page.locator(".hm-st")).toHaveCount(STORIES.length);
+  await expect(page.locator(".st-ev button")).toHaveCount(STORIES.length);
   for (const t of TRADES) await expect(page.locator(`main a[href="${t.href}"]`)).toHaveCount(1);
 });
 
@@ -1061,4 +1063,46 @@ test("every guide has a drawing, and every page but contact ends on the lorry, o
   }
   await page.goto("/pages/contact.html");
   await expect(page.locator(".en-lorry")).toHaveCount(0);
+});
+
+// Mithun, 31 Dec 2026 (svasamm#154): "departments are clearly identified on the home page as well as across pages".
+test("the street: every department has its place, and a picked story lights up its own departments in order", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#stories").scrollIntoViewIfNeeded();
+  await expect(page.locator(".st-d")).toHaveCount(Object.keys(DEPT).length);
+  for (const [i, s] of STORIES.entries()) {
+    expect(new Set(s.steps.map(([d]) => d)).size, s.when).toBe(s.steps.length);
+    if (i === 4) {
+      await page.locator(".st-ev button").nth(i).click();
+      for (const [d, what] of s.steps) await expect(page.locator(`[data-dept="${d}"].on`)).toContainText(what, { timeout: 8000 });
+      await expect(page.locator(".st-d.on")).toHaveCount(s.steps.length);
+    }
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator(".st-d.on")).toHaveCount(STORIES[0].steps.length); // stands still, story told
+});
+
+test("a department has one name, one colour and one building on every page", async ({ page }) => {
+  expect(new Set(Object.values(DEPT).map((d) => d.color)).size).toBe(Object.keys(DEPT).length);
+  for (const path of ["/pages/erp.html", "/construction-erp-software", "/healthcare-erp-software", "/pages/millingo.html"]) {
+    await page.goto(path);
+    const signs = await page.locator(".dp-sign:has(img)").evaluateAll((els) => els.map((e) => [e.querySelector("b")!.textContent, e.querySelector("img")!.getAttribute("src"), getComputedStyle(e).getPropertyValue("--c").trim()]));
+    expect(signs.length, path).toBeGreaterThanOrEqual(5);
+    for (const [name, src, color] of signs) {
+      const [id, d] = Object.entries(DEPT).find(([, x]) => x.name === name)!;
+      expect([src, color], `${path} ${name}`).toEqual([`/art/${id}.svg`, d.color]);
+    }
+  }
+});
+
+test("every industry and country page opens on a screen of its own, and none shows a mill's stores", async ({ page }) => {
+  const seen = new Map<string, string>();
+  for (const slug of Object.keys(GLOBAL_PAIRS)) {
+    await page.goto(`/${slug}`);
+    const src = (await page.locator("main figure img").first().getAttribute("src"))!.replace(/(-(aed|sar|sgd|gbp|inr))?\.webp.*/, "");
+    expect(seen.get(src), `${slug} shows the screen of ${seen.get(src)}`).toBeUndefined();
+    seen.set(src, slug);
+    expect(src, slug).not.toMatch(/materials-|millingo-/);
+  }
 });

@@ -13,5 +13,5 @@ export const SITE = {
   mask: ["select"] as string[],
   // The home hero's product stage moves on when its progress line finishes (HeroStage.tsx).
   // With the line still, the stage stays on its first product, so the picture is repeatable.
-  css: ".hs-fill{animation:none!important} .fx{--still:1} .en-lorry,.ml-day>div,.ml-plan-sheet svg{animation:none!important}",
+  css: ".hs-fill{animation:none!important} .fx,.st-map{--still:1} .st-box{display:none!important} .st-d.in{transform:none!important;box-shadow:none!important} .st-d.in,.st-d.in *{transition:none!important;opacity:1!important} .en-lorry,.ml-day>div,.ml-plan-sheet svg{animation:none!important}",
 };

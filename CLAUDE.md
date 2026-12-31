@@ -225,6 +225,12 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   its stories and three industries are `lib/home-stories.ts`; Millingo is one block with `HeroStage`. Page drawings are `public/art/*.svg`:
   after changing `lib/iso.ts` run `node scripts/iso-art.mjs` (Node 24, by hand) and commit them. The India map is on the Millingo page (`MillStates.tsx`).
   Every card in `ROAD` and `STORIES` is something the platform does: read its code before changing one. No recipes inside recipes, machine data or CAD.
+- **Departments, screens and motion (Mithun, 31 Dec 2026, svasamm#154).** ⛔ A department has ONE name, colour and building
+  everywhere: `lib/departments.ts` (colours in `lib/iso.ts`); `deptOf(title)` puts its sign on a feature card. The home street =
+  `components/Street.tsx`, stories in `lib/home-stories.ts`. ⛔ Each industry and country page has a screen of its OWN with that
+  trade's goods, never a mill's: `scripts/industry-screens.mjs` (design boards + made-up rows; six currencies, a phone cut each).
+  `MillLine` (a mill's machines while you scroll), `ScreenWalk` + `lib/screen-walks.ts` (the laptop), `Ending` (the lorry),
+  `lib/covers.ts` (a drawing for every guide), `lib/machines.ts`. ⛔ Look at other sites for ideas; copy no drawing, words, font or code.
 - **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page (since 31 Dec for all factories, above) keeps
   no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
   pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their

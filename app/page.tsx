@@ -10,7 +10,8 @@ import { Icon } from "@/components/Icon";
 import { HOME_PRODUCTS, WHYS, HOME_JSONLD } from "@/lib/home";
 import { toRoute } from "@/lib/routes";
 import { HOME_FIRST, HOME_MODULES } from "@/lib/home-modules";
-import { STORIES, TRADES } from "@/lib/home-stories";
+import Street from "@/components/Street";
+import { TRADES } from "@/lib/home-stories";
 import { MILLS } from "@/lib/mills";
 import { MILLINGO_NEXT, NEXT_LINE } from "@/lib/millingo-next";
 import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
@@ -83,15 +84,10 @@ export default function Home() {
           <Factory />
         </section>
 
-        <section id="stories" className="ml-sec hm-big" style={{ paddingBlock: 96, scrollMarginTop: 70 }}>
+        <section id="stories" className="ml-sec ml-alt hm-big" style={{ paddingBlock: 72, scrollMarginTop: 60 }}>
           <div className="sv-wrap">
-            <h2 style={{ marginBottom: 44 }}>One thing happens.<br />The rest follows.</h2>
-            {STORIES.map((s) => (
-              <div key={s.when} className="hm-st">
-                <h3>{s.when}</h3>
-                <ol>{s.steps.map(([who, what]) => <li key={who + what}><b>{who}</b>{what}</li>)}</ol>
-              </div>
-            ))}
+            <h2 style={{ marginBottom: 32 }}>One thing happens.<br />The rest follows.</h2>
+            <Street />
           </div>
         </section>
 

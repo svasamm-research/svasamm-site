@@ -57,6 +57,8 @@ export function iso(ox: number, oy: number) {
 
 // The road through the factory: the order's way from Sales to Accounts. `card` is what each department learns from it.
 // ⛔ Every card is a thing the software does (platform v0.17.2, read 31 Dec 2026). Check the code before changing one.
+/** A department's own colour, the ground it stands on in every drawing. Names and use: lib/departments.ts. */
+export const DEPT_COLOR = { sales: "#ffb7a5", purchase: "#9aeed3", quality: "#d9ccff", stores: "#c4d8ff", production: "#ffd96b", dispatch: "#ffcf9f", accounts: "#d5ee9f", people: "#ffc6dd" };
 export const ROAD: { id: string; name: string; at: [number, number]; card: [string, string] }[] = [
   { id: "sales", name: "Sales", at: [0, 0], card: ["Order", "500 boxes for the 12th"] },
   { id: "purchase", name: "Purchase", at: [3, 0], card: ["Purchase order", "For what the store asked"] },
@@ -72,7 +74,7 @@ export function scene(labels = true): string {
   const { P, pts, tile, build } = iso(112, 286);
   const line = (w: number, c: string, extra = "") => `<polyline points="${pts(ROAD.map((r) => r.at))}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
   let h = `<g transform="translate(0,14)">${line(40, "#0a3a8c")}</g>${line(40, INK)}${line(33, "#dbe8ff")}${line(3, "#5c92f2", 'stroke-dasharray="12 14" data-belt=""')}`;
-  h += ROAD.map((r, i) => tile(...r.at, i % 2 ? "#0d449e" : "#2b6fe3")).join("") + '<g data-parcel=""></g>';
+  h += ROAD.map((r) => tile(...r.at, DEPT_COLOR[r.id as keyof typeof DEPT_COLOR])).join("") + '<g data-parcel=""></g>';
   h += ROAD.map((r, i) => ({ r, i })).sort((a, b) => a.r.at[0] + a.r.at[1] - b.r.at[0] - b.r.at[1]).map(({ r, i }) => {
     const [x, y] = P(...r.at);
     return `<g class="fx-st" data-st="${i}">${build[r.id](...r.at)}</g>` + (labels ? `<text class="fx-lb" x="${x.toFixed(1)}" y="${(y + 106).toFixed(1)}" text-anchor="middle">${r.name}</text>` : "");
@@ -94,6 +96,6 @@ export type SpotName = (typeof SPOTS)[number];
 /** One building on its tile, as a file of its own. */
 export function spotSvg(id: SpotName): string {
   const k = iso(150, 200);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 292">${k.tile(0, 0, "#2b6fe3")}${k.build[id](0, 0)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 292">${k.tile(0, 0, DEPT_COLOR[id])}${k.build[id](0, 0)}</svg>`;
 }
 export const stripSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 92 1440 410">${scene(false)}</svg>`;

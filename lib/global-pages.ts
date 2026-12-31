@@ -155,7 +155,7 @@ const ERP = build("erp-software", {
   tagline: "ERP software for small and growing businesses",
   blurb: "One cloud ERP for your books, your purchases and your stores. Your team signs in from a browser. We set it up for your country's tax and currency.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeAgeing,
+  heroScreen: SCREENS.factoryAgeing,
   featuresTitle: "Finance, purchase and stores on one system",
   features: [
     { icon: "ph-book-open", title: "Finance and accounting", body: "A general ledger with receivables and payables, cost centres and budgets, and a month lock once a period is closed." },
@@ -501,7 +501,7 @@ const PROJECTS = build("project-management-software", {
   tagline: "Project management and timesheet software for service firms",
   blurb: "Every client, every job and every hour in one place. Your team sees what is due, you see who is overloaded, and completed work turns into a bill.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeBudgets,
+  heroScreen: SCREENS.clientsAgeing,
   featuresTitle: "From the client's request to the bill",
   features: [
     { icon: "ph-address-book", title: "Clients and jobs", body: "Each client has its jobs, its contacts and its documents on one page. A job has an owner, a due date and its tasks." },
@@ -591,7 +591,7 @@ const FOOD = build("food-manufacturing-software", {
   tagline: "Food manufacturing software, from the weighbridge to the books",
   blurb: "One food ERP for what comes in at the gate, what happens on the floor and what goes out on the lorry, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.millingoBatches,
+  heroScreen: SCREENS.foodReceipts,
   featuresTitle: "The whole plant on one system",
   features: [
     { icon: "ph-truck", title: "Intake at the gate", body: "A lorry is weighed in loaded and out empty at your weighbridge. A sample is taken at the gate and checked at the bench before the load is accepted." },
@@ -697,7 +697,7 @@ const CONSTRUCTION = build("construction-erp-software", {
   tagline: "Construction ERP software for contractors, from the site store to the books",
   blurb: "One system for what a contractor buys, what sits in each site store, who worked on site and what each project cost, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.materialsIssueSlips,
+  heroScreen: SCREENS.constructionIssues,
   featuresTitle: "The money and the people behind every site",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for each site", body: "A site raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -890,7 +890,7 @@ const AE = build("ae", {
   tagline: "ERP, HR and payroll software for businesses in the UAE",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for UAE VAT, with e-invoicing and the Wage Protection System arranged on request. Pricing in AED on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeAgeing,
+  heroScreen: SCREENS.uaeAgeing,
   featuresTitle: "Set up for the UAE during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "AED and VAT at 5%", body: "Your books, invoices and reports in dirhams, with VAT at the standard 5% on every line and your VAT return figures from the books." },
@@ -944,7 +944,7 @@ const SA = build("sa", {
   tagline: "ERP, HR and payroll software for businesses in Saudi Arabia",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT at 15%, with ZATCA e-invoicing and GOSI arranged on request. Pricing in SAR on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeAgeing,
+  heroScreen: SCREENS.saudiOrders,
   featuresTitle: "Set up for Saudi Arabia during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "SAR and VAT at 15%", body: "Your books, invoices and reports in riyals, with VAT at 15% on taxable goods and services, the rate since 1 July 2020." },
@@ -998,7 +998,7 @@ const SG = build("sg", {
   tagline: "ERP, HR and payroll software for businesses in Singapore",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for GST at 9%, with InvoiceNow and CPF arranged on request. Pricing in SGD on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeAgeing,
+  heroScreen: SCREENS.singaporeReceipts,
   featuresTitle: "Set up for Singapore during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "SGD and GST at 9%", body: "Your books and invoices in Singapore dollars, with GST at 9% on standard-rated supplies, the rate since 1 January 2024." },
@@ -1051,7 +1051,7 @@ const UK = build("uk", {
   tagline: "ERP, HR and payroll software for businesses in the UK",
   blurb: "Accounts, purchase, stores, HR and payroll on one system, set up during onboarding for VAT, with Making Tax Digital and PAYE arranged on request. Pricing in GBP on request.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeAgeing,
+  heroScreen: SCREENS.ukStock,
   featuresTitle: "Set up for the UK during onboarding",
   features: [
     { icon: "ph-currency-circle-dollar", title: "GBP and VAT", body: "Your books and invoices in pounds, with VAT at the standard 20%, the reduced 5% and the zero rate where each applies." },
@@ -1117,7 +1117,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
   tagline: "Manufacturing ERP software for factories, foundries and workshops",
   blurb: "One system for what a factory buys, what sits in its stores, who worked which shift and what each job or batch cost, with the books kept as you work.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.materialsReorderLevels,
+  heroScreen: SCREENS.factoryBatches,
   featuresTitle: "The money and the people behind every job and batch",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase of raw material and consumables", body: "The shop floor raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1209,7 +1209,7 @@ const RETAIL = build("retail-erp-software", {
   tagline: "Retail ERP software for shops and chains, behind the counter",
   blurb: "One system for what a retailer buys, what sits in each shop and the warehouse, who worked which shift and the books, beside the billing counter you already use.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.materialsTransfers,
+  heroScreen: SCREENS.retailTransfers,
   featuresTitle: "Everything behind the billing counter",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every shop", body: "A shop raises an indent, the head office turns it into a purchase order, and the warehouse or shop receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1305,7 +1305,7 @@ const DISTRIBUTION = build("distribution-management-software", {
   tagline: "Distribution management software for distributors, wholesalers and the brands behind them",
   blurb: "One system for what a distributor buys, what sits in each godown, what each customer owes and the books, and for a brand, what it has sold to each distributor.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.materialsByWarehouse,
+  heroScreen: SCREENS.distributionStock,
   featuresTitle: "Buying, stock, invoices and what customers owe, in one system",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase from suppliers", body: "An indent becomes a purchase order, and the godown receives against it. The supplier's bill is matched to the order and the receipt before it is paid. Each supplier is rated from what it delivered." },
@@ -1404,7 +1404,7 @@ const HEALTHCARE = build("healthcare-erp-software", {
   tagline: "Healthcare ERP software for hospitals and clinics",
   blurb: "One system for what a hospital or clinic buys, what sits in its stores, who works which shift and the books. For patients, beds and appointments, you want Lucoze.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.peopleShifts,
+  heroScreen: SCREENS.hospitalReorder,
   featuresTitle: "The back office of a hospital or clinic",
   features: [
     { icon: "ph-shopping-cart", title: "Purchase for every department", body: "A ward or department raises an indent, the office turns it into a purchase order, and the store receives against it. The supplier's bill is matched to the order and the receipt before it is paid." },
@@ -1469,7 +1469,7 @@ const CONSULTING = build("consulting-erp-software", {
   tagline: "ERP software for consulting and professional services firms",
   blurb: "One system for what a professional services firm bills, who owes it money, what each team and client costs and what the staff are paid, with timesheets and projects beside it.",
   ctaPrimary: "Get quote",
-  heroScreen: SCREENS.financeBudgets,
+  heroScreen: SCREENS.consultingBudgets,
   featuresTitle: "Billing, receivables and cost by team, in one system",
   features: [
     { icon: "ph-receipt", title: "Invoices with tax on every line", body: "An invoice carries your country's tax on every line once it is set up for you, and posts to the books as it is issued. Credit notes correct it." },

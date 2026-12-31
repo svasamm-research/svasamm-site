@@ -3,6 +3,7 @@
 import { useCallback, useRef } from "react";
 import type { Walk } from "@/lib/screen-walks";
 import type { ScreenCurrency } from "@/lib/screen-currency";
+import { DEPT } from "@/lib/departments";
 import ScreenImage from "./ScreenImage";
 import { useSteps } from "./useSteps";
 
@@ -42,7 +43,7 @@ export default function ScreenWalk({ walk, pin }: { walk: Walk; pin?: ScreenCurr
             <div className="sw-base" aria-hidden="true" />
           </div>
           <div className="sw-road" aria-hidden="true">
-            {walk.steps.map((s, i) => <span key={s.stop} data-stop={i} className={i ? undefined : "on"}>{s.stop}</span>)}
+            {walk.steps.map((s, i) => <span key={s.stop} data-stop={i} className={i ? undefined : "on"} style={s.dept && ({ "--c": DEPT[s.dept].color } as React.CSSProperties)}>{s.stop}</span>)}
             <svg viewBox="0 0 64 36"><g stroke="#0b1b2b" strokeWidth="2.5" strokeLinejoin="round"><path d="M2 4h38v22H2z" fill="#2ed3a2" /><path d="M40 11h12l9 8v7H40z" fill="#fff" /><path d="M45 14h6l5 5H45z" fill="#8fb6fb" /><circle cx="13" cy="28" r="6" fill="#0b1b2b" /><circle cx="49" cy="28" r="6" fill="#0b1b2b" /></g></svg>
           </div>
         </div>

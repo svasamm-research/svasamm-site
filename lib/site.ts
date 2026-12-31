@@ -168,6 +168,8 @@ const S = (file: string, caption: string, currencies?: string[]): Screen => ({
   ...(currencies && { currencies }),
 });
 const C = (file: string, caption: string): Screen => ({ ...S(file, caption), phone: screenUrl(`${file}-phone`) });
+const MONEY = ["aed", "sar", "sgd", "gbp", "inr"];
+const I = (file: string, caption: string, currencies?: string[]): Screen => ({ ...S(`ind-${file}`, caption, currencies), phone: screenUrl(`ind-${file}-phone`) });
 export const SCREENS = {
   millingoToday: S("millingo-today", "Millingo · the owner's morning"),
   millingoCmr: S("millingo-cmr", "Millingo · CMR owed to the government"),
@@ -188,10 +190,25 @@ export const SCREENS = {
   peoplePhoneAttendance: S("people-phone-attendance", "Svasamm People · attendance on a phone"),
   t4suiteDashboard: S("t4suite-dashboard", "T4Suite · the dashboard"),
   lucozeBeds: S("lucoze-beds", "Lucoze · the bed board"),
-  materialsOrders: S("materials-orders", "Svasamm One ERP · purchase orders"),
-  materialsGrn: S("materials-grn", "Svasamm One ERP · goods received, matched to the bill"),
-  materialsCount: S("materials-count", "Svasamm One ERP · stock counts"),
-  materialsReorder: S("materials-reorder", "Svasamm One ERP · reorder levels"),
+  // Each trade's own goods (Mithun, 31 Dec 2026, svasamm#154): scripts/industry-screens.mjs, from the design boards. Sample data, made-up names.
+  factoryOrders: I("factory-orders", "Svasamm One ERP · a factory's purchase orders", MONEY),
+  factoryReceipts: I("factory-receipts", "Svasamm One ERP · goods received at a factory, matched to the bill", MONEY),
+  factoryStock: I("factory-stock", "Svasamm One ERP · a factory's stock, store by store", MONEY),
+  factoryReorder: I("factory-reorder", "Svasamm One ERP · what a factory is running low on"),
+  factoryAgeing: I("factory-ageing", "Svasamm One ERP · who owes a factory, by age", MONEY),
+  factoryCount: I("factory-count", "Svasamm One ERP · stock counts, store by store"),
+  factoryBatches: I("factory-batches", "Svasamm One ERP · batches planned and running in a steel furniture factory"),
+  foodReceipts: I("food-receipts", "Svasamm One ERP · ingredients received and checked at a food maker", MONEY),
+  constructionIssues: I("construction-issues", "Svasamm One ERP · cement, steel and tiles issued to each site", MONEY),
+  retailTransfers: I("retail-transfers", "Svasamm One ERP · stock moving from the warehouse to each shop"),
+  distributionStock: I("distribution-stock", "Svasamm One ERP · a distributor's stock, godown by godown", MONEY),
+  hospitalReorder: I("hospital-reorder", "Svasamm One ERP · what a hospital's store is running low on"),
+  consultingBudgets: I("consulting-budgets", "Svasamm One ERP · each team's budget against what it spent", MONEY),
+  clientsAgeing: I("clients-ageing", "Svasamm One ERP · which client owes, and for how long", MONEY),
+  uaeAgeing: I("uae-ageing", "Svasamm One ERP · who owes a trading firm, in dirhams"),
+  saudiOrders: I("saudi-orders", "Svasamm One ERP · a contractor's purchase orders, in riyals"),
+  singaporeReceipts: I("singapore-receipts", "Svasamm One ERP · an electronics maker's goods received, in Singapore dollars"),
+  ukStock: I("uk-stock", "Svasamm One ERP · a food wholesaler's stock, in pounds"),
   // 2 Dec 2026: rendered from the product canvases (Svasamm One CRM and Helpdesk, Mileos, Materials, People, Finance).
   // The ones with money carry six renders; the demo amounts in the other five are scaled at round rates, not market rates.
   crmPipeline: S("crm-pipeline", "Svasamm One CRM · the pipeline", ["aed", "sar", "sgd", "gbp", "inr"]),
@@ -199,14 +216,8 @@ export const SCREENS = {
   helpdeskTickets: S("helpdesk-tickets", "Svasamm One Helpdesk · the tickets"),
   helpdeskTicketSla: S("helpdesk-ticket-sla", "Svasamm One Helpdesk · a ticket and its SLA"),
   mileosTrip: S("mileos-trip", "Mileos · a trip", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsIssueSlips: S("materials-issue-slips", "Svasamm One ERP · stores issued", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsTransfers: S("materials-transfers", "Svasamm One ERP · stock moved between warehouses", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsReorderLevels: S("materials-reorder-levels", "Svasamm One ERP · reorder levels and indents"),
-  materialsByWarehouse: S("materials-by-warehouse", "Svasamm One ERP · stock by warehouse"),
   peoplePayrollRun: S("people-payroll-run", "Svasamm One HRMS · the monthly payroll run", ["aed", "sar", "sgd", "gbp", "inr"]),
   peopleShifts: S("people-shifts", "Svasamm One HRMS · who works which shift"),
-  financeAgeing: S("finance-ageing", "Svasamm One Finance · who owes us, by age", ["aed", "sar", "sgd", "gbp", "inr"]),
-  financeBudgets: S("finance-budgets", "Svasamm One Finance · budget against actual", ["aed", "sar", "sgd", "gbp", "inr"]),
 } satisfies Record<string, Screen>;
 
 // The products that run on Svasamm One, each in the colour decided for it in the Svasamm
@@ -227,7 +238,7 @@ export const ONE: Record<
 // A guide ends on the screen that does what the guide is about. A guide not listed falls
 // back to its product's page screen.
 export const GUIDE_SCREEN: Record<string, Screen> = {
-  "erp-for-food-industry": SCREENS.materialsGrn,
+  "erp-for-food-industry": SCREENS.foodReceipts,
   "custom-milled-rice-cmr-process": SCREENS.millingoCmr,
   "cmr-out-turn-shortfall-moisture": SCREENS.millingoCmr,
   "punjab-custom-milling-policy-2026-27": SCREENS.millingoCmr,
@@ -247,10 +258,10 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
   "hrms-for-manufacturing": SCREENS.peopleAttendance,
   "hrms-for-hospitals-clinics": SCREENS.peopleAttendance,
   "hrms-for-retail": SCREENS.peoplePayroll,
-  "three-way-match-po-grn-bill": SCREENS.materialsGrn,
-  "physical-stock-verification": SCREENS.materialsCount,
-  "reorder-level-formula": SCREENS.materialsReorder,
-  "vendor-rating-method": SCREENS.materialsOrders,
+  "three-way-match-po-grn-bill": SCREENS.factoryReceipts,
+  "physical-stock-verification": SCREENS.factoryCount,
+  "reorder-level-formula": SCREENS.factoryReorder,
+  "vendor-rating-method": SCREENS.factoryOrders,
   "payroll-statutory-compliance-india": SCREENS.peoplePayroll,
   "sales-pipeline-guide": SCREENS.crmPipeline,
   "crm-for-b2b-sales": SCREENS.crmPipeline,

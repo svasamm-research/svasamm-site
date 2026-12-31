@@ -4,6 +4,8 @@ import { Fragment } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Spot from "@/components/Spot";
+import { DEPT } from "@/lib/departments";
+import type { SpotName } from "@/lib/iso";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { MILLINGO_FEATURES } from "@/lib/millingo-features";
@@ -25,6 +27,9 @@ const CRUMB_LD = {
   "@type": "BreadcrumbList",
   itemListElement: [["Home", "/"], ["Pricing", "/pricing"], ["Features", "/pricing/features"]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `https://svasamm.com${path}` })),
 };
+
+// Whose colour and building a group carries (lib/departments.ts).
+const DEP: Record<string, SpotName> = { gate: "purchase", production: "production", stock: "stores", cmr: "dispatch", sales: "sales", accounts: "accounts" };
 
 export default function Features() {
   return (
@@ -57,7 +62,7 @@ export default function Features() {
                 <tr><th scope="row"><strong>Emails</strong></th><td colSpan={4}><strong>Unlimited in every plan</strong></td></tr>
                 {MILLINGO_FEATURES.map((d) => (
                   <Fragment key={d.id}>
-                    <tr className="ml-dep"><th id={d.id} colSpan={5} scope="colgroup">{d.name}</th></tr>
+                    <tr className="ml-dep"><th id={d.id} colSpan={5} scope="colgroup" style={DEP[d.id] && { background: DEPT[DEP[d.id]].color }}>{DEP[d.id] && <img src={`/art/${DEP[d.id]}.svg`} alt="" width={300} height={292} loading="lazy" />}{d.name}</th></tr>
                     {d.items.map((x) => (
                       <tr key={x}>
                         <th scope="row">{x}</th>

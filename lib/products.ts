@@ -214,7 +214,7 @@ export const PRODUCTS: Product[] = [
       "Svasamm One's ERP: your books and GST returns, purchase and stores, sales and billing, and payroll on one cloud system. Your team signs in from a browser. One source of truth for your accounts, your godowns and your gate, with Indian GST, TDS and statutory reporting built in.",
     ctaPrimary: "Book a walkthrough",
     featuresTitle: "The whole operation, one source of truth",
-    heroScreen: SCREENS.materialsGrn,
+    heroScreen: SCREENS.factoryReceipts,
     features: [
       { icon: "ph-book-open", title: "Finance & accounting", body: "General ledger, receivables and payables, cost centres, budgets and a month lock once a return is filed. Trial balance, profit and loss, balance sheet and ageing from the same entries." },
       { icon: "ph-warehouse", title: "Stores & godowns", body: "Stock by warehouse at moving-average cost. Issues to a department or a machine, transfers between godowns, and a stock count whose difference posts after approval." },

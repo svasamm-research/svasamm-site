@@ -6,6 +6,7 @@ import { toRoute } from "@/lib/routes";
 import type { Product } from "@/lib/types";
 import { ONE } from "@/lib/site";
 import ProductLogo from "./ProductLogo";
+import { DEPT, deptsOf } from "@/lib/departments";
 import ScreenImage from "./ScreenImage";
 import ScreenWalk from "./ScreenWalk";
 import { WALKS } from "@/lib/screen-walks";
@@ -43,6 +44,7 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
   // A Svasamm One product shows its own screen, in its own colour; the rest keep a photo.
   const one = ONE[d.id];
   const screen = one?.page ?? d.heroScreen;
+  const depts = deptsOf(d.features.map((f) => f.title));
   const caption = screen?.caption ?? HERO_CAPTION[d.id] ?? "";
   const bar = guideBarFor(d);
   // No screen and no photo (a removed or not-yet-made image): the page keeps its gradient hero
@@ -262,17 +264,23 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
           >
             {d.features.map((f, i) => {
               const Card = f.href ? Link : "div";
+              const dept = depts?.[i];
               return (
               <Card
                 key={i}
                 href={f.href as string}
-                className={f.href ? "sv-card sv-card-i" : "sv-card"}
-                style={{ display: "flex", gap: 16, padding: 24, color: "var(--sv-ink)" }}
+                className={`sv-card${f.href ? " sv-card-i" : ""}${depts ? " dp-card" : ""}`}
+                style={depts ? ({ color: "var(--sv-ink)", "--c": dept ? DEPT[dept].color : "#fff" } as React.CSSProperties) : { display: "flex", gap: 16, padding: 24, color: "var(--sv-ink)" }}
                 {...(f.href ? { "data-evt": "Capability Click", "data-evt-loc": f.href.split("#")[1] } : {})}
               >
-                <span className="sv-chip sv-chip-sm">
-                  <Icon name={f.icon} size={19} />
-                </span>
+                {dept ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file
+                  <span className="dp-sign"><img src={`/art/${dept}.svg`} alt="" width={300} height={292} loading="lazy" /><b>{DEPT[dept].name}</b></span>
+                ) : depts ? (
+                  <span className="dp-sign"><Icon name={f.icon} size={44} /></span>
+                ) : (
+                  <span className="sv-chip sv-chip-sm"><Icon name={f.icon} size={19} /></span>
+                )}
                 <div>
                   <h3 style={{ fontSize: 17, margin: "0 0 5px" }}>{f.title}</h3>
                   <p

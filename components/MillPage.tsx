@@ -5,6 +5,7 @@ import MillLine from "./MillLine";
 import Ending from "./Ending";
 import { lineOf, millLine, onTile } from "@/lib/machines";
 import { MILLS } from "@/lib/mills";
+import { DEPT } from "@/lib/departments";
 import type { SpotName } from "@/lib/iso";
 import type { MillPage as Data } from "@/lib/mill-pages";
 
@@ -15,8 +16,8 @@ const CONTACT = "/pages/contact.html?solution=erp";
 export default function MillPage({ m }: { m: Data }) {
   const dayOne: [string, string, SpotName][] = [
     ["Purchase", "Orders, goods received and the supplier's bill, checked against each other.", "purchase"],
-    ["Stock", "Raw material, finished goods, by-products, bags and spares, in every godown.", "stores"],
-    ["Sales and GST", "The right GST on every line of every bill.", "sales"],
+    ["Stores", "Raw material, finished goods, by-products, bags and spares, in every godown.", "stores"],
+    ["Sales", "The right GST on every line of every bill.", "sales"],
     ["Accounts", "Who owes you, GSTR-1 and GSTR-3B figures, and the balance sheet.", "accounts"],
   ];
   const yours: [string, string][] = [["Your steps", m.yours.steps], ["Your yield", m.yours.yield], ["Your cost a kg", m.yours.cost], ["Your daily sheet", "The one you read each evening, filled from the entries."]];
@@ -57,7 +58,7 @@ export default function MillPage({ m }: { m: Data }) {
           <div className="ml-day">
             {dayOne.map(([h, p, art]) => (
               // eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file
-              <div key={h}><img src={`/art/${art}.svg`} alt="" width={300} height={292} loading="lazy" /><h3>{h}</h3><p>{p}</p></div>
+              <div key={h} style={{ "--c": DEPT[art].color } as React.CSSProperties}><img src={`/art/${art}.svg`} alt="" width={300} height={292} loading="lazy" /><h3>{h}</h3><p>{p}</p></div>
             ))}
           </div>
         </div>
