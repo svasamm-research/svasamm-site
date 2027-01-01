@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
+import { send } from "@/lib/bar-events";
+import { guessCountry } from "@/lib/timezone-country";
+import { chosenCountry } from "@/lib/country";
 
 // The guide bar (Mithun, 13 Nov 2026): the guides brought ~80 visits in 28 days and no demo
 // request, and the product's closing card sits at the foot where most readers never arrive.
@@ -28,12 +31,6 @@ function closedRecently(): boolean {
   }
 }
 
-function send(name: string, location: string) {
-  const p = { site: "svasamm.com", page: window.location.pathname, location };
-  window.plausible?.(name, { props: p });
-  window.gtag?.("event", name.toLowerCase().replace(/[^a-z0-9]+/g, "_"), p);
-}
-
 // `question` and `waText` replace the default sentence and WhatsApp text where the bar is not on a
 // guide: the product, worldwide, industry and country pages (2 Dec 2026, lib/guide-bar.ts).
 export default function GuideBar({ product, label, contact, question, waText }: { product: string; label: string; contact: string; question?: string; waText?: string }) {
@@ -43,7 +40,8 @@ export default function GuideBar({ product, label, contact, question, waText }: 
   const [wa, setWa] = useState(`https://wa.me/${NUMBER}`);
 
   useEffect(() => {
-    setClosed(closedRecently());
+    // Outside India the visitor gets components/AbroadBar.tsx instead: one bar, never two.
+    setClosed(closedRecently() || (chosenCountry() ?? guessCountry() ?? "IN") !== "IN");
     const text = encodeURIComponent(waText ?? `Hi Svasamm, I was reading your guide and would like to know how ${label} can help my business.`);
     const mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     setWa(mobile ? `https://wa.me/${NUMBER}?text=${text}` : `https://web.whatsapp.com/send?phone=${NUMBER}&text=${text}`);

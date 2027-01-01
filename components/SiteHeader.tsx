@@ -4,8 +4,11 @@ import { Fragment, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./IconClient";
+import CountryPicker from "./CountryPicker";
+import { chooseCountry, LANDS, useFolder } from "@/lib/country";
+import { ABROAD_INDUSTRY, AUTOMATION_NAV, toFolder, type Folder } from "@/lib/country-nav";
 import ProductMark, { hasMark } from "./ProductMark";
-import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES, type NavProduct } from "@/lib/site";
+import { PRODUCTS, ONE, INDUSTRIES, RESOURCE_GROUPS, NAV_ONE_IDS, NAV_BUSINESS, NAV_COUNTRIES, INDUSTRY_GROUPS, type NavProduct } from "@/lib/site";
 
 const one = NAV_ONE_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!);
 const industries = INDUSTRIES.filter((i) => i.nav !== false);
@@ -106,9 +109,48 @@ function MegaItem({ p }: { p: NavProduct }) {
 function TourLink({ p, left }: { p: NavProduct; left: number }) {
   return (
     <Link href={p.tour!} className="svh-item" data-evt="Tour Click" data-evt-loc="menu"
-      style={{ display: "flex", alignItems: "center", gap: 7, padding: `8px 11px 8px ${left}px`, marginTop: -4, fontSize: 14, fontWeight: 500, color: "var(--sv-brand)" }}>
+      style={{ display: "flex", alignItems: "center", gap: 7, padding: `8px 11px 8px ${left}px`, marginTop: -4, fontSize: 16, fontWeight: 600, color: "var(--sv-brand)" }}>
       <Icon name="ph-play" size={14} /> {p.name} guided tour
     </Link>
+  );
+}
+
+// One line of a menu: its drawing and its name.
+function ArtLink({ href, src, name }: { href: string; src: string; name: string }) {
+  return (
+    <Link href={href} className="svh-guide svh-line">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
+      <img src={src} alt="" width={46} height={40} loading="lazy" />{name}
+    </Link>
+  );
+}
+
+// The Products menu inside a country: its own four pages, its guides' neighbours and the worldwide software.
+const SELL_ICONS = ["ph-stack", "ph-users-three", "ph-factory", "ph-bowl-food"] as const;
+function CountryProducts({ f }: { f: Folder }) {
+  return (
+    <>
+      <div style={{ padding: 12 }}>
+        <div className="svh-h">For {f.name}</div>
+        {f.sell.map((l) => <ArtLink key={l.href} href={l.href} src={`/art/covers/${l.art}.svg`} name={l.name} />)}
+      </div>
+      <div style={{ padding: 12 }}>
+        <div className="svh-h">More software</div>
+        {NAV_BUSINESS.filter((l) => toFolder(l.href, f) === l.href).map((l) => <ArtLink key={l.href} href={l.href} src={`/art/covers/${l.art}.svg`} name={l.name} />)}
+      </div>
+      <AutomationCard />
+    </>
+  );
+}
+function AutomationCard() {
+  return (
+    <div className="svh-see">
+      <div className="svh-h">Plant automation</div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
+      <img src="/art/plant-plant-automation.svg" alt="" width={712} height={650} loading="lazy" />
+      <p>Keep your ERP. Automate the plant around it.</p>
+      <Link href="/plant-automation" className="sv-btn sv-btn-primary">See what we connect</Link>
+    </div>
   );
 }
 
@@ -137,7 +179,7 @@ function NavMenu({
           setOpen((v) => !v);
         }}
         className="inline-flex items-center border-0 bg-transparent cursor-pointer"
-        style={{ gap: 5, fontWeight: 500, fontSize: 15, padding: "10px 0", color: on || open ? "var(--sv-ink)" : "var(--sv-ink-2)" }}
+        style={{ gap: 5, fontWeight: 600, fontSize: 16, padding: "10px 0", color: on || open ? "var(--sv-ink)" : "var(--sv-ink-2)" }}
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls={id}
@@ -167,31 +209,31 @@ function NavMenu({
 }
 
 // A plain text link in a menu column.
-const textLink: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "8px 10px", fontSize: 14.5, color: "var(--sv-ink)", lineHeight: 1.35 };
+const textLink: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "8px 10px", fontSize: 16, color: "var(--sv-ink)", lineHeight: 1.35 };
 const rowIcon = { color: "var(--sv-ink-3)", flex: "none" } as const;
 
 export default function SiteHeader({ active = "" }: { active?: string }) {
   const [res, setRes] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const folder = useFolder(); // inside a country, every menu stays there (lib/country-nav.ts)
+  const groups = folder
+    ? [{ heading: `Guides for ${folder.name}`, art: "tax", links: folder.guides.map((g) => ({ title: g.name, href: g.href })) },
+       { heading: "Plant automation", art: "connect", links: AUTOMATION_NAV.map((a) => ({ title: a.name, href: a.href })) }]
+    : RESOURCE_GROUPS;
 
   const prodActive = active === "solutions" || active === "products";
   const navColor = (on: boolean) => (on ? "var(--sv-ink)" : "var(--sv-ink-2)");
 
   return (
     <header
-      className="sticky top-0 z-50"
-      style={{
-        background: "rgba(255,255,255,.88)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--sv-line)",
-      }}
+      className="sv-blue sticky top-0 z-50"
     >
       <div
         className="sv-wrap flex items-center"
         style={{ gap: 26, height: 68 }}
       >
         <Link
-          href="/"
+          href={folder?.base ?? "/"}
           className="flex items-center"
           style={{ gap: 10, color: "var(--sv-ink)" }}
         >
@@ -200,14 +242,15 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             alt="Svasamm"
             width={32}
             height={32}
-            style={{ borderRadius: 7 }}
+            style={{ borderRadius: 9, border: "2px solid #fff" }}
             priority
           />
           <span
             style={{
-              fontWeight: 600,
-              fontSize: 20,
-              letterSpacing: "-.02em",
+              fontFamily: "var(--sv-display)",
+              fontWeight: 800,
+              fontSize: 23,
+              letterSpacing: "-.03em",
               color: "var(--sv-ink)",
             }}
           >
@@ -221,74 +264,44 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           style={{ gap: 26, marginLeft: 10 }}
         >
           <NavMenu label="Products" id="svh-products-menu" on={prodActive} width="min(900px, calc(100vw - 220px))" columns="1fr 1fr 1fr">
+            {folder ? <CountryProducts f={folder} /> : <>
             <div style={{ padding: 12 }}>
-              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
+              <div className="svh-h" style={{ marginBottom: 10 }}>
                 Svasamm One
               </div>
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {one.map((p) => (
                   <Fragment key={p.id}>
                     <MegaItem p={p} />
-                    {p.tour && <TourLink p={p} left={59} />}
-                  </Fragment>
+                                      </Fragment>
                 ))}
               </div>
             </div>
             <div style={{ padding: 12 }}>
-              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
+              <div className="svh-h" style={{ marginBottom: 10 }}>
                 Business software
               </div>
               <div className="flex flex-col" style={{ gap: 2 }}>
-                {NAV_BUSINESS.map((l) => (
-                  <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
-                    <Icon name={l.icon} size={18} style={rowIcon} />
-                    {l.name}
-                  </Link>
-                ))}
+                {NAV_BUSINESS.map((l) => <ArtLink key={l.href} href={l.href} src={`/art/covers/${l.art}.svg`} name={l.name} />)}
               </div>
             </div>
-            <div style={{ padding: 12, background: "var(--sv-bg-subtle)", borderRadius: "var(--sv-r)" }}>
-              <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
-                By country
-              </div>
-              <div className="flex flex-col" style={{ gap: 2 }}>
-                {NAV_COUNTRIES.map((l) => (
-                  <Link key={l.href} href={l.href} className="svh-item" style={textLink}>
-                    <Icon name={l.icon} size={18} style={rowIcon} />
-                    {l.name}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/pages/services.html"
-                className="inline-flex items-center"
-                style={{ gap: 6, marginTop: 16, paddingLeft: 10, fontSize: 14, fontWeight: 500, color: "var(--sv-brand)" }}
-              >
-                View all solutions <Icon name="ph-arrow-right" size={15} />
-              </Link>
+            <div className="svh-see">
+              <div className="svh-h">See it work</div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
+              <img src="/art/plant-rice-mill-software.svg" alt="" width={712} height={650} loading="lazy" />
+              <p>Follow one lorry of paddy, from the gate to the books.</p>
+              <Link href={one[0].tour!} className="sv-btn sv-btn-primary" data-evt="Tour Click" data-evt-loc="menu"><Icon name="ph-play" size={14} /> Take the tour</Link>
+              <Link href="/pages/services.html" className="svh-more">All solutions <Icon name="ph-arrow-right" size={15} /></Link>
             </div>
+            </>}
           </NavMenu>
-          <NavMenu label="Industries" id="svh-industries-menu" on={false} width={640} columns="1fr 1fr">
-            {industries.map((i) => {
-              const st: React.CSSProperties = { display: "flex", alignItems: "center", gap: 11, padding: "9px 10px", color: "var(--sv-ink)" };
-              const inner = (
-                <>
-                  <Icon name={i.icon} size={20} style={{ color: i.product ? ONE[i.product].fill : "var(--sv-ink-3)", flex: "none" }} />
-                  <span style={{ display: "block" }}>
-                    <span style={{ display: "block", fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>{i.name}</span>
-                    <span style={{ display: "block", fontSize: 13, color: "var(--sv-ink-3)", lineHeight: 1.4 }}>
-                      {i.to}
-                      {i.external ? " ↗" : ""}
-                    </span>
-                  </span>
-                </>
-              );
-              return i.external ? (
-                <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={st}>{inner}</a>
-              ) : (
-                <Link key={i.name} href={i.href} className="svh-item" style={st}>{inner}</Link>
-              );
-            })}
+          <NavMenu label="Industries" id="svh-industries-menu" on={false} width="min(860px, calc(100vw - 340px))" columns="1fr 1fr 1fr">
+            {(Object.keys(INDUSTRY_GROUPS) as (keyof typeof INDUSTRY_GROUPS)[]).map((g) => (
+              <div key={g} style={{ padding: 12 }}>
+                <div className="svh-h">{INDUSTRY_GROUPS[g]}</div>
+                {(folder ? ABROAD_INDUSTRY : industries).filter((i) => i.group === g).map((i) => <ArtLink key={i.name} href={folder ? toFolder(i.href, folder) : i.href} src={`/art/one/${i.art}.svg`} name={i.name} />)}
+              </div>
+            ))}
           </NavMenu>
           <div
             className="relative"
@@ -303,8 +316,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               className="inline-flex items-center border-0 bg-transparent cursor-pointer"
               style={{
                 gap: 5,
-                fontWeight: 500,
-                fontSize: 15,
+                fontWeight: 600,
+                fontSize: 16,
                 padding: "10px 0",
                 color: navColor(res),
               }}
@@ -327,7 +340,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                 style={{
                   position: "absolute",
                   top: "100%",
-                  left: -18,
+                  left: -410, // clear of both edges from 860 px up
                   paddingTop: 12,
                   zIndex: 20,
                 }}
@@ -336,7 +349,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                 className="sv-card"
                 id="svh-resources-menu"
                 style={{
-                  width: 720,
+                  width: "min(860px, calc(100vw - 60px))",
                   padding: 10,
                   boxShadow: "var(--sv-sh-3)",
                   display: "grid",
@@ -344,35 +357,16 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                   gap: 8,
                 }}
               >
-                {RESOURCE_GROUPS.map((g) => (
+                {groups.map((g) => (
                   <div key={g.heading} style={{ padding: 12 }}>
-                    <div className="sv-eyebrow" style={{ marginBottom: 10 }}>
-                      {g.heading}
-                    </div>
-                    <div className="flex flex-col" style={{ gap: 2 }}>
-                      {g.links.map((l) => (
-                        <Link
-                          key={l.href}
-                          href={l.href}
-                          className="svh-item"
-                          style={{
-                            display: "block",
-                            padding: "8px 10px",
-                            fontSize: 13.5,
-                            color: "var(--sv-ink-2)",
-                            lineHeight: 1.35,
-                          }}
-                        >
-                          {l.title}
-                        </Link>
-                      ))}
-                    </div>
+                    <div className="svh-h svh-art"><img src={`/art/covers/${g.art}.svg`} alt="" width={58} height={48} loading="lazy" />{g.heading}</div>
+                    {g.links.map((l) => <Link key={l.href} href={l.href} className="svh-guide">{l.title}</Link>)}
                   </div>
                 ))}
                 <Link
                   href="/resources"
                   className="inline-flex items-center"
-                  style={{ gridColumn: "1 / -1", gap: 6, padding: "4px 12px 10px", fontSize: 14, fontWeight: 500, color: "var(--sv-brand)" }}
+                  style={{ gridColumn: "1 / -1", gap: 6, padding: "4px 12px 10px", fontSize: 16, fontWeight: 600, color: "var(--sv-brand)" }}
                 >
                   All guides <Icon name="ph-arrow-right" size={15} />
                 </Link>
@@ -383,6 +377,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
         </nav>
 
         <div className="ml-auto flex items-center" style={{ gap: 10 }}>
+          <span className="hidden mob:inline-flex"><CountryPicker /></span>
           {/* The wrapper hides it on a phone (it is in the menu there): .sv-btn is unlayered
               CSS and beats Tailwind's `hidden` on the link itself. */}
           <span className="hidden sm:inline-flex">
@@ -428,7 +423,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
       {/* mobile menu */}
       {mobile && (
         <div
-          className="mob:hidden"
+          className="mob:hidden sv-light"
           id="svh-mobile-menu"
           style={{
             borderTop: "1px solid var(--sv-line)",
@@ -436,7 +431,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             padding: "16px 24px 24px",
           }}
         >
-          <div className="sv-eyebrow">Svasamm One</div>
+          {!folder && <><div className="svh-h">Svasamm One</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
             {one.map((p) => (
               <Fragment key={p.id}>
@@ -461,16 +456,16 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               {p.tour && <TourLink p={p} left={46} />}
               </Fragment>
             ))}
-          </div>
+          </div></>}
           {[
-            { h: "Business software", links: NAV_BUSINESS },
-            { h: "By country", links: NAV_COUNTRIES },
+            { h: folder ? `For ${folder.name}` : "Business software", links: folder ? folder.sell.map((s, n) => ({ ...s, icon: SELL_ICONS[n] })) : NAV_BUSINESS },
+            { h: "Your country", links: NAV_COUNTRIES },
           ].map((g) => (
             <div key={g.h}>
-              <div className="sv-eyebrow" style={{ marginTop: 14 }}>{g.h}</div>
+              <div className="svh-h" style={{ marginTop: 14 }}>{g.h}</div>
               <div className="flex flex-col" style={{ gap: 2 }}>
                 {g.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
+                  <Link key={l.href} href={l.href} onClick={() => { const c = LANDS.find((x) => x.name === l.name); if (c) chooseCountry(c.code); }} className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
                     <Icon name={l.icon} size={19} style={{ ...rowIcon, width: 24 }} />
                     {l.name}
                   </Link>
@@ -478,9 +473,9 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               </div>
             </div>
           ))}
-          <div className="sv-eyebrow" style={{ marginTop: 14 }}>Industries</div>
+          <div className="svh-h" style={{ marginTop: 14 }}>Industries</div>
           <div className="flex flex-col" style={{ gap: 2 }}>
-            {industries.map((i) =>
+            {industries.map((l) => (folder ? { ...l, href: toFolder(l.href, folder) } : l)).map((i) =>
               i.external ? (
                 <a key={i.name} href={i.href} target="_blank" rel="noopener" className="svh-item" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
                   <Icon name={i.icon} size={19} style={{ ...rowIcon, width: 24 }} />
@@ -511,10 +506,10 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           <Link href="/resources" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
             All guides
           </Link>
-          {RESOURCE_GROUPS.map((g) => (
+          {groups.map((g) => (
             <div key={g.heading}>
               <div
-                className="sv-eyebrow"
+                className="svh-h"
                 style={{ margin: "12px 0 4px" }}
               >
                 {g.heading}
@@ -528,7 +523,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
                     display: "block",
                     padding: "9px 10px",
                     color: "var(--sv-ink-2)",
-                    fontSize: 14.5,
+                    fontSize: 16,
                   }}
                 >
                   {l.title}

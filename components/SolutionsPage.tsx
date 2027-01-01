@@ -1,3 +1,5 @@
+import Ending from "@/components/Ending";
+import Spot from "./Spot";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { HOME_PRODUCTS, type HomeProduct } from "@/lib/home";
@@ -62,7 +64,7 @@ export default function SolutionsPage() {
               display: "flex",
               alignItems: "center",
               gap: 7,
-              fontSize: 13.5,
+              fontSize: 15.5,
               color: "var(--sv-ink-3)",
             }}
           >
@@ -74,19 +76,16 @@ export default function SolutionsPage() {
           </div>
         </div>
         <div
-          className="sv-wrap"
-          style={{ padding: "44px 24px 60px", maxWidth: 820 }}
-        >
-          <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
-            All solutions
-          </span>
+          className="sv-wrap sv-top"
+          style={{ padding: "44px 24px 60px" }}
+        ><div>
           <h1 style={{ margin: "0 0 18px", maxWidth: "18ch" }}>
             Every Svasamm product, in one place
           </h1>
           <p
             className="sv-muted"
             style={{
-              fontSize: 18,
+              fontSize: 19.5,
               lineHeight: 1.62,
               margin: 0,
               maxWidth: "56ch",
@@ -97,13 +96,14 @@ export default function SolutionsPage() {
             and Svasamm Digital services get your facility found online. Open any
             of them for the full detail.
           </p>
+          </div><Spot id="sales" />
         </div>
       </section>
 
       {/* Vertical products */}
       <section style={{ padding: "64px 0 36px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Vertical products</div>
+          <h2 style={{ margin: "0 0 26px" }}>Made for one kind of work</h2>
           <div
             className="sv-two"
             style={{
@@ -116,7 +116,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -147,7 +147,7 @@ export default function SolutionsPage() {
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14.5,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 18px",
@@ -160,7 +160,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -176,7 +176,7 @@ export default function SolutionsPage() {
       {/* Platform modules */}
       <section style={{ padding: "28px 0 36px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Platform modules</div>
+          <h2 style={{ margin: "0 0 26px" }}>For every business</h2>
           <div
             className="sv-two"
             style={{
@@ -189,7 +189,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -214,11 +214,11 @@ export default function SolutionsPage() {
                   )}
                   <span className="sv-tag sv-tag-outline">Platform</span>
                 </div>
-                {!ONE[p.id] && <h2 style={{ fontSize: 19, margin: "0 0 8px" }}>{p.name}</h2>}
+                {!ONE[p.id] && <h2 style={{ fontSize: 20.5, margin: "0 0 8px" }}>{p.name}</h2>}
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 16px",
@@ -231,7 +231,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -247,7 +247,7 @@ export default function SolutionsPage() {
       {/* Services (our IA — Svasamm Digital) */}
       <section style={{ padding: "28px 0 64px" }}>
         <div className="sv-wrap">
-          <div className="sv-eyebrow">Services</div>
+          <h2 style={{ margin: "0 0 26px" }}>Services</h2>
           <div
             className="sv-two"
             style={{
@@ -260,7 +260,7 @@ export default function SolutionsPage() {
               <ProductAnchor
                 key={p.id}
                 p={p}
-                className="sv-card sv-card-i"
+                className="sv-card sv-card-i sl"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -289,7 +289,7 @@ export default function SolutionsPage() {
                 <p
                   className="sv-muted"
                   style={{
-                    fontSize: 14.5,
+                    fontSize: 16,
                     lineHeight: 1.6,
                     flex: 1,
                     margin: "0 0 18px",
@@ -302,7 +302,7 @@ export default function SolutionsPage() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 7,
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: 500,
                     color: "var(--sv-brand)",
                   }}
@@ -317,10 +317,9 @@ export default function SolutionsPage() {
 
       {/* CTA — navy deep field */}
       <section style={{ padding: "8px 0 40px" }}>
-        <div className="sv-wrap" style={{ maxWidth: 980 }}>
-          <div className="sv-eyebrow">Which one fits</div>
-          <h2 style={{ fontSize: 28, margin: "0 0 12px" }}>Start from what you run</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 18px", maxWidth: 760 }}>
+        <div className="sv-wrap" >
+          <h2 style={{ margin: "0 0 14px" }}>Start from what you run</h2>
+          <p style={{ fontSize: 17.5, lineHeight: 1.7, color: "var(--sv-ink-2)", margin: "0 0 18px", maxWidth: 760 }}>
             All of our products share one platform, so you can begin with the one that hurts most and add the others later without moving your data.
           </p>
           <div style={{ overflowX: "auto" }}>
@@ -331,54 +330,23 @@ export default function SolutionsPage() {
               <tbody>
                 <tr><td>A rice mill with custom milling</td><td>Millingo</td><td>Svasamm People for payroll and attendance; the books</td></tr>
                 <tr><td>A CA or compliance firm</td><td>T4Suite</td><td>Svasamm People for the firm&apos;s own staff</td></tr>
-                <tr><td>A factory or plant</td><td>ERP for purchase, stores and the books</td><td>Svasamm People for shifts, overtime and contract labour</td></tr>
+                <tr><td>A factory or plant</td><td>ERP for purchase, stores and the books</td><td>Svasamm People for shifts, overtime and contract labour; plant automation for the gate, meters and machines</td></tr>
+                <tr><td>A machine maker</td><td>ERP for purchase, stores and the books</td><td>After-sales service for complaints, warranty and spare parts</td></tr>
                 <tr><td>A trading or distribution business</td><td>ERP for stock, billing and receivables</td><td>A dealer system, if you sell through dealers</td></tr>
-                <tr><td>A services or project firm</td><td>ERP for invoicing, receivables and cost by team</td><td>CRM for the sales pipeline; a service desk for support</td></tr>
+                <tr><td>A services or project firm</td><td>ERP for invoicing, receivables and cost by team</td><td>CRM for leads, calls and quotations</td></tr>
                 <tr><td>A hospital or clinic</td><td>Lucoze for the hospital; Svasamm People for staff</td><td>The books for the hospital&apos;s accounts</td></tr>
                 <tr><td>A retail chain</td><td>Svasamm People for stores and payroll</td><td>ERP for stock and billing</td></tr>
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--sv-ink-3)", margin: "16px 0 0", maxWidth: 760 }}>
+          <p style={{ fontSize: 16.5, lineHeight: 1.7, color: "var(--sv-ink-3)", margin: "16px 0 0", maxWidth: 760 }}>
             Anything particular to your business, such as your stages, shifts, rates or approvals, is set up for you during onboarding. Not sure where to start? <Link href={CONTACT}>Tell us what you run</Link> and we will say honestly whether we fit.
           </p>
         </div>
       </section>
 
-      <section style={{ padding: "8px 0 88px" }}>
-        <div className="sv-wrap">
-          <div
-            className="sv-field-deep"
-            style={{
-              padding: "52px 44px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 32,
-              flexWrap: "wrap",
-            }}
-          >
-            <div style={{ maxWidth: "52ch" }}>
-              <h2 style={{ fontSize: 30, margin: "0 0 10px" }}>
-                Not sure which fits?
-              </h2>
-              <p
-                style={{
-                  fontSize: 16.5,
-                  color: "rgba(255,255,255,.72)",
-                  margin: 0,
-                }}
-              >
-                Describe your operation and we&apos;ll point you to the right
-                product — or tell you honestly if we&apos;re not the fit.
-              </p>
-            </div>
-            <Link href={CONTACT} className="sv-btn sv-btn-inv sv-btn-lg">
-              Talk to us <Icon name="ph-arrow-right" size={17} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Ending h="Not sure which fits?" cta="Talk to us"
+        p="Describe your operation and we'll point you to the right product, or tell you honestly if we're not the fit." />
     </>
   );
 }

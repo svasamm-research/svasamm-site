@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProductPage from "@/components/ProductPage";
+import ProductPage, { endOf } from "@/components/ProductPage";
+import Ending from "@/components/Ending";
 import ArticleView from "@/components/Article";
 import SolutionsPage from "@/components/SolutionsPage";
 import ContactPage from "@/components/ContactPage";
@@ -13,6 +14,7 @@ import { ARTICLE_BY_SLUG } from "@/lib/article-registry";
 import { CORE_BY_SLUG } from "@/lib/pages";
 import { JOURNEY_BY_SLUG } from "@/lib/journeys";
 import { MILL_PAGE_BY_SLUG } from "@/lib/mill-pages";
+import MillStates from "@/components/MillStates";
 import MillPage from "@/components/MillPage";
 import { ONE } from "@/lib/site";
 import JourneyView from "@/components/JourneyView";
@@ -63,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: seo.ogTitle ?? seo.metaTitle,
       description: seo.ogDescription ?? seo.metaDescription,
       url: seo.canonical,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }],
     },
   };
 }
@@ -81,6 +83,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SiteHeader active={active} />
       <main id="main" className="flex-1">
         {product && <ProductPage product={product} pin="inr" />}
+        {product?.id === "millingo" && <MillStates />}
+        {product && <Ending {...endOf(product)} />}
         {mill && <MillPage m={mill} />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}
@@ -88,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {core?.kind === "contact" && <ContactPage />}
         {core?.kind === "about" && <AboutPage />}
       </main>
-      <SiteFooter />
+      <SiteFooter end={product || mill || core?.kind === "about" || core?.kind === "solutions" ? "none" : core?.kind === "contact" ? "road" : "lorry"} />
     </>
   );
 }

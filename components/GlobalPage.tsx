@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import ProductPage from "./ProductPage";
+import ProductPage, { endOf } from "./ProductPage";
+import Ending from "./Ending";
 import type { ScreenCurrency } from "@/lib/screen-currency";
 import JsonLd from "./JsonLd";
 import { GLOBAL_PRODUCT_BY_SLUG, hreflangFor, type GlobalSlug } from "@/lib/global-pages";
@@ -37,8 +38,9 @@ export default function GlobalPage({ slug }: { slug: GlobalSlug }) {
       <SiteHeader active="products" />
       <main id="main" className="flex-1">
         <ProductPage product={product} pin={COUNTRY_PIN[slug]} />
+        <Ending {...endOf(product)} />
       </main>
-      <SiteFooter />
+      <SiteFooter end="none" />
     </>
   );
 }

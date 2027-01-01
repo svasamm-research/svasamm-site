@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Millingo rice mill software from ₹2,499 a month per mill, by the rice you make in a day, with every feature and unlimited users. T4Suite from ₹99 a user. Plus GST.",
   alternates: { canonical: "/pricing" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 // Millingo first, as plan cards (Mithun, 26 Dec 2026); its figures are lib/millingo-plans.ts, its features the page
@@ -116,13 +116,13 @@ export default function Pricing() {
             <div className="ml-g" style={{ "--n": 2, gap: 32 } as React.CSSProperties}>
               <div>
                 <h2>In the price</h2>
-                <ul className="ml-ticks" style={{ fontSize: 17, margin: "16px 0 0" }}>
+                <ul className="ml-ticks" style={{ fontSize: 18.5, margin: "16px 0 0" }}>
                   {["Every feature and every user", "Hosting, backups and updates", "Help for your staff"].map((x) => <li key={x}><Tick /><span>{x}</span></li>)}
                 </ul>
               </div>
               <div>
                 <h2>Not in the price</h2>
-                <ul style={{ margin: "16px 0 0", padding: "0 0 0 20px", listStyle: "disc", fontSize: 17, lineHeight: 1.9, color: "var(--sv-text)" }}>
+                <ul style={{ margin: "16px 0 0", padding: "0 0 0 20px", listStyle: "disc", fontSize: 18.5, lineHeight: 1.9, color: "var(--sv-text)" }}>
                   <li>GST at 18%</li>
                   <li>One-time set-up, quoted after we visit your mill</li>
                   <li>Machines you may want, such as computers and printers</li>
@@ -149,8 +149,8 @@ export default function Pricing() {
             <h2 style={{ marginBottom: 18 }}>Questions owners ask</h2>
             {FAQS.map(([q, a]) => (
               <div key={q} style={{ borderTop: "1px solid var(--sv-line)", padding: "18px 0" }}>
-                <h3 style={{ margin: "0 0 6px", fontSize: 18 }}>{q}</h3>
-                <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "var(--sv-text)", maxWidth: "80ch" }}>{a}</p>
+                <h3 style={{ margin: "0 0 6px", fontSize: 19.5 }}>{q}</h3>
+                <p style={{ margin: 0, fontSize: 17.5, lineHeight: 1.55, color: "var(--sv-text)", maxWidth: "80ch" }}>{a}</p>
               </div>
             ))}
           </div>
@@ -188,14 +188,14 @@ export default function Pricing() {
               </ul>
 
               <h2>Do you serve businesses outside India?</h2>
-              <p>Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax) and payroll rules are set up for your country during onboarding, and e-invoicing is arranged with a local partner on request. Pricing is in your currency on request: <Link href="/pages/contact.html">contact us</Link> with your country and team size. See <Link href="/erp-software">ERP software for any country</Link>, or Svasamm in <Link href="/ae">the UAE</Link>, <Link href="/sa">Saudi Arabia</Link>, <Link href="/sg">Singapore</Link> and <Link href="/uk">the UK</Link>.</p>
+              <p>Yes. Svasamm One is one app for businesses in other countries too. Your currency, your tax (VAT, GST or sales tax) and payroll rules are set up for your country, and e-invoicing is planned with you before you start. Pricing is in your currency on request: <Link href="/pages/contact.html">contact us</Link> with your country and team size. See <Link href="/erp-software">ERP software for any country</Link>, or Svasamm in <Link href="/ae">the UAE</Link>, <Link href="/sa">Saudi Arabia</Link>, <Link href="/sg">Singapore</Link> and <Link href="/uk">the UK</Link>.</p>
 
               <h2>Billing, tax and invoices</h2>
               <p>{BUSINESS.legalName} sells software subscriptions to businesses and professional firms. Subscriptions are billed in advance, monthly or yearly. All prices exclude 18% GST. A GST tax invoice is issued for every charge.</p>
 
               <h2>Cancelling and refunds</h2>
               <p>See our <Link href="/refund-policy">Refund and cancellation policy</Link> and the <Link href="/terms#subscriptions">subscription terms</Link>.</p>
-              <p style={{ fontSize: 14, color: "var(--sv-ink-3)" }}>Last updated 26 December 2026</p>
+              <p style={{ fontSize: 16, color: "var(--sv-ink-3)" }}>Last updated 26 December 2026</p>
             </div>
           </div>
         </section>

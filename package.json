@@ -11,6 +11,8 @@
     "docker:build": "docker build --platform linux/amd64 -t svasamm-website -f ./deployment/docker/Dockerfile .",
     "docker:run": "docker run -p 80:80 svasamm-website",
     "test:e2e": "yarn build && playwright test",
+    "test:seo": "python3 scripts/seo-guard.py --selftest && python3 scripts/seo-guard.py tests/seo-baseline.json out",
+    "test:seo:update": "python3 scripts/seo-guard.py out --save tests/seo-baseline.json",
     "test:nginx": "bash scripts/check-nginx.sh",
     "test:visual": "docker run --rm --ipc=host -v \"$PWD:/w\" -v /w/node_modules -w /w mcr.microsoft.com/playwright:v1.61.1-noble sh -c 'corepack enable && yarn install --frozen-lockfile --silent && npx playwright test '",
     "test:visual:update": "docker run --rm --ipc=host -v \"$PWD:/w\" -v /w/node_modules -w /w mcr.microsoft.com/playwright:v1.61.1-noble sh -c 'corepack enable && yarn install --frozen-lockfile --silent && npx playwright test visual --update-snapshots'",

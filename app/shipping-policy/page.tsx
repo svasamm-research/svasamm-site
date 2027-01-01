@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Svasamm sells software subscriptions only. Nothing is shipped: access is delivered online within one working day of payment.",
   alternates: { canonical: "/shipping-policy" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Shipping and Delivery Policy | Svasamm", url: "/shipping-policy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Shipping and Delivery Policy | Svasamm", url: "/shipping-policy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 export default function ShippingPolicy() {
