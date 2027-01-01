@@ -2,12 +2,16 @@
 // copied verbatim from each product's wrapper helmet (Millingo/DMS/ERP/People/CRM/
 // ServiceDesk .dc.html). Shaped to `Product` so it can move to Sanity later.
 
+import { NEXT_FAQ } from "./millingo-next";
+import { CMR_COVER, CMR_HOW, CMR_STATES } from "./cmr-states";
+import { IN_EVERY_PLAN, MILLINGO_FROM, MILLINGO_OFFERS, MILLINGO_PLANS, MILLINGO_PRICE_LINE, capacityOf, monthOf, priceNoteOf } from "./millingo-plans";
 import type { Faq, Product } from "./types";
+import { CRM_IN, SERVICE_IN } from "./crm-service";
 import { DIGITAL_PRODUCT } from "./digital";
 import { PRODUCT_GUIDES } from "./product-guides";
 import { DIGITAL_SCHOOLS_PRODUCT } from "./digital-schools";
 import { outsideIndiaFaq, plainLinks } from "./outside-india";
-import { SCREENS } from "./site";
+import { MILLINGO_TOUR, SCREENS } from "./site";
 
 // FAQPage from the product's visible on-page FAQs — matches the accordion content Google
 // requires to be visible, and gives every product a FAQPage for GEO/AI-answer coverage.
@@ -28,12 +32,24 @@ export const PRODUCTS: Product[] = [
     blurb:
       "Millingo runs the whole mill: paddy procurement and quality grading, milling yield and by-products, gunny-bag accounting, and the government CMR cycle — for a mill milling for the market, for the government, or both.",
     ctaPrimary: "Book a Millingo demo",
-    changed: "2026-12-18",
+    changed: "2026-12-25",
     buyer: {
       definition: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.",
-      updated: "Updated 18 December 2026",
-      price: { text: "Pricing on request —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
+      updated: "Updated 25 December 2026",
+      // The figures live in lib/millingo-plans.ts.
+      price: { short: MILLINGO_FROM, text: "Pay yearly and you pay for 10 months, not 12. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
       whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
+      tour: { title: "Take the guided tour", body: "One lorry of paddy, from your gate to the depot", href: MILLINGO_TOUR },
+      screens: {
+        title: "One mill, from the load at the gate to the vendor's bill",
+        note: "Parts of Millingo's screens, with a sample mill's figures.",
+        items: [
+          { screen: SCREENS.millingoCutLoad, title: "Every load, with its butta", body: "The butta cut at the bench and the net weight you pay for, on one line for each load." },
+          { screen: SCREENS.millingoCutBatch, title: "Recovery, batch by batch", body: "Rice, broken, bran and husk weighed against what the batch should have given, so a loss shows on that batch." },
+          { screen: SCREENS.millingoCutCmr, title: "What you still owe the government", body: "Paddy taken in, rice the depot has accepted, and the rice still to deliver." },
+          { screen: SCREENS.millingoCutBills, title: "Who is paid, and who is waiting", body: "Every vendor's bill, what is paid so far and which ones still wait." },
+        ],
+      },
     },
     featuresTitle: "Gate to godown, and the government cycle end to end",
     features: [
@@ -41,15 +57,13 @@ export const PRODUCTS: Product[] = [
       { icon: "ph-scales", title: "Quality grading with butta deductions", body: "Recovery, moisture and dust read at the bench; a shortfall takes value off the bill — 1% of the load per point — without touching the weight.", href: "/pages/millingo-paddy-in-rice-out.html#qc" },
       { icon: "ph-chart-line-up", title: "Milling yield & by-products", body: "Every batch tracks recovery against what was promised; bran, husk, broken rice and the rest become stock, valued at what they will sell for and taken off the rice’s cost.", href: "/pages/millingo-paddy-in-rice-out.html#milling" },
       { icon: "ph-package", title: "Gunny-bag (bardana) accounting", body: "Two pools that never mix — the mill’s own bags and the corporation’s — drawn by packing, issued to camps and received back, jute and PP kept apart." },
-      { icon: "ph-buildings", title: "Government levy & CMR", body: "Release orders, camp picks, rice offered and delivered to the depot, the shortfall as a debt, and report 7.1 set against the portal.", href: "/pages/millingo-paddy-in-rice-out.html#depot" },
+      { icon: "ph-buildings", title: "Government levy & CMR", body: "Release orders, camp picks, rice offered and delivered to the depot, the shortfall as a debt, and report 7.1 set against the portal. In all 20 states where the government buys paddy.", href: "/pages/millingo-paddy-in-rice-out.html#depot" },
       { icon: "ph-receipt", title: "Market sales & the books", body: "Sale orders, dispatch only against rice the godown holds, tax invoices, and GSTR-1 and GSTR-3B prepared from the books." },
+      // Field sales is Millingo's, not the CRM's (platform v0.18.0; Mithun, 31 Dec 2026). Not claimed: offline, GPS, routes, photos, money taken in the field.
+      { icon: "ph-device-mobile", title: "Salespeople on the road", body: "Each salesperson's day on the phone: shops to visit and call, what each one owes, and the order taken on the spot with its scheme discount. An order over the limit waits for the owner. Starts with version 0.18.0." },
     ],
-    tiersTitle: "From a market-only mill to full government CMR",
-    tiers: [
-      { name: "Starter", for: "Small, seasonal, market-only mills.", featured: false, cta: "Start here", items: ["Paddy purchase & stock", "Milling batches & recovery", "Market sales & accounting"] },
-      { name: "Professional", for: "Full operations with financials & QC slabs.", featured: true, cta: "Get a walkthrough", items: ["Everything in Starter", "QC bench & butta deductions", "By-products valued as stock", "Gunny-bag accounting", "GSTR-1 & GSTR-3B from the books"] },
-      { name: "Enterprise", for: "Mills doing government custom milling (CMR).", featured: false, cta: "Talk to us", items: ["Everything in Professional", "Government levy & CMR cycle", "Shortfall & report 7.1"] },
-    ],
+    tiersTitle: "Pay by your mill's size, not by the user",
+    tiers: MILLINGO_PLANS.map((p) => ({ name: p.name, for: capacityOf(p), price: monthOf(p), priceNote: priceNoteOf(p), cta: "Book a demo", items: IN_EVERY_PLAN })),
     builtFor: ["Private Rice Mills", "Paddy Processing", "FCI / CMR Mills", "Open-market Rice Sellers", "Agri Processing"],
     resources: {
       title: "Guides, state-wise details & comparisons",
@@ -64,6 +78,9 @@ export const PRODUCTS: Product[] = [
             { title: "GST for rice mills: paddy, rice, bran & milling", href: "Guide-GST.dc.html" },
             { title: "Best rice-mill software: how to choose (buyer's guide)", href: "Guide-BestSoftware.dc.html" },
             { title: "Rice-mill software price: what it costs & why", href: "Guide-Pricing.dc.html" },
+            { title: "Rice mill setup cost: plant, building and the paddy money", href: "/pages/rice-mill-setup-cost.html" },
+            { title: "Rice mill machines: the full list, prices and what to ask", href: "/pages/rice-mill-machines.html" },
+            { title: "Weighbridge software: the slip format and the checks", href: "/pages/weighbridge-software.html" },
             { title: "Why CMR out-turn drops below 67% (moisture & shortfall)", href: "/pages/cmr-out-turn-shortfall-moisture.html" },
             { title: "Broken rice: 10%, not 15%. What the new CMR rule means", href: "/pages/broken-rice-10-percent-cmr-improved-rice.html" },
             { title: "Rice mill accounting software: what a mill's books need", href: "/pages/rice-mill-accounting-software.html" },
@@ -91,18 +108,21 @@ export const PRODUCTS: Product[] = [
     },
     faqs: [
       { q: "What is a rice mill ERP?", a: "Software built specifically for rice milling — paddy procurement and quality grading, milling production with yield and by-product tracking, packaging, sales, accounting, and government FCI/levy (CMR) compliance — on one system, rather than a generic ERP adapted to fit." },
-      { q: "Does Millingo handle government CMR / levy procurement?", a: "Yes. Millingo covers the CMR cycle — release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1 — with West Bengal’s and Odisha’s rules built in and other states set up at onboarding." },
+      { q: "Does Millingo handle government CMR / levy procurement?", a: `Yes, in all ${CMR_STATES.length} states where the government buys paddy. Millingo covers the CMR cycle: release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1.` },
       { q: "Can Millingo track milling recovery and by-products?", a: "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for." },
       { q: "Does Millingo run the mill's store — spares and consumables?", a: "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books." },
-      { q: "Which tiers does Millingo offer?", a: "Starter (market-only mills), Professional (QC bench and butta, by-products, gunny, GST returns), and Enterprise (government levy and CMR, shortfall and report 7.1)." },
+      { q: "How much does Millingo cost?", a: `Millingo costs ${MILLINGO_PRICE_LINE}. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra, and there is no charge per user.` },
+      { q: "Which plans does Millingo offer?", a: "Four, by the tonnes of rice your mill makes in a day: Starter up to 16, Growth up to 40, Scale up to 80 and Enterprise above 80. Every plan has every feature, government CMR included." },
       // 17 Nov 2026, each answer checked against svasamm-platform origin/develop: weighment typed and claimed
       // once (gate/arrival.go ErrAlreadyEntered); nine role templates (modules/millingo/manifest.go); imports
-      // (modules/millingo/imports, books/openimport.go); WB and Odisha rules (gate/levy.go, rice_profile.go);
+      // (modules/millingo/imports, books/openimport.go); WB and UP rules (Odisha: season dates and the fortified-rice default only, read 26 Dec 2026) (gate/levy.go, rice_profile.go);
       // cloud, desk screens only (packages/millingo App.tsx). Millingo is English only: never claim Hindi or Bengali.
       { q: "Does Millingo read the weighbridge?", a: "The gate types the weight from the kanta's display, and each weighment can go on one entry only, so the same slip cannot be claimed twice." },
       { q: "Can each person at the mill see only their own part?", a: "Yes. Millingo comes with nine ready roles: owner, mill manager, gate and weighbridge, quality, production floor, store and gunny, sales and dispatch, CMR and levy, and accounts. Each one sees or edits only its own area." },
       { q: "Can I bring my parties and opening balances across from Excel or Tally?", a: "Yes. Farmers, arhtiyas, traders, customers, varieties, warehouses and lorries import from an Excel or CSV sheet, and the opening trial balance imports from an Excel or CSV export, including one taken from Tally." },
-      { q: "Which states' CMR rules are built in?", a: "West Bengal's and Odisha's are built in. A mill in another state has its own state's rules set up during onboarding, from that state's current notification." },
+      NEXT_FAQ,
+      { q: "Which states does Millingo cover for CMR?", a: `${CMR_COVER} ${CMR_HOW}` },
+      { q: "Can a mill outside India use Millingo?", a: "Yes. A private mill uses purchase, quality, batches, stock, sales and the books, without the government rice part. Currency and tax are set up for your country. Read about [rice mill software for private mills](/rice-mill-software)." },
       { q: "Is Millingo on the cloud?", a: "Yes. It runs in the cloud and opens in a browser on the mill's computers, so there is no server to keep at the mill. It needs an internet connection." },
     ],
     cta: { title: "Free CMR season review for your mill", body: "Send one season’s paddy received and rice delivered — we’ll show you where your out-turn and deliveries stand against the state’s figures, and how Millingo keeps that current. Free, no obligation.", primary: "Ask for the free review" },
@@ -116,7 +136,7 @@ export const PRODUCTS: Product[] = [
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "Service", name: "Millingo - Rice Mill ERP", serviceType: "Rice Mill ERP Software", description: "An ERP built specifically for rice mills: paddy procurement and quality grading, milling production with yield and by-product tracking, gunny-bag accounting, market sales, and government FCI/state levy (CMR) procurement and compliance.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-18", offers: { "@type": "Offer", url: "https://svasamm.com/pages/rice-mill-software-price.html", description: "Pricing on request" } },
+      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-25", offers: MILLINGO_OFFERS },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" }] },
     ],
   },
@@ -198,7 +218,7 @@ export const PRODUCTS: Product[] = [
       "Svasamm One's ERP: your books and GST returns, purchase and stores, sales and billing, and payroll on one cloud system. Your team signs in from a browser. One source of truth for your accounts, your godowns and your gate, with Indian GST, TDS and statutory reporting built in.",
     ctaPrimary: "Book a walkthrough",
     featuresTitle: "The whole operation, one source of truth",
-    heroScreen: SCREENS.materialsGrn,
+    heroScreen: SCREENS.erpReceipts,
     features: [
       { icon: "ph-book-open", title: "Finance & accounting", body: "General ledger, receivables and payables, cost centres, budgets and a month lock once a return is filed. Trial balance, profit and loss, balance sheet and ageing from the same entries." },
       { icon: "ph-warehouse", title: "Stores & godowns", body: "Stock by warehouse at moving-average cost. Issues to a department or a machine, transfers between godowns, and a stock count whose difference posts after approval." },
@@ -228,6 +248,7 @@ export const PRODUCTS: Product[] = [
         {
           heading: "By industry", icon: "ph-buildings", links: [
             { title: "ERP for the food industry", href: "ERP-Food.dc.html" },
+            { title: "Flour, dal, oil and poha mill software", href: "/pages/flour-dal-oil-mill-software.html" },
             { title: "ERP for manufacturing", href: "ERP-Manufacturing.dc.html" },
             { title: "ERP for trading & distribution", href: "ERP-Trading.dc.html" },
             { title: "ERP for services & project firms", href: "ERP-Services.dc.html" },
@@ -328,23 +349,8 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    id: "crm",
-    name: "CRM Platform",
-    badge: "Platform · CRM",
-    tagline: "CRM software in India for small business",
-    blurb:
-      "A simple CRM for small businesses in India. Keep every lead, contact and company in one place, move deals through a pipeline you define, never miss a follow-up, and see everything that has happened with a customer.",
-    ctaPrimary: "Book a walkthrough",
-    featuresTitle: "From the first enquiry to the signed deal",
-    heroScreen: SCREENS.crmPipeline,
-    features: [
-      { icon: "ph-funnel", title: "Leads", body: "Every enquiry is a lead with a source, an owner and a status. Nothing sits in someone's inbox or notebook." },
-      { icon: "ph-user-circle", title: "Contacts and companies", body: "People are linked to the company they work for, so you see every person you deal with at one customer." },
-      { icon: "ph-chart-bar", title: "Deals and a pipeline", body: "Each deal has a value, a stage and an owner. Move it across the pipeline stages you define." },
-      { icon: "ph-timer", title: "Follow-ups and reminders", body: "Set the next step on a lead or deal with a date. The person responsible is reminded, and overdue follow-ups are easy to find." },
-      { icon: "ph-scroll", title: "Activity history", body: "Every call, meeting, note and change is on the record, in order. Anyone on the team can pick up where a colleague left off." },
-    ],
-    builtFor: ["Small sales teams", "Distributors and traders", "Service and consulting firms", "Manufacturers selling to businesses"],
+    id: "crm", name: CRM_IN.name, badge: CRM_IN.badge, tagline: CRM_IN.tagline, blurb: CRM_IN.blurb, ctaPrimary: "Book a walkthrough",
+    featuresTitle: CRM_IN.featuresTitle, features: CRM_IN.features, builtFor: CRM_IN.builtFor,
     resources: {
       title: "Guides & industry pages",
       intro: "In-depth guides for what CRM buyers search: pipelines, follow-ups and your kind of sale.",
@@ -359,85 +365,38 @@ export const PRODUCTS: Product[] = [
           ],
         },
       ],
-    },
-    faqs: [
-      { q: "What is CRM software?", a: "CRM (customer relationship management) software keeps your leads, contacts, companies and deals in one place, with the next step and the full history of each, so your team sells from one shared record." },
-      { q: "What does the Svasamm CRM include?", a: "Leads, contacts and companies, deals in a pipeline you define, follow-ups with reminders, and an activity history for each record." },
-      { q: "Is it a CRM for small business in India?", a: "Yes. It is for a team of two to fifty people who sell to other businesses and want order without a heavy tool: distributors and traders, service and consulting firms, manufacturers selling to businesses. It does what a small team uses every day and leaves out the rest." },
-      { q: "Can I customise the pipeline?", a: "Yes. You name the stages and their order, and we set them up with you in your own words." },
-      { q: "How do follow-ups work?", a: "Each lead and deal carries a dated next step. The person responsible is reminded, and overdue follow-ups are easy to find, so the first job each morning is the list that is due." },
-      { q: "Can I bring in my existing contacts?", a: "Yes. We help you bring your contacts and open leads in from a spreadsheet when we set you up." },
-      { q: "How much does it cost?", a: "Pricing is on request. Tell us your team size and we send a quotation." },
-      outsideIndiaFaq("/crm-software", "CRM software for any country"),
-    ],
-    cta: { title: "See the CRM shaped to your pipeline", body: "Bring your current stages and a sample of leads, and we will model your pipeline with you.", primary: "Book a walkthrough" },
-    seo: {
-      metaTitle: "CRM Software India: Leads, Deals and Follow-ups | Svasamm",
-      metaDescription: "Simple CRM software for small businesses in India: leads, contacts and companies, deals in a pipeline, follow-up reminders and activity history.",
-      canonical: "https://svasamm.com/pages/crm.html",
-      ogType: "website",
-      ogTitle: "CRM software in India | Svasamm",
-      ogDescription: "Leads, contacts, deals and follow-ups in one place, for small businesses in India.",
-    },
+    },    guide: CRM_IN.guide,
+    faqs: [...CRM_IN.faqs, outsideIndiaFaq("/crm-software", "CRM software for any country")],
+    cta: { ...CRM_IN.cta, primary: "Book a walkthrough" },
+    seo: { metaTitle: CRM_IN.title, metaDescription: CRM_IN.description, canonical: "https://svasamm.com/pages/crm.html", ogType: "website", ogTitle: CRM_IN.title, ogDescription: CRM_IN.description },
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "Service", name: "CRM Platform", serviceType: "Customer Relationship Management Software", description: "A CRM for small businesses with leads, contacts and companies, deals and a pipeline, follow-ups and activity history.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "CRM Platform", item: "https://svasamm.com/pages/crm.html" }] },
+      { "@context": "https://schema.org", "@type": "Service", name: CRM_IN.name, serviceType: "Customer Relationship Management Software", description: CRM_IN.description, provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: CRM_IN.name, item: "https://svasamm.com/pages/crm.html" }] },
     ],
   },
   {
-    id: "service-desk",
-    name: "Service Desk",
-    badge: "Platform · Helpdesk",
-    tagline: "Helpdesk software in India: ticketing with SLA timers",
-    blurb:
-      "Ticketing software for support teams in India. Every customer request becomes a ticket with an owner and a clock. Customers write by email or use a portal, and you see who is late before they complain.",
-    ctaPrimary: "Book a walkthrough",
-    featuresTitle: "From a customer's request to a closed ticket",
-    heroScreen: SCREENS.helpdeskTicketSla,
-    features: [
-      { icon: "ph-envelope-simple", title: "Tickets by email or portal", body: "A customer writes to your support address or uses the portal, and a ticket is created. Replies stay on the same ticket." },
-      { icon: "ph-user-focus", title: "Assignment", body: "Each ticket has one owner, and you can reassign it to a colleague. Nobody has to guess who is dealing with a request." },
-      { icon: "ph-timer", title: "SLA timers", body: "Set the time to first reply and the time to resolve. A running timer on every ticket shows what is due and what is late." },
-      { icon: "ph-user-circle", title: "Customer portal", body: "Customers sign in to raise a ticket, follow its progress and see their earlier requests." },
-      { icon: "ph-scroll", title: "Ticket history", body: "Every reply, note, assignment and status change is recorded in order, so anyone can pick up a ticket." },
-    ],
-    builtFor: ["Small support teams", "IT and software service firms", "Manufacturers and distributors with after-sales support", "Internal IT and facilities desks"],
+    id: "service-desk", name: SERVICE_IN.name, badge: SERVICE_IN.badge, tagline: SERVICE_IN.tagline, blurb: SERVICE_IN.blurb, ctaPrimary: "Book a walkthrough",
+    featuresTitle: SERVICE_IN.featuresTitle, features: SERVICE_IN.features, builtFor: SERVICE_IN.builtFor,
     resources: {
-      title: "Guides & industry pages",
-      intro: "In-depth guides for what helpdesk buyers search: tickets, SLAs and your kind of support team.",
-      grid: "1fr 1.5fr",
+      title: "Pages that go with it",
+      intro: "How to run service well, and the parts of Svasamm One it stands on.",
+      grid: "1.2fr 1fr 1fr",
       columns: [
-        { heading: "Helpdesk guide", icon: "ph-file-text", links: [{ title: "Tickets, SLAs and how a service desk runs", href: "Guide-ITSM.dc.html" }] },
-        {
-          heading: "By team", icon: "ph-buildings", links: [
-            { title: "Service Desk for internal IT teams", href: "SD-InternalIT.dc.html" },
-            { title: "Service Desk for customer support teams", href: "SD-CustomerSupport.dc.html" },
-          ],
-        },
+        { heading: "Guides", icon: "ph-file-text", links: [
+          { title: "The after-sales service process, in seven steps", href: "Guide-ITSM.dc.html" }, { title: "The first ten minutes of a complaint", href: "SD-CustomerSupport.dc.html" },
+          { title: "Spare parts: what to stock, charge and count", href: "SD-InternalIT.dc.html" }, { title: "Yearly maintenance contracts (AMC)", href: "SD-MSP.dc.html" },
+        ] },
+        { heading: "For a machine maker", icon: "ph-wrench", links: [{ title: "ERP for manufacturing businesses", href: "/pages/erp-for-manufacturing.html" }, { title: "Read your customers' machines from a distance", href: "/machine-monitoring" }] },
+        { heading: "Before the sale", icon: "ph-handshake", links: [{ title: "CRM: from the first call to the order", href: "/pages/crm.html" }] },
       ],
     },
-    faqs: [
-      { q: "What is helpdesk software?", a: "Helpdesk software turns each customer request into a ticket with an owner, a status and a due time, so requests are answered in order and nothing is lost in a shared inbox." },
-      { q: "What does the Svasamm helpdesk include?", a: "Tickets by email or portal, assignment, SLA timers, a customer portal and the full history of each ticket." },
-      { q: "How do SLA timers work?", a: "You set a time for the first reply and a time to resolve. Each ticket shows a running timer, so agents and managers see what is due and what is late." },
-      { q: "Is there a customer portal?", a: "Yes. Customers sign in to the portal to raise a ticket, follow its progress and see their earlier requests." },
-      { q: "Can it use our support email address?", a: "Yes. Requests that arrive at your support address become tickets, and replies stay on the same ticket." },
-      { q: "Is it a ticketing system for a small team in India?", a: "Yes. It suits a support team of two to fifty people: an IT or software services firm, a manufacturer or distributor with an after-sales team, or an internal IT or facilities desk. It does the core of a helpdesk well and leaves out what a small team rarely uses." },
-      { q: "How much does it cost?", a: "Pricing is on request. Tell us your team size and we send a quotation." },
-      outsideIndiaFaq("/helpdesk-software", "helpdesk software for any country"),
-    ],
-    cta: { title: "See the helpdesk with your own SLA", body: "Bring your ticket categories and your target reply times, and we will set up a working queue with you.", primary: "Book a walkthrough" },
-    seo: {
-      metaTitle: "Helpdesk Software India: Ticketing and SLA Timers | Svasamm",
-      metaDescription: "Helpdesk and ticketing software for Indian businesses: tickets by email or portal, assignment, SLA timers, a customer portal and full ticket history.",
-      canonical: "https://svasamm.com/pages/service-desk.html",
-      ogType: "website",
-      ogTitle: "Helpdesk software in India | Svasamm",
-      ogDescription: "Tickets by email or portal, SLA timers and a customer portal, for support teams in India.",
-    },
+    guide: SERVICE_IN.guide,
+    faqs: [...SERVICE_IN.faqs, outsideIndiaFaq("/helpdesk-software", "after-sales service for equipment makers in any country")],
+    cta: { ...SERVICE_IN.cta, primary: "Book a walkthrough" },
+    seo: { metaTitle: SERVICE_IN.title, metaDescription: SERVICE_IN.description, canonical: "https://svasamm.com/pages/service-desk.html", ogType: "website", ogTitle: SERVICE_IN.title, ogDescription: SERVICE_IN.description },
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "Service", name: "Service Desk", serviceType: "Helpdesk and Ticketing Software", description: "A helpdesk with tickets by email or portal, assignment, SLA timers, a customer portal and ticket history.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@type": "BreadcrumbList", "@context": "https://schema.org", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Service Desk", item: "https://svasamm.com/pages/service-desk.html" }] },
+      { "@context": "https://schema.org", "@type": "Service", name: SERVICE_IN.name, serviceType: "After-Sales Service Software", description: SERVICE_IN.description, provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: SERVICE_IN.name, item: "https://svasamm.com/pages/service-desk.html" }] },
     ],
   },
   DIGITAL_PRODUCT,
@@ -449,7 +408,7 @@ for (const p of PRODUCTS) {
   const g = PRODUCT_GUIDES[p.id];
   if (g) {
     p.guide = { title: g.title, sections: g.sections };
-    p.changed = g.changed;
+    if (!p.changed || (g.changed && g.changed > p.changed)) p.changed = g.changed; // the later of the two (svasamm#122)
   }
 }
 

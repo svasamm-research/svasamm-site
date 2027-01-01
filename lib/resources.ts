@@ -8,10 +8,11 @@ import { toRoute } from "./routes";
 // A category is the product an article serves. Order = the order of the chips.
 export const CATEGORIES: { key: string; label: string; products: string[] }[] = [
   { key: "rice-mills", label: "Rice mills & CMR", products: ["millingo"] },
-  { key: "payroll", label: "Payroll & HR", products: ["hrms"] },
+  { key: "payroll", label: "Attendance & payroll", products: ["hrms"] },
+  { key: "factory", label: "Factory, stores & purchase", products: ["erp"] },
+  { key: "business", label: "Sales, dealers & service", products: ["dms", "crm", "service-desk"] },
   { key: "healthcare", label: "Healthcare marketing", products: ["digital-healthcare"] },
   { key: "schools", label: "School marketing", products: ["digital-schools"] },
-  { key: "business", label: "ERP, CRM & DMS", products: ["dms", "erp", "crm", "service-desk"] },
   { key: "why", label: "Why Svasamm", products: ["platform"] },
 ];
 const CATEGORY_OF = Object.fromEntries(CATEGORIES.flatMap((c) => c.products.map((p) => [p, c])));
@@ -45,14 +46,21 @@ export function cardOf(a: Article): Card {
 export const ALL_CARDS: Card[] = Object.values(ARTICLE_BY_SLUG).map(cardOf)
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-/** Three cards to read next: the article's own related links first, then its category, newest first. */
-export function relatedCards(a: Article, n = 3): Card[] {
+/** Six cards to read next (three until 31 Dec 2026: new guides pushed older ones off every page, svasamm#159): the article's own related links first, then its category, newest first. */
+export function relatedCards(a: Article, n = 6): Card[] {
   const own = a.related.map((r) => toRoute(r.href).match(/\/pages\/([^/]+)\.html$/)?.[1]).filter((s): s is string => !!s && s !== a.slug);
   const picked = own.map((s) => ALL_CARDS.find((c) => c.slug === s)).filter((c): c is Card => !!c);
-  const cat = cardOf(a).category;
-  for (const c of ALL_CARDS) if (picked.length < n && c.slug !== a.slug && c.category === cat && !picked.includes(c)) picked.push(c);
+  // The factory and the sales guides were one group until 31 Dec 2026 and still lead to each other.
+  const cat = cardOf(a).category, near = cat === "factory" || cat === "business" ? ["factory", "business"] : [cat];
+  for (const c of ALL_CARDS) if (picked.length < n && c.slug !== a.slug && near.includes(c.category) && !picked.includes(c)) picked.push(c);
   return picked.slice(0, n);
 }
 
 /** A heading's anchor, for the "In this post" list. */
 export const anchor = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** What /resources and its chips show: guides for people who make things (Mithun, 31 Dec 2026). The clinic and school
+ *  marketing guides keep their addresses for anyone sent a link; they were already kept out of Google (lib/indexing.ts). */
+const OFF_HUB = new Set(["healthcare", "schools"]);
+export const HUB_CARDS = ALL_CARDS.filter((c) => !OFF_HUB.has(c.category));
+export const HUB_CATEGORIES = CATEGORIES.filter((c) => !OFF_HUB.has(c.key));

@@ -219,6 +219,46 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - Do NOT state unverified metrics (no "300% ROI / 50+ clients / ISO 27001"); no "Videozjet".
 
 ## Key files
+- **The factory theme and the home page (Mithun, 31 Dec 2026, v0.23.0, svasamm#153). Newest: it beats every older design note here.**
+  `app/theme.css` is the theme of EVERY page (blue first screen, yellow action, ink outlines, Bricolage Grotesque headings, no small label above a section).
+  Home = `components/Factory.tsx` (moves; Pause; stands still for reduced motion and approved pictures through `--still`), drawn by `lib/iso.ts`;
+  its stories and three industries are `lib/home-stories.ts`; Millingo is one block with `HeroStage`. Page drawings are `public/art/*.svg`:
+  after changing `lib/iso.ts` run `node scripts/iso-art.mjs` (Node 24, by hand) and commit them. The India map is on the Millingo page (`MillStates.tsx`).
+  Every card in `ROAD` and `STORIES` is something the platform does: read its code before changing one. No recipes inside recipes, machine data or CAD.
+- **Departments, drawings and motion (Mithun, 31 Dec 2026, svasamm#154 to #160).** ⛔ A department has ONE name, colour and building
+  everywhere: `lib/departments.ts`; `deptOf(title)` puts its sign on a feature card. The home story = `components/OnePaper.tsx`
+  (`PAPER`, `lib/one-paper.ts`). ⛔ Industry and country pages show their own PROCESSES, `lib/processes.ts` in `ProcessLine`: figures add
+  up (a test checks), a step says only what the platform records. Every product page opens on a drawing (`lib/hero-art.ts`), its screens
+  come lower; no stock photographs. Machines: `lib/plant.ts`, `lib/machines.ts`; after a change run `node --no-warnings scripts/iso-art.mjs`.
+  `MillLine`, `ScreenWalk`, `Ending`, `lib/covers.ts` as before. ⛔ Ideas from other sites, never their drawing, words, font or code.
+- ⛔ **Balance (Mithun, 31 Dec 2026).** One thing moves at a time, plays once and rests; a long scene has "Skip this". Nothing loops for ever (a test checks).
+- **Counting (svasamm#160).** `components/Tracker.tsx`; names in web-dev `docs/plausible-goals.md`; Monday's `tools/seo_experience.py` reads them.
+  A new `<section>` is counted by its `data-section`, id or heading. Never send a typed word.
+- **Country, picks, screens (Mithun, 31 Dec 2026, svasamm#162).** `lib/country.ts`: what they chose in the header (`CountryPicker`), else the time zone,
+  else Cloudflare's `/cdn-cgi/trace`. ⛔ It suggests; nobody is ever sent to another page. "Where to go next" = three picks (`lib/picks.ts`), the rest
+  behind one closed line so the links stay for Google. India pages show PHOTOGRAPHS of the running app (`scripts/app-screens.py`, v0.18.0); pages for
+  other countries keep drawn screens in their own currency until platform #4034. ⛔ An app screen that is empty or grey is not shown: CRM and after-sales
+  have a drawing only. Menus use one line style, `ArtLink`; an industry's drawing is `art` in `INDUSTRIES`.
+- **Inside a country (Mithun, 31 Dec 2026, svasamm#163 to #165).** A chosen country keeps the logo, menus, footer, picks and form in `/ae`, `/sa`, `/sg` or
+  `/uk` until it is switched: `lib/country-nav.ts` lists each folder's four selling pages and four guides, `lib/countries/<cc>.ts` is their text (index:
+  `lib/countries/pages.ts`; `lib/countries.json` is the PHONE field's list). ⛔ Every legal figure is a row in `lib/countries/law/<cc>.json`, read from an official
+  page and read again every Monday by web-dev `tools/law_watch.py`. ⛔ E-invoicing and salary files are "planned with you": never ready, approved,
+  certified, "a local partner" or "during onboarding". The button is "Talk to us". `hreflangFor()` joins only real equivalents; a guide names only itself.
+- **Plant automation (svasamm#166).** `lib/automation-pages.ts`; block `AutomationBlock` on the factory pages. Built for each plant beside SAP or any ERP; machines are
+  read, never controlled; not part of the app; no client is named.
+- **CRM and after-sales (svasamm#167).** `lib/crm-service.ts`, whose header says what is true. After-sales service (address `service-desk.html`) is set up for each
+  client, not a ready module. Field sales is Millingo's, not the CRM's.
+- **Outside India (svasamm#158).** `components/AbroadBar.tsx` (the country above) takes the guide bar's place; `Lands` is the band.
+- **Resources** (menu and page) are for factories and mills: `HUB_CARDS`. The clinic and school marketing guides keep their addresses, noindex.
+- ⛔ **`yarn test:seo`** compares the build with `tests/seo-baseline.json`: a lost title, heading, question, answer, link, structured data or text
+  fails the pull request. Meant? `yarn test:seo:update`, read the baseline's diff, commit it with the change.
+- **Home, pricing and mill pages (Mithun, 26 Dec 2026, v0.22.0).** The home page (since 31 Dec for all factories, above) keeps
+  no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
+  pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their
+  pages: `lib/mills.ts`; flour, dal, oil and poha copy: `lib/mill-pages.ts` (figures are the owner guides': change both).
+  `/pricing` = Millingo's plan cards first (`lib/millingo-plans.ts`), `/pricing/features` = `lib/millingo-features.ts`,
+  only what the software does today. A WhatsApp count never appears without `WHATSAPP_FROM`. `.ml-*` styles, `--sv-text`.
+  CMR states: `lib/cmr-states.ts`, all 20 by name; "covered" everywhere, "built in" only for West Bengal and Uttar Pradesh.
 - **`ONE` and `INDUSTRIES` in `lib/site.ts` (v4 tunes, 11 Oct 2026).** `ONE` = the products on Svasamm One,
   each with its kit colour and a real screen in `public/screens/`; being in `ONE` is what puts a product in
   the home hero, the home cards, the menu's "Svasamm One products" column and the footer — everything else
@@ -277,15 +317,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   ~15-icon subset that the **client islands** import — keeps the other ~45 server-only
   Phosphor icons out of the client bundle (cut first-load JS ~34KB gzip). Add island-used
   icons to BOTH; server-only icons to `Icon.tsx` only.
-- **Hero image pipeline**: `scripts/optimize-hero-images.py` is the single source of truth
-  for source-photo → page-slug mapping. It downscales the design originals to ~1100px WebP
-  q78 (the heavy ones to a KB ceiling, TARGET_KB; the originals are gone, so it also shrinks files in place) into `public/hero/<slug>.webp` and regenerates `lib/heroes.ts` **from the `.webp` files on
-  disk** (so processing one new image never drops the others — safe for single-image runs). Image
-  prompts + the add-a-hero workflow: **`docs/hero-image-prompts.md`**. Static export sets
-  `images.unoptimized`, so **next/image does no resizing/conversion** — whatever is in
-  `public/` is what ships. Re-run after adding a photo (idempotent; skips up-to-date files):
-  `python3 scripts/optimize-hero-images.py [SRC_DIR]`. Heroes use `priority` (they're the
-  LCP); 48 photos ≈ 2.2MB (from 116MB of originals).
+- **Hero photographs are gone (31 Dec 2026)**: drawings only, see "Departments, drawings and motion".
 - **Favicon**: the real icons (`favicon.ico`, `favicon-32/16.png`, `apple-touch-icon.png`)
   live in `public/`. Do NOT add `app/favicon.ico` — Next's file-based metadata auto-detects it
   and emits a `<link rel="icon">` that OUTRANKS the `public/` set (this is how the create-next-app

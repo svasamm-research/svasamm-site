@@ -9,11 +9,11 @@ export const CORE_BY_SLUG: Record<string, CorePage> = {
     kind: "solutions",
     seo: {
       metaTitle: "Solutions — Svasamm One Products & Client Software | Svasamm",
-      metaDescription: "On Svasamm One: Millingo for rice mills, T4Suite for CA firms, Lucoze for hospitals, Svasamm People for HR. Also ERP, CRM, DMS and service desk.",
+      metaDescription: "On Svasamm One: Millingo for rice mills, T4Suite for CA firms, Lucoze for hospitals, Svasamm People for HR. Also ERP, CRM, DMS and plant automation.",
       canonical: "https://svasamm.com/pages/services.html",
       ogType: "website",
       ogTitle: "Solutions | Svasamm",
-      ogDescription: "Purpose-built vertical ERPs and horizontal platform modules for Indian operations.",
+      ogDescription: "One system for the whole factory, Millingo for mills, and apps for CA firms and hospitals.",
     },
     jsonLd: [],
   },
@@ -34,12 +34,12 @@ export const CORE_BY_SLUG: Record<string, CorePage> = {
   "about.html": {
     kind: "about",
     seo: {
-      metaTitle: "About Svasamm — Vertical ERPs Built in West Bengal | Svasamm",
-      metaDescription: "Svasamm Research Pvt Ltd builds vertical ERPs and business platforms for Indian operations. Founded 2024 in Konnagar, West Bengal, by Mithun K. Singh.",
+      metaTitle: "About Svasamm: Factory Software Built in West Bengal | Svasamm",
+      metaDescription: "Svasamm Research Pvt Ltd builds Svasamm One, one system for the whole factory, and Millingo for mills. Founded 2024 in Konnagar, West Bengal, by Mithun K. Singh.",
       canonical: "https://svasamm.com/pages/about.html",
       ogType: "website",
       ogTitle: "About Svasamm",
-      ogDescription: "Vertical ERPs and business platforms, built in West Bengal for Indian operations.",
+      ogDescription: "One system for the whole factory, built in West Bengal.",
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "AboutPage", name: "About Svasamm", url: "https://svasamm.com/pages/about.html", mainEntity: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", alternateName: "Svasamm", url: "https://svasamm.com", email: "query@svasamm.com", telephone: "+91-90077-93575", foundingDate: "2024", founder: { "@type": "Person", name: "Mithun K. Singh", jobTitle: "Co-Founder" }, address: { "@type": "PostalAddress", streetAddress: "Flat b06-09-05, Grand City, Grand One, Tower 6, Vivekananda Road, Daspara, Nabagram Colony", addressLocality: "Hooghly", addressRegion: "West Bengal", postalCode: "712246", addressCountry: "IN" }, areaServed: "IN" } },

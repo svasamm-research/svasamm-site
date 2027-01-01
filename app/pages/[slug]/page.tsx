@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import ProductPage from "@/components/ProductPage";
+import ProductPage, { endOf } from "@/components/ProductPage";
+import Ending from "@/components/Ending";
 import ArticleView from "@/components/Article";
 import SolutionsPage from "@/components/SolutionsPage";
 import ContactPage from "@/components/ContactPage";
@@ -12,6 +13,9 @@ import { PRODUCT_BY_SLUG } from "@/lib/products";
 import { ARTICLE_BY_SLUG } from "@/lib/article-registry";
 import { CORE_BY_SLUG } from "@/lib/pages";
 import { JOURNEY_BY_SLUG } from "@/lib/journeys";
+import { MILL_PAGE_BY_SLUG } from "@/lib/mill-pages";
+import MillStates from "@/components/MillStates";
+import MillPage from "@/components/MillPage";
 import { ONE } from "@/lib/site";
 import JourneyView from "@/components/JourneyView";
 import { isIndexed } from "@/lib/indexing";
@@ -36,13 +40,14 @@ function lookup(slug: string) {
   const article = ARTICLE_BY_SLUG[slug];
   const core = CORE_BY_SLUG[slug];
   const journey = JOURNEY_BY_SLUG[slug];
-  const seo = product?.seo ?? article?.seo ?? core?.seo ?? (journey && { ...journey.seo, ogType: "article" as const });
-  const jsonLd = product?.jsonLd ?? article?.jsonLd ?? core?.jsonLd ?? (journey && journeyLd(journey));
-  return { product, article, core, journey, seo, jsonLd };
+  const mill = MILL_PAGE_BY_SLUG[slug];
+  const seo = mill?.seo ?? product?.seo ?? article?.seo ?? core?.seo ?? (journey && { ...journey.seo, ogType: "article" as const });
+  const jsonLd = mill?.jsonLd ?? product?.jsonLd ?? article?.jsonLd ?? core?.jsonLd ?? (journey && journeyLd(journey));
+  return { product, article, core, journey, mill, seo, jsonLd };
 }
 
 export function generateStaticParams() {
-  return [...Object.keys(PRODUCT_BY_SLUG), ...Object.keys(ARTICLE_BY_SLUG), ...Object.keys(CORE_BY_SLUG), ...Object.keys(JOURNEY_BY_SLUG)].map((slug) => ({ slug }));
+  return [...Object.keys(PRODUCT_BY_SLUG), ...Object.keys(ARTICLE_BY_SLUG), ...Object.keys(CORE_BY_SLUG), ...Object.keys(JOURNEY_BY_SLUG), ...Object.keys(MILL_PAGE_BY_SLUG)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -60,15 +65,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: seo.ogTitle ?? seo.metaTitle,
       description: seo.ogDescription ?? seo.metaDescription,
       url: seo.canonical,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }],
     },
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { product, article, core, journey, jsonLd } = lookup(slug);
-  if (!product && !article && !core && !journey) notFound();
+  const { product, article, core, journey, mill, jsonLd } = lookup(slug);
+  if (!product && !article && !core && !journey && !mill) notFound();
 
   const active = core?.kind === "solutions" ? "solutions" : core?.kind === "contact" ? "contact" : core?.kind === "about" ? "about" : "products";
 
@@ -78,13 +83,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SiteHeader active={active} />
       <main id="main" className="flex-1">
         {product && <ProductPage product={product} pin="inr" />}
+        {product?.id === "millingo" && <MillStates />}
+        {product && <Ending {...endOf(product)} />}
+        {mill && <MillPage m={mill} />}
         {article && <ArticleView article={article} />}
         {journey && <JourneyView j={journey} fill={ONE[journey.product]?.fill ?? "var(--sv-brand)"} />}
         {core?.kind === "solutions" && <SolutionsPage />}
         {core?.kind === "contact" && <ContactPage />}
         {core?.kind === "about" && <AboutPage />}
       </main>
-      <SiteFooter />
+      <SiteFooter end={product || mill || core?.kind === "about" || core?.kind === "solutions" ? "none" : core?.kind === "contact" ? "road" : "lorry"} />
     </>
   );
 }

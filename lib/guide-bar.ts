@@ -10,11 +10,11 @@ const NAMES: Record<string, string> = {
   hrms: "Svasamm People",
   erp: "Svasamm ERP",
   crm: "Svasamm CRM",
-  "service-desk": "Svasamm Helpdesk",
+  "service-desk": "Svasamm After-sales Service",
   "erp-software": "Svasamm ERP",
   "hrms-software": "Svasamm People",
   "crm-software": "Svasamm CRM",
-  "helpdesk-software": "Svasamm Helpdesk",
+  "helpdesk-software": "Svasamm After-sales Service",
   "project-management-software": "Svasamm Projects",
 };
 const INDUSTRY: Record<string, string> = {
@@ -22,6 +22,8 @@ const INDUSTRY: Record<string, string> = {
   "construction-erp-software": "construction",
   "transport-management-software": "transport",
   "manufacturing-erp-software": "manufacturing",
+  "steel-industry-erp-software": "steel",
+  "rice-mill-software": "rice mill",
   "retail-erp-software": "retail",
   "distribution-management-software": "distribution",
   "consulting-erp-software": "professional services",
@@ -34,6 +36,13 @@ const COUNTRY: Record<string, string> = {
   uk: "the United Kingdom",
 };
 
+const AUTOMATION: Record<string, string> = {
+  "plant-automation": "plant automation",
+  "truck-gate-weighbridge-automation": "truck gate and weighbridge automation",
+  "factory-energy-monitoring": "energy monitoring",
+  "machine-monitoring": "machine monitoring",
+};
+
 export type GuideBarProps = { product: string; label: string; question: string; waText: string };
 
 export function guideBarFor(d: Product): GuideBarProps | null {
@@ -44,6 +53,9 @@ export function guideBarFor(d: Product): GuideBarProps | null {
     question,
     waText: `Hi Svasamm, I was looking at your ${label} page and would like to know how it can help my business.`,
   });
+  const inside = COUNTRY[d.id.slice(0, 2)];
+  if (inside && d.id[2] === "-") return page(`${d.name} in ${inside}`, `Ask us how this works in ${inside}.`);
+  if (AUTOMATION[d.id]) return page(AUTOMATION[d.id], "Tell us where the typing hurts. We say what we would connect first.");
   if (COUNTRY[d.id]) return page(`Svasamm in ${COUNTRY[d.id]}`, `Ask us how Svasamm works in ${COUNTRY[d.id]}.`);
   if (INDUSTRY[d.id]) return page(`Svasamm for ${INDUSTRY[d.id]}`, `Ask us how Svasamm runs a ${INDUSTRY[d.id]} business.`);
   const name = NAMES[d.id];

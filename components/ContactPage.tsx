@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
+import Lands from "./Lands";
 import ContactForm from "./ContactForm";
 import { BUSINESS } from "@/lib/site";
 
@@ -8,20 +9,15 @@ import { BUSINESS } from "@/lib/site";
 // client island (owns its own sv-card wrapper).
 export default function ContactPage() {
   return (
-    <section
-      style={{
-        borderBottom: "1px solid var(--sv-line)",
-        background:
-          "radial-gradient(56% 74% at 8% 0%, var(--sv-brand-50), transparent 60%), linear-gradient(180deg, #fbfcfe 0%, var(--sv-bg) 76%)",
-      }}
-    >
+    <>
+    <section className="pp-hero-wash">
       <div className="sv-wrap" style={{ padding: "22px 24px 0" }}>
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: 7,
-            fontSize: 13.5,
+            fontSize: 15.5,
             color: "var(--sv-ink-3)",
           }}
         >
@@ -33,28 +29,24 @@ export default function ContactPage() {
         </div>
       </div>
       <div
-        className="sv-wrap pp-two"
+        className="sv-wrap pp-two ct-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 56,
-          padding: "48px 24px 80px",
+          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.12fr)",
+          columnGap: 56,
           alignItems: "start",
         }}
       >
         <div>
-          <span className="sv-tag sv-tag-brand" style={{ marginBottom: 20 }}>
-            Get started
-          </span>
-          <h1 style={{ margin: "0 0 18px", fontSize: 46, maxWidth: "17ch" }}>
+          <h1 style={{ margin: "0 0 18px", fontSize: "clamp(32px, 4.4vw, 60px)", maxWidth: "15ch" }}>
             Tell us what you run. We&apos;ll show you the fit.
           </h1>
           <p
             className="sv-muted"
             style={{
-              fontSize: 17.5,
+              fontSize: 19,
               lineHeight: 1.62,
-              margin: "0 0 34px",
+              margin: 0,
               maxWidth: "48ch",
             }}
           >
@@ -62,138 +54,28 @@ export default function ContactPage() {
             sales script. We&apos;ll map your workflow to a product and be
             honest about where it fits.
           </p>
-          <p
-            className="sv-muted"
-            style={{ fontSize: 15, lineHeight: 1.6, margin: "-14px 0 30px", maxWidth: "48ch" }}
-          >
-            Outside India? Yes, we serve businesses in other countries too.
-            Your currency, tax and payroll rules are set up during
-            onboarding. See{" "}
-            <Link href="/erp-software" style={{ color: "var(--sv-brand)" }}>
-              software for any country
-            </Link>
-            , or the UAE, Saudi Arabia, Singapore and UK pages:{" "}
-            <Link href="/ae" style={{ color: "var(--sv-brand)" }}>AE</Link>,{" "}
-            <Link href="/sa" style={{ color: "var(--sv-brand)" }}>SA</Link>,{" "}
-            <Link href="/sg" style={{ color: "var(--sv-brand)" }}>SG</Link>,{" "}
-            <Link href="/uk" style={{ color: "var(--sv-brand)" }}>UK</Link>.
-          </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <a
-              href="mailto:query@svasamm.com"
-              className="sv-card"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "16px 18px",
-                color: "var(--sv-ink)",
-              }}
-            >
-              <span className="sv-chip sv-chip-sm">
-                <Icon name="ph-envelope-simple" size={18} />
-              </span>
-              <span>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 12.5,
-                    color: "var(--sv-ink-3)",
-                  }}
-                >
-                  Email
-                </span>
-                <span style={{ fontWeight: 500 }}>query@svasamm.com</span>
-              </span>
-            </a>
-            <a
-              href="tel:+919007793575"
-              className="sv-card"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "16px 18px",
-                color: "var(--sv-ink)",
-              }}
-            >
-              <span className="sv-chip sv-chip-sm">
-                <Icon name="ph-phone" size={18} />
-              </span>
-              <span>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 12.5,
-                    color: "var(--sv-ink-3)",
-                  }}
-                >
-                  Phone
-                </span>
-                <span style={{ fontWeight: 500 }}>+91 90077 93575</span>
-              </span>
-            </a>
-            <div
-              className="sv-card"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "16px 18px",
-                color: "var(--sv-ink)",
-              }}
-            >
-              <span className="sv-chip sv-chip-sm">
-                <Icon name="ph-map-pin" size={18} />
-              </span>
-              <span>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 12.5,
-                    color: "var(--sv-ink-3)",
-                  }}
-                >
-                  Registered office
-                </span>
-                <span style={{ fontWeight: 500 }}>{BUSINESS.registeredAddress}</span>
-              </span>
-            </div>
-            {/* The registered identity a payment provider and a client's accounts team look
-                for: legal name, GSTIN and CIN, matching the GST certificate. */}
-            <div
-              className="sv-card"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "16px 18px",
-                color: "var(--sv-ink)",
-              }}
-            >
-              <span className="sv-chip sv-chip-sm">
-                <Icon name="ph-buildings" size={18} />
-              </span>
-              <span>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 12.5,
-                    color: "var(--sv-ink-3)",
-                  }}
-                >
-                  Company
-                </span>
-                <span style={{ fontWeight: 500, display: "block" }}>{BUSINESS.legalName}</span>
-                <span style={{ fontFamily: "var(--sv-mono)", fontSize: 13, color: "var(--sv-ink-2)", display: "block" }}>
-                  GSTIN {BUSINESS.gstin} · CIN {BUSINESS.cin}
-                </span>
-              </span>
-            </div>
-          </div>
         </div>
-        <ContactForm />
+        <div className="ct-form"><ContactForm /></div>
+        <ol className="ct-next">
+          <li><b>You tell us what you run</b> A few lines are enough.</li>
+          <li><b>We call within one business day</b> and ask how your work moves today.</li>
+          <li><b>We show it on your own figures</b> and say plainly what does not fit.</li>
+        </ol>
       </div>
     </section>
+    <section className="ct-below">
+      <div className="sv-wrap">
+        <div className="ct-tiles">
+          <a href="tel:+919007793575" style={{ "--c": "#ffd96b" } as React.CSSProperties}><Icon name="ph-phone" size={34} /><span>Phone</span><b>+91 90077 93575</b></a>
+          <a href="mailto:query@svasamm.com" style={{ "--c": "#b9ecd6" } as React.CSSProperties}><Icon name="ph-envelope-simple" size={34} /><span>Email</span><b>query@svasamm.com</b></a>
+          <div style={{ "--c": "#c4d8ff" } as React.CSSProperties}><Icon name="ph-map-pin" size={34} /><span>Registered office</span><b className="ct-long">{BUSINESS.registeredAddress}</b></div>
+          {/* The registered identity a payment provider and a client's accounts team look for: legal name, GSTIN
+              and CIN, matching the GST certificate. */}
+          <div style={{ "--c": "#ffb7a5" } as React.CSSProperties}><Icon name="ph-buildings" size={34} /><span>Company</span><b className="ct-long">{BUSINESS.legalName}</b><small>GSTIN {BUSINESS.gstin} · CIN {BUSINESS.cin}</small></div>
+        </div>
+        <Lands />
+      </div>
+    </section>
+    </>
   );
 }

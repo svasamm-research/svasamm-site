@@ -6,60 +6,33 @@ import { withLinks } from "./inline-links";
 import type { Faq } from "@/lib/types";
 import { track } from "@/lib/track";
 
-// Flat divider accordion (ports the .pp-faq / .ar-faq pattern shared by ProductPage + Article):
-// a top-bordered list, one hairline-separated row per question, plus/minus toggle in brand.
+// Questions and answers, one card each; the open one is yellow.
 export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   const [open, setOpen] = useState(-1);
   const base = useId();
   return (
-    <div style={{ borderTop: "1px solid var(--sv-line)" }}>
+    <div className="faq">
       {faqs.map((f, i) => {
         const isOpen = open === i;
         const btnId = `${base}-q${i}`;
         const panelId = `${base}-a${i}`;
         return (
-          <div key={i} style={{ borderBottom: "1px solid var(--sv-line)" }}>
+          <div key={i} className={isOpen ? "on" : ""}>
             <button
               id={btnId}
+              type="button"
               onClick={() => {
                 if (!isOpen) track("FAQ Open", { question: f.q.slice(0, 80) });
                 setOpen(isOpen ? -1 : i);
               }}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="w-full flex items-center justify-between gap-4 border-0 bg-transparent cursor-pointer text-left"
-              style={{
-                padding: "20px 4px",
-                fontFamily: "var(--sv-font)",
-                fontWeight: 600,
-                fontSize: 17,
-                letterSpacing: "-.015em",
-                color: "var(--sv-ink)",
-              }}
             >
               {f.q}
-              <Icon
-                name={isOpen ? "ph-minus" : "ph-plus"}
-                size={18}
-                style={{ color: "var(--sv-brand)", flex: "none" }}
-              />
+              <span><Icon name={isOpen ? "ph-minus" : "ph-plus"} size={20} /></span>
             </button>
-            {isOpen && (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={btnId}
-                style={{
-                  padding: "0 4px 22px",
-                  fontSize: 15.5,
-                  lineHeight: 1.68,
-                  color: "var(--sv-ink-2)",
-                  maxWidth: "74ch",
-                }}
-              >
-                {withLinks(f.a)}
-              </div>
-            )}
+            {/* Always in the HTML (svasamm#159): an assistant that runs no script reads the answers too. */}
+            <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>{withLinks(f.a)}</div>
           </div>
         );
       })}

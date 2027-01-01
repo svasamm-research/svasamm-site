@@ -8,12 +8,15 @@ import { ARTICLE_BY_SLUG as GENERATED } from "./articles";
 import { DIGITAL_ARTICLE_BY_SLUG } from "./digital-articles";
 import { SCHOOLS_ARTICLE_BY_SLUG } from "./schools-articles";
 import { RICE_MILL_ARTICLE_BY_SLUG } from "./rice-mill-articles";
+import { RICE_OWNER_ARTICLE_BY_SLUG } from "./rice-owner-articles";
 import { WHY_ARTICLE_BY_SLUG } from "./why-articles";
 import { FOOD_ARTICLE_BY_SLUG } from "./food-articles";
+import { MILL_ARTICLE_BY_SLUG } from "./mill-articles";
 import { PEOPLE_ARTICLE_BY_SLUG } from "./people-articles";
 import { INDUSTRY_ARTICLE_BY_SLUG } from "./industry-articles";
 import { PAYROLL_ARTICLE_BY_SLUG } from "./payroll-articles";
 import { MATERIALS_ARTICLE_BY_SLUG } from "./materials-articles";
+import { CRM_SERVICE_ARTICLE_BY_SLUG } from "./crm-service-articles";
 import { ARTICLE_DEPTH } from "./article-depth";
 import type { Article } from "./types";
 
@@ -21,12 +24,15 @@ const HAND_AUTHORED: Record<string, Article> = {
   ...DIGITAL_ARTICLE_BY_SLUG,
   ...SCHOOLS_ARTICLE_BY_SLUG,
   ...RICE_MILL_ARTICLE_BY_SLUG,
+  ...RICE_OWNER_ARTICLE_BY_SLUG,
   ...WHY_ARTICLE_BY_SLUG,
   ...FOOD_ARTICLE_BY_SLUG,
+  ...MILL_ARTICLE_BY_SLUG,
   ...PEOPLE_ARTICLE_BY_SLUG,
   ...INDUSTRY_ARTICLE_BY_SLUG,
   ...PAYROLL_ARTICLE_BY_SLUG,
   ...MATERIALS_ARTICLE_BY_SLUG,
+  ...CRM_SERVICE_ARTICLE_BY_SLUG,
 };
 
 // A hand-authored article may REPLACE a generated one at the same URL (17 Nov 2026: People's

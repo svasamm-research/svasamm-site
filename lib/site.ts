@@ -1,4 +1,5 @@
 import type { NavIconName } from "@/components/IconClient";
+import type { Machine } from "./plant";
 import { screenUrl } from "@/lib/screen-currency";
 export const SITE_URL = "https://svasamm.com";
 
@@ -51,7 +52,12 @@ export type NavProduct = {
   href: string; // internal /pages/*.html or external URL
   icon: NavIconName; // phosphor name the client icon map draws, e.g. "ph-grains"
   external?: boolean;
+  tour?: string; // the guided tour (a lib/journeys.ts page), linked under the product in the menu
 };
+
+// The page that walks one lorry of paddy from the gate to the depot, one click from the Millingo page, its
+// guides and the Products menu (Mithun, 25 Dec 2026, svasamm#137: it took several clicks).
+export const MILLINGO_TOUR = "/pages/millingo-paddy-in-rice-out.html";
 
 // Single source for the product registry — drives the header mega-menu, footer,
 // home/solutions filter, and the sitemap.
@@ -63,6 +69,7 @@ export const PRODUCTS: NavProduct[] = [
     category: "vertical",
     href: "/pages/millingo.html",
     icon: "ph-grains",
+    tour: MILLINGO_TOUR,
   },
   {
     id: "lucoze",
@@ -109,15 +116,15 @@ export const PRODUCTS: NavProduct[] = [
   {
     id: "crm",
     name: "CRM Platform",
-    desc: "Sales & pipeline",
+    desc: "Leads, calls, quotations",
     category: "platform",
     href: "/pages/crm.html",
     icon: "ph-handshake",
   },
   {
     id: "service-desk",
-    name: "Service Desk",
-    desc: "Ticketing and SLA timers",
+    name: "After-sales service",
+    desc: "For machine makers",
     category: "platform",
     href: "/pages/service-desk.html",
     icon: "ph-headset",
@@ -154,18 +161,36 @@ export const PRODUCTS: NavProduct[] = [
 // other renders that EXIST on disk, by lower-case code, as `<name>-<cur>.webp` beside it
 // (people-payroll.webp, people-payroll-aed.webp, ...). Declare a code only once its file is in
 // public/screens/; components/ScreenImage.tsx swaps to the visitor's currency only for those.
-export type Screen = { src: string; caption: string; currencies?: string[] };
+// `phone` is a second picture shown at 640px and narrower: a whole screen cannot be read at 320px.
+export type Screen = { src: string; caption: string; currencies?: string[]; phone?: string };
 const S = (file: string, caption: string, currencies?: string[]): Screen => ({
   src: screenUrl(file), // ?v=<content hash>: a re-render gets a new URL (2 Dec 2026)
   caption,
   ...(currencies && { currencies }),
 });
+const C = (file: string, caption: string): Screen => ({ ...S(file, caption), phone: screenUrl(`${file}-phone`) });
+const MONEY = ["aed", "sar", "sgd", "gbp", "inr"];
+const I = (file: string, caption: string, currencies?: string[]): Screen => ({ ...S(`ind-${file}`, caption, currencies), phone: screenUrl(`ind-${file}-phone`) });
 export const SCREENS = {
   millingoToday: S("millingo-today", "Millingo · the owner's morning"),
   millingoCmr: S("millingo-cmr", "Millingo · CMR owed to the government"),
-  millingoGate: S("millingo-gate", "Millingo · lorries at the gate"),
-  millingoBatches: S("millingo-batches", "Millingo · batches on the floor"),
+  millingoGate: { ...S("millingo-gate", "Millingo · lorries at the gate"), phone: screenUrl("millingo-gate-phone") },
+  // ⛔ Photographs of the running app, v0.18.0 (Mithun, 31 Dec 2026, svasamm#162): scripts/app-screens.py. In rupees, so for
+  // India's pages only; the pages for other countries keep the drawn screens in their own currency until the app has one (#4034).
+  millingoBatch: S("millingo-batch", "Millingo · one batch: what went in, and what came out"),
+  erpOrders: S("erp-orders", "Svasamm Purchase · purchase orders"),
+  erpReceipts: S("erp-receipts", "Svasamm Purchase · goods received, matched to the order and the bill"),
+  erpInventory: S("erp-inventory", "Svasamm Inventory · what is in stock, warehouse by warehouse"),
+  erpReorder: S("erp-reorder", "Svasamm Purchase · what is running low"),
+  erpAgeing: S("erp-ageing", "Svasamm Finance · who owes you, and for how long"),
+  erpFinance: S("erp-finance", "Svasamm Finance · cash, dues and what waits for you"),
   millingoReports: S("millingo-reports", "Millingo’s books in Svasamm Finance · the trial balance"),
+  // Cuts (26 Dec 2026, scripts/cut-screens.py): a few rows for the desk, and for a phone only the columns that matter.
+  // From the Millingo canvas of 13 Dec 2026. Photographs of the running app replace them once v0.17.0 is in production.
+  millingoCutLoad: C("millingo-cut-load", "Millingo · paddy entry: each load's milling weight, butta and net weight"),
+  millingoCutBatch: C("millingo-cut-batch", "Millingo · one batch: rice, brokens, bran, husk and wastage, expected against weighed"),
+  millingoCutCmr: C("millingo-cut-cmr", "Millingo · CMR rice still owed to the government"),
+  millingoCutBills: C("millingo-cut-bills", "Millingo · purchase bills, paid and to pay"),
   millingoPhone: S("millingo-phone", "Millingo on the owner's phone"),
   peopleMonthEnd: S("people-monthend", "Svasamm People · month end"),
   peoplePayroll: S("people-payroll", "Svasamm People · payroll"),
@@ -174,25 +199,16 @@ export const SCREENS = {
   peoplePhoneAttendance: S("people-phone-attendance", "Svasamm People · attendance on a phone"),
   t4suiteDashboard: S("t4suite-dashboard", "T4Suite · the dashboard"),
   lucozeBeds: S("lucoze-beds", "Lucoze · the bed board"),
-  materialsOrders: S("materials-orders", "Svasamm One ERP · purchase orders"),
-  materialsGrn: S("materials-grn", "Svasamm One ERP · goods received, matched to the bill"),
-  materialsCount: S("materials-count", "Svasamm One ERP · stock counts"),
-  materialsReorder: S("materials-reorder", "Svasamm One ERP · reorder levels"),
+  // Each trade's own goods (Mithun, 31 Dec 2026, svasamm#154): scripts/industry-screens.mjs, from the design boards. Sample data, made-up names.
+  factoryAgeing: I("factory-ageing", "Svasamm One ERP · who owes a factory, by age", MONEY),
+  factoryCount: I("factory-count", "Svasamm One ERP · stock counts, store by store"),
+  foodReceipts: I("food-receipts", "Svasamm One ERP · ingredients received and checked at a food maker", MONEY),
+  clientsAgeing: I("clients-ageing", "Svasamm One ERP · which client owes, and for how long", MONEY),
   // 2 Dec 2026: rendered from the product canvases (Svasamm One CRM and Helpdesk, Mileos, Materials, People, Finance).
   // The ones with money carry six renders; the demo amounts in the other five are scaled at round rates, not market rates.
-  crmPipeline: S("crm-pipeline", "Svasamm One CRM · the pipeline", ["aed", "sar", "sgd", "gbp", "inr"]),
-  crmDeal: S("crm-deal", "Svasamm One CRM · a deal", ["aed", "sar", "sgd", "gbp", "inr"]),
-  helpdeskTickets: S("helpdesk-tickets", "Svasamm One Helpdesk · the tickets"),
-  helpdeskTicketSla: S("helpdesk-ticket-sla", "Svasamm One Helpdesk · a ticket and its SLA"),
   mileosTrip: S("mileos-trip", "Mileos · a trip", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsIssueSlips: S("materials-issue-slips", "Svasamm One ERP · stores issued", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsTransfers: S("materials-transfers", "Svasamm One ERP · stock moved between warehouses", ["aed", "sar", "sgd", "gbp", "inr"]),
-  materialsReorderLevels: S("materials-reorder-levels", "Svasamm One ERP · reorder levels and indents"),
-  materialsByWarehouse: S("materials-by-warehouse", "Svasamm One ERP · stock by warehouse"),
   peoplePayrollRun: S("people-payroll-run", "Svasamm One HRMS · the monthly payroll run", ["aed", "sar", "sgd", "gbp", "inr"]),
   peopleShifts: S("people-shifts", "Svasamm One HRMS · who works which shift"),
-  financeAgeing: S("finance-ageing", "Svasamm One Finance · who owes us, by age", ["aed", "sar", "sgd", "gbp", "inr"]),
-  financeBudgets: S("finance-budgets", "Svasamm One Finance · budget against actual", ["aed", "sar", "sgd", "gbp", "inr"]),
 } satisfies Record<string, Screen>;
 
 // The products that run on Svasamm One, each in the colour decided for it in the Svasamm
@@ -213,7 +229,7 @@ export const ONE: Record<
 // A guide ends on the screen that does what the guide is about. A guide not listed falls
 // back to its product's page screen.
 export const GUIDE_SCREEN: Record<string, Screen> = {
-  "erp-for-food-industry": SCREENS.materialsGrn,
+  "erp-for-food-industry": SCREENS.foodReceipts,
   "custom-milled-rice-cmr-process": SCREENS.millingoCmr,
   "cmr-out-turn-shortfall-moisture": SCREENS.millingoCmr,
   "punjab-custom-milling-policy-2026-27": SCREENS.millingoCmr,
@@ -223,8 +239,8 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
   "rice-mill-software-uttar-pradesh": SCREENS.millingoGate,
   "rice-mill-software-bihar": SCREENS.millingoGate,
   "rice-mill-software-odisha": SCREENS.millingoGate,
-  "rice-mill-yield-recovery": SCREENS.millingoBatches,
-  "rice-mill-byproduct-accounting": SCREENS.millingoBatches,
+  "rice-mill-yield-recovery": SCREENS.millingoBatch,
+  "rice-mill-byproduct-accounting": SCREENS.millingoBatch,
   "gst-for-rice-mills": SCREENS.millingoReports,
   "best-rice-mill-software": SCREENS.millingoToday,
   "rice-mill-software-price": SCREENS.millingoToday,
@@ -233,19 +249,11 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
   "hrms-for-manufacturing": SCREENS.peopleAttendance,
   "hrms-for-hospitals-clinics": SCREENS.peopleAttendance,
   "hrms-for-retail": SCREENS.peoplePayroll,
-  "three-way-match-po-grn-bill": SCREENS.materialsGrn,
-  "physical-stock-verification": SCREENS.materialsCount,
-  "reorder-level-formula": SCREENS.materialsReorder,
-  "vendor-rating-method": SCREENS.materialsOrders,
+  "three-way-match-po-grn-bill": SCREENS.erpReceipts,
+  "physical-stock-verification": SCREENS.factoryCount,
+  "reorder-level-formula": SCREENS.erpReorder,
+  "vendor-rating-method": SCREENS.erpOrders,
   "payroll-statutory-compliance-india": SCREENS.peoplePayroll,
-  "sales-pipeline-guide": SCREENS.crmPipeline,
-  "crm-for-b2b-sales": SCREENS.crmPipeline,
-  "crm-for-services-firms": SCREENS.crmPipeline,
-  "crm-for-distribution": SCREENS.crmPipeline,
-  "itsm-fundamentals-guide": SCREENS.helpdeskTicketSla,
-  "service-desk-for-internal-it": SCREENS.helpdeskTicketSla,
-  "service-desk-for-msps": SCREENS.helpdeskTicketSla,
-  "service-desk-for-customer-support": SCREENS.helpdeskTicketSla,
 };
 
 
@@ -253,19 +261,21 @@ export const GUIDE_SCREEN: Record<string, Screen> = {
 // Every href is a page that already exists. `product` keys the colour in ONE.
 // `nav: false` keeps an industry out of the header menu (it stays in the footer).
 // A new industry page is ONE line here: header menu and footer both read this list.
-export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false }[] = [
-  // The nine hubs (D8, D11): the header menu shows these and nothing else. Steel & metals is a section of the Manufacturing hub.
-  { name: "Manufacturing", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
-  { name: "FMCG & food processing", icon: "ph-bowl-food", to: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
-  { name: "Steel & metals", icon: "ph-stack", to: "Steel and metals, in the Manufacturing hub", href: "/manufacturing-erp-software#steel-and-metals-rolling-fabrication-and-foundries" },
-  { name: "Distribution & trading", icon: "ph-package", to: "Distribution management software", href: "/distribution-management-software" },
-  { name: "Construction & infrastructure", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
-  { name: "Logistics & transport", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
-  { name: "Healthcare", icon: "ph-heartbeat", to: "Healthcare ERP software", href: "/healthcare-erp-software" },
-  { name: "Professional services", icon: "ph-briefcase", to: "Consulting ERP software", href: "/consulting-erp-software" },
-  { name: "Retail", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
+/** The three columns of the Industries menu. `art` = the one machine drawn beside the name (public/art/one, scripts/iso-art.mjs). */
+export const INDUSTRY_GROUPS = { make: "Make", move: "Build and move", serve: "Sell and serve" } as const;
+export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: string; product?: string; external?: boolean; nav?: false; group?: keyof typeof INDUSTRY_GROUPS; art?: Machine }[] = [
+  // The nine hubs (D8, D11): the header menu shows these and nothing else.
+  { name: "Manufacturing", group: "make", art: "lathe", icon: "ph-factory", to: "Manufacturing ERP software", href: "/manufacturing-erp-software" },
+  { name: "FMCG & food processing", group: "make", art: "oven", icon: "ph-bowl-food", to: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+  { name: "Steel & metals", group: "make", art: "furnace", icon: "ph-stack", to: "ERP for the steel industry", href: "/steel-industry-erp-software" },
+  { name: "Distribution & trading", group: "move", art: "racks", icon: "ph-package", to: "Distribution management software", href: "/distribution-management-software" },
+  { name: "Construction & infrastructure", group: "move", art: "digger", icon: "ph-hard-hat", to: "Construction ERP software", href: "/construction-erp-software" },
+  { name: "Logistics & transport", group: "move", art: "truckR", icon: "ph-truck", to: "Transport management software", href: "/transport-management-software" },
+  { name: "Healthcare", group: "serve", art: "clinic", icon: "ph-heartbeat", to: "Healthcare ERP software", href: "/healthcare-erp-software" },
+  { name: "Professional services", group: "serve", art: "desk", icon: "ph-briefcase", to: "Consulting ERP software", href: "/consulting-erp-software" },
+  { name: "Retail", group: "serve", art: "shelves", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
   // Footer only: the specific pages that lost their menu place, so nothing is orphaned.
-  { name: "Rice mills (Millingo)", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo", nav: false },
+  { name: "Rice mills (Millingo)", group: "make", art: "husk", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
   { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html", nav: false },
   { name: "CA & compliance firms (T4Suite)", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true, nav: false },
   { name: "Hospitals & clinics (Lucoze)", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true, nav: false },
@@ -275,13 +285,14 @@ export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: st
 
 // Header "Products" menu and the footer read these. Order is the order shown.
 export const NAV_ONE_IDS = ["millingo", "t4suite", "lucoze", "hrms"];
-export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string }[] = [
-  { name: "ERP software", icon: "ph-stack", href: "/erp-software" },
-  { name: "HRMS software", icon: "ph-users-three", href: "/hrms-software" },
-  { name: "CRM software", icon: "ph-handshake", href: "/crm-software" },
-  { name: "Helpdesk software", icon: "ph-headset", href: "/helpdesk-software" },
-  { name: "Projects & timesheets", icon: "ph-kanban", href: "/project-management-software" },
-  { name: "Food manufacturing", icon: "ph-bowl-food", href: "/food-manufacturing-software" },
+export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string; art: string }[] = [
+  { name: "ERP software", icon: "ph-stack", href: "/erp-software", art: "stock" },
+  { name: "HRMS software", icon: "ph-users-three", href: "/hrms-software", art: "team" },
+  { name: "CRM software", icon: "ph-handshake", href: "/crm-software", art: "shop" },
+  { name: "After-sales service", icon: "ph-headset", href: "/helpdesk-software", art: "desk" },
+  { name: "Projects & timesheets", icon: "ph-kanban", href: "/project-management-software", art: "payday" },
+  { name: "Food manufacturing", icon: "ph-bowl-food", href: "/food-manufacturing-software", art: "packing" },
+  { name: "Plant automation", icon: "ph-plugs-connected", href: "/plant-automation", art: "connect" },
 ];
 export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] = [
   { name: "India", icon: "ph-map-pin", href: "/pages/services.html" },
@@ -293,62 +304,29 @@ export const NAV_COUNTRIES: { name: string; icon: NavIconName; href: string }[] 
 
 // Header "Resources" dropdown — curated guide clusters (svasamm has no single blog index).
 // Keep to a few high-value entry points per topic; the full set lives on each product page.
-export const RESOURCE_GROUPS: {
-  heading: string;
-  links: { title: string; href: string }[];
-}[] = [
-  {
-    heading: "Rice-mill guides",
-    links: [
-      {
-        title: "Custom Milled Rice (CMR): the complete process",
-        href: "/pages/custom-milled-rice-cmr-process.html",
-      },
-      {
-        title: "Rice-mill yield & milling recovery",
-        href: "/pages/rice-mill-yield-recovery.html",
-      },
-      {
-        title: "Best rice-mill software: a buyer's guide",
-        href: "/pages/best-rice-mill-software.html",
-      },
-      { title: "GST for rice mills", href: "/pages/gst-for-rice-mills.html" },
-    ],
-  },
-  {
-    heading: "Healthcare marketing",
-    links: [
-      {
-        title: "Clinic SEO in West Bengal",
-        href: "/pages/clinic-seo-west-bengal.html",
-      },
-      {
-        title: "Digital marketing for nursing homes",
-        href: "/pages/digital-marketing-for-nursing-homes.html",
-      },
-      {
-        title: "Google Business Profile for clinics",
-        href: "/pages/google-business-profile-for-clinics.html",
-      },
-    ],
-  },
-  {
-    heading: "School marketing",
-    links: [
-      {
-        title: "School admissions digital marketing",
-        href: "/pages/school-admissions-digital-marketing.html",
-      },
-      {
-        title: "School SEO in West Bengal",
-        href: "/pages/school-seo-west-bengal.html",
-      },
-      {
-        title: "Google Business Profile for schools",
-        href: "/pages/google-business-profile-for-schools.html",
-      },
-    ],
-  },
+export const RESOURCE_GROUPS: { heading: string; art: string; links: { title: string; href: string }[] }[] = [
+  // For people who make things (Mithun, 31 Dec 2026): the clinic and school marketing guides left the menu and /resources.
+  { heading: "Rice mills", art: "paddy", links: [
+    { title: "CMR: the complete process", href: "/pages/custom-milled-rice-cmr-process.html" },
+    { title: "Yield and milling recovery", href: "/pages/rice-mill-yield-recovery.html" },
+    { title: "Best rice mill software", href: "/pages/best-rice-mill-software.html" },
+    { title: "What a rice mill costs to set up", href: "/pages/rice-mill-setup-cost.html" },
+    { title: "GST for rice mills", href: "/pages/gst-for-rice-mills.html" },
+  ] },
+  { heading: "Stores and purchase", art: "stock", links: [
+    { title: "Physical verification of stock", href: "/pages/physical-stock-verification.html" },
+    { title: "Three-way matching: order, goods, bill", href: "/pages/three-way-match-po-grn-bill.html" },
+    { title: "Reorder level: the formula", href: "/pages/reorder-level-formula.html" },
+    { title: "Vendor rating, with a format", href: "/pages/vendor-rating-method.html" },
+    { title: "Weighbridge software", href: "/pages/weighbridge-software.html" },
+  ] },
+  { heading: "Factories and people", art: "factory", links: [
+    { title: "ERP for manufacturing", href: "/pages/erp-for-manufacturing.html" },
+    { title: "ERP for the food industry", href: "/pages/erp-for-food-industry.html" },
+    { title: "Flour mill business", href: "/pages/flour-mill-business.html" },
+    { title: "HR and payroll for factories", href: "/pages/hrms-for-manufacturing.html" },
+    { title: "Payroll and the law in India", href: "/pages/payroll-statutory-compliance-india.html" },
+  ] },
 ];
 
 /** Absolute canonical URL for a /pages path. */

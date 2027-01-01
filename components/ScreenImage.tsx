@@ -38,7 +38,11 @@ export default function ScreenImage({
     setSrc(pickScreenSrc(screen, currencyForCountry(guessCountry())));
   }, [pin, screen]);
 
-  return (
+  // The phone's cut is in the same currency as the picture: ind-x-phone.webp, ind-x-phone-inr.webp.
+  const shown = [...(screen.currencies ?? [])].find((c) => src === pickScreenSrc(screen, c as ScreenCurrency)) as ScreenCurrency | undefined;
+  const phone = screen.phone && pickScreenSrc({ src: screen.phone, currencies: screen.currencies }, shown ?? "usd");
+
+  const img = (
     // eslint-disable-next-line @next/next/no-img-element -- static export, images.unoptimized
     <img
       src={src}
@@ -50,5 +54,14 @@ export default function ScreenImage({
       // A declared render that fails to load must never leave a broken picture: fall back to USD.
       onError={() => src !== usd && setSrc(usd)}
     />
+  );
+  // A phone gets its own cut where there is one; `display: contents` keeps the img laid out as before.
+  return screen.phone ? (
+    <picture style={{ display: "contents" }}>
+      <source media="(max-width: 640px)" srcSet={phone} />
+      {img}
+    </picture>
+  ) : (
+    img
   );
 }

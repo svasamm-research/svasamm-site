@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description: "How to ask for your Svasamm One account and personal details to be deleted.",
   alternates: { canonical: "/delete-account" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Delete Your Account | Svasamm", url: "/delete-account", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Delete Your Account | Svasamm", url: "/delete-account", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 export default function DeleteAccount() {
   return (
-    <LegalPage title="Delete your account" updated="1 October 2026" kicker="Your account">
+    <LegalPage title="Delete your account" updated="1 October 2026">
       <p>Your Svasamm One account belongs to your organisation, so the quickest way is to ask your organisation&apos;s administrator.</p>
       <p>You can also email <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> from your work email, asking for your account to be deleted. We confirm with your organisation, then delete your login and personal details within <strong>30 days</strong>.</p>
       <p>Records your organisation is legally required to keep, such as invoices, stay with your organisation and are no longer linked to your login.</p>
