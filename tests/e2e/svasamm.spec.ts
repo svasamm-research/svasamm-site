@@ -2,11 +2,12 @@
 // shared site.spec.ts (same file in all three site repos) does not know about. Runs against
 // the BUILT site like the rest of the suite.
 import { test, expect, type Page } from "@playwright/test";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
+import { pageType } from "../../lib/track";
 import { HOME_MODULES } from "../../lib/home-modules";
 import { ROAD } from "../../lib/iso";
 import { WALKS } from "../../lib/screen-walks";
@@ -238,6 +239,8 @@ const BAR_PAGES: [string, string, string][] = [
   ["/construction-erp-software", "Ask us how Svasamm runs a construction business.", "erp"],
   ["/manufacturing-erp-software", "Ask us how Svasamm runs a manufacturing business.", "erp"],
   ["/steel-industry-erp-software", "Ask us how Svasamm runs a steel business.", "erp"],
+  ["/automotive-erp-software", "Ask us how Svasamm runs an auto parts business.", "erp"],
+  ["/textile-erp-software", "Ask us how Svasamm runs a textile business.", "erp"],
   ["/rice-mill-software", "Ask us how Svasamm runs a rice mill business.", "millingo"],
   ["/retail-erp-software", "Ask us how Svasamm runs a retail business.", "erp"],
   ["/distribution-management-software", "Ask us how Svasamm runs a distribution business.", "erp"],
@@ -648,7 +651,6 @@ for (const g of INDUSTRY) {
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
     expect(ld).toContain('"FAQPage"');
     expect(ld).toContain('"Service"');
-    await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
     // The private mills' page is in the menu of a visitor abroad only; India's menu has Millingo.
     if (g.path === "/rice-mill-software") return;
     await page.getByRole("button", { name: /Industries/ }).first().hover();
@@ -667,7 +669,7 @@ test("the industry pages are linked from an India page (in its questions) and fr
 
 // The hubs (2 Dec 2026, D8/D9): each links the specific pages under it, and the India twin points back by hreflang.
 const HUB_LINKS: [string, string[]][] = [
-  ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software"]],
+  ["/manufacturing-erp-software", ["/pages/erp-for-manufacturing.html", "/pages/hrms-for-manufacturing.html", "/food-manufacturing-software", "/automotive-erp-software", "/chemical-erp-software", "/textile-erp-software", "/plastics-packaging-erp-software"]],
   ["/food-manufacturing-software", ["/pages/millingo.html", "/pages/flour-mill-business.html", "/pages/poha-mill-business.html", "/pages/jaggery-plant.html", "/pages/erp-for-food-industry.html", "/manufacturing-erp-software"]],
   ["/retail-erp-software", ["/pages/hrms-for-retail.html", "/hrms-software"]],
   ["/healthcare-erp-software", ["https://lucoze.com", "/pages/hrms-for-hospitals-clinics.html", "/hrms-software"]],
@@ -743,9 +745,27 @@ for (const c of COUNTRIES) {
   });
 }
 
-test("the footer offers the worldwide and country pages", async ({ page }) => {
+// Mithun, 1 Jan 2027: "too many page links and it makes it very lengthy". Short footer, full list on All solutions, nobody orphaned.
+test("the footer is short, and All solutions links every worldwide page", async ({ page }) => {
   await page.goto("/");
-  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
+  const cols = page.locator("footer .ft-h");
+  await expect(cols).toHaveCount(4);
+  for (const n of await cols.evaluateAll((hs) => hs.map((h) => h.parentElement!.querySelectorAll("a").length))) expect(n).toBeLessThanOrEqual(6);
+  for (const c of COUNTRIES) await expect(page.locator(`footer a[href="${c.path}"]`)).toBeAttached();
+  await page.goto("/pages/services.html");
+  for (const g of [...GLOBAL, { path: "/project-management-software" }]) await expect(page.locator(`main a[href="${g.path}"], #industries a[href="${g.path}"]`).first(), g.path).toBeAttached();
+});
+
+test("every page in the sitemap has a link from another page's body or menu", () => {
+  const paths = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/svasamm\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  const linked = new Set<string>();
+  for (const p of paths) {
+    const file = p === "/" ? "out/index.html" : [`out${p}.html`, `out${p}`, `out${p}/index.html`].find((f) => existsSync(f) && statSync(f).isFile())!;
+    const html = readFileSync(file, "utf8").replace(/<footer[\s\S]*?<\/footer>/g, "");
+    for (const [, h] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)) if (h !== p) linked.add(h);
+  }
+  // The footer's legal row carries the policies, on every page.
+  expect(paths.filter((p) => p !== "/" && !/^\/(privacy|terms|refund-policy|shipping-policy)$/.test(p) && !linked.has(p))).toEqual([]);
 });
 
 // A screen re-rendered under the same name must reach a browser that saw the old one (2 Dec 2026:
@@ -1154,6 +1174,8 @@ test("the figures on every process paper add up", () => {
   expect(n("fabrication", "Steel received") - n("fabrication", "Offcuts")).toBe(n("fabrication", "Finished work"));
   expect(n("bakery", "Dough") - n("bakery", "Baked off") - n("bakery", "Broken")).toBe(n("bakery", "Packed"));
   expect(n("grain", "Paddy") - n("grain", "Rice and brokens") - n("grain", "Bran and husk")).toBe(n("grain", "Dust and drying"));
+  expect(n("pressing", "Sheet used") - n("pressing", "Scrap round the blank") - n("pressing", "Rejected")).toBe(n("pressing", "Good brackets"));
+  expect(n("weaving", "Yarn used") - n("weaving", "Waste at the loom") - n("weaving", "Lost in washing") - n("weaving", "Seconds")).toBe(n("weaving", "Good cloth"));
   expect(PAPER[0].kg - 20).toBe(PAPER[1].kg);
   expect(PAPER[4].kg).toBe(PAPER[2].kg);
 });
@@ -1233,6 +1255,22 @@ test("every scene plays once and comes to rest, and the long one can be skipped"
   await expect(page.locator(".fx-card.on")).toContainText("Batch made");
   await page.locator(".op-skip").evaluate((e) => (e as HTMLElement).click());
   await expect.poll(() => page.locator("#next").evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 140)).toBe(true);
+});
+
+// Mithun, 1 Jan 2027: "Section Seen doesn't give any insight - which section, which page?"
+test("every event says which page, which section and what, in one line", async ({ page }) => {
+  expect(["/", "/ae/e-invoicing", "/pricing/features", "/textile-erp-software", "/erp-software", "/pages/millingo.html", "/pages/dal-mill-software.html", "/pages/best-rice-mill-software.html", "/plant-automation"].map(pageType))
+    .toEqual(["home", "country", "pricing", "industry", "product", "mill", "mill", "guide", "automation"]);
+  const ev = await recordEvents(page);
+  await page.goto("/textile-erp-software");
+  await expect.poll(() => ev.find((e) => e.name === "Section Seen")?.props.where).toBe("/textile-erp-software › hero");
+  await expect(async () => {
+    await page.locator('[data-section="faq"] button[aria-expanded="false"]').first().click();
+    expect(ev.find((e) => e.name === "FAQ Open")?.props.where).toMatch(/^\/textile-erp-software › What is ERP for the textile industry/);
+  }).toPass({ timeout: 10_000 });
+  await page.goto("/pages/best-rice-mill-software.html");
+  await expect.poll(() => ev.filter((e) => e.props.page_type === "guide").map((e) => e.props.where)).toContain("/pages/best-rice-mill-software.html › hero");
+  for (const e of ev) expect(e.props, e.name).toEqual(expect.objectContaining({ page: expect.any(String), page_type: expect.any(String), where: expect.stringMatching(/^\//) }));
 });
 
 test("what people do on the new design is counted: sections, depth, story, dead and angry clicks, real people", async ({ page }) => {
@@ -1399,6 +1437,22 @@ test("plant automation: read, never controlled, and offered from the factory pag
   for (const path of ["/steel-industry-erp-software", "/food-manufacturing-software", "/manufacturing-erp-software", "/pages/millingo.html"]) {
     await page.goto(path);
     for (const { href } of AUTOMATION_NAV) await expect(page.locator(`[data-section="automation"] a[href="${href}"]`), path).toBeAttached();
+  }
+});
+
+// svasamm#172 to #175: each trade's page shows its own process, says what is not done, and promises nothing the platform lacks.
+test("the four trade pages say what the software does not do", async ({ page }) => {
+  const no: Record<string, RegExp> = {
+    "/automotive-erp-software": /EDI, prepare PPAP files/, "/chemical-erp-software": /does not write safety data sheets/,
+    "/textile-erp-software": /does not keep one item in many sizes and colours/, "/plastics-packaging-erp-software": /does not read a moulding machine/,
+  };
+  for (const [path, words] of Object.entries(no)) {
+    await page.goto(path);
+    const text = await page.locator("main").innerText();
+    expect(text, path).toMatch(words);
+    expect(text, path).not.toMatch(/₹|PPAP-ready|ISO certified|best ERP|guarantee/i);
+    await expect(page.locator(".pl-slip").first(), path).toBeAttached();
+    await expect(page.locator('[data-section="automation"]'), path).toBeAttached();
   }
 });
 

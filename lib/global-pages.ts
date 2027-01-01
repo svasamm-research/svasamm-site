@@ -14,6 +14,7 @@
 import type { Faq, Product, Block } from "./types";
 import { CRM_WORLD, SERVICE_WORLD } from "./crm-service";
 import { AUTOMATION_PAGES, type AutomationSlug } from "./automation-pages";
+import { TRADE_LINKS, TRADE_PAGES, type TradeSlug } from "./trade-pages";
 import { SCREENS, SITE_URL } from "./site";
 import { faqPageLd } from "./products";
 import { AE_HOME } from "./countries/ae";
@@ -29,7 +30,7 @@ export type GlobalSlug =
   | "manufacturing-erp-software" | "retail-erp-software" | "distribution-management-software"
   | "healthcare-erp-software" | "steel-industry-erp-software" | "rice-mill-software"
   | "consulting-erp-software"
-  | AutomationSlug
+  | AutomationSlug | TradeSlug
   | "ae" | "sa" | "sg" | "uk";
 
 // india: the India page it pairs with (hreflang x-default/en/en-IN), or none (x-default and en alone).
@@ -53,6 +54,9 @@ export const GLOBAL_PAIRS: Record<GlobalSlug, { india?: string; solution: string
   "retail-erp-software": { solution: "erp" }, // the India page for retail is HR only (hrms-for-retail): no pair
   "plant-automation": { solution: "automation" }, "truck-gate-weighbridge-automation": { solution: "automation" },
   "factory-energy-monitoring": { solution: "automation" }, "machine-monitoring": { solution: "automation" },
+  // Four trades of their own (svasamm#172 to #175): no India page of their own, x-default and en only.
+  "automotive-erp-software": { solution: "erp" }, "chemical-erp-software": { solution: "erp" },
+  "textile-erp-software": { solution: "erp" }, "plastics-packaging-erp-software": { solution: "erp" },
   ae: { solution: "erp", lang: "en-AE" },
   sa: { solution: "erp", lang: "en-SA" },
   sg: { solution: "erp", lang: "en-SG" },
@@ -773,6 +777,7 @@ const MANUFACTURING = build("manufacturing-erp-software", {
           { title: "Payroll and attendance for factories and workshops", href: "/pages/hrms-for-manufacturing.html" },
           { title: "Steel: rolling mills, foundries and fabrication shops", href: "/steel-industry-erp-software" },
           { title: "Food manufacturing software and FMCG", href: "/food-manufacturing-software" },
+          ...TRADE_LINKS,
           { title: "Three-way matching in accounts payable", href: "/pages/three-way-match-po-grn-bill.html" },
           { title: "Reorder level: the formula and how to set it", href: "/pages/reorder-level-formula.html" },
         ],
@@ -1349,6 +1354,8 @@ const CONSULTING = build("consulting-erp-software", {
 
 // ---------------------------------------------------------------- Plant automation (svasamm#166): text in lib/automation-pages.ts
 const AUTOMATION = Object.fromEntries((Object.keys(AUTOMATION_PAGES) as AutomationSlug[]).map((s) => [s, build(s, AUTOMATION_PAGES[s])])) as Record<AutomationSlug, Product>;
+// Auto parts, chemicals, textiles, plastics and packaging: text in lib/trade-pages.ts
+const TRADES = Object.fromEntries((Object.keys(TRADE_PAGES) as TradeSlug[]).map((s) => [s, build(s, TRADE_PAGES[s])])) as Record<TradeSlug, Product>;
 
 export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "erp-software": ERP,
@@ -1367,6 +1374,7 @@ export const GLOBAL_PRODUCT_BY_SLUG: Record<GlobalSlug, Product> = {
   "rice-mill-software": RICE,
   "healthcare-erp-software": HEALTHCARE,
   ...AUTOMATION,
+  ...TRADES,
   ae: AE,
   sa: SA,
   sg: SG,

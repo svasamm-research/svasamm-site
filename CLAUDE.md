@@ -234,6 +234,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - ⛔ **Balance (Mithun, 31 Dec 2026).** One thing moves at a time, plays once and rests; a long scene has "Skip this". Nothing loops for ever (a test checks).
 - **Counting (svasamm#160).** `components/Tracker.tsx`; names in web-dev `docs/plausible-goals.md`; Monday's `tools/seo_experience.py` reads them.
   A new `<section>` is counted by its `data-section`, id or heading. Never send a typed word.
+  ⛔ Every event goes through `track()` in `lib/track.ts`, never `window.plausible` itself: it adds `page_type` and `where` ("page › section › what", Mithun, 1 Jan 2027, svasamm#179).
 - **Country, picks, screens (Mithun, 31 Dec 2026, svasamm#162).** `lib/country.ts`: what they chose in the header (`CountryPicker`), else the time zone,
   else Cloudflare's `/cdn-cgi/trace`. ⛔ It suggests; nobody is ever sent to another page. "Where to go next" = three picks (`lib/picks.ts`), the rest
   behind one closed line so the links stay for Google. India pages show PHOTOGRAPHS of the running app (`scripts/app-screens.py`, v0.18.0); pages for
@@ -246,6 +247,10 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   certified, "a local partner" or "during onboarding". The button is "Talk to us". `hreflangFor()` joins only real equivalents; a guide names only itself.
 - **Plant automation (svasamm#166).** `lib/automation-pages.ts`; block `AutomationBlock` on the factory pages. Built for each plant beside SAP or any ERP; machines are
   read, never controlled; not part of the app; no client is named.
+- **Four trades (svasamm#172 to #175, v0.24.0, Mithun 1 Jan 2027).** Auto parts, chemicals, textiles, plastics and packaging: text in `lib/trade-pages.ts`, whose header lists what the
+  platform does NOT have (sizes and colours, rolls, serials, EDI, PPAP, safety sheets). Each page says so; a test checks. Linked from the manufacturing page and All solutions, not from the header menu.
+- ⛔ **The footer is short (Mithun, 1 Jan 2027):** four columns, at most six links each (`FOOTER_PRODUCTS`, `FOOTER_INDUSTRIES` in `lib/site.ts`). Every other page is listed on
+  All solutions (`components/AllPages.tsx`). Tests count the links and fail on a page nobody links to. T4Suite and Lucoze are not in the footer.
 - **CRM and after-sales (svasamm#167).** `lib/crm-service.ts`, whose header says what is true. After-sales service (address `service-desk.html`) is set up for each
   client, not a ready module. Field sales is Millingo's, not the CRM's.
 - **Outside India (svasamm#158).** `components/AbroadBar.tsx` (the country above) takes the guide bar's place; `Lands` is the band.

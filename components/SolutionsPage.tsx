@@ -1,3 +1,4 @@
+import AllPages from "./AllPages";
 import Ending from "@/components/Ending";
 import Spot from "./Spot";
 import Link from "next/link";
@@ -344,6 +345,8 @@ export default function SolutionsPage() {
           </p>
         </div>
       </section>
+
+      <AllPages />
 
       <Ending h="Not sure which fits?" cta="Talk to us"
         p="Describe your operation and we'll point you to the right product, or tell you honestly if we're not the fit." />
