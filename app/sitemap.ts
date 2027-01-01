@@ -11,7 +11,7 @@ import { ARTICLE_DEPTH } from "@/lib/article-depth";
 import { GLOBAL_PRODUCT_BY_SLUG } from "@/lib/global-pages";
 import { COUNTRY_PAGES } from "@/lib/countries/pages";
 import { MILL_PAGE_BY_SLUG, MILL_PAGES_CHANGED } from "@/lib/mill-pages";
-import { RELEASE_CHANGED, RELEASE_DAY } from "@/lib/release-changed";
+import { LAST_RELEASE_CHANGED, LAST_RELEASE_DAY, RELEASE_CHANGED, RELEASE_DAY } from "@/lib/release-changed";
 
 // All indexable routes: home + legal + every /pages/*.html (products, articles, Solutions,
 // Contact). Canonicals come straight from each record's SEO, so the sitemap can't drift
@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // What this release changed carries its day, whatever kind of page it is.
   return entries.map((e) => {
     const path = e.url.replace(SITE_URL, "") || "/";
-    const day = RELEASE_CHANGED.has(path) ? RELEASE_DAY : undefined;
+    const day = RELEASE_CHANGED.has(path) ? RELEASE_DAY : LAST_RELEASE_CHANGED.has(path) ? LAST_RELEASE_DAY : undefined;
     return day ? { ...e, lastModified: later(String(e.lastModified), day) } : e;
   });
 }

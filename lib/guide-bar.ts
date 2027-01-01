@@ -23,6 +23,10 @@ const INDUSTRY: Record<string, string> = {
   "transport-management-software": "transport",
   "manufacturing-erp-software": "manufacturing",
   "steel-industry-erp-software": "steel",
+  "automotive-erp-software": "auto parts",
+  "chemical-erp-software": "chemical",
+  "textile-erp-software": "textile",
+  "plastics-packaging-erp-software": "plastics and packaging",
   "rice-mill-software": "rice mill",
   "retail-erp-software": "retail",
   "distribution-management-software": "distribution",
@@ -57,7 +61,7 @@ export function guideBarFor(d: Product): GuideBarProps | null {
   if (inside && d.id[2] === "-") return page(`${d.name} in ${inside}`, `Ask us how this works in ${inside}.`);
   if (AUTOMATION[d.id]) return page(AUTOMATION[d.id], "Tell us where the typing hurts. We say what we would connect first.");
   if (COUNTRY[d.id]) return page(`Svasamm in ${COUNTRY[d.id]}`, `Ask us how Svasamm works in ${COUNTRY[d.id]}.`);
-  if (INDUSTRY[d.id]) return page(`Svasamm for ${INDUSTRY[d.id]}`, `Ask us how Svasamm runs a ${INDUSTRY[d.id]} business.`);
+  if (INDUSTRY[d.id]) return page(`Svasamm for ${INDUSTRY[d.id]}`, `Ask us how Svasamm runs ${/^[aeiou]/.test(INDUSTRY[d.id]) ? "an" : "a"} ${INDUSTRY[d.id]} business.`);
   const name = NAMES[d.id];
   return name ? page(name, `Ask us how ${name} handles it.`) : null;
 }

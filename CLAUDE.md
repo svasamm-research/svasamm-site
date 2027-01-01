@@ -246,6 +246,8 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   certified, "a local partner" or "during onboarding". The button is "Talk to us". `hreflangFor()` joins only real equivalents; a guide names only itself.
 - **Plant automation (svasamm#166).** `lib/automation-pages.ts`; block `AutomationBlock` on the factory pages. Built for each plant beside SAP or any ERP; machines are
   read, never controlled; not part of the app; no client is named.
+- **Four trades (svasamm#172 to #175, v0.24.0, Mithun 1 Jan 2027).** Auto parts, chemicals, textiles, plastics and packaging: text in `lib/trade-pages.ts`, whose header lists what the
+  platform does NOT have (sizes and colours, rolls, serials, EDI, PPAP, safety sheets). Each page says so; a test checks. In the footer and on the manufacturing page, not in the header menu.
 - **CRM and after-sales (svasamm#167).** `lib/crm-service.ts`, whose header says what is true. After-sales service (address `service-desk.html`) is set up for each
   client, not a ready module. Field sales is Millingo's, not the CRM's.
 - **Outside India (svasamm#158).** `components/AbroadBar.tsx` (the country above) takes the guide bar's place; `Lands` is the band.

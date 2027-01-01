@@ -3,7 +3,7 @@ import { AUTOMATION_NAV } from "@/lib/country-nav";
 import { Icon } from "./Icon";
 
 // The short plant automation block on the factory pages (Mithun, 31 Dec 2026, svasamm#166): steel, food, rice mills, manufacturing.
-export const HAS_AUTOMATION = new Set(["steel-industry-erp-software", "food-manufacturing-software", "manufacturing-erp-software", "rice-mill-software", "millingo", "erp-software", "erp"]);
+export const HAS_AUTOMATION = new Set(["steel-industry-erp-software", "food-manufacturing-software", "manufacturing-erp-software", "rice-mill-software", "millingo", "erp-software", "erp", "automotive-erp-software", "chemical-erp-software", "textile-erp-software", "plastics-packaging-erp-software"]);
 export default function AutomationBlock() {
   return (
     <section className="au" data-section="automation">

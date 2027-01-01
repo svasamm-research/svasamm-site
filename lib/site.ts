@@ -276,6 +276,10 @@ export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: st
   { name: "Retail", group: "serve", art: "shelves", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
   // Footer only: the specific pages that lost their menu place, so nothing is orphaned.
   { name: "Rice mills (Millingo)", group: "make", art: "husk", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
+  { name: "Auto parts", icon: "ph-factory", to: "ERP for the automobile industry", href: "/automotive-erp-software", nav: false },
+  { name: "Chemicals & paints", icon: "ph-factory", to: "ERP for the chemical industry", href: "/chemical-erp-software", nav: false },
+  { name: "Textiles", icon: "ph-factory", to: "ERP for the textile industry", href: "/textile-erp-software", nav: false },
+  { name: "Plastics & packaging", icon: "ph-package", to: "ERP for the plastic industry", href: "/plastics-packaging-erp-software", nav: false },
   { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html", nav: false },
   { name: "CA & compliance firms (T4Suite)", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true, nav: false },
   { name: "Hospitals & clinics (Lucoze)", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true, nav: false },

@@ -50,7 +50,7 @@ export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" |
           style={{ gap: 14, fontSize: 13, color: "rgba(255,255,255,.66)" }}
         >
           <span className="flex flex-wrap" style={{ gap: "6px 22px" }}>
-            <span>© 2026 {BUSINESS.legalName}</span>
+            <span>© {new Date().getFullYear()} {BUSINESS.legalName}</span>
             <span style={{ fontFamily: "var(--sv-mono)", fontSize: 12 }}>GSTIN {BUSINESS.gstin}</span>
             <span style={{ fontFamily: "var(--sv-mono)", fontSize: 12 }}>CIN {BUSINESS.cin}</span>
           </span>
