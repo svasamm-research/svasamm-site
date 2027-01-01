@@ -283,7 +283,7 @@ export const UK_GUIDES = [
     metaDescription: "Notice, unused holiday, redundancy pay with a worked example, and the unfair dismissal change from 1 January 2027. For small employers in Great Britain.",
     intro: "When somebody leaves, they are owed pay to the last day and untaken statutory holiday, on the normal payday, with a P45. After 2 years of service, redundancy pay is added. From 1 January 2027, unfair dismissal protection starts after 6 months.",
     sections: [
-      note("Changing on 1 January 2027", "Employees can claim unfair dismissal after **6 months** in the job. Until then it takes 2 years. Someone who joined in the summer of 2026 may be covered within weeks. Redundancy pay still needs 2 years."),
+      note("Changed on 1 January 2027", "Employees can claim unfair dismissal after **6 months** in the job. Before, it took 2 years. Someone who joined in the summer of 2026 may be covered now, or within weeks. Redundancy pay still needs 2 years."),
       table("What is owed when somebody leaves", ["Item", "Rule"], [
         ["Pay to the last day", "On the normal payday"],
         ["Untaken statutory holiday", "Paid, even after dismissal for gross misconduct"],

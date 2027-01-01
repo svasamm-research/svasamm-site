@@ -60,7 +60,7 @@ export const PRODUCTS: Product[] = [
       { icon: "ph-buildings", title: "Government levy & CMR", body: "Release orders, camp picks, rice offered and delivered to the depot, the shortfall as a debt, and report 7.1 set against the portal. In all 20 states where the government buys paddy.", href: "/pages/millingo-paddy-in-rice-out.html#depot" },
       { icon: "ph-receipt", title: "Market sales & the books", body: "Sale orders, dispatch only against rice the godown holds, tax invoices, and GSTR-1 and GSTR-3B prepared from the books." },
       // Field sales is Millingo's, not the CRM's (platform v0.18.0; Mithun, 31 Dec 2026). Not claimed: offline, GPS, routes, photos, money taken in the field.
-      { icon: "ph-device-mobile", title: "Salespeople on the road", body: "Each salesperson's day on the phone: shops to visit and call, what each one owes, and the order taken on the spot with its scheme discount. An order over the limit waits for the owner." },
+      { icon: "ph-device-mobile", title: "Salespeople on the road", body: "Each salesperson's day on the phone: shops to visit and call, what each one owes, and the order taken on the spot with its scheme discount. An order over the limit waits for the owner. Starts with version 0.18.0." },
     ],
     tiersTitle: "Pay by your mill's size, not by the user",
     tiers: MILLINGO_PLANS.map((p) => ({ name: p.name, for: capacityOf(p), price: monthOf(p), priceNote: priceNoteOf(p), cta: "Book a demo", items: IN_EVERY_PLAN })),

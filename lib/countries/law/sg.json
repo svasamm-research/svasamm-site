@@ -10,7 +10,7 @@
   "effective": "2024-01-01",
   "read": true,
   "note": "The start date comes from the rate history on the same page: 8% ended on 31 Dec 2023.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-zero-export",
@@ -23,7 +23,7 @@
   "effective": "",
   "read": true,
   "note": "The page says there are exceptions, set out in the GST: Guide on Exports.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-exempt",
@@ -36,7 +36,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-reg-retrospective",
@@ -49,7 +49,7 @@
   "effective": "",
   "read": true,
   "note": "Zero-rated exports count as taxable turnover. A business that makes wholly or mainly zero-rated supplies may apply for exemption from registration.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-reg-prospective",
@@ -62,7 +62,7 @@
   "effective": "2025-07-01",
   "read": true,
   "note": "For a liability that arises on or after 1 Jul 2025. Before that it was the 31st day.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-reg-voluntary",
@@ -75,7 +75,7 @@
   "effective": "",
   "read": true,
   "note": "Since 1 Apr 2026 every new voluntary registrant must also send invoice data through InvoiceNow (sg-inv-phase-2026).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-return-due",
@@ -88,7 +88,7 @@
   "effective": "",
   "read": true,
   "note": "January to March is due 30 April. With GIRO the payment is deducted on the 15th of the month after the due date. The page table is quarterly: Jan-Mar 30 Apr, Apr-Jun 31 Jul, Jul-Sept 31 Oct, Oct-Dec 31 Jan. It also mentions monthly filers; that quarterly is the usual case is read from the table, not stated in words.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-invoice-contents",
@@ -101,7 +101,7 @@
   "effective": "",
   "read": true,
   "note": "The full list is the table What must be shown on a tax invoice. For a foreign currency invoice the three totals must also be in Singapore dollars. Issue it within 30 days of the time of supply. A simplified tax invoice is allowed when the total including GST does not exceed S$1,000.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-records",
@@ -114,7 +114,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-import",
@@ -127,7 +127,7 @@
   "effective": "",
   "read": true,
   "note": "An exemption, a relief or a suspension scheme can apply.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-gst-import-igds",
@@ -140,7 +140,7 @@
   "effective": "",
   "read": true,
   "note": "The other main scheme, on https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/general-gst-schemes/major-exporter-scheme-(mes) : under the Major Exporter Scheme an approved exporter imports non-dutiable goods with GST suspended.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-phase-2025",
@@ -153,7 +153,7 @@
   "effective": "2025-11-01",
   "read": true,
   "note": "Starts on the effective date of GST registration.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-phase-2026",
@@ -166,7 +166,7 @@
   "effective": "2026-04-01",
   "read": true,
   "note": "Starts on the effective date of GST registration.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-phase-2028-new",
@@ -179,7 +179,7 @@
   "effective": "2028-04-01",
   "read": true,
   "note": "IRAS example: apply on 24 Apr 2028, start on 1 Oct 2028. The February 2026 IRAS news release gives only 1 Apr 2028; the requirement page is newer and adds the lead time.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-phase-2028",
@@ -192,7 +192,7 @@
   "effective": "2028-04-01",
   "read": true,
   "note": "Total annual supplies means standard-rated, zero-rated and exempt supplies in the accounting periods ending in calendar year 2025 (Box 4).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-phase-2029-2031",
@@ -205,7 +205,7 @@
   "effective": "2029-04-01",
   "read": true,
   "note": "The quote covers the 2030 and 2031 rows; the 2029 row on the same page reads: ≤ S$1,000,000 1 Apr 2029. The 2 in the quote is a footnote mark. GST groups and divisions start on 1 Apr 2031.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-need",
@@ -218,7 +218,7 @@
   "effective": "",
   "read": true,
   "note": "The Peppol ID and UEN steps are under How to get started on the same page. Same page: all GST-registered businesses are covered in the end; overseas entities and businesses registered only for reverse charge are exempt; data is due by the earlier of the GST return filing date and its due date.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-format",
@@ -231,7 +231,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-accreditation-company",
@@ -244,7 +244,7 @@
   "effective": "2026-12-14",
   "read": true,
   "note": "Absence of a rule, not permission. All 14 pages of the guide were searched. The Terms and Conditions the guide refers to could not be opened (the PDF found by search now leads to Page Not Found), so a rule could sit there. Confirm with IMDA before relying on it. That Intuit Inc. is an overseas company is inferred from its name. Guide: https://www.imda.gov.sg/-/media/imda/files/programme/nationwide-e-invoicing-framework/peppol-ready-accounting-erp-solution-providers/irsp-accreditation-guide-2025.pdf ; it also says resellers need no accreditation. Different scheme, do not mix: IMDA SMEs Go Digital pre-approval says the vendor must be registered in Singapore ( https://preapproval-guide.imda.gov.sg/pre-approval-guide/eligibility-criteria ).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-inv-access-point-company",
@@ -257,7 +257,7 @@
   "effective": "",
   "read": true,
   "note": "This is the Access Point scheme, not the solution provider scheme. OpenPeppol membership is also needed. The page builds its text by script: the words are in the page source, so search the raw source, not the text with script tags removed. That an overseas company can apply is read from these words.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-cpf-rates-2026",
@@ -270,7 +270,7 @@
   "effective": "2026-01-01",
   "read": true,
   "note": "Citizens and permanent residents from their third year, monthly wages above $750. This page shows CURRENT rates and is likely to change on 1 January 2027; the lasting source is the rate table PDF https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFcontributionratesfrom1Jan2026.pdf",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-cpf-rates-2027",
@@ -283,7 +283,7 @@
   "effective": "2027-01-01",
   "read": true,
   "note": "In the quote the first figure is the 2026 total, then the 2027 total, employer and employee. Applies to wages earned from 1 January 2027.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-cpf-ow-ceiling",
@@ -296,7 +296,7 @@
   "effective": "2026-01-01",
   "read": true,
   "note": "The url is the 2027 table; the 2026 table has the same words: https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFcontributionratesfrom1Jan2026.pdf",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-cpf-annual-ceiling",
@@ -309,7 +309,7 @@
   "effective": "",
   "read": true,
   "note": "Current in 2026. The 2027 announcement lists no change to it, but no page opened says in words that S$102,000 applies in 2027.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-cpf-due",
@@ -322,7 +322,7 @@
   "effective": "",
   "read": true,
   "note": "The 14th is in the next sentence on the same page. Late interest is 1.5% a month from the day after the due date, minimum S$5.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-sdl",
@@ -335,7 +335,7 @@
   "effective": "",
   "read": true,
   "note": "S$2 applies below S$800 a month and S$11.25 above S$4,500 a month. Paid together with CPF.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-payslip-when",
@@ -348,7 +348,7 @@
   "effective": "2016-04-01",
   "read": true,
   "note": "For all employees covered by the Employment Act. On termination or dismissal it is given with the outstanding salary.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-payslip-items",
@@ -361,7 +361,7 @@
   "effective": "2016-04-01",
   "read": true,
   "note": "An item that does not apply can be left out. Item 11 is the overtime period when it is different from the salary period. Keep payslip records for the latest two years, and for one year after an employee leaves.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-salary-deadline",
@@ -374,7 +374,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-ot-rate",
@@ -387,7 +387,7 @@
   "effective": "",
   "read": true,
   "note": "The rate for non-workmen is capped at the S$2,600 salary level, S$13.60 an hour. At most 72 overtime hours a month without an exemption.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-ot-who",
@@ -400,7 +400,7 @@
   "effective": "",
   "read": true,
   "note": "A workman is mainly a manual worker, including machine operators and assemblers.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-notice-periods",
@@ -413,7 +413,7 @@
   "effective": "",
   "read": true,
   "note": "A period in the contract comes first and must be the same for both sides.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-final-pay-resign",
@@ -426,7 +426,7 @@
   "effective": "",
   "read": true,
   "note": "For foreign staff the money is held for tax clearance (sg-ir21).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-final-pay-dismiss",
@@ -439,7 +439,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-retrench-notify",
@@ -452,7 +452,7 @@
   "effective": "",
   "read": true,
   "note": "Smaller employers are encouraged, not required, to notify.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-retrench-benefit",
@@ -465,7 +465,7 @@
   "effective": "",
   "read": true,
   "note": "A norm, not a fixed legal amount. In unionised companies the norm is 1 month a year where the collective agreement states it.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-retirement-age",
@@ -478,7 +478,7 @@
   "effective": "2026-07-01",
   "read": true,
   "note": "People born before 1 July 1963 keep an earlier retirement age (63 or 62). It goes to 65 from 1 January 2029.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-reemployment-age",
@@ -491,7 +491,7 @@
   "effective": "2026-07-01",
   "read": true,
   "note": "It goes to 70 from 1 January 2029.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-ir21",
@@ -504,7 +504,7 @@
   "effective": "",
   "read": true,
   "note": "Permanent residents can be included, and some cases are exempt: IRAS has a calculator. A fine of up to S$5,000 can apply. IRAS processes an e-filed form typically within 7 working days; MOM says money is withheld for up to 30 days.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sg-unused-leave",
@@ -517,6 +517,6 @@
   "effective": "",
   "read": true,
   "note": "The page words this for employment that is terminated. It does not say in this sentence that a resignation is treated the same. Statutory leave after 3 months of service is 7 days in year 1, rising by a day a year to 14 from year 8 ( https://www.mom.gov.sg/employment-practices/leave/annual-leave/eligibility-and-entitlement ).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  }
 ]

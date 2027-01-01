@@ -10,7 +10,7 @@
   "effective": "",
   "read": true,
   "note": "Start date of the 15% rate not checked.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-zero-export",
@@ -23,7 +23,7 @@
   "effective": "",
   "read": true,
   "note": "Same page: as a transitional measure, goods sent to another GCC state are also treated as zero-rated exports.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-exempt-financial",
@@ -49,7 +49,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-reg-voluntary",
@@ -62,7 +62,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-period",
@@ -88,7 +88,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-invoice-contents",
@@ -127,7 +127,7 @@
   "effective": "",
   "read": true,
   "note": "The FAQ of 1 Aug 2021 cites Article 66 of the VAT Implementing Regulations. ZATCA warns that other laws, such as National Cybersecurity Authority rules, may also apply.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-reverse-charge",
@@ -140,7 +140,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-vat-import-goods",
@@ -153,7 +153,7 @@
   "effective": "",
   "read": true,
   "note": "Import VAT deferral or postponed accounting for ordinary businesses was not verified.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-phase1",
@@ -166,7 +166,7 @@
   "effective": "2021-12-04",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-phase2",
@@ -179,7 +179,7 @@
   "effective": "2023-01-01",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-wave25",
@@ -192,7 +192,7 @@
   "effective": "2027-02-01",
   "read": true,
   "note": "No later wave was found. The guessed Wave 26 address returned a generic page and a search showed none; that is not proof that none exists.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-clearance",
@@ -205,7 +205,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-reporting",
@@ -218,7 +218,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-onboard",
@@ -231,7 +231,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-any-provider",
@@ -244,7 +244,7 @@
   "effective": "",
   "read": true,
   "note": "No text requiring the software maker to be based in Saudi Arabia was found in the pages read. ZATCA's FAQ also allows \"in-house built solutions\". Do not turn this into \"ZATCA says foreign makers are allowed\". Conditions for joining the directory were not read.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-directory-optional",
@@ -257,7 +257,7 @@
   "effective": "",
   "read": true,
   "note": "A listed provider has passed ZATCA's qualification process. The detailed guidelines also say vendors are \"to certify their product according to the process published by ZATCA\".",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-einv-penalties",
@@ -270,7 +270,7 @@
   "effective": "2022-01-30",
   "read": true,
   "note": "Older ZATCA news of 16 Nov 2021 gives a SAR 5,000 first fine and SAR 10,000 for deleting invoices; the later guide replaced it. No newer schedule was found. The general fines waiver, which excludes Article 45 fines, ends on 31 Dec 2026 (ZATCA news, 29 June 2026).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-wps-who",
@@ -283,7 +283,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-wps-deadline",
@@ -296,7 +296,7 @@
   "effective": "2025-03-01",
   "read": true,
   "note": "mudad.com.sa did not open from here. HRSD says the last stage, in 2020, brought in establishments with 1 to 5 employees.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-wps-fine",
@@ -309,7 +309,7 @@
   "effective": "",
   "read": true,
   "note": "The row is under \"General Violations Applicable to All Activities\", but the document is the edition for the recruitment sector. Confirm against the general schedule before publishing.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-old-annuity",
@@ -322,7 +322,7 @@
   "effective": "",
   "read": true,
   "note": "Applies to staff with earlier contribution periods.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-hazards",
@@ -335,7 +335,7 @@
   "effective": "",
   "read": true,
   "note": "Same 2% in the earlier law. Pension and unemployment branches apply to Saudis, so for non-Saudi staff this is the only one of the three; that conclusion is drawn from the coverage articles, not quoted.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-saned",
@@ -348,7 +348,7 @@
   "effective": "",
   "read": true,
   "note": "Article text sets 2%; the approval decision applies 1.5% from the start of the law.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-new-who",
@@ -361,7 +361,7 @@
   "effective": "2024-07-03",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-new-now",
@@ -374,7 +374,7 @@
   "effective": "2026-07",
   "read": true,
   "note": "The law says \"from the month after 24 months have passed\"; the exact first month in 2026 was not confirmed by a GOSI notice. With SANED and hazards this adds up to 12.75% employer and 10.75% worker (our sum, not quoted).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-new-next",
@@ -387,7 +387,7 @@
   "effective": "2027-07",
   "read": true,
   "note": "22% follows from mid-2028. Earlier steps: 18% in the first 12 months, then 19%.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-ceiling",
@@ -400,7 +400,7 @@
   "effective": "",
   "read": true,
   "note": "Same ceiling in the earlier law.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-gosi-due",
@@ -413,7 +413,7 @@
   "effective": "",
   "read": true,
   "note": "The new law has the same 2% fine but leaves the deadline to its regulations, which were not read.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-eosb-formula",
@@ -426,7 +426,7 @@
   "effective": "",
   "read": true,
   "note": "Pre-amendment English consolidation; this article is not among those changed in the HRSD 2025 amendment comparison. The HRSD awareness guide uploaded Dec 2025 gives the same formula.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-eosb-resign",
@@ -439,7 +439,7 @@
   "effective": "",
   "read": true,
   "note": "Matches Article 85. Nothing is listed for under 2 years.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-final-settlement",
@@ -452,7 +452,7 @@
   "effective": "",
   "read": true,
   "note": "Pre-amendment English consolidation; this article is not among those changed in the HRSD 2025 amendment comparison. The HRSD penalties document of Aug 2026 repeats both periods (fine SAR 1,000 to 3,000 a worker).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-notice-worker",
@@ -465,7 +465,7 @@
   "effective": "2025-02-19",
   "read": true,
   "note": "Not monthly paid: 30 days from either side.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-notice-employer",
@@ -478,7 +478,7 @@
   "effective": "2025-02-19",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-probation",
@@ -491,7 +491,7 @@
   "effective": "2025-02-19",
   "read": true,
   "note": "Same in amended Article 53.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-annual-leave",
@@ -504,7 +504,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "sa-overtime",
@@ -517,6 +517,6 @@
   "effective": "2025-02-19",
   "read": true,
   "note": "Amended Article 107 added the time-off option.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  }
 ]

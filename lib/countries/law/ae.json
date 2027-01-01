@@ -10,7 +10,7 @@
   "effective": "2018-01-01",
   "read": true,
   "note": "Article 3. Not an official translation; the Arabic text governs.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-zero",
@@ -23,7 +23,7 @@
   "effective": "2018-01-01",
   "read": true,
   "note": "Article 45 lists 14 heads, including international transport, crude oil and natural gas, and some education and healthcare.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-exempt",
@@ -36,7 +36,7 @@
   "effective": "2018-01-01",
   "read": true,
   "note": "Article 46; financial services and residential buildings are items 1 and 2 of the same list.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-reg-mandatory",
@@ -49,7 +49,7 @@
   "effective": "2018-01-01",
   "read": true,
   "note": "Article 7. Tested over the past 12 months or the next 30 days (VAT Law, Article 13).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-reg-voluntary",
@@ -62,7 +62,7 @@
   "effective": "2018-01-01",
   "read": true,
   "note": "Article 8; expenses count too under VAT Law Article 17.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-period",
@@ -75,7 +75,7 @@
   "effective": "",
   "read": true,
   "note": "Article 62. The Authority may set another period; u.ae says monthly for a yearly turnover of AED 150 million or more.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-due",
@@ -88,7 +88,7 @@
   "effective": "",
   "read": true,
   "note": "Article 64(1), or another date the Authority directs. The payment is due by the same date (Article 64(3)).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-invoice-time",
@@ -101,7 +101,7 @@
   "effective": "",
   "read": true,
   "note": "Article 67. The Regulation may set other periods for some cases.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-invoice-content",
@@ -114,7 +114,7 @@
   "effective": "",
   "read": true,
   "note": "Article 59(1); the buyer's tax number is needed only if the buyer is registered.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-invoice-simple",
@@ -127,7 +127,7 @@
   "effective": "",
   "read": true,
   "note": "Article 59(5). Not allowed where the reverse charge applies.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-reverse",
@@ -140,7 +140,7 @@
   "effective": "",
   "read": true,
   "note": "Article 48(1). For goods, the conditions in Regulation Article 48 apply, including giving the Authority the customs registration number. Since 1 January 2026 the importer no longer issues a tax invoice to itself (Federal Decree-Law No. 16 of 2025).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-vat-records",
@@ -153,7 +153,7 @@
   "effective": "",
   "read": true,
   "note": "The guide restates Article 3(1) of the Tax Procedures Executive Regulation (Cabinet Decision 74 of 2023), which was not itself opened. The period is 4 years longer in a dispute or audit. MoF also announced an extra 2 years for some pending refund claims from April 2026. CONFLICT on real estate records: VAT Regulation Article 71(2) says 15 years, these guidelines say 7.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-who",
@@ -166,7 +166,7 @@
   "effective": "",
   "read": true,
   "note": "Article 3. It is not limited to VAT-registered businesses.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-large",
@@ -179,7 +179,7 @@
   "effective": "2027-01-01",
   "read": true,
   "note": "Replaces the earlier appointment date of 31 July 2026 in Decision 244 of 2025. The go-live date did not move.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-small",
@@ -192,7 +192,7 @@
   "effective": "2027-07-01",
   "read": true,
   "note": "Article 5(1)(b). Government entities: 31 March 2027 and 1 October 2027. Turnover means gross income in the latest accounting period (Article 1). The guidelines of 25 November 2026 repeat these dates.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-b2c",
@@ -205,7 +205,7 @@
   "effective": "",
   "read": true,
   "note": "Article 5(2). A business that sells only to consumers is also out.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-excluded",
@@ -218,7 +218,7 @@
   "effective": "",
   "read": true,
   "note": "Article 4 also excludes sales inside one VAT tax group for 24 months from 1 January 2027, and some government and airline transactions, board member duties and certain low-value imports.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-deadline",
@@ -231,7 +231,7 @@
   "effective": "",
   "read": true,
   "note": "Article 6(4) and (5), as amended by Decision 197 of 2026. VAT Law Article 67 says 14 days.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-format",
@@ -244,7 +244,7 @@
   "effective": "",
   "read": true,
   "note": "Section 5.3. A PDF, scan or e-mail is not an e-invoice (MoF e-invoicing page). MoF names the model Decentralized Continuous Transaction Control and Exchange (five corners).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-penalty-implement",
@@ -257,7 +257,7 @@
   "effective": "",
   "read": true,
   "note": "Amounts are in row 1 of the annexed table; its two columns interleave in extracted text, so only a short quote survives. Replaces Cabinet Decision 106 of 2025. The issue date is blank in the published copy.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-penalty-invoice",
@@ -270,7 +270,7 @@
   "effective": "",
   "read": true,
   "note": "Row 2 of the table. Row 3 sets the same amounts for credit notes. Those who join by choice are exempt (Article 2(2)).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-einv-asp-foreign",
@@ -283,7 +283,7 @@
   "effective": "2026-10-01",
   "read": true,
   "note": "Article 5(1), Company Registration Conditions. The alternative is a company incorporated under UAE law. Decision 64 of 2025 had the same rule. It also needs paid-up capital of AED 50,000 and UAE tax registration where that is mandatory. Article 4(3) lets the Minister waive a condition stipulated in Article 4.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-who",
@@ -296,7 +296,7 @@
   "effective": "2026-06-01",
   "read": true,
   "note": "Exclusions exist, for example banks, workers on unpaid leave and mission permits of up to 3 months. Free zones that do not register with MOHRE are not addressed on this page.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-due",
@@ -309,7 +309,7 @@
   "effective": "2026-06-01",
   "read": true,
   "note": "New in 2026. Older MOHRE guides give lateness after 15 days and a stop on day 17; they predate this resolution.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-late",
@@ -335,7 +335,7 @@
   "effective": "2026-06-01",
   "read": true,
   "note": "u.ae adds: where lawful deductions apply. Law firms report the old threshold was 80%; not checked officially.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-file",
@@ -348,7 +348,7 @@
   "effective": "",
   "read": true,
   "note": "",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-sif",
@@ -361,7 +361,7 @@
   "effective": "",
   "read": true,
   "note": "This rule is written for exchange houses. No official page opened gives the file layout or the employer's steps. A MOHRE news item of 28 October 2026 (search result only) reports a direct link between MOHRE and the paying institutions; its effect on the file is not stated.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-day5",
@@ -374,7 +374,7 @@
   "effective": "2026-06-01",
   "read": true,
   "note": "Alerts start on day 2. On day 11 a repeat offender within six months is fined and moved to the Third Category; the page gives no amount.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-wages-day21",
@@ -387,7 +387,7 @@
   "effective": "2026-06-01",
   "read": true,
   "note": "Day 16 opens a labour dispute automatically. Some measures depend on size, sector or repetition; see the page table.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-gratuity-5",
@@ -400,7 +400,7 @@
   "effective": "2022-02-02",
   "read": true,
   "note": "Article 51(2) and (5): last basic wage, without allowances. UAE nationals are under pension law instead. This u.ae copy is the 2021 text and does not show later amendments (MOHRE has an amended copy, which would not open).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-gratuity-after5",
@@ -413,7 +413,7 @@
   "effective": "2022-02-02",
   "read": true,
   "note": "Article 51(2). This u.ae copy is the 2021 text and does not show later amendments (MOHRE has an amended copy, which would not open).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-gratuity-oneyear",
@@ -426,7 +426,7 @@
   "effective": "",
   "read": true,
   "note": "Part years count once the first year is complete; unpaid absence does not count.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-gratuity-cap",
@@ -439,7 +439,7 @@
   "effective": "",
   "read": true,
   "note": "Labour Law Article 51(6) says the same.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-pay14",
@@ -452,7 +452,7 @@
   "effective": "",
   "read": true,
   "note": "Labour Law Article 53. The clock runs from the end of the contract, so a worked notice period comes first.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-notice",
@@ -465,7 +465,7 @@
   "effective": "2022-02-02",
   "read": true,
   "note": "Article 43. This u.ae copy is the 2021 text and does not show later amendments (MOHRE has an amended copy, which would not open).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-savings",
@@ -478,7 +478,7 @@
   "effective": "",
   "read": true,
   "note": "Cabinet Resolution No. 96 of 2023. Gratuity earned before joining must still be settled. The employer pays 5.83% of basic salary a month under five years of service, 8.33% after.",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-probation",
@@ -491,7 +491,7 @@
   "effective": "2022-02-02",
   "read": true,
   "note": "Article 9. The employer gives 14 days of written notice to end it. This u.ae copy is the 2021 text and does not show later amendments (MOHRE has an amended copy, which would not open).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-annual",
@@ -504,7 +504,7 @@
   "effective": "",
   "read": true,
   "note": "Unused leave is paid on basic wage when the worker leaves (Labour Law Article 29(9)).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  },
  {
   "id": "ae-leave-overtime",
@@ -517,6 +517,6 @@
   "effective": "2022-02-02",
   "read": true,
   "note": "Article 19. The night rate does not apply to shift workers. Overtime is limited to two hours a day and 144 total hours in three weeks. This u.ae copy is the 2021 text and does not show later amendments (MOHRE has an amended copy, which would not open).",
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
  }
 ]
