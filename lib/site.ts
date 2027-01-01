@@ -276,11 +276,27 @@ export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: st
   { name: "Retail", group: "serve", art: "shelves", icon: "ph-storefront", to: "Retail ERP software", href: "/retail-erp-software" },
   // Footer only: the specific pages that lost their menu place, so nothing is orphaned.
   { name: "Rice mills (Millingo)", group: "make", art: "husk", icon: "ph-grains", to: "Millingo · the CMR guides", href: "/pages/millingo.html", product: "millingo" },
+  { name: "Auto parts", icon: "ph-factory", to: "ERP for the automobile industry", href: "/automotive-erp-software", nav: false },
+  { name: "Chemicals & paints", icon: "ph-factory", to: "ERP for the chemical industry", href: "/chemical-erp-software", nav: false },
+  { name: "Textiles", icon: "ph-factory", to: "ERP for the textile industry", href: "/textile-erp-software", nav: false },
+  { name: "Plastics & packaging", icon: "ph-package", to: "ERP for the plastic industry", href: "/plastics-packaging-erp-software", nav: false },
   { name: "Food & grain mills", icon: "ph-warehouse", to: "ERP for the food industry", href: "/pages/erp-for-food-industry.html", nav: false },
   { name: "CA & compliance firms (T4Suite)", icon: "ph-scales", to: "T4Suite", href: "https://t4suite.com", product: "t4suite", external: true, nav: false },
   { name: "Hospitals & clinics (Lucoze)", icon: "ph-heartbeat", to: "Lucoze", href: "https://lucoze.com", product: "lucoze", external: true, nav: false },
   { name: "HRMS for factories", icon: "ph-factory", to: "Payroll & attendance for factories", href: "/pages/hrms-for-manufacturing.html", product: "hrms", nav: false },
   { name: "Schools & coaching", icon: "ph-graduation-cap", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
+];
+
+// The footer's two short lists: what we sell this year, and the industries we go after first. The rest: components/AllPages.tsx.
+export const FOOTER_PRODUCTS = [
+  { name: "Millingo for mills", href: "/pages/millingo.html" }, { name: "ERP software", href: "/erp-software" },
+  { name: "HR and payroll", href: "/hrms-software" }, { name: "CRM software", href: "/crm-software" },
+  { name: "After-sales service", href: "/helpdesk-software" }, { name: "Plant automation", href: "/plant-automation" },
+];
+export const FOOTER_INDUSTRIES = [
+  { name: "Manufacturing", href: "/manufacturing-erp-software" }, { name: "Food and drinks", href: "/food-manufacturing-software" },
+  { name: "Steel and metals", href: "/steel-industry-erp-software" }, { name: "Rice mills", href: "/pages/millingo.html" },
+  { name: "Auto parts", href: "/automotive-erp-software" },
 ];
 
 // Header "Products" menu and the footer read these. Order is the order shown.

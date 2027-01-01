@@ -578,3 +578,11 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 .au li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; background: #fff; border: 2px solid #0b1b2b; border-radius: 12px; font-weight: 600; font-size: 17px; color: #0b1b2b; }
 .au li a:hover { background: #dbe8ff; }
 @media (max-width: 860px) { .au { padding: 52px 0; } .au-in { grid-template-columns: 1fr; gap: 24px; } .au img { max-width: 380px; margin: 0 auto; } }
+
+/* All solutions: every page in four short lists (1 Jan 2027). */
+.al { padding-top: 24px; padding-bottom: 72px; scroll-margin-top: 90px; }
+.al > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 26px; align-items: start; }
+.al > div > div { border: 2px solid #0b1b2b; border-radius: 16px; padding: 22px 24px; background: #fff; }
+.al h3 { font-size: 20px; margin: 0 0 12px; }
+.al ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.al a { color: var(--sv-ink); font-size: 15.5px; } .al a:hover { color: #1257c9; text-decoration: underline; }
