@@ -4,20 +4,22 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
-import { MILLINGO_PLANS, WHATSAPP_FROM, capacityOf, monthOf, yearOf } from "@/lib/millingo-plans";
-import { NEXT_FAQ, NEXT_LINE } from "@/lib/millingo-next";
+import PriceChooser from "@/components/PriceChooser";
+import { MILLINGO_OFFERS, MILLINGO_PLANS, monthOf } from "@/lib/millingo-plans";
+import { FACTORY } from "@/lib/pricing";
+import { NEXT_FAQ } from "@/lib/millingo-next";
 import { CMR_COVER, CMR_HOW } from "@/lib/cmr-states";
 import { BUSINESS, PRODUCTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99" },
-  description: "Millingo rice mill software from ₹2,499 a month per mill, by the rice you make in a day, with every feature and unlimited users. T4Suite from ₹99 a user. Plus GST.",
+  title: { absolute: "Pricing: Mills from ₹2,499, Factories from ₹9,999 | Svasamm" },
+  description: "Rice, flour, dal, oil and poha mill software from ₹2,499 a month, by the tonnes you mill in a day. Other factories from ₹9,999. Any number of users. Plus GST.",
   alternates: { canonical: "/pricing" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
+  openGraph: { type: "website", title: "Pricing: Mills from ₹2,499, Factories from ₹9,999 | Svasamm", url: "/pricing", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
-// Millingo first, as plan cards (Mithun, 26 Dec 2026); its figures are lib/millingo-plans.ts, its features the page
+// Choose a mill or a factory first (Mithun, 1 Jan 2027, svasamm#181: components/PriceChooser.tsx, lib/pricing.ts); its figures are lib/millingo-plans.ts, its features the page
 // /pricing/features. Everything the payment provider reviews (T4Suite, tax, cancelling) stays below.
 //
 // T4Suite's figures come from docs/console/pricing.md in the platform repo (Mithun, 31 Oct 2026) and
@@ -32,14 +34,12 @@ const T4SUITE = [
   { tier: "Enterprise", monthly: "Custom", yearly: "Custom", covers: "Set per firm" },
 ];
 
-const DEMO = "/pages/contact.html?solution=millingo";
 const FEATURES = "/pricing/features";
-const PLAN_INK = ["#06635f", "#1257c9", "#6a3fb5", "#0a1f3d"];
 const START = [
   ["1. A walkthrough", "We show your day on the screen and say where it does not fit."],
-  ["2. A visit", "We see the gate, the floor and the registers, and quote the set-up."],
+  ["2. A visit", "We see the gate, the floor and the registers, and quote the set-up once."],
   ["3. Your figures in", "Opening stock, unpaid bills and the trial balance."],
-  ["4. One month together", "Your registers and Millingo side by side, until both agree."],
+  ["4. One month together", "Your registers and our system side by side, until both agree."],
 ];
 const FAQS = [
   ["Is government rice (CMR) covered in my state?", `${CMR_COVER} ${CMR_HOW}`],
@@ -47,49 +47,31 @@ const FAQS = [
   [NEXT_FAQ.q, NEXT_FAQ.a],
   ["Can I pay by the month?", "Yes. You can pay monthly or yearly. A year costs 10 months, not 12."],
   ["What if my mill makes more rice than my plan covers?", "Tell us, and we move you to the plan that fits. Your data and your screens stay as they are."],
-  ["I run a flour, dal, oil or poha mill. What do I pay?", "These plans are for rice mills. For other mills we quote after seeing what we would set up."],
+  ["I run a flour, dal, oil or poha mill. What do I pay?", "The same plans, by the tonnes you mill in a day. Purchase, stock, sales, GST bills and accounts run from day one. Your own milling steps are set up for your mill, and that work is quoted once after we see it."],
+  ["What does another kind of factory pay?", `From ${FACTORY.month} a month for one factory, with any number of users. The number of people and sites, the departments you need and the machines to connect can raise it, so you get one written price after we talk.`],
+  ["Why would I take Growth or Scale?", "Because your mill is bigger. Every plan has every feature. The bigger plans carry more WhatsApp messages and more of our time: a review call every month on Growth, and on Scale also one named person and a visit once a year."],
   ["What happens to my data if I stop?", "You have 30 days to take it out. After that it is deleted."],
 ];
 const FAQ_LD = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+// The offers stand here only, as the prices do (svasamm#181).
+const SOFTWARE_LD = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", url: "https://svasamm.com/pages/millingo.html", offers: MILLINGO_OFFERS };
 
 const Tick = () => <Icon name="ph-check" size={18} weight="bold" />;
 
 export default function Pricing() {
-  const others = PRODUCTS.filter((p) => p.name !== "T4Suite" && p.id !== "millingo");
+  const others = PRODUCTS.filter((p) => p.name !== "T4Suite" && !["millingo", "erp"].includes(p.id));
   return (
     <>
-      <JsonLd data={[FAQ_LD]} />
+      <JsonLd data={[FAQ_LD, SOFTWARE_LD]} />
       <SiteHeader />
       <main id="main" className="flex-1 ml" data-solution="millingo">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
           <div className="sv-wrap" style={{ paddingTop: 52, paddingBottom: 60 }}>
-            <h1 style={{ margin: "0 0 12px" }}>Millingo pricing</h1>
-            <p className="ml-lead">
-              Rice mill software, priced by the rice your mill makes in a day, <strong>never by users</strong>. Every plan has every feature.
-            </p>
-            <div className="ml-g">
-              {MILLINGO_PLANS.map((p, i) => (
-                <div key={p.name} className="sv-card ml-plan" style={{ "--c": PLAN_INK[i] } as React.CSSProperties}>
-                  <h2>{p.name}</h2>
-                  <div className="ml-cap">{capacityOf(p)}</div>
-                  <div className="ml-rs">{monthOf(p)}</div>
-                  <div className="ml-yr">{p.year ? `a month, or ${yearOf(p)} a year` : "priced for your factory"}</div>
-                  <ul className="ml-ticks">
-                    <li><Tick /><span><strong>{p.whatsapp}</strong> WhatsApp messages{p.month ? " a month" : ""}</span></li>
-                    <li><Tick /><span><strong>Unlimited</strong> emails</span></li>
-                    <li><Tick /><span><strong>Unlimited</strong> users</span></li>
-                    <li><Tick /><span><strong>Every feature</strong>, CMR included</span></li>
-                    <li><Tick /><span>Phone app, WhatsApp, Tally and <span style={{ whiteSpace: "nowrap" }}>e-invoice*</span></span></li>
-                    <li><Tick /><span>Hosting, backups and updates</span></li>
-                    <li><Tick /><span>Help for your staff</span></li>
-                  </ul>
-                  <Link href={DEMO} className={`sv-btn ${p.month ? "sv-btn-primary" : "sv-btn-secondary"}`}>{p.month ? "Book a walkthrough" : "Ask for a visit"}</Link>
-                </div>
-              ))}
-            </div>
-            <p className="ml-note">Prices are per mill. GST at 18% is extra. {WHATSAPP_FROM}<br />* {NEXT_LINE}</p>
+            <h1 style={{ margin: "0 0 12px" }}>Pricing for mills and factories</h1>
+            <p className="ml-lead">You pay for the size of your mill or factory, <strong>never for each user</strong>. What do you run?</p>
+            <PriceChooser />
             <div className="ml-more">
-              <span><strong>See every feature, department by department.</strong> From the gate to the balance sheet, plan by plan.</span>
+              <span><strong>Rice mills: see every feature, department by department.</strong> From the gate to the balance sheet, plan by plan.</span>
               <Link href={FEATURES} className="sv-btn sv-btn-primary">See all features</Link>
             </div>
           </div>
@@ -98,12 +80,12 @@ export default function Pricing() {
         <section className="ml-sec">
           <div className="sv-wrap">
             <h2>Which plan is yours?</h2>
-            <p className="ml-lead">Count the rice you make on a normal day in season. If you think in paddy, use the last column.</p>
+            <p className="ml-lead">Count what you mill on a normal day in season: paddy, wheat, pulses or seed. The price is the same for every kind of mill.</p>
             <table className="ml-tb">
-              <thead><tr><th>Plan</th><th>Rice made in a day</th><th>Paddy milled, at 67% yield</th></tr></thead>
+              <thead><tr><th>Plan</th><th>Flour, dal, oil or poha mill</th><th>Rice mill</th><th>A month</th></tr></thead>
               <tbody>
                 {MILLINGO_PLANS.map((p) => (
-                  <tr key={p.name}><th scope="row">{p.name}</th><td>{p.rice} tonnes</td><td>{p.paddy}</td></tr>
+                  <tr key={p.name}><th scope="row">{p.name}</th><td>{p.month ? `Up to ${p.to}` : "Over 120"} tonnes milled</td><td>{p.rice} tonnes of rice made{p.month ? `, ${p.paddy.toLowerCase()} of paddy` : ""}</td><td>{monthOf(p)}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -117,14 +99,14 @@ export default function Pricing() {
               <div>
                 <h2>In the price</h2>
                 <ul className="ml-ticks" style={{ fontSize: 18.5, margin: "16px 0 0" }}>
-                  {["Every feature and every user", "Hosting, backups and updates", "Help for your staff"].map((x) => <li key={x}><Tick /><span>{x}</span></li>)}
+                  {["Every user, with no charge for a login", "Hosting, backups and updates", "Help by phone and WhatsApp"].map((x) => <li key={x}><Tick /><span>{x}</span></li>)}
                 </ul>
               </div>
               <div>
                 <h2>Not in the price</h2>
                 <ul style={{ margin: "16px 0 0", padding: "0 0 0 20px", listStyle: "disc", fontSize: 18.5, lineHeight: 1.9, color: "var(--sv-text)" }}>
                   <li>GST at 18%</li>
-                  <li>One-time set-up, quoted after we visit your mill</li>
+                  <li>One-time set-up, quoted after we see your mill or factory</li>
                   <li>Machines you may want, such as computers and printers</li>
                 </ul>
               </div>
@@ -139,7 +121,7 @@ export default function Pricing() {
               {START.map(([h, p]) => <div key={h} className="ml-box"><h3>{h}</h3><p>{p}</p></div>)}
             </div>
             <p className="ml-note">
-              See <Link href="/pages/millingo.html">what Millingo does</Link>, or read <Link href="/pages/rice-mill-software-price.html">what rice mill software costs</Link> and what to ask any seller.
+              See <Link href="/pages/millingo.html">what Millingo does</Link>, or read <Link href="/pages/rice-mill-software-price.html">what decides the price of rice mill software</Link> and what to ask any seller.
             </p>
           </div>
         </section>
@@ -195,7 +177,7 @@ export default function Pricing() {
 
               <h2>Cancelling and refunds</h2>
               <p>See our <Link href="/refund-policy">Refund and cancellation policy</Link> and the <Link href="/terms#subscriptions">subscription terms</Link>.</p>
-              <p style={{ fontSize: 16, color: "var(--sv-ink-3)" }}>Last updated 26 December 2026</p>
+              <p style={{ fontSize: 16, color: "var(--sv-ink-3)" }}>Last updated 1 January 2027</p>
             </div>
           </div>
         </section>

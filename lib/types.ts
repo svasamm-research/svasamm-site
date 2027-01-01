@@ -60,12 +60,11 @@ export type Product = {
   guide?: { title: string; sections: Block[] };
   changed?: string; // the sitemap's lastmod when this page last changed by itself
   // 18 Dec 2026 (svasamm#118): the Millingo page's buyer lead. `definition` is the quotable sentence under the
-  // H1; `updated` the visible "Updated ..." line; `price` the line under the tiers; `whatsappText` the chat's
+  // H1; `updated` the visible "Updated ..." line; `whatsappText` the chat's
   // first message; `ctaAfterTiers` puts the closing offer right after the tiers.
   buyer?: {
     definition: string;
     updated: string;
-    price: { short: string; text: string; linkText: string; href: string }; // `short` is the line in the hero
     screens?: { title: string; note: string; items: { screen: Screen; title: string; body: string }[] };
     whatsappText: string;
     tour?: { title: string; body: string; href: string }; // the strip under the hero's buttons

@@ -586,3 +586,44 @@ footer .ft-h { font-family: var(--sv-display); font-weight: 800; font-size: 18px
 .al h3 { font-size: 20px; margin: 0 0 12px; }
 .al ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .al a { color: var(--sv-ink); font-size: 15.5px; } .al a:hover { color: #1257c9; text-decoration: underline; }
+
+/* ── svasamm#181: /pricing, choose what you run (components/PriceChooser.tsx) ─────────────────────────── */
+.pr-kinds, .pr-mills { display: flex; flex-wrap: wrap; gap: 12px; }
+.pr-kinds button, .pr-mills button { font: 800 21px/1.1 var(--sv-font); padding: 15px 22px; background: #fff; color: #0b1b2b; border: 3px solid #0b1b2b; border-radius: 12px; box-shadow: 4px 4px 0 #0b1b2b; cursor: pointer; }
+.pr-mills { margin: 18px 0 0; }
+.pr-mills button { font-size: 17px; font-weight: 700; padding: 11px 16px; border-width: 2px; box-shadow: none; }
+.pr-kinds button[aria-pressed="true"], .pr-mills button[aria-pressed="true"] { background: var(--sv-yellow); }
+.pr-kinds button:focus-visible, .pr-mills button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pr-slide { margin: 22px 0 30px; padding: 20px 24px; display: grid; grid-template-columns: auto minmax(160px, 1fr) auto; gap: 12px 24px; align-items: center; font-size: 18px; }
+.pr-slide label { font-weight: 700; } .pr-slide input { width: 100%; height: 30px; accent-color: #1257c9; cursor: pointer; } .pr-slide output { min-width: 15.5em; }
+.pr-plans .ml-plan { overflow: hidden; } .pr-plans .ml-plan h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pr-plans .ml-plan[data-fit] { box-shadow: 0 0 0 4px var(--sv-yellow), 9px 9px 0 4px #0b1b2b; }
+.pr-yours { font: 700 14px/1 var(--sv-font); letter-spacing: 0; background: #0b1b2b; color: #fff; border-radius: 99px; padding: 7px 11px; white-space: nowrap; }
+.pr-cap { font-size: 17px; line-height: 1.35; color: #0b1b2b; } .pr-cap strong { display: block; font: 800 25px/1.1 var(--sv-display); letter-spacing: -.02em; }
+.pr-rice { font-size: 16px; font-weight: 600; color: #0b1b2b; margin-top: 4px; }
+/* Four plans, four colours, head to foot; all text is ink (Mithun, 1 Jan 2027: the difference must be seen). */
+.pr-plans .ml-plan { --p: #ffc21a; --b: #fff3c9; background: var(--b); } .pr-plans .ml-plan:nth-child(2) { --p: #2ed3a2; --b: #d3f6e9; }
+.pr-plans .ml-plan:nth-child(3) { --p: #ff8f73; --b: #ffe0d6; } .pr-plans .ml-plan:nth-child(4) { --p: #0b1b2b; --b: #d9e6ff; } .pr-plans .ml-plan:nth-child(4) h2 { color: #fff; }
+.pr-plans .ml-plan:nth-child(4) .pr-yours { background: var(--sv-yellow); color: #0b1b2b; }
+.pr-plans .ml-yr { font-size: 16px; color: #0b1b2b; }
+.pr-adds { background: #fff; border: 2px solid #0b1b2b; border-radius: 12px; padding: 14px 15px 16px; margin: 0 0 20px; flex: 1; } .pr-adds p { margin: 0 0 11px; font-size: 16px; font-weight: 800; color: #0b1b2b; }
+.pr-plans .pr-adds .ml-ticks { margin: 0; font-size: 16.5px; font-weight: 600; color: #0b1b2b; }
+.pr-who { font-size: 16.5px; line-height: 1.45; color: #0b1b2b; margin: 12px 0 16px; min-height: 4.4em; }
+.pr-all { margin-top: 26px; padding: 22px 24px; font-size: 17px; } .pr-all > strong { font: 800 22px/1.1 var(--sv-display); }
+.pr-all .ml-ticks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin: 14px 0 0; font-size: 16px; } .pr-all p { margin: 16px 0 0; }
+.pr-fac { margin-top: 26px; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 48px; }
+.pr-fac h2 { font-size: 30px; margin: 0 0 14px; } .pr-fac h3 { font-size: 23px; margin: 0 0 8px; } .pr-fac .ml-rs { font-size: 42px; } .pr-fac .ml-ticks { font-size: 17px; }
+.pr-fac dl { margin: 0; } .pr-fac dl > div { padding: 13px 0; border-top: 2px solid var(--sv-line); } .pr-fac dt { font-weight: 700; font-size: 18px; } .pr-fac dd { margin: 2px 0 0; font-size: 16.5px; line-height: 1.45; color: var(--sv-text); }
+.pr-trades { font-size: 17px; margin: 18px 0 0; line-height: 2; } .pr-trades a { color: #fff; font-weight: 700; text-decoration: underline; margin: 0 14px 0 4px; white-space: nowrap; }
+@media (max-width: 1080px) { .pr-all .ml-ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pr-who { min-height: 0; } }
+@media (max-width: 860px) { .pr-slide, .pr-fac { grid-template-columns: minmax(0, 1fr); } .pr-slide output { min-width: 0; } }
+@media (max-width: 640px) { .pr-kinds button { width: 100%; } .pr-all .ml-ticks { grid-template-columns: minmax(0, 1fr); } .pr-fac { padding: 24px; } }
+
+/* The form's list looks like the boxes beside it (svasamm#182). */
+.sv-select { appearance: none; padding-right: 40px; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%230b1b2b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.sv-select:focus-visible { background-color: #fff8e0; }
+
+/* Four menu words, the country, Sign in and Talk to us in one row from 860 px up (svasamm#181). */
+.svh-resbox { left: -410px; } /* clear of both edges from 860 px up */
+.svh-row { gap: 26px; } .svh-nav { gap: 26px; margin-left: 10px; }
+@media (min-width: 860px) and (max-width: 1020px) { .svh-row, .svh-nav { gap: 13px; } .svh-nav { margin-left: 0; } .svh-resbox { left: -365px; } .svh-row .sv-btn { padding-inline: 11px !important; } }

@@ -19,7 +19,7 @@ import { BUSINESS } from "@/lib/site";
 import { track, leadOrigin, lastSolution } from "@/lib/track";
 
 const PRODUCT_OPTIONS = [
-  "Not sure yet — help me choose",
+  "Not sure, help me choose",
   "Millingo — Rice Mill ERP",
   "Lucoze — Healthcare HIMS",
   "DMS — Distributor Management",
@@ -291,39 +291,6 @@ export default function ContactForm() {
                 </span>
               )}
             </div>
-            <PhoneField
-              id="cf-phone"
-              label="Phone"
-              required
-              cc={cc}
-              value={f.phone}
-              onCountry={(c) => { setCcPicked(true); setCc(c); }}
-              onNumber={(v) => setF((prev) => ({ ...prev, phone: v }))}
-              error={errPhone && "Enter a number we can call you on"}
-            />
-          </div>
-          <div
-            className="pp-two"
-            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 17 }}
-          >
-            <div className="sv-field">
-              <label htmlFor="cf-email">Email (optional)</label>
-              <input
-                id="cf-email"
-                className="sv-input"
-                type="email"
-                value={f.email}
-                onChange={set("email")}
-                placeholder="you@company.com"
-                aria-invalid={errEmail || undefined}
-                aria-describedby={errEmail ? "cf-email-err" : undefined}
-              />
-              {errEmail && (
-                <span id="cf-email-err" role="alert" style={errStyle}>
-                  Enter a valid email
-                </span>
-              )}
-            </div>
             <div className="sv-field">
               <label htmlFor="cf-company">Company / operation</label>
               <input
@@ -331,15 +298,44 @@ export default function ContactForm() {
                 className="sv-input"
                 value={f.company}
                 onChange={set("company")}
-                placeholder="e.g. rice mill, school, hospital"
+                placeholder="e.g. rice mill"
               />
             </div>
+          </div>
+          {/* A row of its own: beside another field a ten-digit number was cut after six (svasamm#182). */}
+          <PhoneField
+            id="cf-phone"
+            label="Phone"
+            required
+            cc={cc}
+            value={f.phone}
+            onCountry={(c) => { setCcPicked(true); setCc(c); }}
+            onNumber={(v) => setF((prev) => ({ ...prev, phone: v }))}
+            error={errPhone && "Enter a number we can call you on"}
+          />
+          <div className="sv-field">
+            <label htmlFor="cf-email">Email (optional)</label>
+            <input
+              id="cf-email"
+              className="sv-input"
+              type="email"
+              value={f.email}
+              onChange={set("email")}
+              placeholder="you@company.com"
+              aria-invalid={errEmail || undefined}
+              aria-describedby={errEmail ? "cf-email-err" : undefined}
+            />
+            {errEmail && (
+              <span id="cf-email-err" role="alert" style={errStyle}>
+                Enter a valid email
+              </span>
+            )}
           </div>
           <div className="sv-field">
             <label htmlFor="cf-product">Which solution?</label>
             <select
               id="cf-product"
-              className="sv-input"
+              className="sv-input sv-select"
               value={f.product}
               onChange={set("product")}
             >

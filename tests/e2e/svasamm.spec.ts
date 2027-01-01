@@ -270,16 +270,58 @@ for (const [path, words, solution] of BAR_PAGES) {
   });
 }
 
-test("header: three menus, Sign in and Talk to us, no Pricing or Contact link", async ({ page }) => {
+test("header: three menus, Pricing, Sign in and Talk to us, no Contact link", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/pricing");
   const header = page.locator("header").first();
   await expect(header.getByRole("button", { name: /^(Products|Industries|Resources)$/ })).toHaveCount(3);
-  await expect(header.getByRole("link", { name: "Pricing", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Pricing", exact: true })).toBeVisible();
+  // The row fits at the narrowest width that shows it, and a country's folder shows no rupee price (svasamm#181).
+  for (const width of [862, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await header.evaluate((h) => h.scrollWidth - h.clientWidth), String(width)).toBeLessThanOrEqual(0);
+    const boxes = await header.locator("nav > *, nav + div > *").evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).filter((b) => b.width).map((b) => [b.left, b.right, b.height]));
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i][0], `${width}: item ${i}`).toBeGreaterThanOrEqual(boxes[i - 1][1]);
+    for (const b of boxes) expect(b[2], `${width}: one line each`).toBeLessThan(56);
+  }
   await expect(header.getByRole("link", { name: "Contact", exact: true })).toHaveCount(0);
   await expect(header.getByRole("link", { name: "Talk to us" })).toBeVisible();
   await expect(page.locator("footer").getByRole("link", { name: "Pricing" }).first()).toBeAttached();
   await expect(page.getByRole("link", { name: "Back to site" })).toHaveCount(0);
+});
+
+// Mithun, 1 Jan 2027, svasamm#181: choose what you run, and the plans say how they differ.
+test("pricing: a mill or a factory is chosen, its plan is marked, and no two plans read the same", async ({ page }) => {
+  await page.goto("/pricing");
+  const pr = page.locator(".pr"), cards = pr.locator(".ml-plan");
+  const said = await cards.locator("ul").allInnerTexts();
+  expect(new Set(said).size).toBe(4);
+  for (const [tonnes, plan] of [[20, "Starter"], [25, "Growth"], [60, "Growth"], [65, "Scale"], [150, "Enterprise"]] as const) {
+    await pr.locator("#pr-t").fill(String(tonnes));
+    await expect(pr.locator(".ml-plan[data-fit] h2")).toContainText(plan);
+  }
+  await pr.getByRole("button", { name: "Flour mill" }).click();
+  await expect(cards.first()).toContainText("Up to 24 tonnes of wheat a day");
+  await expect(pr.locator(".pr-all")).not.toContainText("CMR");
+  await expect(pr.locator(".pr-all")).toContainText("quoted once");
+  await pr.getByRole("button", { name: "Another factory" }).click();
+  await expect(pr).toContainText("From ₹9,999");
+  await expect(cards.first()).toBeHidden();
+  for (const a of await pr.locator(".pr-trades a").all()) expect((await page.request.get((await a.getAttribute("href"))!)).status()).toBe(200);
+  await page.goto("about:blank");
+  await page.goto("/pricing#dal");
+  await expect(cards.first()).toContainText("tonnes of pulses a day");
+});
+
+// Mithun, 1 Jan 2027, svasamm#182: the number was cut after six digits.
+test("a ten-digit phone number is read in full on the contact form, desk and phone", async ({ page }) => {
+  for (const width of [1440, 1100, 870, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/pages/contact.html");
+    const box = page.locator("#cf-phone");
+    await box.fill("98300 12345");
+    expect(await box.evaluate((e: HTMLInputElement) => e.scrollWidth - e.clientWidth), String(width)).toBeLessThanOrEqual(0);
+  }
 });
 
 test("journey: scrolling to a stage shows its screen", async ({ page }) => {
@@ -488,7 +530,7 @@ for (const [w, h] of [[1366, 768], [390, 844]] as const)
     await page.goto("/pages/millingo.html");
     expect(await bottom(page.locator('[data-section="hero"] a[href*="contact.html?solution=millingo"]'))).toBeLessThan(h);
     expect(await bottom(page.locator('[data-section="hero"] a[href^="tel:"]'))).toBeLessThan(h);
-    await expect(page.locator('[data-section="hero"]')).toContainText("From ₹2,499 a month per mill");
+    await expect(page.locator('[data-section="hero"]')).not.toContainText("₹"); // prices: /pricing only (svasamm#181)
     await expect(page.locator('[data-section="screens"] img')).toHaveCount(WALKS.millingo.steps.length);
     for (const slug of ["gunny-bags-cmr-state-by-state", "best-rice-mill-software", "custom-milled-rice-cmr-process"]) {
       await page.goto(`/pages/${slug}.html`);
@@ -862,24 +904,20 @@ for (const slug of ["rice-mill-setup-cost", "rice-mill-machines", "weighbridge-s
   });
 }
 
-// Millingo is priced by capacity (Mithun, 25 Dec 2026, svasamm#135): the same four plans wherever the price is told.
-test("Millingo's four plans agree on the product page, the pricing page and the price guide", async ({ page }) => {
-  const plans = [["Up to 16", "₹2,499", "₹24,990"], ["Up to 40", "₹5,999", "₹59,990"], ["Up to 80", "₹11,999", "₹1,19,990"], ["Over 80", "After a visit"]];
-  for (const path of ["/pages/millingo.html", "/pricing", "/pages/rice-mill-software-price.html"]) {
-    await page.goto(path);
-    const main = page.locator("main");
-    for (const figure of plans.flat()) await expect(main, `${path} ${figure}`).toContainText(figure);
-    // On a phone no table hides part of a price past its edge.
-    await page.setViewportSize({ width: 390, height: 844 });
-    const cut = await page.locator("main td", { hasText: "₹1,19,990" }).evaluateAll((tds) => tds.filter((td) => { const b = td.closest("table")!.parentElement!; return b.scrollWidth > b.clientWidth + 1; }).length);
-    expect(cut, path).toBe(0);
-    await expect(main).not.toContainText(/₹5,500|₹19,999|tonnes a day|Professional and Enterprise/);
-  }
-  await page.goto("/pages/millingo.html");
-  await expect(page.locator('[data-section="tiers"] .sv-card')).toHaveCount(4);
-  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("");
-  expect(ld).toContain('"lowPrice":"2499"');
-  expect(ld).not.toContain("5500");
+// Mithun, 1 Jan 2027, svasamm#181: a price of ours stands on /pricing and nowhere else on the site, data for search engines included.
+test("our prices are on the pricing page and on no other page", async ({ page }) => {
+  const FIGURES = ["₹2,499", "₹24,990", "₹5,999", "₹59,990", "₹11,999", "₹1,19,990", "₹9,999", "₹99,990", "After a visit"];
+  await page.goto("/pricing");
+  for (const figure of FIGURES) await expect(page.locator("main"), figure).toContainText(figure);
+  expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"lowPrice":"2499"');
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(html|txt)$/.test(e.name) ? [`${d}/${e.name}`] : []);
+  const OURS = /₹\s?(2,499|24,990|5,999|59,990|11,999|1,19,990|9,999|99,990)\b|"lowPrice"/;
+  expect(walk("out").filter((f) => !/^out\/pricing[./]/.test(f) && OURS.test(readFileSync(f, "utf8")))).toEqual([]);
+  // On a phone no table hides part of a price past its edge.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cut = await page.locator("main td", { hasText: "₹11,999" }).evaluateAll((tds) => tds.filter((td) => { const b = td.closest("table")!.parentElement!; return b.scrollWidth > b.clientWidth + 1; }).length);
+  expect(cut).toBe(0);
 });
 
 // The guided tour is one click from where a mill owner lands (Mithun, 25 Dec 2026, svasamm#137).
@@ -1336,7 +1374,7 @@ test("the country picker: suggested from the time zone, chosen by the visitor, r
   await ctx.close();
 });
 test("the header fits with the country picker at 900 and 1366 px", async ({ page }) => {
-  for (const width of [900, 1366]) {
+  for (const width of [862, 900, 1018, 1024, 1366]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const right = await page.locator("header").getByRole("link", { name: "Talk to us" }).first().evaluate((e) => e.getBoundingClientRect().right);

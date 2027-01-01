@@ -227,8 +227,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
       className="sv-blue sticky top-0 z-50"
     >
       <div
-        className="sv-wrap flex items-center"
-        style={{ gap: 26, height: 68 }}
+        className="sv-wrap flex items-center svh-row"
+        style={{ height: 68 }}
       >
         <Link
           href={folder?.base ?? "/"}
@@ -258,8 +258,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
 
         {/* desktop nav */}
         <nav
-          className="hidden mob:flex items-center"
-          style={{ gap: 26, marginLeft: 10 }}
+          className="hidden mob:flex items-center svh-nav"
         >
           <NavMenu label="Products" id="svh-products-menu" on={prodActive} width="min(900px, calc(100vw - 220px))" columns="1fr 1fr 1fr">
             {folder ? <CountryProducts f={folder} /> : <>
@@ -335,10 +334,10 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
             </button>
             {res && (
               <div
+                className="svh-resbox"
                 style={{
                   position: "absolute",
                   top: "100%",
-                  left: -410, // clear of both edges from 860 px up
                   paddingTop: 12,
                   zIndex: 20,
                 }}
@@ -372,6 +371,8 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
               </div>
             )}
           </div>
+          {/* In the menu since 1 Jan 2027 (Mithun, svasamm#181). Rupee prices, so not inside a country's folder. */}
+          {!folder && <Link href="/pricing" style={{ fontWeight: 600, fontSize: 16, padding: "10px 0", color: navColor(false) }}>Pricing</Link>}
         </nav>
 
         <div className="ml-auto flex items-center" style={{ gap: 10 }}>
@@ -500,6 +501,7 @@ export default function SiteHeader({ active = "" }: { active?: string }) {
           >
             All solutions
           </Link>
+          {!folder && <Link href="/pricing" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>Pricing</Link>}
           <hr className="sv-hairline" style={{ margin: "14px 0" }} />
           <Link href="/resources" className="svh-item" style={{ display: "block", padding: "12px 10px", color: "var(--sv-ink)", fontSize: 16 }}>
             All guides

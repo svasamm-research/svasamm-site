@@ -4,7 +4,6 @@
 
 import { NEXT_FAQ } from "./millingo-next";
 import { CMR_COVER, CMR_HOW, CMR_STATES } from "./cmr-states";
-import { IN_EVERY_PLAN, MILLINGO_FROM, MILLINGO_OFFERS, MILLINGO_PLANS, MILLINGO_PRICE_LINE, capacityOf, monthOf, priceNoteOf } from "./millingo-plans";
 import type { Faq, Product } from "./types";
 import { CRM_IN, SERVICE_IN } from "./crm-service";
 import { DIGITAL_PRODUCT } from "./digital";
@@ -36,8 +35,6 @@ export const PRODUCTS: Product[] = [
     buyer: {
       definition: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.",
       updated: "Updated 25 December 2026",
-      // The figures live in lib/millingo-plans.ts.
-      price: { short: MILLINGO_FROM, text: "Pay yearly and you pay for 10 months, not 12. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra —", linkText: "see what rice mill software costs", href: "/pages/rice-mill-software-price.html" },
       whatsappText: "Hello, I would like a Millingo demo for my rice mill.",
       tour: { title: "Take the guided tour", body: "One lorry of paddy, from your gate to the depot", href: MILLINGO_TOUR },
       screens: {
@@ -62,8 +59,6 @@ export const PRODUCTS: Product[] = [
       // Field sales is Millingo's, not the CRM's (platform v0.18.0; Mithun, 31 Dec 2026). Not claimed: offline, GPS, routes, photos, money taken in the field.
       { icon: "ph-device-mobile", title: "Salespeople on the road", body: "Each salesperson's day on the phone: shops to visit and call, what each one owes, and the order taken on the spot with its scheme discount. An order over the limit waits for the owner. Starts with version 0.18.0." },
     ],
-    tiersTitle: "Pay by your mill's size, not by the user",
-    tiers: MILLINGO_PLANS.map((p) => ({ name: p.name, for: capacityOf(p), price: monthOf(p), priceNote: priceNoteOf(p), cta: "Book a demo", items: IN_EVERY_PLAN })),
     builtFor: ["Private Rice Mills", "Paddy Processing", "FCI / CMR Mills", "Open-market Rice Sellers", "Agri Processing"],
     resources: {
       title: "Guides, state-wise details & comparisons",
@@ -111,7 +106,7 @@ export const PRODUCTS: Product[] = [
       { q: "Does Millingo handle government CMR / levy procurement?", a: `Yes, in all ${CMR_STATES.length} states where the government buys paddy. Millingo covers the CMR cycle: release orders, camp picks, rice offered and delivered to the depot, the shortfall, and report 7.1.` },
       { q: "Can Millingo track milling recovery and by-products?", a: "Yes. Each milling batch computes rice recovery against what was promised, and books bran, husk and broken rice as stock valued at what they will sell for." },
       { q: "Does Millingo run the mill's store — spares and consumables?", a: "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books." },
-      { q: "How much does Millingo cost?", a: `Millingo costs ${MILLINGO_PRICE_LINE}. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra, and there is no charge per user.` },
+      { q: "How much does Millingo cost?", a: "You pay by the rice your mill makes in a day, never by the number of users, and every plan has every feature. The plans are on the Pricing page, in the menu at the top. A one-time configuration charge is quoted after we visit your mill." },
       { q: "Which plans does Millingo offer?", a: "Four, by the tonnes of rice your mill makes in a day: Starter up to 16, Growth up to 40, Scale up to 80 and Enterprise above 80. Every plan has every feature, government CMR included." },
       // 17 Nov 2026, each answer checked against svasamm-platform origin/develop: weighment typed and claimed
       // once (gate/arrival.go ErrAlreadyEntered); nine role templates (modules/millingo/manifest.go); imports
@@ -136,7 +131,7 @@ export const PRODUCTS: Product[] = [
     },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "Service", name: "Millingo - Rice Mill ERP", serviceType: "Rice Mill ERP Software", description: "An ERP built specifically for rice mills: paddy procurement and quality grading, milling production with yield and by-product tracking, gunny-bag accounting, market sales, and government FCI/state levy (CMR) procurement and compliance.", provider: { "@type": "Organization", name: "Svasamm", url: "https://svasamm.com" }, areaServed: "IN" },
-      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-25", offers: MILLINGO_OFFERS },
+      { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Millingo", applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "en", url: "https://svasamm.com/pages/millingo.html", description: "Millingo is rice mill software and ERP for Indian mills. It runs the paddy gate and QC, milling recovery and by-products, gunny bags, the government CMR cycle and GST on one system, in the cloud, in English.", publisher: { "@type": "Organization", name: "Svasamm Research Pvt Ltd", url: "https://svasamm.com" }, dateModified: "2026-12-25" },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://svasamm.com/" }, { "@type": "ListItem", position: 2, name: "Solutions", item: "https://svasamm.com/pages/services.html" }, { "@type": "ListItem", position: 3, name: "Millingo - Rice Mill ERP", item: "https://svasamm.com/pages/millingo.html" }] },
     ],
   },
