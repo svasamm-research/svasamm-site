@@ -249,6 +249,10 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   read, never controlled; not part of the app; no client is named.
 - **Four trades (svasamm#172 to #175, v0.24.0, Mithun 1 Jan 2027).** Auto parts, chemicals, textiles, plastics and packaging: text in `lib/trade-pages.ts`, whose header lists what the
   platform does NOT have (sizes and colours, rolls, serials, EDI, PPAP, safety sheets). Each page says so; a test checks. Linked from the manufacturing page and All solutions, not from the header menu.
+- ⛔ **A price of ours stands on `/pricing` and nowhere else (Mithun, 1 Jan 2027):** no product page, guide, FAQ, llms.txt or structured data; those say "the Pricing page, in the menu at the top". A test reads every built page.
+- **Pricing by what you run (Mithun, 1 Jan 2027, svasamm#181, v0.25.0).** "Pricing" is in the header (not inside a country's folder). `/pricing` = `components/PriceChooser.tsx`:
+  rice, flour, dal, oil, poha mill (`lib/millingo-plans.ts`, by tonnes MILLED) or another factory (`lib/pricing.ts`, from ₹9,999, then quoted). `/pricing#flour` opens one.
+  Four plans, four colours; a card says only what it ADDS: size, messages and SERVICE (`help`, a promise the team keeps); every feature stays in every plan. Set-up never has a figure. What each plan leaves us: business `finance/pricing/` (internal).
 - ⛔ **The footer is short (Mithun, 1 Jan 2027):** four columns, at most six links each (`FOOTER_PRODUCTS`, `FOOTER_INDUSTRIES` in `lib/site.ts`). Every other page is listed on
   All solutions (`components/AllPages.tsx`). Tests count the links and fail on a page nobody links to. T4Suite and Lucoze are not in the footer.
 - **CRM and after-sales (svasamm#167).** `lib/crm-service.ts`, whose header says what is true. After-sales service (address `service-desk.html`) is set up for each
@@ -261,7 +265,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
   no prices, no "Coming" label; other products are one small row. Hero = fifteen modules, `lib/home-modules.ts`,
   pictures from `scripts/module-screens.py` (design boards until photographs after platform v0.17.0). Mills and their
   pages: `lib/mills.ts`; flour, dal, oil and poha copy: `lib/mill-pages.ts` (figures are the owner guides': change both).
-  `/pricing` = Millingo's plan cards first (`lib/millingo-plans.ts`), `/pricing/features` = `lib/millingo-features.ts`,
+  `/pricing`: see "Pricing by what you run"; `/pricing/features` = `lib/millingo-features.ts`,
   only what the software does today. A WhatsApp count never appears without `WHATSAPP_FROM`. `.ml-*` styles, `--sv-text`.
   CMR states: `lib/cmr-states.ts`, all 20 by name; "covered" everywhere, "built in" only for West Bengal and Uttar Pradesh.
 - **`ONE` and `INDUSTRIES` in `lib/site.ts` (v4 tunes, 11 Oct 2026).** `ONE` = the products on Svasamm One,

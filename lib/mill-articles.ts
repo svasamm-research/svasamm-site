@@ -491,7 +491,7 @@ const SPECS: Spec[] = [
       { q: "Can it show the yield for each lot?", a: "Yes, as part of the set-up for your mill. We agree with you what counts as a lot, what comes out of it and what loss is normal, and set that up during onboarding." },
       { q: "Does it handle both loose and packed goods for GST?", a: "Yes. GST is set on every line of a bill, so loose atta or dal at nil and retail packs at 5% can be sold on the same day and stay apart in GSTR-1." },
       { q: "Do I have to stop using Tally?", a: "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree." },
-      { q: "How much does it cost?", a: "The price is on request, because it depends on your mill and your team. Tell us what you mill and how many people will use it, and we will send a quotation." },
+      { q: "How much does it cost?", a: "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill." },
     ],
     related: [
       { title: "Flour mill software", href: "/pages/flour-mill-software.html" },

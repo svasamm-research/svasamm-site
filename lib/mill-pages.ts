@@ -2,7 +2,8 @@
 // page. /pages/flour-dal-oil-mill-software.html stays and links to all four. Rendered by components/MillPage.tsx.
 // ⛔ FIGURES are the owner guides' (lib/mill-articles.ts, lib/food-articles.ts), where each one's source is linked: change
 // both together. ⛔ CLAIMS: purchase, stock, sales and GST, and the books run from day one; the mill's own steps, yield and
-// cost per kg are SET UP at onboarding, never said to be ready. No price: it is quoted for these mills.
+// cost per kg are SET UP at onboarding, never said to be ready. No figure here:
+// prices stand on /pricing only (Mithun, 1 Jan 2027, svasamm#181).
 import type { Faq } from "./types";
 
 export type MillPage = {
@@ -26,7 +27,7 @@ export type MillPage = {
 };
 
 const PACKED = "Pre-packed means packed for retail sale, in a pack of 25 kg or less, that must carry the Legal Metrology declarations. These rates have applied since 22 September 2025.";
-const PRICE: Faq = { q: "How much does it cost?", a: "The price is on request, because it depends on your mill and on what we set up for it. Tell us what you mill, and we will send a quotation." };
+const PRICE: Faq = { q: "How much does it cost?", a: "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill." };
 const TALLY: Faq = { q: "Do I have to stop using Tally?", a: "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree." };
 
 const PAGES: MillPage[] = [

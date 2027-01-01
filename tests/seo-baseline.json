@@ -3068,7 +3068,7 @@
    "PostalAddress.postalCode",
    "PostalAddress.streetAddress"
   ],
-  "words": 808
+  "words": 807
  },
  "/pages/crm-for-b2b-sales.html": {
   "alts": [
@@ -3668,7 +3668,7 @@
    "Can I bill loose dal at nil and packed dal at 5% on the same day?": "Yes. GST is set on every line of a bill, so loose sales and packed sales stay apart in GSTR-1.",
    "Do I have to stop using Tally?": "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree.",
    "How much dal comes from 100 kg of tur?": "ICRISAT gives 65 to 75 kg. The rest is powder, husk and broken pieces. We set the yield you expect for each pulse with you, so a poor lot shows on the day it is milled.",
-   "How much does it cost?": "The price is on request, because it depends on your mill and on what we set up for it. Tell us what you mill, and we will send a quotation.",
+   "How much does it cost?": "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill.",
    "Is there software for a dal mill in India?": "Yes. Svasamm One runs a dal mill's purchase, stock, sales, GST bills and books from day one. Your milling steps, the yield of each lot and the cost of a kg are set up for your mill during onboarding."
   },
   "robots": "index, follow",
@@ -3702,7 +3702,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 774
+  "words": 786
  },
  "/pages/dms-agri-farm-equipment-oem.html": {
   "alts": [
@@ -4928,7 +4928,7 @@
    "Can it show the yield for each lot?": "Yes, as part of the set-up for your mill. We agree with you what counts as a lot, what comes out of it and what loss is normal, and set that up during onboarding.",
    "Do I have to stop using Tally?": "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree.",
    "Does it handle both loose and packed goods for GST?": "Yes. GST is set on every line of a bill, so loose atta or dal at nil and retail packs at 5% can be sold on the same day and stay apart in GSTR-1.",
-   "How much does it cost?": "The price is on request, because it depends on your mill and your team. Tell us what you mill and how many people will use it, and we will send a quotation.",
+   "How much does it cost?": "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill.",
    "Is there software for a flour mill or a dal mill in India?": "Yes. Svasamm One runs a flour, dal, oil or poha mill's purchase, stock, payroll, GST bills and books from day one. Your milling steps, yield and cost per lot are set up for your mill during onboarding."
   },
   "robots": "index, follow",
@@ -4961,7 +4961,7 @@
    "Service.provider",
    "Service.serviceType"
   ],
-  "words": 1176
+  "words": 1186
  },
  "/pages/flour-mill-business.html": {
   "alts": [
@@ -5095,7 +5095,7 @@
    "Can I bill loose atta at nil and packed atta at 5% on the same day?": "Yes. GST is set on every line of a bill, so loose sales and packed sales stay apart in GSTR-1.",
    "Do I have to stop using Tally?": "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree.",
    "How much atta, maida and suji should 100 kg of wheat give?": "A government project profile for a roller mill takes 30 kg of maida, 20 kg of suji, 40 kg of atta and 10 kg of bran. Your wheat and your machines decide your own split, so we set the expected yield with you.",
-   "How much does it cost?": "The price is on request, because it depends on your mill and on what we set up for it. Tell us what you mill, and we will send a quotation.",
+   "How much does it cost?": "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill.",
    "Is there software for a flour mill in India?": "Yes. Svasamm One runs a flour mill's purchase, stock, sales, GST bills and books from day one. Your milling steps, the yield of each lot and the cost of a kg are set up for your mill during onboarding."
   },
   "robots": "index, follow",
@@ -5129,7 +5129,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 745
+  "words": 757
  },
  "/pages/frk-blending-cmr-records.html": {
   "alts": [
@@ -6223,11 +6223,6 @@
    "Market sales & the books",
    "Salespeople on the road",
    "Let the plant do the typing",
-   "Pay by your mill's size, not by the user",
-   "Starter",
-   "Growth",
-   "Scale",
-   "Enterprise",
    "Choosing rice mill software",
    "Why a rice mill needs its own software",
    "What Millingo records at each step",
@@ -6289,7 +6284,7 @@
    "Does Millingo have a phone app, WhatsApp, e-invoice and Tally?": "Yes, all four are part of every plan. The phone app and WhatsApp start with version 0.18.0, Tally with 0.19.0 and e-invoice with 0.20.0. Tell us which one you need first, and we will show you where it stands in the walkthrough.",
    "Does Millingo read the weighbridge?": "The gate types the weight from the kanta's display, and each weighment can go on one entry only, so the same slip cannot be claimed twice.",
    "Does Millingo run the mill's store — spares and consumables?": "Yes. Svasamm Materials comes with Millingo for the mill's stores: indents, purchase orders, goods received against the order, the bill matched three ways, issues to a machine at moving-average cost, transfers between godowns and the stock count, all posted to the same books.",
-   "How much does Millingo cost?": "Millingo costs ₹2,499 a month per mill for up to 16 tonnes of rice a day, ₹5,999 for up to 40 and ₹11,999 for up to 80; a larger mill is priced after a discussion and a visit. A one-time configuration charge is quoted after we visit your mill. GST at 18% is extra, and there is no charge per user.",
+   "How much does Millingo cost?": "You pay by the rice your mill makes in a day, never by the number of users, and every plan has every feature. The plans are on the Pricing page, in the menu at the top. A one-time configuration charge is quoted after we visit your mill.",
    "Is Millingo on the cloud?": "Yes. It runs in the cloud and opens in a browser on the mill's computers, so there is no server to keep at the mill. It needs an internet connection.",
    "What is a rice mill ERP?": "Software built specifically for rice milling — paddy procurement and quality grading, milling production with yield and by-product tracking, packaging, sales, accounting, and government FCI/levy (CMR) compliance — on one system, rather than a generic ERP adapted to fit.",
    "Which plans does Millingo offer?": "Four, by the tonnes of rice your mill makes in a day: Starter up to 16, Growth up to 40, Scale up to 80 and Enterprise above 80. Every plan has every feature, government CMR included.",
@@ -6299,13 +6294,6 @@
   "rows": 0,
   "title": "Millingo: Rice Mill Software & ERP for Paddy, Milling and CMR",
   "types": [
-   "AggregateOffer",
-   "AggregateOffer.description",
-   "AggregateOffer.lowPrice",
-   "AggregateOffer.offerCount",
-   "AggregateOffer.offers",
-   "AggregateOffer.priceCurrency",
-   "AggregateOffer.url",
    "Answer",
    "Answer.text",
    "BreadcrumbList",
@@ -6316,13 +6304,6 @@
    "ListItem.item",
    "ListItem.name",
    "ListItem.position",
-   "Offer",
-   "Offer.description",
-   "Offer.name",
-   "Offer.price",
-   "Offer.priceCurrency",
-   "Offer.priceSpecification",
-   "Offer.url",
    "Organization",
    "Organization.name",
    "Organization.url",
@@ -6341,17 +6322,11 @@
    "SoftwareApplication.description",
    "SoftwareApplication.inLanguage",
    "SoftwareApplication.name",
-   "SoftwareApplication.offers",
    "SoftwareApplication.operatingSystem",
    "SoftwareApplication.publisher",
-   "SoftwareApplication.url",
-   "UnitPriceSpecification",
-   "UnitPriceSpecification.price",
-   "UnitPriceSpecification.priceCurrency",
-   "UnitPriceSpecification.unitText",
-   "UnitPriceSpecification.valueAddedTaxIncluded"
+   "SoftwareApplication.url"
   ],
-  "words": 2512
+  "words": 2279
  },
  "/pages/oem-distributor-management.html": {
   "alts": [
@@ -6555,7 +6530,7 @@
   "qs": {
    "Do I have to stop using Tally?": "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree.",
    "Does it keep oil, cake and tins as separate stock?": "Yes. Seed, oil, cake, tins and spares are each their own item, with a quantity and a value in every godown.",
-   "How much does it cost?": "The price is on request, because it depends on your mill and on what we set up for it. Tell us what you mill, and we will send a quotation.",
+   "How much does it cost?": "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill.",
    "How much oil comes from 100 kg of mustard seed?": "A government project profile gives 33 to 35 kg of oil on average, with about 63 kg of cake. Your seed and your expeller decide your own figure, so we set the expected yield with you.",
    "Is there software for an oil mill in India?": "Yes. Svasamm One runs an oil mill's purchase, stock, sales, GST bills and books from day one. Your pressing steps, the oil and cake of each lot and the cost of a kg are set up for your mill during onboarding."
   },
@@ -6590,7 +6565,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 739
+  "words": 751
  },
  "/pages/payroll-statutory-compliance-india.html": {
   "alts": [
@@ -6877,7 +6852,7 @@
   "qs": {
    "Can I bill loose poha at nil and packed poha at 5% on the same day?": "Yes. GST is set on every line of a bill, so loose sales and packed sales stay apart in GSTR-1.",
    "Do I have to stop using Tally?": "Svasamm One has its own full books, so you will not need a second set. We bring in your opening balances and run both for a month, until you are satisfied that they agree.",
-   "How much does it cost?": "The price is on request, because it depends on your mill and on what we set up for it. Tell us what you mill, and we will send a quotation.",
+   "How much does it cost?": "You pay by the tonnes you mill in a day, with any number of users. The plans are on the Pricing page, in the menu at the top. Setting up your own milling steps is quoted once, after we see your mill.",
    "How much poha comes from 100 kg of paddy?": "About 65 to 70 kg, according to NIFTEM's handbook, depending on the variety, the paddy's quality and the grade of flake. We set the expected yield with you, grade by grade.",
    "Is there software for a poha mill in India?": "Yes. Svasamm One runs a poha mill's purchase, stock, sales, GST bills and books from day one. Your soak, roast and flake steps, the yield of each lot and the cost of a kg are set up for your mill during onboarding."
   },
@@ -6912,7 +6887,7 @@
    "Service.serviceType",
    "Service.url"
   ],
-  "words": 736
+  "words": 748
  },
  "/pages/professional-tax-due-dates-by-state-2026-27.html": {
   "alts": [
@@ -7528,7 +7503,7 @@
    "Question.acceptedAnswer",
    "Question.name"
   ],
-  "words": 1934
+  "words": 1921
  },
  "/pages/rice-mill-software-bihar.html": {
   "alts": [
@@ -7714,15 +7689,16 @@
    "/pages/rice-mill-machines.html",
    "/pages/rice-mill-setup-cost.html",
    "/pages/weighbridge-software.html",
+   "/pricing",
    "/resources",
    "/team"
   ],
   "qs": {
-   "How much does rice mill software cost in India?": "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo costs ₹2,499 a month per mill for up to 16 tonnes of rice a day, ₹5,999 for up to 40 and ₹11,999 for up to 80; a larger mill is priced after a discussion and a visit, plus a one-time configuration charge and GST.",
+   "How much does rice mill software cost in India?": "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo is priced by mill capacity, with any number of users; the plans are on our Pricing page.",
    "Is rice mill software a one-time cost or subscription?": "Both models exist. Perpetual licences charge once plus annual updates; subscriptions spread cost and include updates/support."
   },
   "robots": "index, follow",
-  "rows": 12,
+  "rows": 7,
   "title": "Rice Mill Software Price: What It Costs & Why (2026 Guide)",
   "types": [
    "Answer",
@@ -7753,7 +7729,7 @@
    "Question.acceptedAnswer",
    "Question.name"
   ],
-  "words": 1440
+  "words": 1372
  },
  "/pages/rice-mill-software-uttar-pradesh.html": {
   "alts": [
@@ -8417,27 +8393,61 @@
    "Svasamm Digital for Healthcare",
    "Svasamm Digital for Schools",
    "Start from what you run",
+   "Every industry and every page",
+   "Industries",
+   "Mills",
+   "Business software",
+   "Plant automation",
    "Not sure which fits?"
   ],
   "lang": {},
   "links": [
    "/",
+   "/automotive-erp-software",
+   "/chemical-erp-software",
+   "/construction-erp-software",
+   "/consulting-erp-software",
+   "/crm-software",
+   "/distribution-management-software",
+   "/erp-software",
+   "/factory-energy-monitoring",
+   "/food-manufacturing-software",
+   "/healthcare-erp-software",
+   "/helpdesk-software",
+   "/hrms-software",
+   "/machine-monitoring",
+   "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/crm.html",
+   "/pages/dal-mill-software.html",
    "/pages/digital-healthcare.html",
    "/pages/digital-schools.html",
    "/pages/dms.html",
+   "/pages/erp-for-food-industry.html",
    "/pages/erp.html",
+   "/pages/flour-mill-software.html",
+   "/pages/hrms-for-manufacturing.html",
    "/pages/hrms.html",
    "/pages/millingo.html",
-   "/pages/service-desk.html"
+   "/pages/oil-mill-software.html",
+   "/pages/poha-mill-software.html",
+   "/pages/service-desk.html",
+   "/plant-automation",
+   "/plastics-packaging-erp-software",
+   "/project-management-software",
+   "/retail-erp-software",
+   "/rice-mill-software",
+   "/steel-industry-erp-software",
+   "/textile-erp-software",
+   "/transport-management-software",
+   "/truck-gate-weighbridge-automation"
   ],
   "qs": {},
   "robots": "index, follow",
   "rows": 9,
   "title": "Solutions — Svasamm One Products & Client Software | Svasamm",
   "types": [],
-  "words": 548
+  "words": 657
  },
  "/pages/three-way-match-po-grn-bill.html": {
   "alts": [
@@ -8982,16 +8992,18 @@
  "/pricing": {
   "alts": [],
   "canon": "https://svasamm.com/pricing",
-  "desc": "Millingo rice mill software from ₹2,499 a month per mill, by the rice you make in a day, with every feature and unlimited users. T4Suite from ₹99 a user. Plus GST.",
+  "desc": "Rice, flour, dal, oil and poha mill software from ₹2,499 a month, by the tonnes you mill in a day. Other factories from ₹9,999. Any number of users. Plus GST.",
   "h1": [
-   "Millingo pricing"
+   "Pricing for mills and factories"
   ],
   "heads": [
-   "Millingo pricing",
+   "Pricing for mills and factories",
    "Starter",
-   "Growth",
+   "Growth Your plan",
    "Scale",
    "Enterprise",
+   "Any other factory",
+   "What changes your price",
    "Which plan is yours?",
    "In the price",
    "Not in the price",
@@ -9007,6 +9019,8 @@
    "Can I pay by the month?",
    "What if my mill makes more rice than my plan covers?",
    "I run a flour, dal, oil or poha mill. What do I pay?",
+   "What does another kind of factory pay?",
+   "Why would I take Growth or Scale?",
    "What happens to my data if I stop?",
    "T4Suite",
    "Other products",
@@ -9017,7 +9031,11 @@
   "lang": {},
   "links": [
    "/ae",
+   "/automotive-erp-software",
+   "/chemical-erp-software",
    "/erp-software",
+   "/food-manufacturing-software",
+   "/manufacturing-erp-software",
    "/pages/contact.html",
    "/pages/crm.html",
    "/pages/digital-healthcare.html",
@@ -9028,35 +9046,65 @@
    "/pages/millingo.html",
    "/pages/rice-mill-software-price.html",
    "/pages/service-desk.html",
+   "/plastics-packaging-erp-software",
    "/pricing/features",
    "/refund-policy",
    "/sa",
    "/sg",
+   "/steel-industry-erp-software",
    "/terms",
+   "/textile-erp-software",
    "/uk"
   ],
   "qs": {
    "Can I pay by the month?": "Yes. You can pay monthly or yearly. A year costs 10 months, not 12.",
    "Do I pay for each user?": "No. The munim, the gate, the bench and the accountant can each have their own login at the same price.",
    "Does Millingo have a phone app, WhatsApp, e-invoice and Tally?": "Yes, all four are part of every plan. The phone app and WhatsApp start with version 0.18.0, Tally with 0.19.0 and e-invoice with 0.20.0. Tell us which one you need first, and we will show you where it stands in the walkthrough.",
-   "I run a flour, dal, oil or poha mill. What do I pay?": "These plans are for rice mills. For other mills we quote after seeing what we would set up.",
+   "I run a flour, dal, oil or poha mill. What do I pay?": "The same plans, by the tonnes you mill in a day. Purchase, stock, sales, GST bills and accounts run from day one. Your own milling steps are set up for your mill, and that work is quoted once after we see it.",
    "Is government rice (CMR) covered in my state?": "Millingo covers CMR in all 20 states where the government buys paddy: Andhra Pradesh, Assam, Bihar, Chhattisgarh, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Odisha, Punjab, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand and West Bengal. It also covers Jammu and Kashmir and Chandigarh. West Bengal's and Uttar Pradesh's figures come filled in. For any other state we enter yours with you, from your state's own order, before your season starts: dates, out-turn, gunny, rates and late charges.",
+   "What does another kind of factory pay?": "From ₹9,999 a month for one factory, with any number of users. The number of people and sites, the departments you need and the machines to connect can raise it, so you get one written price after we talk.",
    "What happens to my data if I stop?": "You have 30 days to take it out. After that it is deleted.",
-   "What if my mill makes more rice than my plan covers?": "Tell us, and we move you to the plan that fits. Your data and your screens stay as they are."
+   "What if my mill makes more rice than my plan covers?": "Tell us, and we move you to the plan that fits. Your data and your screens stay as they are.",
+   "Why would I take Growth or Scale?": "Because your mill is bigger. Every plan has every feature. The bigger plans carry more WhatsApp messages and more of our time: a review call every month on Growth, and on Scale also one named person and a visit once a year."
   },
   "robots": "index, follow",
   "rows": 11,
-  "title": "Svasamm Pricing: Millingo from ₹2,499, T4Suite from ₹99",
+  "title": "Pricing: Mills from ₹2,499, Factories from ₹9,999 | Svasamm",
   "types": [
+   "AggregateOffer",
+   "AggregateOffer.description",
+   "AggregateOffer.lowPrice",
+   "AggregateOffer.offerCount",
+   "AggregateOffer.offers",
+   "AggregateOffer.priceCurrency",
+   "AggregateOffer.url",
    "Answer",
    "Answer.text",
    "FAQPage",
    "FAQPage.mainEntity",
+   "Offer",
+   "Offer.description",
+   "Offer.name",
+   "Offer.price",
+   "Offer.priceCurrency",
+   "Offer.priceSpecification",
+   "Offer.url",
    "Question",
    "Question.acceptedAnswer",
-   "Question.name"
+   "Question.name",
+   "SoftwareApplication",
+   "SoftwareApplication.applicationCategory",
+   "SoftwareApplication.name",
+   "SoftwareApplication.offers",
+   "SoftwareApplication.operatingSystem",
+   "SoftwareApplication.url",
+   "UnitPriceSpecification",
+   "UnitPriceSpecification.price",
+   "UnitPriceSpecification.priceCurrency",
+   "UnitPriceSpecification.unitText",
+   "UnitPriceSpecification.valueAddedTaxIncluded"
   ],
-  "words": 1149
+  "words": 1537
  },
  "/pricing/features": {
   "alts": [],

@@ -129,9 +129,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
             )}
             {d.buyer && (
               <p className="sv-muted" style={{ fontSize: 16, margin: "18px 0 0", lineHeight: 1.7 }}>
-                <span style={{ display: "block", fontSize: 17.5, color: "var(--sv-ink)" }}>
-                  <strong style={{ fontWeight: 600 }}>{d.buyer.price.short}</strong>, plus one-time configuration
-                </span>
                 <a
                   href={`https://wa.me/${BUSINESS.phone.replace(/\D/g, "")}?text=${encodeURIComponent(d.buyer.whatsappText)}`}
                   data-evt="WhatsApp Click"
@@ -326,14 +323,6 @@ export default function ProductPage({ product: d, pin }: { product: Product; pin
                 </div>
               ))}
             </div>
-            {d.buyer && (
-              <p style={{ fontSize: 17, margin: "26px 0 0" }}>
-                {d.buyer.price.text}{" "}
-                <Link href={d.buyer.price.href} style={{ fontWeight: 600, color: "var(--sv-brand)" }}>
-                  {d.buyer.price.linkText}
-                </Link>
-              </p>
-            )}
           </div>
         </section>
       )}

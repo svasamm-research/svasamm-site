@@ -2,7 +2,6 @@
 // (scratchpad/extract-articles.mjs). Content verbatim from the redesign; JSON-LD copied
 // from the wrapper helmets. Shaped to `Article` for a later Sanity migration. Do not
 // hand-edit — re-run the extractor.
-import { MILLINGO_PRICE_LINE, MILLINGO_ROWS } from "./millingo-plans";
 import type { Article } from "./types";
 
 export const ARTICLES: Article[] = [
@@ -1408,18 +1407,13 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        type: "table",
-        h: "How Millingo is priced",
-        cols: ["Plan", "Rice a day, tonnes", "A month", "A year"],
-        rows: MILLINGO_ROWS,
-      },
-      {
         type: "p",
-        text: "Millingo is a hosted subscription. The prices above are per mill, by the tonnes of rice it makes in a day, and one account runs one mill. A mill making over 80 tonnes is priced after a discussion and a visit to the factory. **Every plan has every feature, government CMR included, and there is no charge per user.** Hosting, backups, updates and help for your staff are in the price. Paying yearly costs 10 months, not 12. A one-time configuration charge is quoted after we visit your mill, because it depends on whether you do CMR, how much paddy you receive, and how many desks will use it. GST at 18% is extra. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
+        h: "How Millingo is priced",
+        text: "Millingo is a hosted subscription, priced per mill, by the tonnes of rice it makes in a day. One account runs one mill, and the plans are on our [Pricing page](/pricing). **Every plan has every feature, government CMR included, and there is no charge per user.** Hosting, backups, updates and help for your staff are in the price. Paying yearly costs 10 months, not 12. A one-time configuration charge is quoted after we visit your mill, because it depends on whether you do CMR, how much paddy you receive, and how many desks will use it. GST at 18% is extra. If a renewal goes unpaid, the account becomes read-only after 7 days: you can still see and export everything, and your data stays available to export for 30 days after an account ends.",
       },
     ],
     faqs: [
-      { q: "How much does rice mill software cost in India?", a: "It depends on scope: whether the mill does government CMR, how much paddy it receives, how many people use it, and what setup it needs. Compare the whole cost over a season — licence, setup, training and the mistakes it prevents — not the sticker. Millingo is priced by mill capacity, from ₹2,499 a month per mill for up to 16 tonnes of rice a day, plus a one-time configuration charge and GST." },
+      { q: "How much does rice mill software cost in India?", a: "It depends on scope: whether the mill does government CMR, how much paddy it receives, how many people use it, and what setup it needs. Compare the whole cost over a season — licence, setup, training and the mistakes it prevents — not the sticker. Millingo is priced by mill capacity, with any number of users; the plans are on our Pricing page." },
       { q: "Is it a one-time cost or a subscription?", a: "Both exist. A perpetual licence charges once plus a yearly fee for updates; a subscription includes updates and support. Millingo is a hosted subscription." },
       { q: "Why won't vendors just post a price?", a: "Because a seasonal market-only mill and a CMR mill need very different scope. A single posted number usually means one of them overpays, or meets add-ons later. We post ours by mill capacity, and quote only the one-time configuration." },
       { q: "What should I check before buying?", a: "That your state's CMR rules are built in, that you can export all your data at any time, that GST returns come from the books, and that one weighment cannot be claimed twice." },
@@ -1513,7 +1507,7 @@ export const ARTICLES: Article[] = [
             name: "How much does rice mill software cost in India?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: `It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo costs ${MILLINGO_PRICE_LINE}, plus a one-time configuration charge and GST.`,
+              text: "It varies widely with scope. Entry-level billing tools can start in the low tens of thousands of rupees; a full CMR-capable ERP is priced on mill size, users and modules. Millingo is priced by mill capacity, with any number of users; the plans are on our Pricing page.",
             },
           },
           {
