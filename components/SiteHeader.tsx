@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { Fragment, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -20,11 +21,8 @@ const industries = INDUSTRIES.filter((i) => i.nav !== false);
 const SITE = "svasamm.com";
 const signInHref = (where: string) =>
   `https://app.svasamm.com/?utm_source=${SITE}&utm_medium=website&utm_campaign=sign_in&utm_content=${where}`;
-function signInClick(where: string) {
-  window.gtag?.("event", "sign_in_click", { site: SITE, location: where });
-  // "Sign In Click" must be a Goal in the Plausible dashboard to show up.
-  window.plausible?.("Sign In Click", { props: { site: SITE, location: where } });
-}
+// "Sign In Click" must be a Goal in the Plausible dashboard to show up.
+const signInClick = (where: string) => track("Sign In Click", { section: "menu", location: where });
 
 function ProductLink({
   p,

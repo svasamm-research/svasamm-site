@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
 
@@ -37,10 +38,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener"
       aria-label="Chat with us on WhatsApp"
-      onClick={() => {
-        window.gtag?.("event", "whatsapp_click", { site: "svasamm.com", page: location.pathname });
-        window.plausible?.("WhatsApp Click", { props: { site: "svasamm.com", page: location.pathname } });
-      }}
+      onClick={() => track("WhatsApp Click", { section: "floating button" })}
     >
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
         <path fill="currentColor" d={PATH} />

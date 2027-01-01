@@ -234,6 +234,7 @@ Tailwind v4 (CSS-first `@theme`) · Inter via `next/font` · Phosphor via
 - ⛔ **Balance (Mithun, 31 Dec 2026).** One thing moves at a time, plays once and rests; a long scene has "Skip this". Nothing loops for ever (a test checks).
 - **Counting (svasamm#160).** `components/Tracker.tsx`; names in web-dev `docs/plausible-goals.md`; Monday's `tools/seo_experience.py` reads them.
   A new `<section>` is counted by its `data-section`, id or heading. Never send a typed word.
+  ⛔ Every event goes through `track()` in `lib/track.ts`, never `window.plausible` itself: it adds `page_type` and `where` ("page › section › what", Mithun, 1 Jan 2027, svasamm#179).
 - **Country, picks, screens (Mithun, 31 Dec 2026, svasamm#162).** `lib/country.ts`: what they chose in the header (`CountryPicker`), else the time zone,
   else Cloudflare's `/cdn-cgi/trace`. ⛔ It suggests; nobody is ever sent to another page. "Where to go next" = three picks (`lib/picks.ts`), the rest
   behind one closed line so the links stay for Google. India pages show PHOTOGRAPHS of the running app (`scripts/app-screens.py`, v0.18.0); pages for
