@@ -2,10 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Ending from "./Ending";
 import FooterCols from "./FooterCols";
-import { PRODUCTS, ONE, BUSINESS } from "@/lib/site";
-
-// Built for clients, not Svasamm One products: still one click from every page.
-const ALSO = PRODUCTS.filter((p) => !ONE[p.id]);
+import { BUSINESS } from "@/lib/site";
 
 export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" | "none" }) {
   return (
@@ -13,10 +10,10 @@ export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" |
     {end === "lorry" && <Ending h="Show us one day at your factory" p="We will show it on the screen, with the people who build it, and say plainly where it does not fit." />}
     {/* eslint-disable-next-line @next/next/no-img-element -- static export, an SVG file */}
     {end === "road" && <div className="sv-road"><img src="/art/factory.svg" alt="" width={1440} height={410} loading="lazy" /></div>}
-    <footer style={{ background: "#0b1b2b", color: "#fff", padding: "64px 0 32px" }}>
+    <footer style={{ background: "#0b1b2b", color: "#fff", padding: "56px 0 28px" }}>
       <div className="sv-wrap">
-        <div className="grid grid-cols-2 mob:[grid-template-columns:1.5fr_repeat(5,1fr)]" style={{ gap: 36 }}>
-          <div>
+        <div className="grid grid-cols-2 mob:[grid-template-columns:1.5fr_repeat(4,1fr)]" style={{ gap: 36 }}>
+          <div className="col-span-2 mob:col-span-1">
             <div className="flex items-center" style={{ gap: 10, marginBottom: 18 }}>
               <Image src="/assets/logo-svasamm.svg" alt="Svasamm" width={32} height={32} style={{ borderRadius: 7 }} />
               <span style={{ fontFamily: "var(--sv-display)", fontWeight: 800, fontSize: 24, letterSpacing: "-.03em", color: "#fff" }}>Svasamm</span>
@@ -38,13 +35,7 @@ export default function SiteFooter({ end = "lorry" }: { end?: "lorry" | "road" |
           <FooterCols />
         </div>
 
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,.66)", margin: "34px 0 0", display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
-          <span>Also:</span>
-          {ALSO.map((p) => (
-            <Link key={p.id} href={p.href} className="svf-link">{p.name}</Link>
-          ))}
-        </p>
-        <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "20px 0 22px" }} />
+        <div style={{ height: 1, background: "rgba(255,255,255,.14)", margin: "40px 0 22px" }} />
         <div
           className="flex justify-between items-center flex-wrap"
           style={{ gap: 14, fontSize: 13, color: "rgba(255,255,255,.66)" }}

@@ -2,7 +2,7 @@
 // shared site.spec.ts (same file in all three site repos) does not know about. Runs against
 // the BUILT site like the rest of the suite.
 import { test, expect, type Page } from "@playwright/test";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
@@ -650,7 +650,6 @@ for (const g of INDUSTRY) {
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
     expect(ld).toContain('"FAQPage"');
     expect(ld).toContain('"Service"');
-    await expect(page.locator(`footer a[href="${g.path}"]`)).toBeAttached();
     // The private mills' page is in the menu of a visitor abroad only; India's menu has Millingo.
     if (g.path === "/rice-mill-software") return;
     await page.getByRole("button", { name: /Industries/ }).first().hover();
@@ -745,9 +744,27 @@ for (const c of COUNTRIES) {
   });
 }
 
-test("the footer offers the worldwide and country pages", async ({ page }) => {
+// Mithun, 1 Jan 2027: "too many page links and it makes it very lengthy". Short footer, full list on All solutions, nobody orphaned.
+test("the footer is short, and All solutions links every worldwide page", async ({ page }) => {
   await page.goto("/");
-  for (const g of [...GLOBAL, { path: "/project-management-software" }, ...COUNTRIES]) await expect(page.locator(`footer a[href="${g.path}"]`).first()).toBeAttached();
+  const cols = page.locator("footer .ft-h");
+  await expect(cols).toHaveCount(4);
+  for (const n of await cols.evaluateAll((hs) => hs.map((h) => h.parentElement!.querySelectorAll("a").length))) expect(n).toBeLessThanOrEqual(6);
+  for (const c of COUNTRIES) await expect(page.locator(`footer a[href="${c.path}"]`)).toBeAttached();
+  await page.goto("/pages/services.html");
+  for (const g of [...GLOBAL, { path: "/project-management-software" }]) await expect(page.locator(`main a[href="${g.path}"], #industries a[href="${g.path}"]`).first(), g.path).toBeAttached();
+});
+
+test("every page in the sitemap has a link from another page's body or menu", () => {
+  const paths = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/svasamm\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  const linked = new Set<string>();
+  for (const p of paths) {
+    const file = p === "/" ? "out/index.html" : [`out${p}.html`, `out${p}`, `out${p}/index.html`].find((f) => existsSync(f) && statSync(f).isFile())!;
+    const html = readFileSync(file, "utf8").replace(/<footer[\s\S]*?<\/footer>/g, "");
+    for (const [, h] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)) if (h !== p) linked.add(h);
+  }
+  // The footer's legal row carries the policies, on every page.
+  expect(paths.filter((p) => p !== "/" && !/^\/(privacy|terms|refund-policy|shipping-policy)$/.test(p) && !linked.has(p))).toEqual([]);
 });
 
 // A screen re-rendered under the same name must reach a browser that saw the old one (2 Dec 2026:

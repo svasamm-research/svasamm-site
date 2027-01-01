@@ -287,6 +287,18 @@ export const INDUSTRIES: { name: string; icon: NavIconName; to: string; href: st
   { name: "Schools & coaching", icon: "ph-graduation-cap", to: "Svasamm Digital for Schools", href: "/pages/digital-schools.html", nav: false },
 ];
 
+// The footer's two short lists: what we sell this year, and the industries we go after first. The rest: components/AllPages.tsx.
+export const FOOTER_PRODUCTS = [
+  { name: "Millingo for mills", href: "/pages/millingo.html" }, { name: "ERP software", href: "/erp-software" },
+  { name: "HR and payroll", href: "/hrms-software" }, { name: "CRM software", href: "/crm-software" },
+  { name: "After-sales service", href: "/helpdesk-software" }, { name: "Plant automation", href: "/plant-automation" },
+];
+export const FOOTER_INDUSTRIES = [
+  { name: "Manufacturing", href: "/manufacturing-erp-software" }, { name: "Food and drinks", href: "/food-manufacturing-software" },
+  { name: "Steel and metals", href: "/steel-industry-erp-software" }, { name: "Rice mills", href: "/pages/millingo.html" },
+  { name: "Auto parts", href: "/automotive-erp-software" },
+];
+
 // Header "Products" menu and the footer read these. Order is the order shown.
 export const NAV_ONE_IDS = ["millingo", "t4suite", "lucoze", "hrms"];
 export const NAV_BUSINESS: { name: string; icon: NavIconName; href: string; art: string }[] = [
