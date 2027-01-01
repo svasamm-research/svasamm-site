@@ -38,7 +38,7 @@ export default function HeroStage({ modules, first, children }: { modules: HomeM
     setSeen((s) => (s.includes(i) ? s : [...s, i]));
   };
   const following = (at + 1) % modules.length;
-  const paused = hold || away || picked;
+  const paused = hold || away || picked || seen.length >= 4; // shows four by itself, then waits for the reader (svasamm#160)
   const s = modules[at];
 
   return (

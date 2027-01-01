@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "How Svasamm Research Pvt Ltd collects, uses, keeps and protects information across svasamm.com, its software subscriptions and the Svasamm One app.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: "Privacy Policy | Svasamm", url: "/privacy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: "Privacy Policy | Svasamm", url: "/privacy", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 // Must agree with the Refund and cancellation policy (data kept 30 days after a
@@ -25,6 +25,7 @@ export default function Privacy() {
         <li><strong>Billing information.</strong> When your business subscribes: the business name, address and GSTIN we invoice, and a record of each invoice and payment. Payments are processed by our payment provider, Cashfree Payments. We do not see or store your full card, UPI or bank credentials.</li>
         <li><strong>Usage data.</strong> Standard log data such as IP address, browser type, pages viewed and referring page, collected to keep the site and our software secure and to understand what is useful.</li>
         <li><strong>Cookies.</strong> Essential cookies for site function and, where enabled, privacy-respecting analytics. You can control cookies through your browser.</li>
+        <li><strong>Your country.</strong> To show the pages for your country, the site uses the country you choose, or your browser&apos;s time zone, or the country of your connection. Your choice is kept in your browser.</li>
       </ul>
 
       <h2>How we use it</h2>

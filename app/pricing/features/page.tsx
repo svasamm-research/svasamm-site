@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Spot from "@/components/Spot";
+import { DEPT } from "@/lib/departments";
+import type { SpotName } from "@/lib/iso";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { MILLINGO_FEATURES } from "@/lib/millingo-features";
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: "/pricing/features" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", title: TITLE, description: DESC, url: "/pricing/features", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm — vertical ERPs & business platforms" }] },
+  openGraph: { type: "website", title: TITLE, description: DESC, url: "/pricing/features", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Svasamm One: one system for the whole factory" }] },
 };
 
 const CRUMB_LD = {
@@ -25,6 +28,9 @@ const CRUMB_LD = {
   itemListElement: [["Home", "/"], ["Pricing", "/pricing"], ["Features", "/pricing/features"]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `https://svasamm.com${path}` })),
 };
 
+// Whose colour and building a group carries (lib/departments.ts).
+const DEP: Record<string, SpotName> = { gate: "purchase", production: "production", stock: "stores", cmr: "dispatch", sales: "sales", accounts: "accounts" };
+
 export default function Features() {
   return (
     <>
@@ -32,13 +38,16 @@ export default function Features() {
       <SiteHeader />
       <main id="main" className="flex-1 ml" data-solution="millingo">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
-          <div className="sv-wrap" style={{ paddingTop: 40, paddingBottom: 44 }}>
+          <div className="sv-wrap sv-top" style={{ paddingTop: 40, paddingBottom: 44 }}>
+            <div>
             <p className="ml-crumb"><Link href="/">Home</Link> › <Link href="/pricing">Pricing</Link> › Features</p>
             <h1 style={{ margin: "0 0 12px" }}>Every Millingo feature, plan by plan</h1>
             <p className="ml-lead" style={{ marginBottom: 22 }}>You pay for the size of the mill, not for a feature.</p>
             <nav aria-label="Departments" className="ml-row" style={{ gap: 8 }}>
               {MILLINGO_FEATURES.map((d) => <a key={d.id} href={`#${d.id}`} className="ml-jump">{d.name}</a>)}
             </nav>
+            </div>
+            <Spot id="production" />
           </div>
         </section>
         <section className="ml-sec" style={{ paddingTop: 44 }}>
@@ -53,7 +62,7 @@ export default function Features() {
                 <tr><th scope="row"><strong>Emails</strong></th><td colSpan={4}><strong>Unlimited in every plan</strong></td></tr>
                 {MILLINGO_FEATURES.map((d) => (
                   <Fragment key={d.id}>
-                    <tr className="ml-dep"><th id={d.id} colSpan={5} scope="colgroup">{d.name}</th></tr>
+                    <tr className="ml-dep"><th id={d.id} colSpan={5} scope="colgroup" style={DEP[d.id] && { background: DEPT[DEP[d.id]].color }}>{DEP[d.id] && <img src={`/art/${DEP[d.id]}.svg`} alt="" width={300} height={292} loading="lazy" />}{d.name}</th></tr>
                     {d.items.map((x) => (
                       <tr key={x}>
                         <th scope="row">{x}</th>

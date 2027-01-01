@@ -13,6 +13,7 @@ declare global {
 import { useEffect, useRef, useState } from "react";
 import PhoneField, { validPhone, fullNumber, ALL } from "./PhoneField";
 import { guessCountry } from "@/lib/timezone-country";
+import { chosenCountry } from "@/lib/country";
 import { Icon } from "./IconClient";
 import { BUSINESS } from "@/lib/site";
 import { track, leadOrigin, lastSolution } from "@/lib/track";
@@ -25,7 +26,8 @@ const PRODUCT_OPTIONS = [
   "ERP System",
   "Svasamm People — HR & Payroll",
   "CRM Platform",
-  "Service Desk",
+  "After-sales service",
+  "Plant automation",
   "Svasamm Digital for Healthcare",
   "Svasamm Digital for Schools",
 ];
@@ -39,7 +41,8 @@ const SOLUTION_BY_ID: Record<string, string> = {
   erp: "ERP System",
   hrms: "Svasamm People — HR & Payroll",
   crm: "CRM Platform",
-  "service-desk": "Service Desk",
+  "service-desk": "After-sales service",
+  automation: "Plant automation",
   "digital-healthcare": "Svasamm Digital for Healthcare",
   "digital-schools": "Svasamm Digital for Schools",
 };
@@ -55,13 +58,16 @@ const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const ERR = "#b42318"; // design's .ct-err red
 // Ports the design's inline .ct-err rule (not a global class).
 const errStyle = {
-  fontSize: 12.5,
+  fontSize: 15,
   color: ERR,
   marginTop: 5,
   display: "block" as const,
 };
 
 // Contact form island. Client-side validation, then POST to the SES-backed endpoint.
+// What they chose in the header, else the time zone. "XX" (another country) names none.
+const visitorCountry = () => { const c = chosenCountry(); return c && c !== "XX" ? c : guessCountry(); };
+
 export default function ContactForm() {
   // The phone's country (PhoneField). The server HTML says India; once mounted, the browser's time zone
   // may move it (2 Dec 2026), unless the person has already picked one. India stays when the zone is unknown.
@@ -90,7 +96,7 @@ export default function ContactForm() {
   const leftSent = useRef(false);
 
   useEffect(() => {
-    const g = guessCountry();
+    const g = visitorCountry();
     if (g && ALL.some((x) => x.c === g)) setCc((prev) => (ccPicked ? prev : g));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
@@ -182,7 +188,7 @@ export default function ContactForm() {
   }
 
   function reset() {
-    setCc(guessCountry() ?? "IN");
+    setCc(visitorCountry() ?? "IN");
     setF({
       name: "",
       email: "",
@@ -198,7 +204,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="sv-card" style={{ padding: 30, boxShadow: "var(--sv-sh-3)" }}>
+    <div className="sv-card ct-paper" data-private>
       {sent ? (
         <div style={{ textAlign: "center", padding: "40px 12px" }}>
           <span
@@ -214,10 +220,10 @@ export default function ContactForm() {
           >
             <Icon name="ph-check" size={30} />
           </span>
-          <h2 style={{ fontSize: 23, margin: "0 0 10px" }}>Thanks, {sentName}</h2>
+          <h2 style={{ fontSize: 34, margin: "0 0 10px" }}>Thanks, {sentName}</h2>
           <p
             className="sv-muted"
-            style={{ fontSize: 15, margin: "0 0 24px" }}
+            style={{ fontSize: 16.5, margin: "0 0 24px" }}
           >
             We&apos;ve got your details. We&apos;ll call you within one business
             day to understand what you need.
@@ -345,7 +351,7 @@ export default function ContactForm() {
             </select>
           </div>
           {status === "error" && (
-            <span role="alert" style={{ fontSize: 13, color: ERR }}>
+            <span role="alert" style={{ fontSize: 15, color: ERR }}>
               Sorry — that didn&apos;t send. Please email us at{" "}
               <a
                 href="mailto:query@svasamm.com"

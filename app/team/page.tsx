@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Spot from "@/components/Spot";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { BUSINESS } from "@/lib/site";
@@ -33,16 +34,18 @@ export default function Team() {
       <SiteHeader active="about" />
       <main id="main" className="flex-1">
         <section className="pp-hero-wash" style={{ borderBottom: "1px solid var(--sv-line)" }}>
-          <div className="sv-wrap" style={{ padding: "64px 24px 48px", maxWidth: 900 }}>
-            <div className="sv-eyebrow">Our team</div>
-            <h1 style={{ margin: "0 0 14px" }}>The people behind Svasamm</h1>
-            <p className="sv-muted" style={{ fontSize: 18, lineHeight: 1.6, margin: 0, maxWidth: "56ch" }}>{WORK.intro}</p>
+          <div className="sv-wrap sv-top" style={{ padding: "64px 24px 48px" }}>
+            <div>
+                        <h1 style={{ margin: "0 0 14px" }}>The people behind Svasamm</h1>
+            <p className="sv-muted" style={{ fontSize: 19.5, lineHeight: 1.6, margin: 0, maxWidth: "56ch" }}>{WORK.intro}</p>
+            </div>
+            <Spot id="people" />
           </div>
         </section>
 
         {/* Facts strip — each figure is true today and read from the data, not typed */}
         <section style={{ borderBottom: "1px solid var(--sv-line)", background: "var(--sv-surface)" }}>
-          <div className="sv-wrap tm-facts" style={{ maxWidth: 960 }}>
+          <div className="sv-wrap tm-facts" style={{ maxWidth: 1200 }}>
             {[
               ["April 2024", "founded"],
               [String(TEAM.length), "people"],
@@ -58,13 +61,13 @@ export default function Team() {
         </section>
 
         <section style={{ padding: "56px 0 24px" }}>
-          <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">How we work</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, marginTop: 10 }}>
+          <div className="sv-wrap" style={{ maxWidth: 1200 }}>
+            <h2 style={{ margin: "0 0 26px" }}>How we work</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, marginTop: 10 }} className="tint">
               {WORK.points.map((p) => (
                 <div key={p.title} className="sv-card" style={{ padding: 22 }}>
-                  <h2 style={{ fontSize: 17, margin: "0 0 8px" }}>{p.title}</h2>
-                  <p className="sv-muted" style={{ fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>{p.body}</p>
+                  <h2 style={{ fontSize: 24, margin: "0 0 8px" }}>{p.title}</h2>
+                  <p className="sv-muted" style={{ fontSize: 17.5, lineHeight: 1.5, margin: 0 }}>{p.body}</p>
                 </div>
               ))}
             </div>
@@ -72,14 +75,14 @@ export default function Team() {
         </section>
 
         <section style={{ padding: "40px 0 16px" }}>
-          <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">A day at Svasamm</div>
+          <div className="sv-wrap" style={{ maxWidth: 1200 }}>
+            <h2 style={{ margin: "0 0 26px" }}>A day at Svasamm</h2>
             <ol className="tm-day">
               {DAY.map((d) => (
                 <li key={d.when}>
                   <span className="tm-day-when">{d.when}</span>
-                  <h3 style={{ fontSize: 18, margin: "2px 0 6px" }}>{d.what}</h3>
-                  <p className="sv-muted" style={{ fontSize: 15, lineHeight: 1.6, margin: 0 }}>{d.body}</p>
+                  <h3 style={{ fontSize: 24, margin: "2px 0 6px" }}>{d.what}</h3>
+                  <p className="sv-muted" style={{ fontSize: 16.5, lineHeight: 1.6, margin: 0 }}>{d.body}</p>
                 </li>
               ))}
             </ol>
@@ -87,8 +90,8 @@ export default function Team() {
         </section>
 
         <section style={{ padding: "40px 0 88px" }}>
-          <div className="sv-wrap" style={{ maxWidth: 960 }}>
-            <div className="sv-eyebrow">The team</div>
+          <div className="sv-wrap" style={{ maxWidth: 1200 }}>
+            <h2 style={{ margin: "0 0 26px" }}>The team</h2>
             <div className="tm-grid">
               {TEAM.map((t) => (
                 <div key={t.name} className="tm-card" tabIndex={0} aria-label={`${t.name}, ${t.role}. ${t.words}`}>
@@ -99,11 +102,11 @@ export default function Team() {
                       ) : (
                         <span aria-hidden="true" className="tm-photo tm-initials">{initials(t.name)}</span>
                       )}
-                      <h2 style={{ fontSize: 19, margin: "0 0 4px" }}>{t.name}</h2>
+                      <h2 style={{ fontSize: 20.5, margin: "0 0 4px" }}>{t.name}</h2>
                       <div className="tm-role">{t.role}</div>
                     </div>
                     <div className="tm-face tm-back sv-card" aria-hidden="true">
-                      <p style={{ fontSize: 16, lineHeight: 1.6, margin: "0 0 14px" }}>“{t.words}”</p>
+                      <p style={{ fontSize: 17.5, lineHeight: 1.6, margin: "0 0 14px" }}>“{t.words}”</p>
                       <div style={{ fontWeight: 600 }}>{t.name}</div>
                       <div className="tm-role">{t.role}</div>
                     </div>
@@ -124,7 +127,7 @@ export default function Team() {
               </Link>
             </div>
             {/* The About page had no link from any page's body, only the footer (seo_pages.py, 10 Nov 2026). */}
-            <p style={{ marginTop: 28, fontSize: 16, color: "var(--sv-ink-2)" }}>
+            <p style={{ marginTop: 28, fontSize: 17.5, color: "var(--sv-ink-2)" }}>
               How Svasamm began, and what it builds: <Link href="/pages/about.html" style={{ color: "var(--sv-brand)", fontWeight: 600 }}>About Svasamm</Link>
             </p>
           </div>
