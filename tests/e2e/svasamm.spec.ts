@@ -7,6 +7,7 @@ import { TEAM } from "../../lib/team";
 import { PRODUCT_MOMENTS } from "../../lib/product-moments";
 import { FOOD_GUIDE_SLUGS } from "../../lib/food-articles";
 import { NOT_INDEXED } from "../../lib/indexing";
+import { pageType } from "../../lib/track";
 import { HOME_MODULES } from "../../lib/home-modules";
 import { ROAD } from "../../lib/iso";
 import { WALKS } from "../../lib/screen-walks";
@@ -1254,6 +1255,22 @@ test("every scene plays once and comes to rest, and the long one can be skipped"
   await expect(page.locator(".fx-card.on")).toContainText("Batch made");
   await page.locator(".op-skip").evaluate((e) => (e as HTMLElement).click());
   await expect.poll(() => page.locator("#next").evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 140)).toBe(true);
+});
+
+// Mithun, 1 Jan 2027: "Section Seen doesn't give any insight - which section, which page?"
+test("every event says which page, which section and what, in one line", async ({ page }) => {
+  expect(["/", "/ae/e-invoicing", "/pricing/features", "/textile-erp-software", "/erp-software", "/pages/millingo.html", "/pages/dal-mill-software.html", "/pages/best-rice-mill-software.html", "/plant-automation"].map(pageType))
+    .toEqual(["home", "country", "pricing", "industry", "product", "mill", "mill", "guide", "automation"]);
+  const ev = await recordEvents(page);
+  await page.goto("/textile-erp-software");
+  await expect.poll(() => ev.find((e) => e.name === "Section Seen")?.props.where).toBe("/textile-erp-software › hero");
+  await expect(async () => {
+    await page.locator('[data-section="faq"] button[aria-expanded="false"]').first().click();
+    expect(ev.find((e) => e.name === "FAQ Open")?.props.where).toMatch(/^\/textile-erp-software › What is ERP for the textile industry/);
+  }).toPass({ timeout: 10_000 });
+  await page.goto("/pages/best-rice-mill-software.html");
+  await expect.poll(() => ev.filter((e) => e.props.page_type === "guide").map((e) => e.props.where)).toContain("/pages/best-rice-mill-software.html › hero");
+  for (const e of ev) expect(e.props, e.name).toEqual(expect.objectContaining({ page: expect.any(String), page_type: expect.any(String), where: expect.stringMatching(/^\//) }));
 });
 
 test("what people do on the new design is counted: sections, depth, story, dead and angry clicks, real people", async ({ page }) => {

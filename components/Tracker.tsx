@@ -9,6 +9,8 @@ import { guessCountry } from "@/lib/timezone-country";
 // lucoze-website and t4suite-site so one Plausible report reads across all three; each
 // needs a Goal of the same name in Plausible before it shows up there.
 //
+// Every event also carries page_type and where = "page › section › what" (lib/track.ts, svasamm#179).
+//
 //   any element with data-evt="Name" [data-evt-loc="where"]   → Name { site, location, page }
 //   a link into the contact form → "Demo CTA Click" { location: its words }
 //   tel: links → "Call Click" · mailto: → "Email Click" · another host → "Outbound Click"
@@ -43,7 +45,12 @@ function nameOf(el: Element | null | undefined): string {
   if (el.matches("header")) return "menu";
   if (el.matches("footer")) return "footer";
   if (el.matches(".gbar")) return "bar";
-  return ((el as HTMLElement).dataset.section || el.id || [...el.querySelectorAll("h1, h2, h3")].find((h) => !h.closest("[data-private]"))?.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 50);
+  const given = (el as HTMLElement).dataset.section || el.id;
+  if (given) return given;
+  // The same part has the same name on every page: the one with the title is "hero", the questions are "faq".
+  if (el.querySelector("h1")) return "hero";
+  if (/^frequently asked/i.test(el.querySelector("h2")?.textContent ?? "")) return "faq";
+  return ( [...el.querySelectorAll("h1, h2, h3")].find((h) => !h.closest("[data-private]"))?.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 50);
 }
 
 // Most visits from Singapore and the US are machines: zero seconds, no source (30 days to 31 Dec 2026). A person is somebody

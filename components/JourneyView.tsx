@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Journey } from "@/lib/journeys";
@@ -38,9 +39,7 @@ export default function JourneyView({ j, fill }: { j: Journey; fill: string }) {
           setActive(id);
           if (!seen.current.has(id)) {
             seen.current.add(id);
-            const props = { site: "svasamm.com", page: location.pathname, location: id };
-            window.plausible?.("Journey Stage", { props });
-            window.gtag?.("event", "journey_stage", props);
+            track("Journey Stage", { location: id });
           }
         }
       },

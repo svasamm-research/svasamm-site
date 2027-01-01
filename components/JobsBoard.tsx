@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useState } from "react";
 import type { Job } from "@/lib/jobs";
 import { CONTACT_ENDPOINT } from "./ContactForm";
@@ -13,12 +14,6 @@ import PhoneField, { validPhone, fullNumber } from "./PhoneField";
 const MAX_BYTES = 3.5 * 1024 * 1024;
 // 10 digits starting 6–9, with an optional +91, 91 or 0 in front — spaces and dashes ignored.
 const MOBILE = /^(?:\+?91|0)?[6-9]\d{9}$/;
-
-function track(name: string, job: string) {
-  const props = { site: "svasamm.com", page: location.pathname, location: job };
-  window.plausible?.(name, { props });
-  window.gtag?.("event", name.toLowerCase().replace(/[^a-z0-9]+/g, "_"), props);
-}
 
 export default function JobsBoard({ jobs, departments }: { jobs: Job[]; departments: string[] }) {
   const [dept, setDept] = useState("All");
@@ -57,7 +52,7 @@ export default function JobsBoard({ jobs, departments }: { jobs: Job[]; departme
                 </div>
               </div>
             </details>
-            <button type="button" className="sv-btn sv-btn-primary" onClick={() => { setOpen(j); track("Job Apply Opened", j.id); }}>
+            <button type="button" className="sv-btn sv-btn-primary" onClick={() => { setOpen(j); track("Job Apply Opened", { location: j.id }); }}>
               Apply for this role
             </button>
           </article>
@@ -105,7 +100,7 @@ function ApplyForm({ job, onClose }: { job: Job; onClose: () => void }) {
       const body = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(body.error || `status ${resp.status}`);
       setState("sent");
-      track("Job Application Submitted", job.id);
+      track("Job Application Submitted", { location: job.id });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "");
       setState("error");
